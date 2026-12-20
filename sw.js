@@ -1,0 +1,87 @@
+/* 삼성라이온즈 PWA 서비스 워커 — 오프라인 셸 캐시
+   모든 경로는 서비스 워커 위치(scope) 기준 상대 경로라 GitHub Pages 프로젝트 경로
+   (/samsung-lions/) 에서도 그대로 동작합니다. 외부(YouTube 등) 요청은 건드리지 않습니다. */
+const CACHE_NAME = 'lions-web-v1';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './site-data.js',
+  './manifest.json',
+  './photos/logo.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+function putInCache(request, response) {
+  if (!response || !response.ok || response.type !== 'basic') return;
+  const copy = response.clone();
+  caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return; /* YouTube iframe 등 외부 요청은 통과 */
+
+  /* HTML 문서: 네트워크 우선 → 오프라인이면 캐시된 셸 */
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          return response;
+        })
+        .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+    );
+    return;
+  }
+
+  /* 페이지·데이터·매니페스트(.html/.js/.json): 네트워크 우선 → 캐시 폴백 (업데이트가 바로 보이도록) */
+  if (/\.(?:html|js|json)$/i.test(url.pathname) || url.pathname.endsWith('/')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          putInCache(request, response);
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  /* 사진·아이콘 등 정적 자산: 캐시 우선 + 백그라운드 갱신 */
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const network = fetch(request)
+        .then((response) => {
+          putInCache(request, response);
+          return response;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
+  );
+});
