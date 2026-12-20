@@ -1,7 +1,7 @@
 /* 삼성라이온즈 PWA 서비스 워커 — 오프라인 셸 캐시
    모든 경로는 서비스 워커 위치(scope) 기준 상대 경로라 GitHub Pages 프로젝트 경로
    (/samsung-lions/) 에서도 그대로 동작합니다. 외부(YouTube 등) 요청은 건드리지 않습니다. */
-const CACHE_NAME = 'lions-web-v5';
+const CACHE_NAME = 'lions-web-v6';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -3773,9 +3773,15 @@ let activeSettingsTab = 'roster';
 let activeSongAdminCat = 'team';
 let activeSongEdit = null;
 
-/* 관리자 잠금 토큰은 이 기기·이 탭 세션(sessionStorage)에만 보관 (localStorage 공유 금지) */
-const ADMIN_TOKEN_KEY = 'lionsAdminToken';
-const ADMIN_TOKEN_EXP_KEY = 'lionsAdminTokenExp';
+/* ===== Supabase 실시간 설정(2단계) =====
+   프로젝트 URL·publishable key 는 브라우저에 공개돼도 되는 키입니다.
+   쓰기(저장)는 비밀번호를 검사하는 SECURITY DEFINER RPC 로만 가능합니다. */
+const SUPABASE_URL = 'https://ktomdodocqqhgigtsdjy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RRPjf3GcxK7YmLCkXuo_Fg_4PpStexM';
+const DB_NOT_READY_MSG = '아직 데이터베이스 초기화(SQL 실행)가 안 되어 있어요. 안내받은 SQL을 한 번만 실행해 주세요!';
+/* 관리자 비밀번호는 잠금 해제 중에만 메모리·이 탭 세션(sessionStorage)에 보관 (localStorage 공유 금지) */
+const ADMIN_PW_KEY = 'lionsAdminPassword';
+const ADMIN_PW_EXP_KEY = 'lionsAdminPasswordExp';
 const ADMIN_SESSION_TTL_FALLBACK = 2 * 60 * 60 * 1000;
 const PHOTO_MAX_SIDE = 260;
 /* window.initialData(보기 전용 링크)에 photo_data 로 여러 장이 자동 포함되도록
@@ -3881,56 +3887,94 @@ function playerIdentity(p) {
   return 'id:' + String(p.id || '');
 }
 
-function adminToken() {
-  let tok = '';
+/* ===== 관리자 비밀번호 세션(잠금 해제 중에만 메모리·sessionStorage 에 보관) ===== */
+let adminPwMemory = '';
+function adminPassword() {
+  if (adminPwMemory) return adminPwMemory;
+  let pw = '';
   let exp = 0;
   try {
-    tok = sessionStorage.getItem(ADMIN_TOKEN_KEY) || '';
-    exp = Number(sessionStorage.getItem(ADMIN_TOKEN_EXP_KEY) || 0);
+    pw = sessionStorage.getItem(ADMIN_PW_KEY) || '';
+    exp = Number(sessionStorage.getItem(ADMIN_PW_EXP_KEY) || 0);
   } catch (e) {
-    tok = '';
+    pw = '';
   }
-  if (!tok) return '';
+  if (!pw) return '';
   if (exp && Date.now() > exp) {
-    clearAdminToken();
+    clearAdminPassword();
     return '';
   }
-  return tok;
+  adminPwMemory = pw;
+  return pw;
 }
 
-function setAdminToken(token, expiresAt) {
-  clearAdminToken();
+function setAdminPassword(pw) {
+  clearAdminPassword();
+  adminPwMemory = String(pw || '');
   try {
-    sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
-    const parsed = expiresAt ? Date.parse(expiresAt) : NaN;
-    sessionStorage.setItem(ADMIN_TOKEN_EXP_KEY, String(!isNaN(parsed) ? parsed : (Date.now() + ADMIN_SESSION_TTL_FALLBACK)));
+    sessionStorage.setItem(ADMIN_PW_KEY, adminPwMemory);
+    sessionStorage.setItem(ADMIN_PW_EXP_KEY, String(Date.now() + ADMIN_SESSION_TTL_FALLBACK));
   } catch (e) {}
 }
 
-function clearAdminToken() {
+function clearAdminPassword() {
+  adminPwMemory = '';
   try {
-    sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-    sessionStorage.removeItem(ADMIN_TOKEN_EXP_KEY);
+    sessionStorage.removeItem(ADMIN_PW_KEY);
+    sessionStorage.removeItem(ADMIN_PW_EXP_KEY);
+    sessionStorage.removeItem('lionsAdminToken');
+    sessionStorage.removeItem('lionsAdminTokenExp');
   } catch (e) {}
 }
 
-function adminHeaders(extra) {
-  const h = Object.assign({}, extra || {});
-  const tok = adminToken();
-  if (tok) h['X-Admin-Token'] = tok;
-  return h;
+/* ===== Supabase REST / RPC (외부 SDK·CDN 없이 fetch 만 사용) ===== */
+function supabaseHeaders(extra) {
+  return Object.assign({ 'apikey': SUPABASE_KEY, 'Accept': 'application/json' }, extra || {});
 }
 
-/* 서버가 401 locked를 주면 잠금 화면으로 되돌린다 */
-function checkLocked(res, data) {
-  if (res && res.status === 401 && data && data.error === 'locked') {
-    clearAdminToken();
-    if (unlockError) unlockError.hidden = true;
-    showSettingsView('unlock');
-    if (unlockPw) unlockPw.value = '';
-    showSettingsStatus('잠금이 풀렸어요. 비밀번호를 다시 입력해 주세요.', false);
-    return true;
-  }
+function parseJsonText(txt) {
+  if (!txt) return null;
+  try { return JSON.parse(txt); } catch (e) { return null; }
+}
+
+function supabaseRequest(url, opts) {
+  return fetch(url, opts).then(function (res) {
+    return res.text().then(function (txt) {
+      return { ok: res.ok, status: res.status, data: parseJsonText(txt) };
+    });
+  }).catch(function () {
+    return { ok: false, status: 0, data: null, network: true };
+  });
+}
+
+function supabaseRpc(name, body) {
+  return supabaseRequest(SUPABASE_URL + '/rest/v1/rpc/' + encodeURIComponent(name), {
+    method: 'POST',
+    headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify(body || {})
+  });
+}
+
+function supabaseErrorMessage(r) {
+  const d = r && r.data;
+  if (!d) return '';
+  if (typeof d === 'string') return d;
+  return String(d.message || d.error || d.msg || '');
+}
+
+function rpcErrorHas(r, needle) {
+  return supabaseErrorMessage(r).indexOf(needle) !== -1;
+}
+
+/* 테이블/함수가 아직 없을 때(초기 SQL 미실행) 응답인지 판별 */
+function isDbNotReady(r) {
+  if (!r || r.network) return false;
+  const d = r.data;
+  if (!d || typeof d !== 'object') return false;
+  const code = String(d.code || '');
+  const msg = String(d.message || '');
+  if (code === 'PGRST202' || code === 'PGRST205' || code === '42P01' || code === '42883') return true;
+  if (/schema cache/i.test(msg) && /(function|table)/i.test(msg)) return true;
   return false;
 }
 
@@ -4177,9 +4221,163 @@ function refreshRosterViews() {
   if (songBackdrop && songBackdrop.classList.contains('open')) { /* 패널 DOM 은 제자리에서 갱신됨 */ }
 }
 
-/* 정적 GitHub Pages 사이트: 서버 대신 페이지에 동봉한 초기 데이터(site-data.js)를 다시 적용한다. */
+/* ===== Supabase state 병합 · 저장 (정적 site-data.js 가 기본층, Supabase state 가 편집 레이어) ===== */
+let remoteStateReady = false;
+let remoteStateLoaded = false;
+let remoteStateRaw = null;
+
+function cloneJson(v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }
+
+function hasRecognizedStateKey(s) {
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return false;
+  return ['added', 'deleted', 'photos', 'photo_data', 'overrides', 'songs_custom', 'song_overrides']
+    .some(function (k) { return Object.prototype.hasOwnProperty.call(s, k); });
+}
+
+function baseSiteData() {
+  const d = window.initialData || {};
+  return {
+    added: Array.isArray(d.added) ? cloneJson(d.added) : [],
+    deleted: Array.isArray(d.deleted) ? cloneJson(d.deleted) : [],
+    photos: (d.photos && typeof d.photos === 'object' && !Array.isArray(d.photos)) ? cloneJson(d.photos) : {},
+    photo_data: (d.photo_data && typeof d.photo_data === 'object' && !Array.isArray(d.photo_data)) ? cloneJson(d.photo_data) : {},
+    photo_omitted_count: 0,
+    overrides: (d.overrides && typeof d.overrides === 'object') ? cloneJson(d.overrides) : {},
+    songs_custom: Array.isArray(d.songs_custom) ? cloneJson(d.songs_custom) : [],
+    song_overrides: (d.song_overrides && typeof d.song_overrides === 'object' && !Array.isArray(d.song_overrides)) ? cloneJson(d.song_overrides) : {}
+  };
+}
+
+/* 정적 site-data.js(기본층) 위에 Supabase state(편집분)를 덮어쓴다.
+   state 가 비어 있거나({}) 아직 SQL 초기화 전이면 site-data.js 그대로 사용. */
+function mergeSiteData(base, remote) {
+  const out = cloneJson(base);
+  if (!hasRecognizedStateKey(remote)) return out;
+  if (Array.isArray(remote.added)) out.added = cloneJson(remote.added);
+  if (Array.isArray(remote.deleted)) out.deleted = cloneJson(remote.deleted);
+  if (remote.photos && typeof remote.photos === 'object' && !Array.isArray(remote.photos)) {
+    const m = Object.assign({}, out.photos || {});
+    Object.keys(remote.photos).forEach(function (k) { m[k] = remote.photos[k]; });
+    out.photos = m;
+  }
+  if (remote.photo_data && typeof remote.photo_data === 'object' && !Array.isArray(remote.photo_data)) {
+    const m = Object.assign({}, out.photo_data || {});
+    Object.keys(remote.photo_data).forEach(function (k) {
+      if (remote.photo_data[k] == null) delete m[k]; else m[k] = remote.photo_data[k];
+    });
+    out.photo_data = m;
+  }
+  if (remote.overrides && typeof remote.overrides === 'object') {
+    if (Array.isArray(remote.overrides)) {
+      out.overrides = cloneJson(remote.overrides);
+    } else {
+      const m = Object.assign({}, (out.overrides && typeof out.overrides === 'object' && !Array.isArray(out.overrides)) ? out.overrides : {});
+      Object.keys(remote.overrides).forEach(function (k) { m[k] = remote.overrides[k]; });
+      out.overrides = m;
+    }
+  }
+  if (Array.isArray(remote.songs_custom)) out.songs_custom = cloneJson(remote.songs_custom);
+  if (remote.song_overrides && typeof remote.song_overrides === 'object' && !Array.isArray(remote.song_overrides)) {
+    const m = Object.assign({}, out.song_overrides || {});
+    Object.keys(remote.song_overrides).forEach(function (k) { m[k] = remote.song_overrides[k]; });
+    out.song_overrides = m;
+  }
+  return out;
+}
+
+function overridesToMap(raw) {
+  const out = {};
+  normalizeOverrides(raw).forEach(function (o) {
+    if (o && o.orig_num != null) out[String(o.orig_num)] = o;
+  });
+  return out;
+}
+
+/* 현재 화면에 적용된 데이터(lastLoadData)를 저장용 state 스냅샷으로 만든다 */
+function currentStateSnapshot() {
+  const d = lastLoadData || {};
+  return {
+    added: cloneJson(Array.isArray(d.added) ? d.added : []),
+    deleted: cloneJson(Array.isArray(d.deleted) ? d.deleted : []),
+    photos: cloneJson((d.photos && typeof d.photos === 'object') ? d.photos : {}),
+    photo_data: cloneJson((d.photo_data && typeof d.photo_data === 'object') ? d.photo_data : {}),
+    overrides: overridesToMap(d.overrides || {}),
+    songs_custom: cloneJson(Array.isArray(d.songs_custom) ? d.songs_custom : []),
+    song_overrides: cloneJson((d.song_overrides && typeof d.song_overrides === 'object' && !Array.isArray(d.song_overrides)) ? d.song_overrides : {})
+  };
+}
+
+function supabaseSaveState(pw, state) {
+  return supabaseRpc('save_app_state', { p_password: pw, p_state: state });
+}
+
+/* 편집 내용을 state 에 반영해 Supabase 에 저장하고, 성공하면 화면 전체를 다시 그린다.
+   mutator(state) 는 저장할 state 객체를 직접 고친다. */
+function saveSiteState(mutator) {
+  const pw = adminPassword();
+  if (!pw) {
+    if (unlockError) unlockError.hidden = true;
+    showSettingsView('unlock');
+    return Promise.resolve({ ok: false, locked: true, error: 'locked' });
+  }
+  const next = currentStateSnapshot();
+  try {
+    mutator(next);
+  } catch (e) {
+    return Promise.resolve({ ok: false, error: (e && e.message) || String(e) });
+  }
+  return supabaseSaveState(pw, next).then(function (r) {
+    if (!r.ok) {
+      if (rpcErrorHas(r, 'INVALID_PASSWORD')) {
+        clearAdminPassword();
+        if (unlockError) unlockError.hidden = true;
+        showSettingsView('unlock');
+        showSettingsStatus('비밀번호가 바뀌었어요. 다시 입력해 주세요.', true);
+        return { ok: false, locked: true, error: 'INVALID_PASSWORD' };
+      }
+      if (isDbNotReady(r)) {
+        return { ok: false, notReady: true, error: DB_NOT_READY_MSG };
+      }
+      return {
+        ok: false,
+        network: Boolean(r.network),
+        error: r.network ? '인터넷 연결을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.' : (supabaseErrorMessage(r) || '저장하지 못했어요. 잠시 후 다시 시도해 주세요.')
+      };
+    }
+    remoteStateReady = true;
+    remoteStateLoaded = true;
+    remoteStateRaw = cloneJson(next);
+    applyRosterData(mergeSiteData(baseSiteData(), next));
+    refreshRosterViews();
+    return { ok: true, data: r.data };
+  });
+}
+
+/* 페이지 시작 시 Supabase(app_state)에서 편집분을 읽어온다. 실패(미초기화·오프라인)는 조용히 무시 */
+function refreshStateFromSupabase() {
+  const url = SUPABASE_URL + '/rest/v1/app_state?id=eq.main&select=state,updated_at';
+  return supabaseRequest(url, { headers: supabaseHeaders({}), cache: 'no-store' }).then(function (r) {
+    if (!r.ok) return r;
+    remoteStateReady = true;
+    remoteStateLoaded = true;
+    const row = Array.isArray(r.data) ? (r.data.length ? r.data[0] : null) : r.data;
+    remoteStateRaw = (row && row.state && typeof row.state === 'object') ? row.state : null;
+    if (remoteStateRaw && hasRecognizedStateKey(remoteStateRaw)) {
+      applyRosterData(mergeSiteData(baseSiteData(), remoteStateRaw));
+      refreshRosterViews();
+    }
+    return r;
+  });
+}
+
+/* 정적 GitHub Pages 사이트: site-data.js(기본층) + Supabase state(편집분)를 적용한다. */
 function fetchLoad() {
-  const data = window.initialData || { added: [], deleted: [], photos: {}, photo_data: {}, photo_omitted_count: 0, overrides: {}, songs_custom: [], song_overrides: {} };
+  if (remoteStateLoaded && remoteStateRaw) {
+    const merged = mergeSiteData(baseSiteData(), remoteStateRaw);
+    applyRosterData(merged);
+    return Promise.resolve(merged);
+  }
+  const data = baseSiteData();
   applyRosterData(data);
   return Promise.resolve(data);
 }
@@ -5144,9 +5342,8 @@ function openModal(p, navDir) {
     modalNote.textContent = '';
   }
 
-  /* 보충 설명이 비어 있는 관리자 추가 선수: owner에게만 요청 안내 */
-  const missingInfo = !d.birth || !d.entry || !(d.teams && d.teams.length);
-  modalSupplement.hidden = !(isOwner && p.added && missingInfo);
+  /* 보충 설명 안내는 지금은 쓰지 않는다(요청 버튼 없음) */
+  modalSupplement.hidden = true;
 
   /* 📊 시즌 성적 카드 (STATS_BY_KEY 기준) */
   renderModalStats(p);
@@ -5416,16 +5613,6 @@ function showSettingsView(view) {
 
 function openSettings() {
   const note = document.getElementById('staticSettingsNote');
-  /* 정적 웹사이트(Phase 1): 서버 관리자 패널 대신 편집 기능 안내만 보여 준다. */
-  if (!isOwner) {
-    settingsBackdrop.classList.add('open');
-    syncModalOpenLock();
-    showSettingsStatus('', false);
-    if (settingsGate) settingsGate.hidden = true;
-    if (settingsAdmin) settingsAdmin.hidden = true;
-    if (note) note.hidden = false;
-    return;
-  }
   if (note) note.hidden = true;
   settingsBackdrop.classList.add('open');
   syncModalOpenLock();
@@ -5456,50 +5643,35 @@ function closeSettings() {
   if (changeNewPwConfirm) changeNewPwConfirm.value = '';
 }
 
-/* ⚙️ 설정을 누를 때: 비밀번호 설정 전인지·잠금 해제돼 있는지 확인해 알맞은 화면을 보여 준다 */
+/* ⚙️ 설정을 누를 때: Supabase get_admin_status 로 비밀번호 설정 여부를 확인해 알맞은 화면을 보여 준다.
+   테이블·함수가 아직 없으면(초기 SQL 미실행) 안내 문구를 보여 준다. */
 function loadAdminStatus() {
   showSettingsView('loading');
-  fetch('api/admin/status', { cache: 'no-store' }).then(function (res) {
-    if (res.status === 403) throw new Error('forbidden');
-    if (!res.ok) throw new Error('status ' + res.status);
-    return res.json();
-  }).then(function (data) {
-    adminHasPassword = Boolean(data && data.has_password);
+  supabaseRpc('get_admin_status', {}).then(function (r) {
+    if (!r.ok) {
+      if (isDbNotReady(r)) {
+        gateBlockedText.textContent = DB_NOT_READY_MSG;
+      } else if (r.network) {
+        gateBlockedText.textContent = '인터넷 연결을 확인하지 못했어요. 연결한 뒤 다시 시도해 주세요.';
+      } else {
+        gateBlockedText.textContent = '관리자 상태를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      }
+      showSettingsView('blocked');
+      return;
+    }
+    adminHasPassword = Boolean(r.data && r.data.has_password);
     if (!adminHasPassword) {
       showSettingsView('setup');
       setupPw.value = '';
       setupPwConfirm.value = '';
       try { setupPw.focus(); } catch (e) {}
-    } else if (adminToken()) {
+    } else if (adminPassword()) {
       showSettingsView('admin');
     } else {
       showSettingsView('unlock');
       unlockPw.value = '';
       try { unlockPw.focus(); } catch (e) {}
     }
-  }).catch(function (err) {
-    if (String(err && err.message) === 'forbidden') {
-      gateBlockedText.textContent = '관리자 계정으로만 관리자 설정을 열 수 있어요.';
-    } else {
-      gateBlockedText.textContent = '관리자 상태를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
-    }
-    showSettingsView('blocked');
-  });
-}
-
-function adminUnlock(pw) {
-  return fetch('api/admin/unlock', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: pw })
-  }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      var ok = res.ok && data && data.ok && Boolean(data.token);
-      if (ok) setAdminToken(data.token, data.expires_at);
-      return { ok: ok, status: res.status, data: data };
-    });
-  }).catch(function () {
-    return { ok: false, status: 0, data: {} };
   });
 }
 
@@ -5519,45 +5691,33 @@ function submitAdminSetup() {
     return;
   }
   setupSubmit.disabled = true;
-  fetch('api/admin/setup', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: pw })
-  }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      return { res: res, data: data };
-    });
-  }).then(function (r) {
-    if (r.res.status === 403) {
-      showSetupError('관리자만 설정할 수 있어요.');
-      return null;
-    }
-    if (r.res.status === 409) {
-      adminHasPassword = true;
-      showSettingsView('unlock');
-      showUnlockError('이미 비밀번호가 설정되어 있어요. 비밀번호를 입력해 주세요.');
-      return null;
-    }
-    if (!r.res.ok || !r.data.ok) {
-      showSetupError((r.data && r.data.error) || '비밀번호를 설정하지 못했어요.');
-      return null;
-    }
-    adminHasPassword = true;
-    return adminUnlock(pw).then(function (u) {
-      setupPw.value = '';
-      setupPwConfirm.value = '';
-      if (!u.ok) {
-        showSettingsView('unlock');
-        showUnlockError('비밀번호는 설정했어요. 설정한 비밀번호를 다시 입력해 주세요.');
+  supabaseRpc('setup_admin_password', { p_password: pw }).then(function (r) {
+    setupSubmit.disabled = false;
+    if (!r.ok) {
+      if (isDbNotReady(r)) {
+        gateBlockedText.textContent = DB_NOT_READY_MSG;
+        showSettingsView('blocked');
         return;
       }
-      showSettingsView('admin');
-      showSettingsStatus('비밀번호를 설정했어요. 이제 관리자 설정을 쓸 수 있어요.', false);
-    });
-  }).catch(function () {
-    showSetupError('비밀번호를 설정하지 못했어요. 잠시 후 다시 시도해 주세요.');
-  }).then(function () {
-    setupSubmit.disabled = false;
+      if (rpcErrorHas(r, 'ADMIN_ALREADY_SET')) {
+        adminHasPassword = true;
+        showSettingsView('unlock');
+        showUnlockError('이미 비밀번호가 설정되어 있어요. 비밀번호를 입력해 주세요.');
+        return;
+      }
+      if (rpcErrorHas(r, 'PASSWORD_TOO_SHORT')) {
+        showSetupError('비밀번호는 4자 이상으로 정해 주세요.');
+        return;
+      }
+      showSetupError(r.network ? '인터넷 연결을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.' : '비밀번호를 설정하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    adminHasPassword = true;
+    setAdminPassword(pw);
+    setupPw.value = '';
+    setupPwConfirm.value = '';
+    showSettingsView('admin');
+    showSettingsStatus('비밀번호를 설정했어요. 이제 관리자 설정을 쓸 수 있어요.', false);
   });
 }
 
@@ -5571,36 +5731,36 @@ function submitAdminUnlock() {
     return;
   }
   unlockSubmit.disabled = true;
-  adminUnlock(pw).then(function (r) {
+  supabaseRpc('verify_admin_password', { p_password: pw }).then(function (r) {
+    unlockSubmit.disabled = false;
     if (!r.ok) {
-      if (r.status === 401) showUnlockError('비밀번호가 맞지 않아요.');
-      else if (r.status === 403) showUnlockError('관리자만 열 수 있어요.');
-      else showUnlockError((r.data && r.data.error) || '잠금 해제에 실패했어요. 잠시 후 다시 시도해 주세요.');
-      unlockPw.focus();
+      if (isDbNotReady(r)) {
+        gateBlockedText.textContent = DB_NOT_READY_MSG;
+        showSettingsView('blocked');
+        return;
+      }
+      showUnlockError(r.network ? '인터넷 연결을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.' : '잠금 해제에 실패했어요. 잠시 후 다시 시도해 주세요.');
       return;
     }
-    unlockPw.value = '';
-    showSettingsView('admin');
-    showSettingsStatus('잠금을 풀었어요.', false);
-  }).then(function () {
-    unlockSubmit.disabled = false;
+    if (r.data === true) {
+      setAdminPassword(pw);
+      unlockPw.value = '';
+      showSettingsView('admin');
+      showSettingsStatus('잠금을 풀었어요.', false);
+    } else {
+      showUnlockError('비밀번호가 맞지 않아요.');
+      unlockPw.focus();
+    }
   });
 }
 
 function lockAdmin() {
-  const tok = adminToken();
-  const finish = function () {
-    clearAdminToken();
-    showUnlockError('');
-    showSettingsView('unlock');
-    unlockPw.value = '';
-    try { unlockPw.focus(); } catch (e) {}
-    showSettingsStatus('잠갔어요. 다시 열려면 비밀번호를 입력해 주세요.', false);
-  };
-  if (!tok) { finish(); return; }
-  fetch('api/admin/lock', { method: 'POST', headers: adminHeaders({}) })
-    .then(function () { finish(); })
-    .catch(function () { finish(); });
+  clearAdminPassword();
+  showUnlockError('');
+  showSettingsView('unlock');
+  unlockPw.value = '';
+  try { unlockPw.focus(); } catch (e) {}
+  showSettingsStatus('잠갔어요. 다시 열려면 비밀번호를 입력해 주세요.', false);
 }
 
 function toggleAdminChangePanel(show) {
@@ -5636,45 +5796,31 @@ function submitAdminChange() {
     return;
   }
   changeSubmit.disabled = true;
-  fetch('api/admin/change', {
-    method: 'POST',
-    headers: adminHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ current_password: cur, new_password: nw })
-  }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      return { res: res, data: data };
-    });
-  }).then(function (r) {
-    if (r.res.status === 403) {
-      showChangeError('관리자만 할 수 있어요.');
-      return null;
+  supabaseRpc('change_admin_password', { p_old: cur, p_new: nw }).then(function (r) {
+    changeSubmit.disabled = false;
+    if (!r.ok) {
+      if (isDbNotReady(r)) {
+        gateBlockedText.textContent = DB_NOT_READY_MSG;
+        showSettingsView('blocked');
+        return;
+      }
+      if (rpcErrorHas(r, 'INVALID_PASSWORD')) {
+        showChangeError('현재 비밀번호가 맞지 않아요.');
+        return;
+      }
+      if (rpcErrorHas(r, 'PASSWORD_TOO_SHORT')) {
+        showChangeError('새 비밀번호는 4자 이상으로 정해 주세요.');
+        return;
+      }
+      showChangeError(r.network ? '인터넷 연결을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.' : '비밀번호를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.');
+      return;
     }
-    if (r.res.status === 401) {
-      showChangeError('현재 비밀번호가 맞지 않아요.');
-      return null;
-    }
-    if (!r.res.ok || !r.data.ok) {
-      showChangeError((r.data && r.data.error) || '비밀번호를 바꾸지 못했어요.');
-      return null;
-    }
-    /* 비밀번호를 바꾸면 서버가 기존 세션 토큰을 모두 초기화하므로, 새 비밀번호로 바로 다시 연다 */
-    clearAdminToken();
+    setAdminPassword(nw);
     changeCurrentPw.value = '';
     changeNewPw.value = '';
     changeNewPwConfirm.value = '';
     adminChangePanel.hidden = true;
-    return adminUnlock(nw).then(function (u) {
-      if (u.ok) {
-        showSettingsStatus('비밀번호를 바꿨어요. 새 비밀번호로 잠금이 유지돼요.', false);
-      } else {
-        showSettingsView('unlock');
-        showUnlockError('비밀번호를 바꿨어요. 새 비밀번호로 다시 열어 주세요.');
-      }
-    });
-  }).catch(function () {
-    showChangeError('비밀번호를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.');
-  }).then(function () {
-    changeSubmit.disabled = false;
+    showSettingsStatus('비밀번호를 바꿨어요. 새 비밀번호로 잠금이 유지돼요.', false);
   });
 }
 
@@ -5735,20 +5881,13 @@ function resizeImageFile(file) {
 }
 
 function uploadPlayerPhoto(key, dataUrl) {
-  return fetch('api/photos/' + encodeURIComponent(key), {
-    method: 'PUT',
-    headers: adminHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ data_url: dataUrl })
-  }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      if (checkLocked(res, data)) return { ok: false, locked: true, error: 'locked' };
-      if (!res.ok || !data.ok) {
-        return { ok: false, locked: false, error: (data && data.error) || '사진을 저장하지 못했어요.' };
-      }
-      return { ok: true, locked: false, photo_url: data.photo_url || '' };
-    });
-  }).catch(function () {
-    return { ok: false, locked: false, error: '사진을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.' };
+  return saveSiteState(function (st) {
+    if (!st.photos || typeof st.photos !== 'object') st.photos = {};
+    st.photos[key] = dataUrl;
+    if (st.photo_data && st.photo_data[key]) delete st.photo_data[key];
+  }).then(function (r) {
+    if (r.ok) return { ok: true, locked: false };
+    return { ok: false, locked: Boolean(r.locked), notReady: Boolean(r.notReady), error: r.error || '사진을 저장하지 못했어요.' };
   });
 }
 
@@ -5756,27 +5895,18 @@ function deleteCustomPhoto(p) {
   const key = photoKeyOf(p);
   if (!key) return;
   const label = playerName(p);
-  fetch('api/photos/' + encodeURIComponent(key), { method: 'DELETE', headers: adminHeaders({}) })
-    .then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        return { res: res, data: data };
-      });
-    })
-    .then(function (r) {
-      if (checkLocked(r.res, r.data)) { renderSettingsLists(); return null; }
-      if (!r.res.ok) {
-        if (r.res.status === 403) showSettingsStatus('관리자만 할 수 있어요.', true);
-        else showSettingsStatus((r.data && r.data.error) || '사진을 지우지 못했어요.', true);
-        return null;
-      }
-      return fetchLoad().then(function () {
-        refreshRosterViews();
-        showSettingsStatus(label + ' 사진을 지웠어요.', false);
-      });
-    })
-    .catch(function () {
-      showSettingsStatus('사진을 지우지 못했어요. 잠시 후 다시 시도해 주세요.', true);
-    });
+  saveSiteState(function (st) {
+    /* site-data.js 에 들어 있는 기본 사진 매핑도 덮어써서 기본 사진(또는 사진 없음)으로 되돌린다 */
+    if (!st.photos || typeof st.photos !== 'object') st.photos = {};
+    st.photos[key] = null;
+    if (st.photo_data && st.photo_data[key]) delete st.photo_data[key];
+  }).then(function (r) {
+    if (!r.ok) {
+      if (!r.locked) showSettingsStatus(r.error || '사진을 지우지 못했어요.', true);
+      return;
+    }
+    showSettingsStatus(label + ' 사진을 지웠어요.', false);
+  });
 }
 
 function resetAddPhoto() {
@@ -5836,10 +5966,7 @@ function handleSettingsPhotoFile() {
         showSettingsStatus(up.error || '사진을 저장하지 못했어요.', true);
         return;
       }
-      return fetchLoad().then(function () {
-        refreshRosterViews();
-        showSettingsStatus(label + ' 사진을 저장했어요.', false);
-      });
+      showSettingsStatus(label + ' 사진을 저장했어요.', false);
     });
   }).catch(function (err) {
     showSettingsStatus((err && err.message) || '사진을 저장하지 못했어요.', true);
@@ -5921,59 +6048,50 @@ function submitAddPlayer() {
   const type = addRoleType.value;
   const coachGroupValue = (type === '코치' || type === '감독') ? addCoachGroup.value : '';
   const note = addNote.value.trim();
-  const payload = { num: num, name: name, role: role, coach_group: coachGroupValue, note: note };
-
+  const photoData = pendingAddPhoto;
   addSubmit.disabled = true;
-  fetch('api/players', {
-    method: 'POST',
-    headers: adminHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify(payload)
-  }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      return { res: res, data: data };
+  saveSiteState(function (st) {
+    const list = Array.isArray(st.added) ? st.added : [];
+    let nextId = 1;
+    list.forEach(function (it) {
+      const n = (it && it.id != null) ? Number(it.id) : 0;
+      if (!isNaN(n) && n >= nextId) nextId = n + 1;
     });
-  }).then(function (r) {
-    if (checkLocked(r.res, r.data)) return null;
-    if (!r.res.ok || !r.data.ok) {
-      let msg = (r.data && r.data.error) || '추가에 실패했어요.';
-      if (r.res.status === 403) msg = '관리자만 추가할 수 있어요.';
-      showAddError(msg);
-      return null;
+    list.push({
+      id: nextId, num: num, name: name, role: role, coach_group: coachGroupValue,
+      birth: '', entry: '', join: '', teams: [], note: note
+    });
+    st.added = list;
+    if (num !== null) {
+      st.deleted = (Array.isArray(st.deleted) ? st.deleted : []).map(Number)
+        .filter(function (n) { return Number.isInteger(n) && n !== num; });
+      if (st.overrides && st.overrides[String(num)]) delete st.overrides[String(num)];
     }
-    /* 추가된 선수의 사진 키: 등번호가 있으면 num:<번호>, 없으면 id:<added id> */
-    const saved = (r.data && r.data.player) ? r.data.player : {};
-    const savedNum = (saved.num === null || saved.num === undefined || saved.num === '') ? null : Number(saved.num);
-    const savedKey = (savedNum !== null && !isNaN(savedNum)) ? ('num:' + savedNum) : ('id:' + saved.id);
-    const photoData = pendingAddPhoto;
-    const photoPromise = photoData
-      ? uploadPlayerPhoto(savedKey, photoData)
-      : Promise.resolve({ ok: true, locked: false, skipped: true });
-    return photoPromise.then(function (up) {
-      if (up && up.locked) return null;
-      return fetchLoad().then(function () {
-        let photoNote = '';
-        if (photoData) {
-          if (up && up.ok) photoNote = ' · 사진 등록 완료!';
-          else photoNote = ' (사진은 저장하지 못했어요: ' + ((up && up.error) || '오류') + ')';
-        }
-        const addedNum = num == null ? '번호 미정' : ('No.' + num);
-        addResultText.textContent = '✅ ' + addedNum + ' ' + name + ' (' + role + ')' + photoNote + ' 추가 완료! 보충 설명이 필요하면 아래 버튼을 눌러 주세요.';
-        addResult.hidden = false;
-        addName.value = '';
-        addNote.value = '';
-        addNum.value = '';
-        addCoachDetail.value = '';
-        addRoleCustom.value = '';
-        resetAddPhoto();
-        updateOverwriteHint();
-        refreshRosterViews();
-        addName.focus();
-      });
-    });
-  }).catch(function () {
-    showAddError('추가에 실패했어요. 잠시 후 다시 시도해 주세요.');
-  }).then(function () {
+    if (photoData) {
+      const photoKey = (num !== null) ? ('num:' + num) : ('id:' + nextId);
+      if (!st.photos || typeof st.photos !== 'object') st.photos = {};
+      st.photos[photoKey] = photoData;
+      if (st.photo_data && st.photo_data[photoKey]) delete st.photo_data[photoKey];
+    }
+  }).then(function (r) {
     addSubmit.disabled = false;
+    if (!r.ok) {
+      if (r.locked) return;
+      showAddError(r.error || '추가에 실패했어요. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    const photoNote = photoData ? ' · 사진 등록 완료!' : '';
+    const addedNum = num == null ? '번호 미정' : ('No.' + num);
+    addResultText.textContent = '✅ ' + addedNum + ' ' + name + ' (' + role + ')' + photoNote + ' 추가 완료!';
+    addResult.hidden = false;
+    addName.value = '';
+    addNote.value = '';
+    addNum.value = '';
+    addCoachDetail.value = '';
+    addRoleCustom.value = '';
+    resetAddPhoto();
+    updateOverwriteHint();
+    addName.focus();
   });
 }
 
@@ -6370,42 +6488,70 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
       teams: teams,
       note: noteInput.value.trim()
     };
-    let url, method;
-    if (isAdded) {
-      url = 'api/players/id/' + encodeURIComponent(String(p.addedId));
-      method = 'PATCH';
-    } else {
-      url = 'api/overrides/' + encodeURIComponent(String(origNum));
-      method = 'PUT';
-    }
     saveBtn.disabled = true;
-    fetch(url, {
-      method: method,
-      headers: adminHeaders({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        return { res: res, data: data };
-      });
+    saveSiteState(function (st) {
+      if (isAdded) {
+        const list = Array.isArray(st.added) ? st.added : [];
+        let item = null;
+        for (let i = 0; i < list.length; i++) {
+          if (list[i] && String(list[i].id) === String(p.addedId)) { item = list[i]; break; }
+        }
+        if (!item) {
+          item = { id: p.addedId };
+          list.push(item);
+        }
+        const oldKey = photoKeyOf(p);
+        item.num = payload.num;
+        item.name = payload.name;
+        item.role = payload.role;
+        item.coach_group = payload.coach_group;
+        item.birth = payload.birth;
+        item.entry = payload.entry;
+        item.join = payload.join;
+        item.teams = payload.teams;
+        item.note = payload.note;
+        st.added = list;
+        /* 등번호가 바뀌면 사진 키도 이동: num:<옛 번호> ↔ num:<새 번호> / id:<addedId> */
+        const newPhotoKey = (payload.num !== null) ? ('num:' + payload.num) : ('id:' + p.addedId);
+        if (oldKey && oldKey !== newPhotoKey) {
+          if (st.photos && Object.prototype.hasOwnProperty.call(st.photos, oldKey) && st.photos[oldKey] !== null) {
+            st.photos[newPhotoKey] = st.photos[oldKey];
+            st.photos[oldKey] = null;
+          }
+          if (st.photo_data && st.photo_data[oldKey]) {
+            st.photo_data[newPhotoKey] = st.photo_data[oldKey];
+            delete st.photo_data[oldKey];
+          }
+        }
+        if (payload.num !== null) {
+          st.deleted = (Array.isArray(st.deleted) ? st.deleted : []).map(Number)
+            .filter(function (n) { return Number.isInteger(n) && n !== payload.num; });
+          if (st.overrides && st.overrides[String(payload.num)]) delete st.overrides[String(payload.num)];
+        }
+      } else {
+        if (!st.overrides || typeof st.overrides !== 'object' || Array.isArray(st.overrides)) st.overrides = {};
+        st.overrides[String(origNum)] = Object.assign({ orig_num: origNum }, payload);
+        /* 기본 선수·코치의 등번호를 옮기면 커스텀 사진 키도 따라 이동 */
+        if (origNum !== null && payload.num !== null && payload.num !== origNum) {
+          const oldKey = 'num:' + origNum;
+          const newPhotoKey = 'num:' + payload.num;
+          if (st.photos && Object.prototype.hasOwnProperty.call(st.photos, oldKey) && st.photos[oldKey] !== null) {
+            st.photos[newPhotoKey] = st.photos[oldKey];
+            st.photos[oldKey] = null;
+          }
+        }
+      }
     }).then(function (r) {
       saveBtn.disabled = false;
-      if (checkLocked(r.res, r.data)) { closeActiveEdit(); return null; }
-      if (!r.res.ok || !r.data.ok) {
-        let msg = (r.data && r.data.error) || '수정 내용을 저장하지 못했어요.';
-        if (r.res.status === 403) msg = '관리자만 수정할 수 있어요.';
-        showEditError(msg);
-        return null;
+      if (!r.ok) {
+        if (r.locked) { closeActiveEdit(); return; }
+        showEditError(r.error || '수정 내용을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        return;
       }
       const newKey = isAdded ? ('added:' + p.addedId) : ('orig:' + origNum);
       closeActiveEdit();
-      return fetchLoad().then(function () {
-        refreshRosterViews();
-        showSettingsStatus('✅ ' + name + ' 정보를 수정했어요.', false);
-        showItemDone(newKey, '✅ 수정 내용을 저장했어요.');
-      });
-    }).catch(function () {
-      saveBtn.disabled = false;
-      showEditError('수정 내용을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      showSettingsStatus('✅ ' + name + ' 정보를 수정했어요.', false);
+      showItemDone(newKey, '✅ 수정 내용을 저장했어요.');
     });
   });
 
@@ -6414,32 +6560,23 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
       if (!isOwner) return;
       showEditError('');
       resetBtn.disabled = true;
-      fetch('api/overrides/' + encodeURIComponent(String(origNum)), {
-        method: 'DELETE',
-        headers: adminHeaders({})
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          return { res: res, data: data };
-        });
+      saveSiteState(function (st) {
+        if (st.overrides && typeof st.overrides === 'object' && !Array.isArray(st.overrides)) {
+          delete st.overrides[String(origNum)];
+        } else if (Array.isArray(st.overrides)) {
+          st.overrides = st.overrides.filter(function (o) { return !(o && Number(o.orig_num) === Number(origNum)); });
+        }
       }).then(function (r) {
         resetBtn.disabled = false;
-        if (checkLocked(r.res, r.data)) { closeActiveEdit(); return null; }
-        if (!r.res.ok || !r.data.ok) {
-          let msg = (r.data && r.data.error) || '기본값으로 되돌리지 못했어요.';
-          if (r.res.status === 403) msg = '관리자만 되돌릴 수 있어요.';
-          showEditError(msg);
-          return null;
+        if (!r.ok) {
+          if (r.locked) { closeActiveEdit(); return; }
+          showEditError(r.error || '기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.');
+          return;
         }
         const baseLabel = (BASE_BY_NUM[origNum] && BASE_BY_NUM[origNum].name) || '';
         closeActiveEdit();
-        return fetchLoad().then(function () {
-          refreshRosterViews();
-          showSettingsStatus('✅ ' + baseLabel + ' 정보를 기본값으로 되돌렸어요.', false);
-          showItemDone('base:' + origNum, '✅ 기본값으로 되돌렸어요.');
-        });
-      }).catch(function () {
-        resetBtn.disabled = false;
-        showEditError('기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.');
+        showSettingsStatus('✅ ' + baseLabel + ' 정보를 기본값으로 되돌렸어요.', false);
+        showItemDone('base:' + origNum, '✅ 기본값으로 되돌렸어요.');
       });
     });
   }
@@ -6519,66 +6656,60 @@ function renderSettingsLists() {
 
 function deletePlayerFromSettings(p) {
   if (!isOwner) return;
-  let url;
-  if (p.addedId != null) {
-    const hide = (p.num != null && isBuiltInNum(p.num)) ? 1 : 0;
-    url = 'api/players/id/' + p.addedId + (hide ? '?hide=1' : '');
-  } else if (p.overrideOrig != null) {
-    /* 수정된 기본 선수: 원래 번호 기준으로 삭제(서버가 override 정리 + 원래 번호 숨김) */
-    url = 'api/players/' + p.overrideOrig + '?hide=1';
-  } else if (p.num != null) {
-    url = 'api/players/' + p.num + '?hide=1';
-  } else {
+  if (!(p.addedId != null || p.overrideOrig != null || p.num != null)) {
     showSettingsStatus('이 항목은 삭제할 수 없어요.', true);
     return;
   }
   const label = playerName(p);
-  fetch(url, { method: 'DELETE', headers: adminHeaders({}) }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      return { res: res, data: data };
-    });
-  }).then(function (r) {
-    if (checkLocked(r.res, r.data)) { renderSettingsLists(); return null; }
-    if (!r.res.ok) {
-      let msg = (r.data && r.data.error) || '삭제에 실패했어요.';
-      if (r.res.status === 403) msg = '관리자만 삭제할 수 있어요.';
-      showSettingsStatus(msg, true);
-      renderSettingsLists();
-      return null;
+  saveSiteState(function (st) {
+    const nums = (Array.isArray(st.deleted) ? st.deleted : []).map(Number)
+      .filter(function (n) { return Number.isInteger(n) && n >= 0 && n <= 99; });
+    function addHidden(n) { if (nums.indexOf(n) === -1) nums.push(n); }
+    if (p.addedId != null) {
+      st.added = (Array.isArray(st.added) ? st.added : []).filter(function (it) {
+        return !(it && String(it.id) === String(p.addedId));
+      });
+      if (p.num != null && isBuiltInNum(p.num)) {
+        addHidden(p.num);
+        if (st.overrides && st.overrides[String(p.num)]) delete st.overrides[String(p.num)];
+      }
+      const key = photoKeyOf(p);
+      if (key) {
+        if (st.photos && Object.prototype.hasOwnProperty.call(st.photos, key)) st.photos[key] = null;
+        if (st.photo_data && st.photo_data[key]) delete st.photo_data[key];
+      }
+    } else if (p.overrideOrig != null) {
+      if (st.overrides && st.overrides[String(p.overrideOrig)]) delete st.overrides[String(p.overrideOrig)];
+      addHidden(Number(p.overrideOrig));
+    } else if (p.num != null) {
+      if (st.overrides && st.overrides[String(p.num)]) delete st.overrides[String(p.num)];
+      addHidden(Number(p.num));
     }
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      showSettingsStatus(label + ' 삭제 완료', false);
-      if (currentPlayer && playerId(currentPlayer) === playerId(p)) closeModal();
-    });
-  }).catch(function () {
-    showSettingsStatus('삭제에 실패했어요. 잠시 후 다시 시도해 주세요.', true);
-    renderSettingsLists();
+    st.deleted = nums;
+  }).then(function (r) {
+    if (!r.ok) {
+      if (r.locked) { renderSettingsLists(); return; }
+      showSettingsStatus(r.error || '삭제에 실패했어요. 잠시 후 다시 시도해 주세요.', true);
+      renderSettingsLists();
+      return;
+    }
+    showSettingsStatus(label + ' 삭제 완료', false);
+    if (currentPlayer && playerId(currentPlayer) === playerId(p)) closeModal();
   });
 }
 
 function restoreDeletedNum(num) {
   if (!isOwner) return;
-  fetch('api/deleted/' + num, { method: 'DELETE', headers: adminHeaders({}) }).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      return { res: res, data: data };
-    });
+  saveSiteState(function (st) {
+    st.deleted = (Array.isArray(st.deleted) ? st.deleted : []).map(Number)
+      .filter(function (n) { return Number.isInteger(n) && n !== Number(num); });
   }).then(function (r) {
-    if (checkLocked(r.res, r.data)) { renderSettingsLists(); return null; }
-    if (!r.res.ok) {
-      let msg = (r.data && r.data.error) || '복원에 실패했어요.';
-      if (r.res.status === 403) msg = '관리자만 복원할 수 있어요.';
-      showSettingsStatus(msg, true);
+    if (!r.ok) {
+      if (!r.locked) showSettingsStatus(r.error || '복원에 실패했어요. 잠시 후 다시 시도해 주세요.', true);
       renderSettingsLists();
-      return null;
+      return;
     }
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      showSettingsStatus('No.' + num + ' 복원 완료', false);
-    });
-  }).catch(function () {
-    showSettingsStatus('복원에 실패했어요. 잠시 후 다시 시도해 주세요.', true);
-    renderSettingsLists();
+    showSettingsStatus('No.' + num + ' 복원 완료', false);
   });
 }
 
@@ -7621,21 +7752,6 @@ function setSettingsTab(tab) {
   if (activeSettingsTab === 'songs') renderSongAdminAll();
 }
 
-function adminJsonRequest(url, method, payload) {
-  const opts = { method: method, headers: adminHeaders({}) };
-  if (payload !== undefined) {
-    opts.headers = adminHeaders({ 'Content-Type': 'application/json' });
-    opts.body = JSON.stringify(payload);
-  }
-  return fetch(url, opts).then(function (res) {
-    return res.json().catch(function () { return {}; }).then(function (data) {
-      return { res: res, data: data };
-    });
-  }).catch(function () {
-    return { res: null, data: {} };
-  });
-}
-
 /* ---------- 응원가 추가 폼 ---------- */
 
 function showSongAddError(msg) {
@@ -7746,26 +7862,37 @@ function submitAddSong() {
     note: vals.note
   };
   if (songAddSubmit) songAddSubmit.disabled = true;
-  adminJsonRequest('api/songs', 'POST', payload).then(function (r) {
-    if (songAddSubmit) songAddSubmit.disabled = false;
-    if (r.res === null) {
-      showSongAddError('응원가를 추가하지 못했어요. 잠시 후 다시 시도해 주세요.');
-      return;
-    }
-    if (checkLocked(r.res, r.data)) return;
-    if (!r.res.ok || !r.data.ok) {
-      let msg = (r.data && r.data.error) || '응원가를 추가하지 못했어요.';
-      if (r.res.status === 403) msg = '관리자만 추가할 수 있어요.';
-      showSongAddError(msg);
-      return;
-    }
-    const addedTitle = vals.title;
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      setSongAdminCat(category);
-      resetSongAddTextFields();
-      showSettingsStatus('✅ ' + addedTitle + ' 응원가를 추가했어요.', false);
+  saveSiteState(function (st) {
+    const list = Array.isArray(st.songs_custom) ? st.songs_custom : [];
+    let maxId = 0;
+    list.forEach(function (s) {
+      const n = (s && s.id != null && /^\d+$/.test(String(s.id))) ? Number(s.id) : 0;
+      if (n > maxId) maxId = n;
     });
+    list.push({
+      id: maxId + 1,
+      category: category,
+      player_num: playerNum,
+      player_name: playerName,
+      song_type: songType,
+      title: vals.title,
+      subtitle: vals.subtitle,
+      lyrics: vals.lyrics,
+      yt_url: vals.yt_url,
+      yt_label: vals.yt_label,
+      note: vals.note
+    });
+    st.songs_custom = list;
+  }).then(function (r) {
+    if (songAddSubmit) songAddSubmit.disabled = false;
+    if (!r.ok) {
+      if (r.locked) return;
+      showSongAddError(r.error || '응원가를 추가하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    setSongAdminCat(category);
+    resetSongAddTextFields();
+    showSettingsStatus('✅ ' + vals.title + ' 응원가를 추가했어요.', false);
   });
 }
 
@@ -7860,81 +7987,61 @@ function closeSongAdminEdit() {
 }
 
 function putSongOverrideDeleted(data, item, row, confirmRow, btn) {
-  adminJsonRequest('api/song-overrides/' + encodeURIComponent(data.key), 'PUT', { deleted: true, category: data.category }).then(function (r) {
-    if (r.res === null) {
+  saveSiteState(function (st) {
+    if (!st.song_overrides || typeof st.song_overrides !== 'object' || Array.isArray(st.song_overrides)) st.song_overrides = {};
+    st.song_overrides[data.key] = {
+      song_key: data.key, deleted: true, category: data.category,
+      title: null, subtitle: null, lyrics: null, yt_url: null, yt_label: null, note: null
+    };
+  }).then(function (r) {
+    if (!r.ok) {
       btn.disabled = false;
       confirmRow.hidden = true;
       row.hidden = false;
-      showSettingsStatus('응원가를 숨기지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      if (r.locked) { renderSongAdminAll(); return; }
+      showSettingsStatus(r.error || '응원가를 숨기지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       return;
     }
-    if (checkLocked(r.res, r.data)) { renderSongAdminAll(); return; }
-    if (!r.res.ok || !r.data.ok) {
-      btn.disabled = false;
-      confirmRow.hidden = true;
-      row.hidden = false;
-      let msg = (r.data && r.data.error) || '응원가를 숨기지 못했어요.';
-      if (r.res.status === 403) msg = '관리자만 삭제할 수 있어요.';
-      showSettingsStatus(msg, true);
-      return;
-    }
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      renderSongAdminAll();
-      showSettingsStatus('🗑️ ' + (data.title || '응원가') + ' 숨김 완료 · 아래 숨긴 기본 응원가에서 되돌릴 수 있어요.', false);
-    });
+    renderSongAdminAll();
+    showSettingsStatus('🗑️ ' + (data.title || '응원가') + ' 숨김 완료 · 아래 숨긴 기본 응원가에서 되돌릴 수 있어요.', false);
   });
 }
 
 function restoreDefaultOverride(data, btn) {
   if (!isOwner) return;
-  adminJsonRequest('api/song-overrides/' + encodeURIComponent(data.key), 'DELETE').then(function (r) {
-    if (r.res === null) {
-      if (btn) btn.disabled = false;
-      showSettingsStatus('기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.', true);
-      return;
+  saveSiteState(function (st) {
+    if (st.song_overrides && typeof st.song_overrides === 'object' && !Array.isArray(st.song_overrides)) {
+      delete st.song_overrides[data.key];
     }
-    if (checkLocked(r.res, r.data)) { renderSongAdminAll(); return; }
-    if (!r.res.ok || !r.data.ok) {
+  }).then(function (r) {
+    if (!r.ok) {
       if (btn) btn.disabled = false;
-      let msg = (r.data && r.data.error) || '기본값으로 되돌리지 못했어요.';
-      if (r.res.status === 403) msg = '관리자만 되돌릴 수 있어요.';
-      showSettingsStatus(msg, true);
+      if (r.locked) { renderSongAdminAll(); return; }
+      showSettingsStatus(r.error || '기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       renderSongAdminAll();
       return;
     }
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      renderSongAdminAll();
-      showSettingsStatus('✅ ' + (data.title || '응원가') + ' 기본값으로 되돌렸어요.', false);
-    });
+    renderSongAdminAll();
+    showSettingsStatus('✅ ' + (data.title || '응원가') + ' 기본값으로 되돌렸어요.', false);
   });
 }
 
 function deleteCustomSong(data, item, row, confirmRow, btn) {
-  adminJsonRequest('api/songs/' + encodeURIComponent(String(data.id)), 'DELETE').then(function (r) {
-    if (r.res === null) {
-      btn.disabled = false;
-      confirmRow.hidden = true;
-      row.hidden = false;
-      showSettingsStatus('응원가를 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
-      return;
-    }
-    if (checkLocked(r.res, r.data)) { renderSongAdminAll(); return; }
-    if (!r.res.ok || !r.data.ok) {
-      btn.disabled = false;
-      confirmRow.hidden = true;
-      row.hidden = false;
-      let msg = (r.data && r.data.error) || '응원가를 삭제하지 못했어요.';
-      if (r.res.status === 403) msg = '관리자만 삭제할 수 있어요.';
-      showSettingsStatus(msg, true);
-      return;
-    }
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      renderSongAdminAll();
-      showSettingsStatus('🗑️ ' + (data.title || '응원가') + ' 삭제 완료', false);
+  saveSiteState(function (st) {
+    st.songs_custom = (Array.isArray(st.songs_custom) ? st.songs_custom : []).filter(function (s) {
+      return !(s && String(s.id) === String(data.id));
     });
+  }).then(function (r) {
+    if (!r.ok) {
+      btn.disabled = false;
+      confirmRow.hidden = true;
+      row.hidden = false;
+      if (r.locked) { renderSongAdminAll(); return; }
+      showSettingsStatus(r.error || '응원가를 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      return;
+    }
+    renderSongAdminAll();
+    showSettingsStatus('🗑️ ' + (data.title || '응원가') + ' 삭제 완료', false);
   });
 }
 
@@ -8214,18 +8321,13 @@ function openSongAdminEdit(item, rowEl, editRow, data) {
     };
     if (!validateSongTextFields(vals, showEditErr)) return;
 
-    let url;
-    let method;
-    let payload;
-    if (isDefault) {
-      url = 'api/song-overrides/' + encodeURIComponent(data.key);
-      method = 'PUT';
-      payload = {
-        deleted: false, category: data.category,
-        title: vals.title, subtitle: vals.subtitle, lyrics: vals.lyrics,
-        yt_url: vals.yt_url, yt_label: vals.yt_label, note: vals.note
-      };
-    } else {
+    const defaultPatch = {
+      deleted: false, category: data.category,
+      title: vals.title, subtitle: vals.subtitle, lyrics: vals.lyrics,
+      yt_url: vals.yt_url, yt_label: vals.yt_label, note: vals.note
+    };
+    let customPatch = null;
+    if (!isDefault) {
       const category = catSel.value;
       let playerNum = null;
       const rawNum = numIn.value.trim();
@@ -8246,9 +8348,7 @@ function openSongAdminEdit(item, rowEl, editRow, data) {
         }
         if (playerName.length > 40) { showEditErr('선수 이름은 40자 이하로 입력해 주세요.'); return; }
       }
-      url = 'api/songs/' + encodeURIComponent(String(data.id));
-      method = 'PATCH';
-      payload = {
+      customPatch = {
         category: category,
         player_num: playerNum,
         player_name: playerName,
@@ -8258,23 +8358,31 @@ function openSongAdminEdit(item, rowEl, editRow, data) {
       };
     }
     saveBtn.disabled = true;
-    adminJsonRequest(url, method, payload).then(function (r) {
+    saveSiteState(function (st) {
+      if (isDefault) {
+        if (!st.song_overrides || typeof st.song_overrides !== 'object' || Array.isArray(st.song_overrides)) st.song_overrides = {};
+        st.song_overrides[data.key] = Object.assign({ song_key: data.key }, defaultPatch);
+      } else {
+        let found = false;
+        st.songs_custom = (Array.isArray(st.songs_custom) ? st.songs_custom : []).map(function (s) {
+          if (s && String(s.id) === String(data.id)) {
+            found = true;
+            return Object.assign({}, s, customPatch);
+          }
+          return s;
+        });
+        if (!found) st.songs_custom.push(Object.assign({ id: data.id }, customPatch));
+      }
+    }).then(function (r) {
       saveBtn.disabled = false;
-      if (r.res === null) { showEditErr('수정 내용을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
-      if (checkLocked(r.res, r.data)) { closeSongAdminEdit(); return; }
-      if (!r.res.ok || !r.data.ok) {
-        let msg = (r.data && r.data.error) || '수정 내용을 저장하지 못했어요.';
-        if (r.res.status === 403) msg = '관리자만 수정할 수 있어요.';
-        if (r.res.status === 404) msg = '추가한 응원가를 찾을 수 없어요.';
-        showEditErr(msg);
+      if (!r.ok) {
+        if (r.locked) { closeSongAdminEdit(); return; }
+        showEditErr(r.error || '수정 내용을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
         return;
       }
       closeSongAdminEdit();
-      return fetchLoad().then(function () {
-        refreshRosterViews();
-        renderSongAdminAll();
-        showSettingsStatus('✅ ' + vals.title + ' 응원가를 수정했어요.', false);
-      });
+      renderSongAdminAll();
+      showSettingsStatus('✅ ' + vals.title + ' 응원가를 수정했어요.', false);
     });
   });
 
@@ -8283,22 +8391,20 @@ function openSongAdminEdit(item, rowEl, editRow, data) {
       if (!isOwner) return;
       showEditErr('');
       resetBtn.disabled = true;
-      adminJsonRequest('api/song-overrides/' + encodeURIComponent(data.key), 'DELETE').then(function (r) {
+      saveSiteState(function (st) {
+        if (st.song_overrides && typeof st.song_overrides === 'object' && !Array.isArray(st.song_overrides)) {
+          delete st.song_overrides[data.key];
+        }
+      }).then(function (r) {
         resetBtn.disabled = false;
-        if (r.res === null) { showEditErr('기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
-        if (checkLocked(r.res, r.data)) { closeSongAdminEdit(); return; }
-        if (!r.res.ok || !r.data.ok) {
-          let msg = (r.data && r.data.error) || '기본값으로 되돌리지 못했어요.';
-          if (r.res.status === 403) msg = '관리자만 되돌릴 수 있어요.';
-          showEditErr(msg);
+        if (!r.ok) {
+          if (r.locked) { closeSongAdminEdit(); return; }
+          showEditErr(r.error || '기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.');
           return;
         }
         closeSongAdminEdit();
-        return fetchLoad().then(function () {
-          refreshRosterViews();
-          renderSongAdminAll();
-          showSettingsStatus('✅ 기본값으로 되돌렸어요.', false);
-        });
+        renderSongAdminAll();
+        showSettingsStatus('✅ 기본값으로 되돌렸어요.', false);
       });
     });
   }
@@ -8332,26 +8438,20 @@ function renderSongAdminList() {
 
 function restoreHiddenSong(entry, btn) {
   if (!isOwner) return;
-  adminJsonRequest('api/song-overrides/' + encodeURIComponent(entry.key), 'DELETE').then(function (r) {
-    if (r.res === null) {
-      if (btn) btn.disabled = false;
-      showSettingsStatus('기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.', true);
-      return;
+  saveSiteState(function (st) {
+    if (st.song_overrides && typeof st.song_overrides === 'object' && !Array.isArray(st.song_overrides)) {
+      delete st.song_overrides[entry.key];
     }
-    if (checkLocked(r.res, r.data)) { renderSongAdminAll(); return; }
-    if (!r.res.ok || !r.data.ok) {
+  }).then(function (r) {
+    if (!r.ok) {
       if (btn) btn.disabled = false;
-      let msg = (r.data && r.data.error) || '기본값으로 되돌리지 못했어요.';
-      if (r.res.status === 403) msg = '관리자만 되돌릴 수 있어요.';
-      showSettingsStatus(msg, true);
+      if (r.locked) { renderSongAdminAll(); return; }
+      showSettingsStatus(r.error || '기본값으로 되돌리지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       renderSongAdminAll();
       return;
     }
-    return fetchLoad().then(function () {
-      refreshRosterViews();
-      renderSongAdminAll();
-      showSettingsStatus('✅ ' + entry.title + ' 기본 응원가를 되돌렸어요.', false);
-    });
+    renderSongAdminAll();
+    showSettingsStatus('✅ ' + entry.title + ' 기본 응원가를 되돌렸어요.', false);
   });
 }
 
@@ -8423,12 +8523,9 @@ if (songAdminFilter) {
 if (songAddCategory) songAddCategory.addEventListener('change', updateSongAddFields);
 if (songAddSubmit) songAddSubmit.addEventListener('click', submitAddSong);
 
-/* 관리자 여부 확인: api/me 가 owner 일 때만 설정 버튼을 보여줍니다.
-   fetch 실패(뷰온리 링크 등)나 member 이면 숨김 상태를 유지합니다. */
+/* 관리자 여부: 비밀번호 잠금(Supabase RPC)으로 보호하므로 누구나 ⚙️ 설정을 열 수 있다. */
 function initOwner() {
-  /* 정적 GitHub Pages 사이트(Phase 1): 관리자(온라인 편집) 기능은 서버가 없으므로 꺼 둔다.
-     ⚙️ 설정 버튼은 Phase 2 편집 연동 안내를 보여 주는 용도로 남긴다. */
-  isOwner = false;
+  isOwner = true;
   if (settingsBtn) settingsBtn.hidden = false;
   if (modalSupplement) modalSupplement.hidden = true;
   closeSettings();
@@ -8436,16 +8533,18 @@ function initOwner() {
 
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState !== 'visible') return;
-  fetchLoad().then(function () { refreshRosterViews(); }).catch(function () {});
+  refreshStateFromSupabase().catch(function () {}).then(function () { refreshRosterViews(); });
 });
 
 initSongRuntime();
 updateSongAddFields();
 applySettingsTabVisibility();
-applyRosterData(window.initialData);
+applyRosterData(baseSiteData());
 render();
 setSongTab(activeSongTab);
 initOwner();
+/* 페이지 로드 직후 Supabase 편집분을 조용히 읽어와 덮어쓴다 (미초기화·오프라인이면 정적 데이터 유지) */
+refreshStateFromSupabase();
 
 /* PWA: 서비스 워커 등록 (상대 경로 → GitHub Pages 프로젝트 경로에서 동작) */
 if ('serviceWorker' in navigator) {
