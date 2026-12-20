@@ -54,7 +54,14 @@ html, body {
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   min-height: 100%;
   overflow-x: hidden;
-  /* Android Chrome / 모바일 Safari 당겨서 새로고침(pull-to-refresh) 차단 */
+}
+
+/* 모달이 실제로 열려 있을 때만 배경(html·body)의 당겨서 새로고침을 막는다.
+   html·body 에 상시 overscroll-behavior-y: none 을 걸면 Android Chrome standalone PWA 에서
+   메인 페이지 스크롤 제스처가 잠기는 문제가 있어(모달이 닫혀 있을 때는 적용하지 않음),
+   스크롤 컨테이너인 .modal 과 .modal-backdrop 에는 항상 contain 을 적용한다. */
+html.modal-open,
+body.modal-open {
   overscroll-behavior-y: none;
 }
 
@@ -4628,6 +4635,7 @@ function createModalPullDown(opts) {
   function reset() {
     clearTimer();
     closing = false;
+    touch = null;
     clearInlineStyles();
   }
 
@@ -4690,7 +4698,7 @@ function createModalPullDown(opts) {
   function onTouchMove(e) {
     /* 멀티터치면 제스처만 취소. pull-down(모달 맨 위에서 아래로 당김) 중에만 preventDefault 로
        브라우저 기본 동작(스크롤·당겨서 새로고침)을 막고, 일반 스크롤·가로 스와이프는 막지 않는다. */
-    if (!touch) return;
+    if (!touch || !isOpen()) return;
     if (e && e.touches && e.touches.length > 1) {
       if (touch.pulling) snapBack();
       touch = null;
@@ -4729,11 +4737,11 @@ function createModalPullDown(opts) {
     if (touch.abandoned || !touch.canPull || touch.sawScroll) return;
 
     /* 아래로 드래그 중이고 수직이 수평보다 뚜렷할 때만 카드를 내려 따른다.
-       여기까지 온 제스처는 모달이 맨 위(scrollTop <= 0)이고 중간에 스크롤되지 않은 pull-down 뿐이므로
-       preventDefault 로 Android Chrome 의 당겨서 새로고침 / 스크롤 연쇄를 막는다. */
+       preventDefault() 는 모달이 실제로 열려 있고 · 모달이 맨 위(scrollTop <= 0)이고 ·
+       아래로(dy > 0) 당기는 이 pull-down 제스처에서만 호출한다. */
     if (dy > 0 && dy > adx * 1.25) {
       touch.pulling = true;
-      preventDefaultScroll(e);
+      if (isOpen() && (Number(card.scrollTop) || 0) <= 0) preventDefaultScroll(e);
       applyPull(dy);
     } else if (touch.pulling && dy <= 0) {
       applyPull(0);
@@ -5051,6 +5059,24 @@ function handleModalNavKey(e) {
   navigatePlayer(e.key === 'ArrowRight' ? 1 : -1);
 }
 
+/* 모달(선수 상세·응원가 상세·설정)이 하나라도 열려 있을 때만 html·body 에 modal-open 클래스를 붙인다.
+   이 클래스가 있을 때만 overscroll-behavior-y: none 이 적용되어, 모달이 닫힌 메인 페이지의
+   일반 스크롤에는 전혀 영향을 주지 않는다. */
+function syncModalOpenLock() {
+  const anyOpen = Boolean(
+    (modalBackdrop && modalBackdrop.classList && modalBackdrop.classList.contains('open')) ||
+    (songBackdrop && songBackdrop.classList && songBackdrop.classList.contains('open')) ||
+    (typeof settingsBackdrop !== 'undefined' && settingsBackdrop && settingsBackdrop.classList &&
+      settingsBackdrop.classList.contains('open'))
+  );
+  if (document.documentElement && document.documentElement.classList) {
+    document.documentElement.classList.toggle('modal-open', anyOpen);
+  }
+  if (document.body && document.body.classList) {
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
+}
+
 function openModal(p, navDir) {
   currentPlayer = p;
   currentNum = p.num;
@@ -5155,6 +5181,7 @@ function openModal(p, navDir) {
   if (playerPullDown) playerPullDown.reset();
   if (playerSwipeDrag) playerSwipeDrag.reset();
   modalBackdrop.classList.add('open');
+  syncModalOpenLock();
   /* 새 선수는 스크롤 맨 위부터 보여 주고, 넘길 때는 방향별 슬라이드·페이드 전환 */
   if (modalCard) modalCard.scrollTop = 0;
   if (navDir) restartModalNavAnimation(navDir);
@@ -5162,6 +5189,7 @@ function openModal(p, navDir) {
 
 function closeModal() {
   modalBackdrop.classList.remove('open');
+  syncModalOpenLock();
   currentNum = null;
   currentPlayer = null;
   if (playerPullDown) playerPullDown.reset();
@@ -5280,6 +5308,7 @@ function openSongModalByKey(panelKey) {
   if (songPullDown) songPullDown.reset();
   if (songModalCard) songModalCard.scrollTop = 0;
   songBackdrop.classList.add('open');
+  syncModalOpenLock();
 }
 
 function openSongModal(num) {
@@ -5290,6 +5319,7 @@ function openSongModal(num) {
 
 function closeSongModal() {
   songBackdrop.classList.remove('open');
+  syncModalOpenLock();
   if (songPullDown) songPullDown.reset();
   restoreSongPanel();
 }
@@ -5389,6 +5419,7 @@ function openSettings() {
   /* 정적 웹사이트(Phase 1): 서버 관리자 패널 대신 편집 기능 안내만 보여 준다. */
   if (!isOwner) {
     settingsBackdrop.classList.add('open');
+    syncModalOpenLock();
     showSettingsStatus('', false);
     if (settingsGate) settingsGate.hidden = true;
     if (settingsAdmin) settingsAdmin.hidden = true;
@@ -5397,6 +5428,7 @@ function openSettings() {
   }
   if (note) note.hidden = true;
   settingsBackdrop.classList.add('open');
+  syncModalOpenLock();
   showSettingsStatus('', false);
   showAddError('');
   showPhotoError('');
@@ -5411,6 +5443,7 @@ function openSettings() {
 
 function closeSettings() {
   settingsBackdrop.classList.remove('open');
+  syncModalOpenLock();
   closeActiveEdit();
   closeSongAdminEdit();
   showSongAddError('');
