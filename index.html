@@ -54,6 +54,8 @@ html, body {
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   min-height: 100%;
   overflow-x: hidden;
+  /* Android Chrome / 모바일 Safari 당겨서 새로고침(pull-to-refresh) 차단 */
+  overscroll-behavior-y: none;
 }
 
 .app {
@@ -392,6 +394,7 @@ html, body {
   justify-content: center;
   z-index: 50;
   padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
 }
 .modal-backdrop.open { display: flex; }
 
@@ -407,6 +410,7 @@ html, body {
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 24px 50px rgba(0,0,0,0.55);
+  overscroll-behavior: contain;
 }
 
 .modal-top {
@@ -798,7 +802,7 @@ html, body {
 .empty-note span { color: var(--muted); font-size: 12.5px; }
 
 /* Player detail modal additions */
-.modal { max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.modal { max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
 .detail-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -4678,8 +4682,14 @@ function createModalPullDown(opts) {
     };
   }
 
+  /* 기본 동작(브라우저 스크롤·당겨서 새로고침) 차단 — non-passive touchmove 리스너에서만 호출한다 */
+  function preventDefaultScroll(e) {
+    if (e && e.cancelable !== false && typeof e.preventDefault === 'function') e.preventDefault();
+  }
+
   function onTouchMove(e) {
-    /* 세로 스크롤을 막지 않도록 preventDefault 는 쓰지 않는다. 멀티터치면 제스처만 취소. */
+    /* 멀티터치면 제스처만 취소. pull-down(모달 맨 위에서 아래로 당김) 중에만 preventDefault 로
+       브라우저 기본 동작(스크롤·당겨서 새로고침)을 막고, 일반 스크롤·가로 스와이프는 막지 않는다. */
     if (!touch) return;
     if (e && e.touches && e.touches.length > 1) {
       if (touch.pulling) snapBack();
@@ -4718,9 +4728,12 @@ function createModalPullDown(opts) {
 
     if (touch.abandoned || !touch.canPull || touch.sawScroll) return;
 
-    /* 아래로 드래그 중이고 수직이 수평보다 뚜렷할 때만 카드를 내려 따른다 */
+    /* 아래로 드래그 중이고 수직이 수평보다 뚜렷할 때만 카드를 내려 따른다.
+       여기까지 온 제스처는 모달이 맨 위(scrollTop <= 0)이고 중간에 스크롤되지 않은 pull-down 뿐이므로
+       preventDefault 로 Android Chrome 의 당겨서 새로고침 / 스크롤 연쇄를 막는다. */
     if (dy > 0 && dy > adx * 1.25) {
       touch.pulling = true;
+      preventDefaultScroll(e);
       applyPull(dy);
     } else if (touch.pulling && dy <= 0) {
       applyPull(0);
@@ -4786,7 +4799,8 @@ function createModalPullDown(opts) {
 function attachModalPullDown(ctrl) {
   if (!ctrl) return;
   ctrl.card.addEventListener('touchstart', ctrl.onTouchStart, { passive: true });
-  ctrl.card.addEventListener('touchmove', ctrl.onTouchMove, { passive: true });
+  /* pull-down 중 preventDefault() 로 당겨서 새로고침을 막아야 하므로 touchmove 는 non-passive 로 등록 */
+  ctrl.card.addEventListener('touchmove', ctrl.onTouchMove, { passive: false });
   ctrl.card.addEventListener('touchend', ctrl.onTouchEnd, { passive: true });
   ctrl.card.addEventListener('touchcancel', ctrl.onTouchCancel, { passive: true });
 }
