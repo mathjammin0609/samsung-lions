@@ -2723,8 +2723,7 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 /* 뉴스 탭: 실데이터(news-data.json) 렌더링 보정 */
 .news-row { text-decoration: none; }
 .news-updated { font-size: 11.5px; font-weight: 600; color: #6F8AB0; }
-.news-thumb { position: relative; display: grid; place-items: center; overflow: hidden; }
-.news-thumb-icon { width: 30px; height: 30px; stroke: #8FB6EA; stroke-width: 1.6; fill: none; stroke-linecap: round; opacity: 0.85; }
+.news-thumb { position: relative; display: block; overflow: hidden; background: #0E2448; }
 .news-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .news-source { color: #C9DCF8; font-weight: 700; }
 .news-dot-sep { color: #5B7396; }
@@ -11051,15 +11050,12 @@ if ('serviceWorker' in navigator) {
   }
 
   function newsThumbHtml(n) {
-    var icon = '<svg class="news-thumb-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<circle cx="12" cy="12" r="8.5"/>' +
-      '<path d="M6.4 5.9c2.6 1.7 4.2 4 4.8 6.1.6 2.1.5 4.2-.9 6.2M17.6 5.9c-2.6 1.7-4.2 4-4.8 6.1-.6 2.1-.5 4.2.9 6.2"/>' +
-      '</svg>';
-    var img = '';
-    if (n && n.thumb) {
-      img = '<img class="news-thumb-img" src="' + esc(n.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
-    }
-    return '<span class="news-thumb" aria-hidden="true">' + icon + img + '</span>';
+    /* 기사 사진이 있을 때만 72×72 썸네일을 그리고, 없으면 아무 상자도 그리지 않는다 (깔끔한 텍스트 행) */
+    if (!n || !n.thumb) return '';
+    return '<span class="news-thumb" aria-hidden="true">' +
+      '<img class="news-thumb-img" src="' + esc(n.thumb) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+        'onerror="this.parentNode.style.display=\'none\'">' +
+      '</span>';
   }
 
   function renderNewsEmpty(msg, withRetry) {

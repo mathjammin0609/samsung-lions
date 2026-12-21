@@ -5,8 +5,9 @@
    v8: 홈 탭 상단 중복 히어로 배너 제거
    v9: 응원가 탭(팀·타자·투수) 상단 설명 박스 3개 제거
    v10: 경기·순위 하이라이트 하위 탭을 없애고 '결과' 탭 안 결과 카드 아래로 통합
-   v11: 뉴스 탭 실데이터(news-data.json) 연결 — 30분마다 자동 갱신, 화보·포토 제외 */
-const CACHE_NAME = 'lions-web-v11';
+   v11: 뉴스 탭 실데이터(news-data.json) 연결 — 30분마다 자동 갱신, 화보·포토 제외
+   v12: 뉴스 기사 실제 썸네일 사진 연동 — 사진 없는 기사는 아이콘 상자 없이 텍스트만 */
+const CACHE_NAME = 'lions-web-v12';
 const CORE_ASSETS = [
   './',
   './index.html',

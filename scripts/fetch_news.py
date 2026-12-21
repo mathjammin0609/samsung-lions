@@ -5,15 +5,24 @@
 - 표준 라이브러리만 사용합니다 (pip 설치 불필요).
 - 공개 RSS만 읽습니다: Google 뉴스 RSS(한국어, "삼성 라이온즈" 검색) + 연합뉴스 스포츠 RSS.
 - 화보·포토 기사는 제목 기준으로 제외하고, 같은 기사는 중복 제거합니다.
+- 썸네일: 구글 뉴스 기사 링크를 원문 주소로 풀어(batchexecute) 원문 페이지의
+  og:image / twitter:image 를 읽고, 실제로 이미지 응답이 오는 URL 인지 확인한 뒤 넣습니다.
+  로고·기본 이미지·깨진 URL 이거나 확인에 실패하면 빈 값으로 두고 화면에는 텍스트만 표시합니다.
 - 인기순은 실제 조회수 순위가 아니라 피드 노출(관련도) 순서입니다 (가짜 조회수 만들지 않음).
 - 네트워크가 모두 실패하면 기존 news-data.json 을 덮어쓰지 않고 종료 코드 1로 끝냅니다.
 """
+import concurrent.futures
+import gzip
 import html
 import json
 import os
 import re
+import ssl
+import struct
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -25,13 +34,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, '..'))
 OUT_PATH = os.path.join(REPO_ROOT, 'news-data.json')
 
-UA = 'Mozilla/5.0 (compatible; SamsungLionsHubNewsBot/1.0; +https://mathjammin0609.github.io/samsung-lions/)'
+RSS_UA = 'Mozilla/5.0 (compatible; SamsungLionsHubNewsBot/1.0; +https://mathjammin0609.github.io/samsung-lions/)'
+# 기사 페이지·썸네일 확인용: 일반 브라우저 UA (구글 뉴스/언론사가 봇 UA 를 막는 경우가 있어)
+BROWSER_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+              '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
+PAGE_HEADERS = {
+    'User-Agent': BROWSER_UA,
+    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.8',
+}
+IMAGE_HEADERS = {
+    'User-Agent': BROWSER_UA,
+    'Accept': 'image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5',
+}
 
 GOOGLE_QUERIES = [
     '"삼성 라이온즈"',
     '삼성라이온즈',
 ]
 GOOGLE_URL = 'https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko'
+GOOGLE_BATCHEXECUTE = 'https://news.google.com/_/DotsSplashUi/data/batchexecute'
 YONHAP_SPORTS_URL = 'https://www.yna.co.kr/rss/sports.xml'
 
 # 화보·포토 기사 제외 (제목 기준)
@@ -40,15 +62,57 @@ PHOTO_RE = re.compile(
     re.IGNORECASE,
 )
 
+# 기사 사진이 아닌 사이트 로고·기본 이미지로 흔히 쓰이는 URL 패턴
+PLACEHOLDER_IMG_RE = re.compile(
+    r'logo|favicon|sprite|blank|no[-_]?image|placeholder|spacer|pixel|'
+    r'/common/meta/|meta_mt_sns|snslogotrans|/icons?/|default[-_]?(?:img|image|thumb)|og_default',
+    re.IGNORECASE,
+)
+
 MAX_LATEST = 40
 MAX_POPULAR = 30
 POPULAR_WINDOW_DAYS = 7
 
+# 썸네일 확인은 기사당 최대 4개 요청(구글 페이지 → batchexecute → 원문 페이지 → 이미지 확인)이라
+# 요청당 타임아웃을 짧게 두고, 동시에 6개씩 처리합니다.
+THUMB_TIMEOUT = 5
+THUMB_WORKERS = 6
+THUMB_ATTEMPTS = 3
+ARTICLE_HTML_LIMIT = 160 * 1024
+IMAGE_PROBE_BYTES = 32 * 1024
 
-def http_get(url, timeout=20):
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml, text/xml, */*'})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read()
+
+def http_get(url, timeout=20, headers=None, data=None, limit=None, context=None):
+    hdrs = headers or {'User-Agent': RSS_UA, 'Accept': 'application/rss+xml, application/xml, text/xml, */*'}
+    req = urllib.request.Request(url, data=data, headers=hdrs)
+    with urllib.request.urlopen(req, timeout=timeout, context=context) as res:
+        raw = res.read(limit) if limit else res.read()
+        if (res.headers.get('Content-Encoding') or '').lower() == 'gzip':
+            try:
+                raw = gzip.decompress(raw)
+            except Exception:
+                pass
+        return raw
+
+
+def http_get_retry(url, timeout=THUMB_TIMEOUT, headers=None, data=None, limit=None, context=None,
+                   attempts=THUMB_ATTEMPTS, backoff=1.2):
+    """429/5xx/일시적 네트워크 오류는 짧게 기다렸다 다시 시도"""
+    last = None
+    for i in range(attempts):
+        try:
+            return http_get(url, timeout=timeout, headers=headers, data=data, limit=limit, context=context)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (408, 429, 500, 502, 503, 504):
+                raise
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if isinstance(getattr(e, 'reason', None), ssl.SSLCertVerificationError):
+                raise
+        if i < attempts - 1:
+            time.sleep(backoff * (i + 1))
+    raise last
 
 
 def clean_text(s):
@@ -89,6 +153,19 @@ def title_looks_like_photo(title):
     return bool(PHOTO_RE.search(title or ''))
 
 
+def rss_image(it):
+    """RSS item 에 이미 media:content / enclosure 이미지가 있으면 사용 (연합뉴스 등)"""
+    for ch in it:
+        tag = ch.tag.split('}')[-1].lower()
+        if tag not in ('content', 'thumbnail', 'enclosure'):
+            continue
+        url = (ch.attrib.get('url') or '').strip()
+        ctype = (ch.attrib.get('type') or 'image').lower()
+        if url and ctype.startswith('image'):
+            return url
+    return ''
+
+
 def parse_google(query):
     url = GOOGLE_URL.format(q=urllib.parse.quote(query))
     data = http_get(url)
@@ -107,20 +184,14 @@ def parse_google(query):
             if 1 <= len(tail) <= 24 and not re.search(r'[.!?]$', tail):
                 title = head.strip()
                 source = source or tail.strip()
-        # 구글 뉴스 RSS 에는 media:content 썸네일이 없다 → 빈 값
-        thumb = ''
-        for ch in it:
-            if ch.tag.endswith('}content') or ch.tag.endswith('}thumbnail'):
-                thumb = (ch.attrib.get('url') or '').strip()
-                if thumb:
-                    break
+        # 구글 뉴스 RSS 자체에는 썸네일이 거의 없다 → 원문 페이지에서 따로 찾는다
         desc = clean_text(it.findtext('description'))
         out.append({
             'title': title,
             'source': source or '구글 뉴스',
             'link': link,
             'published': parse_date(it.findtext('pubDate')),
-            'thumb': thumb,
+            'thumb': rss_image(it),
             'desc': desc,
             '_order': len(out),
         })
@@ -140,27 +211,265 @@ def parse_yonhap():
         # 야구/라이온즈 관련 기사만
         if '라이온즈' not in title and '라이온즈' not in desc:
             continue
-        thumb = ''
-        for ch in it:
-            if ch.tag.endswith('}content') or ch.tag.endswith('}thumbnail'):
-                url = (ch.attrib.get('url') or '').strip()
-                ctype = (ch.attrib.get('type') or 'image').lower()
-                if url and ctype.startswith('image'):
-                    thumb = url
-                    break
         out.append({
             'title': title,
             'source': '연합뉴스',
             'link': link,
             'published': parse_date(it.findtext('pubDate')),
-            'thumb': thumb,
+            'thumb': rss_image(it),
             'desc': desc,
             '_order': len(out),
         })
     return out
 
 
-def build():
+# ---------------------------------------------------------------------------
+# 썸네일 찾기: 구글 뉴스 링크 → 원문 URL → og:image / twitter:image → 실제 이미지 확인
+# ---------------------------------------------------------------------------
+
+def _deescape(u):
+    # batchexecute 응답은 이중 JSON 문자열이라 백슬래시가 겹칠 수 있다 (\\u003d, \/ 등)
+    u = re.sub(r'\\+u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), u or '')
+    u = re.sub(r'\\+/', '/', u)
+    return u.strip()
+
+
+def resolve_article_url(link, timeout=THUMB_TIMEOUT):
+    """news.google.com/rss/articles/... 링크를 실제 언론사 기사 URL 로 변환한다.
+
+    구글 뉴스의 새 기사 ID 는 URL 을 담지 않은 불투명 ID 라서, 기사 페이지의
+    data-n-a-id / data-n-a-ts / data-n-a-sg 를 읽어 batchexecute 로 원문 주소를 받는다.
+    """
+    link = (link or '').strip()
+    if not link:
+        return ''
+    parts = urllib.parse.urlsplit(link)
+    if parts.netloc != 'news.google.com' or '/articles/' not in parts.path:
+        return link
+
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+         if k not in ('hl', 'gl', 'ceid')]
+    q += [('hl', 'ko'), ('gl', 'KR'), ('ceid', 'KR:ko')]
+    page_url = urllib.parse.urlunsplit((parts.scheme or 'https', parts.netloc, parts.path,
+                                        urllib.parse.urlencode(q), ''))
+    page = http_get_retry(page_url, timeout=timeout, headers=PAGE_HEADERS).decode('utf-8', 'replace')
+    aid = re.search(r'data-n-a-id="([^"]+)"', page)
+    ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+    sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+    if not (aid and ts and sg):
+        return ''
+
+    inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+             '"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]'
+             % (aid.group(1), ts.group(1), sg.group(1)))
+    freq = '[[["Fbv4je",%s]]]' % json.dumps(inner, ensure_ascii=False)
+    post_headers = dict(PAGE_HEADERS)
+    post_headers.update({
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        'Origin': 'https://news.google.com',
+        'Referer': page_url,
+    })
+    body = http_get_retry(GOOGLE_BATCHEXECUTE, timeout=timeout, headers=post_headers,
+                          data=('f.req=' + urllib.parse.quote(freq)).encode('utf-8')).decode('utf-8', 'replace')
+    m = re.search(r'\[\\"garturlres\\",\\"(.*?)\\"', body)
+    if not m:
+        return ''
+    real = _deescape(m.group(1))
+    if not re.match(r'^https?://', real, re.I):
+        return ''
+    return real
+
+
+def fetch_article_html(url, timeout=THUMB_TIMEOUT):
+    try:
+        return http_get_retry(url, timeout=timeout, headers=PAGE_HEADERS, limit=ARTICLE_HTML_LIMIT, attempts=2)
+    except urllib.error.URLError as e:
+        # 일부 지방 언론사는 인증서 체인이 잘못돼 있어(예: idomin.com) 메타데이터만 읽을 때는 한 번 더 시도
+        if isinstance(getattr(e, 'reason', None), ssl.SSLCertVerificationError) or 'CERTIFICATE_VERIFY_FAILED' in str(e):
+            return http_get_retry(url, timeout=timeout, headers=PAGE_HEADERS, limit=ARTICLE_HTML_LIMIT,
+                                  context=ssl._create_unverified_context(), attempts=2)
+        raise
+
+
+def decode_html(raw):
+    head = raw[:4096].decode('ascii', 'ignore')
+    m = re.search(r'charset\s*=\s*["\']?([a-zA-Z0-9_-]+)', head, re.I)
+    enc = (m.group(1).lower() if m else 'utf-8')
+    if enc in ('euc-kr', 'euc_kr', 'ks_c_5601-1987', 'cp949', 'ms949'):
+        enc = 'cp949'
+    for e in (enc, 'utf-8', 'cp949'):
+        try:
+            return raw.decode(e)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return raw.decode('utf-8', 'replace')
+
+
+def normalize_image_url(u, base):
+    u = html.unescape((u or '').strip()).strip('"\' ')
+    if not u or u.startswith('data:') or u.startswith('javascript:'):
+        return ''
+    if u.startswith('//'):
+        u = 'https:' + u
+    elif not re.match(r'^https?://', u, re.I):
+        u = urllib.parse.urljoin(base, u)
+    if u.startswith('http://'):
+        u = 'https://' + u[7:]
+    if not u.startswith('https://') or len(u) > 2000:
+        return ''
+    return u
+
+
+META_IMAGE_KEYS = ('og:image', 'og:image:url', 'og:image:secure_url', 'twitter:image', 'twitter:image:src', 'image')
+
+
+def extract_image_candidates(page, base):
+    """원문 HTML 의 <head> 에서 og:image · twitter:image · link[rel=image_src] 후보를 순서대로 뽑는다."""
+    head = page[:120000]
+    found = []
+    meta_re = re.compile(r'<meta\b[^>]*>', re.I)
+    attr_re = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*("([^"]*)"|\'([^\']*)\'|([^\s"\'>]+))')
+    by_key = {}
+    for m in meta_re.finditer(head):
+        tag = m.group(0)
+        attrs = {}
+        for a in attr_re.finditer(tag):
+            val = a.group(3) if a.group(3) is not None else (a.group(4) if a.group(4) is not None else (a.group(5) or ''))
+            attrs[a.group(1).lower()] = val
+        key = (attrs.get('property') or attrs.get('name') or attrs.get('itemprop') or '').strip().lower()
+        content = attrs.get('content') or attrs.get('value') or ''
+        if key in META_IMAGE_KEYS and content:
+            by_key.setdefault(key, []).append(content)
+    for key in META_IMAGE_KEYS:
+        for raw in by_key.get(key, []):
+            u = normalize_image_url(raw, base)
+            if u and u not in found:
+                found.append(u)
+    for m in re.finditer(r'<link\b[^>]*>', head, re.I):
+        tag = m.group(0)
+        if re.search(r'rel\s*=\s*["\']?image_src', tag, re.I):
+            hm = re.search(r'href\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+            if hm:
+                u = normalize_image_url(hm.group(1), base)
+                if u and u not in found:
+                    found.append(u)
+    return found
+
+
+def image_dims(b):
+    if b[:8] == b'\x89PNG\r\n\x1a\n' and len(b) >= 24:
+        w, h = struct.unpack('>II', b[16:24])
+        return 'png', w, h
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            mark = b[i + 1]
+            if mark in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack('>HH', b[i + 5:i + 9])
+                return 'jpg', w, h
+            if mark in (0xD8, 0xD9) or 0xD0 <= mark <= 0xD7:
+                i += 2
+                continue
+            if i + 3 >= len(b):
+                break
+            seg = struct.unpack('>H', b[i + 2:i + 4])[0]
+            i += 2 + seg
+        return 'jpg', None, None
+    if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+        if b[12:16] == b'VP8X' and len(b) >= 30:
+            return 'webp', 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+        if b[12:16] == b'VP8 ' and len(b) >= 30:
+            w, h = struct.unpack('<HH', b[26:30])
+            return 'webp', w & 0x3FFF, h & 0x3FFF
+        if b[12:16] == b'VP8L' and len(b) >= 25:
+            bits = int.from_bytes(b[21:25], 'little')
+            return 'webp', (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        return 'webp', None, None
+    if b[:6] in (b'GIF87a', b'GIF89a') and len(b) >= 10:
+        w, h = struct.unpack('<HH', b[6:10])
+        return 'gif', w, h
+    return 'unknown', None, None
+
+
+def probe_image(url, timeout=THUMB_TIMEOUT):
+    """이미지 URL 이 실제로 image/* 응답을 주고, 작은 아이콘·HTML 오류 페이지가 아닌지 확인."""
+    req = urllib.request.Request(url, headers=IMAGE_HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            ct = (res.headers.get('Content-Type') or '').split(';')[0].strip().lower()
+            raw = res.read(IMAGE_PROBE_BYTES)
+    except Exception:  # noqa: BLE001
+        return False
+    if not ct.startswith('image/'):
+        return False
+    if raw[:1] == b'<' or b'<html' in raw[:512].lower():
+        return False
+    if len(raw) < 800:
+        return False
+    _fmt, w, h = image_dims(raw)
+    if w and h and (w < 100 or h < 50):
+        return False
+    return True
+
+
+def fetch_thumb_for(link, timeout=THUMB_TIMEOUT):
+    """기사 하나의 대표 이미지 URL 을 찾는다. 실패하면 빈 문자열 (예외를 밖으로 던지지 않음)."""
+    try:
+        real = resolve_article_url(link, timeout=timeout)
+    except Exception as e:  # noqa: BLE001
+        return link, '', 'resolve_error:%s' % type(e).__name__
+    if not real:
+        return link, '', 'resolve_failed'
+    try:
+        raw = fetch_article_html(real, timeout=timeout)
+    except Exception as e:  # noqa: BLE001
+        return link, '', 'page_error:%s' % type(e).__name__
+    page = decode_html(raw)
+    for cand in extract_image_candidates(page, real)[:3]:
+        if PLACEHOLDER_IMG_RE.search(cand):
+            continue
+        if probe_image(cand, timeout=timeout):
+            return link, cand, 'ok'
+    return link, '', 'no_image'
+
+
+def resolve_thumbs(links, cached=None, timeout=THUMB_TIMEOUT):
+    """링크 목록 → {link: thumb_url}. cached(이전 실행의 thumb)가 있으면 그대로 재사용한다."""
+    cached = cached or {}
+    thumbs = {}
+    pending = []
+    for link in links:
+        if cached.get(link):
+            thumbs[link] = cached[link]
+        else:
+            thumbs[link] = ''
+            if link not in pending:
+                pending.append(link)
+    if pending:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=THUMB_WORKERS) as pool:
+            futs = [pool.submit(fetch_thumb_for, link, timeout) for link in pending]
+            for fut in concurrent.futures.as_completed(futs):
+                try:
+                    link, thumb, _status = fut.result()
+                except Exception:  # noqa: BLE001
+                    continue
+                thumbs[link] = thumb
+    # 같은 이미지가 서로 다른 기사 여러 개에 붙으면 기사 사진이 아닌 사이트 기본 이미지로 보고 버린다
+    counts = {}
+    for link in links:
+        u = thumbs.get(link)
+        if u:
+            counts[u] = counts.get(u, 0) + 1
+    for link in list(thumbs):
+        if thumbs[link] and counts.get(thumbs[link], 0) > 1:
+            thumbs[link] = ''
+    return thumbs
+
+
+def build(old_data=None):
     raw = []
     errors = []
     for q in GOOGLE_QUERIES:
@@ -192,6 +501,37 @@ def build():
     if not items:
         raise RuntimeError('수집된 기사가 없습니다: ' + '; '.join(errors))
 
+    # 최신순: 발행 시각 내림차순
+    latest_sorted = sorted(items, key=lambda x: x['published'], reverse=True)
+    latest_items = latest_sorted[:MAX_LATEST]
+
+    # 인기순: 실제 조회수 순위를 공개 RSS 로 얻을 수 없어, 구글 뉴스 피드 노출(관련도) 순서를 그대로 사용
+    cutoff = datetime.now(timezone.utc) - timedelta(days=POPULAR_WINDOW_DAYS)
+    popular_pool = [it for it in items if it['published'] >= cutoff] or items
+    popular_items = popular_pool[:MAX_POPULAR]
+
+    # 썸네일: 화면에 실제로 나가는 기사(최신 40 + 인기 30)의 링크만 찾는다.
+    # 이전 실행에서 같은 링크의 썸네일을 이미 찾았다면 재사용 (30분마다 반복 요청 줄이기).
+    cached = {}
+    if isinstance(old_data, dict):
+        for key in ('latest', 'popular'):
+            for it in old_data.get(key) or []:
+                if isinstance(it, dict) and it.get('link') and it.get('thumb') and it['link'] not in cached:
+                    cached[it['link']] = it['thumb']
+    # RSS 자체에 썸네일이 들어 있는 기사(연합뉴스 등)는 그 값을 우선 사용
+    for it in latest_items + popular_items:
+        if it.get('thumb') and it['link'] not in cached:
+            cached[it['link']] = it['thumb']
+    need_links = []
+    for it in latest_items + popular_items:
+        if it['link'] not in need_links:
+            need_links.append(it['link'])
+    # 캐시에 이미 있는 링크는 resolve_thumbs 안에서 네트워크 없이 통과한다
+    thumbs = resolve_thumbs(need_links, cached=cached)
+
+    def thumb_of(it):
+        return it.get('thumb') or thumbs.get(it['link'], '') or ''
+
     def public(it):
         dt_utc = it['published'].astimezone(timezone.utc)
         dt_kst = dt_utc.astimezone(KST)
@@ -201,17 +541,8 @@ def build():
             'link': it['link'],
             'published_at': dt_utc.strftime('%Y-%m-%dT%H:%M:%SZ'),
             'published_kst': dt_kst.strftime('%m.%d %H:%M'),
-            'thumb': it['thumb'] or '',
+            'thumb': thumb_of(it),
         }
-
-    # 최신순: 발행 시각 내림차순
-    latest_sorted = sorted(items, key=lambda x: x['published'], reverse=True)
-    latest_items = latest_sorted[:MAX_LATEST]
-
-    # 인기순: 실제 조회수 순위를 공개 RSS 로 얻을 수 없어, 구글 뉴스 피드 노출(관련도) 순서를 그대로 사용
-    cutoff = datetime.now(timezone.utc) - timedelta(days=POPULAR_WINDOW_DAYS)
-    popular_pool = [it for it in items if it['published'] >= cutoff] or items
-    popular_items = popular_pool[:MAX_POPULAR]
 
     now_utc = datetime.now(timezone.utc)
     now_kst = now_utc.astimezone(KST)
@@ -229,6 +560,10 @@ def build():
             'kept': len(items),
             'latest': len(latest_items),
             'popular': len(popular_items),
+            'thumb_latest': sum(1 for it in latest_items if thumb_of(it)),
+            'thumb_popular': sum(1 for it in popular_items if thumb_of(it)),
+            'thumb_unique_checked': len(need_links),
+            'thumb_unique_found': sum(1 for l in need_links if thumbs.get(l)),
         },
         'latest': [public(it) for it in latest_items],
         'popular': [public(it) for it in popular_items],
@@ -246,12 +581,6 @@ def content_key(data):
 
 
 def main():
-    try:
-        data = build()
-    except Exception as e:  # noqa: BLE001
-        print('fetch_news: failed — keeping existing news-data.json:', e, file=sys.stderr)
-        sys.exit(1)
-
     old_text = ''
     old_data = None
     if os.path.exists(OUT_PATH):
@@ -261,6 +590,12 @@ def main():
         except Exception:
             old_data = None
 
+    try:
+        data = build(old_data=old_data)
+    except Exception as e:  # noqa: BLE001
+        print('fetch_news: failed — keeping existing news-data.json:', e, file=sys.stderr)
+        sys.exit(1)
+
     # 기사 목록이 그대로면 updated_at 만 바뀌는 불필요한 커밋을 만들지 않는다
     if isinstance(old_data, dict) and content_key(old_data) == content_key(data):
         print('fetch_news: no changes (%d latest, %d popular)' % (len(data['latest']), len(data['popular'])))
@@ -269,9 +604,10 @@ def main():
     new_text = json.dumps(data, ensure_ascii=False, indent=1) + '\n'
     with open(OUT_PATH, 'w', encoding='utf-8') as f:
         f.write(new_text)
-    print('fetch_news: wrote %s — %d latest / %d popular (photo excluded %d, fetched %d)' % (
+    st = data['stats']
+    print('fetch_news: wrote %s — %d latest / %d popular (photo excluded %d, fetched %d, thumbs latest %d/%d, popular %d/%d)' % (
         OUT_PATH, len(data['latest']), len(data['popular']),
-        data['stats']['photo_excluded'], data['stats']['fetched']))
+        st['photo_excluded'], st['fetched'], st['thumb_latest'], st['latest'], st['thumb_popular'], st['popular']))
 
 
 if __name__ == '__main__':
