@@ -2669,7 +2669,7 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 
 /* ===== [4] v7 셸 보정 · 홈 히어로 · 인라인 유튜브 클립 ===== */
 /* =========================================================
-   통합 홈페이지(v7) 셸 — 레이아웃 · 홈 히어로 · 탭바 여백 · 규칙 모달 보정
+   통합 홈페이지(v7) 셸 — 레이아웃 · 탭바 여백 · 규칙 모달 보정
    ========================================================= */
 :root { --tabbar-h: 64px; }
 
@@ -2696,37 +2696,6 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 @media (prefers-reduced-motion: reduce) {
   .view-track, .sub-track, .sub-viewport, .view-viewport { transition: none !important; }
   .sheet, .modal-backdrop, .quick-card, .card, .chip, .tab, .seg-tab, .teaser-card, .news-row { transition: none !important; }
-}
-
-/* 홈 히어로 — 로고와 '삼성라이온즈'만 (배지·부제목·설명 없음) */
-.home-hero {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 18px;
-  border-radius: 18px;
-  background:
-    radial-gradient(340px 180px at 100% 0%, rgba(96, 165, 250, 0.28) 0%, rgba(96, 165, 250, 0) 70%),
-    linear-gradient(135deg, #074CA1 0%, #042552 100%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
-}
-.home-hero-logo {
-  width: 62px;
-  height: 50px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-}
-.home-hero-title {
-  margin: 0;
-  font-family: "Do Hyeon", "Black Han Sans", sans-serif;
-  font-weight: 400;
-  font-size: clamp(26px, 7vw, 36px);
-  line-height: 1.14;
-  letter-spacing: 0.01em;
-  color: #FFFFFF;
 }
 
 /* 홈 빠른 이동 카드 5개 (선수단 · 응원가 · 경기·순위 · 뉴스 · 야구 룰) */
@@ -2864,11 +2833,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 
   <!-- ================= 1. 홈 ================= -->
   <section class="view active" id="view-home" aria-label="홈">
-    <header class="home-hero">
-      <img class="home-hero-logo" src="photos/logo.png" alt="삼성 라이온즈 로고">
-      <div class="home-hero-title">삼성라이온즈</div>
-    </header>
-
     <div class="quick-grid" aria-label="빠른 이동">
       <button class="quick-card" type="button" data-jump="roster" data-sub="players">
         <span class="quick-title">선수단</span>
