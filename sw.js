@@ -9,8 +9,10 @@
    v12: 뉴스 기사 실제 썸네일 사진 연동 — 사진 없는 기사는 아이콘 상자 없이 텍스트만
    v13: 탭·하위 탭·정렬 상태를 URL 해시+sessionStorage로 복원, 뉴스 수동 새로고침 버튼·캐시 버스팅,
         경기 결과 카드 바로 아래에 그 경기 하이라이트를 붙임, 팀 순위에 10개 구단 로고 추가
-   v14: 2026 정규시즌 최종 팀 순위·개인 기록 순위(rank-data.json) 실제 기록으로 채움 */
-const CACHE_NAME = 'lions-web-v14';
+   v14: 2026 정규시즌 최종 팀 순위·개인 기록 순위(rank-data.json) 실제 기록으로 채움
+   v15: 2026 KBO 최종 팀 순위(한국시리즈 반영, 삼성 1위) + 2027 KBO 정규시즌 삼성 135경기
+        일정(schedule-data.json) 추가, 홈 '오늘의 브리핑' 실데이터 연동 */
+const CACHE_NAME = 'lions-web-v15';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -18,6 +20,7 @@ const CORE_ASSETS = [
   './rules-data.js',
   './news-data.json',
   './rank-data.json',
+  './schedule-data.json',
   './manifest.json',
   './photos/logo.png',
   './photos/teams/kia.png',

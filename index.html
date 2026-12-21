@@ -2907,6 +2907,208 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 @media (min-width: 680px) {
   .grid.board-mode { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
 }
+
+/* =========================================================
+   v15 — 홈 '오늘의 브리핑' 실데이터 · 2027 삼성 일정 카드
+   ========================================================= */
+.fact-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  background: rgba(59, 130, 246, 0.14);
+  color: #BFDBFE;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.fact-badge.gold {
+  border-color: rgba(244, 197, 66, 0.55);
+  background: rgba(244, 197, 66, 0.14);
+  color: #FDE68A;
+}
+.teaser-card.home-fact {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--surface);
+}
+.teaser-card.home-fact:hover { border-color: rgba(255, 255, 255, 0.36); }
+.teaser-card.home-fact .teaser-val {
+  font-family: "Pretendard", "Pretendard Variable", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  word-break: keep-all;
+}
+.teaser-card.home-fact .home-rank-val {
+  font-family: "Barlow Condensed", Pretendard, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: #FFFFFF;
+}
+.teaser-card.home-fact .teaser-desc { color: #C9DCF8; font-weight: 600; }
+
+.slot-card.slot-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--surface);
+  touch-action: manipulation;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.slot-card.slot-btn:active { transform: scale(0.99); background: rgba(16, 48, 99, 0.78); }
+.slot-card.slot-btn:hover { border-color: rgba(255, 255, 255, 0.36); }
+.slot-card.slot-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
+.slot-card.home-news-card { border-style: solid; border-color: var(--border); background: var(--surface); }
+.slot-more {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8FB4EA;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.slot-more-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  min-height: 32px;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.slot-more-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; border-radius: 8px; }
+
+.next-game-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  min-width: 0;
+}
+.next-game-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+.next-game-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.next-game-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+.next-game-meta {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #C9DCF8;
+  font-variant-numeric: tabular-nums;
+}
+.next-state { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+.home-news-list { margin-top: 4px; }
+.home-news-list .news-row { padding: 10px 2px; }
+.home-news-list .news-row:first-child { padding-top: 8px; }
+.home-news-state { padding: 12px 2px 4px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* 홈·일정 공통: 홈/원정 배지 */
+.ha-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.ha-badge.home {
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  background: rgba(59, 130, 246, 0.22);
+  color: #BFDBFE;
+}
+.ha-badge.away {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #C9DCF8;
+}
+
+/* 2027 일정: 월 요약 · 경기 카드 · 올스타전 휴식기 안내 */
+.sched-meta {
+  margin: 9px 2px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #C9DCF8;
+  line-height: 1.4;
+}
+.sched-card .game-teams { padding: 9px 10px; }
+.sched-team {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.sched-team .team-logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+.sched-team .team-name { font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.sched-team.samsung .team-name { color: #93C5FD; }
+.sched-tags { display: inline-flex; align-items: center; gap: 5px; }
+.sched-time {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #EAF2FF;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sched-time.tbd { color: #8FA9CC; font-weight: 700; }
+.sched-card .game-meta { font-size: 11.5px; }
+.sched-venue { font-weight: 800; color: #C9DCF8; }
+.sched-opp-name { color: var(--muted); font-weight: 600; }
+.sched-state {
+  grid-column: 1 / -1;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px dashed rgba(169, 192, 224, 0.36);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.sched-break-note {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 197, 66, 0.35);
+  background: rgba(244, 197, 66, 0.08);
+}
+.sched-break-title { font-size: 12.5px; font-weight: 800; color: #FDE68A; line-height: 1.35; }
+.sched-break-desc { font-size: 11.5px; color: #C9DCF8; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -2950,50 +3152,41 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <section class="section">
       <div class="section-head">
         <h2 class="section-title">오늘의 브리핑</h2>
-        <span class="tag-example">예시 영역</span>
       </div>
       <div class="teaser-grid" aria-label="오늘 한눈에 보기">
-        <button class="teaser-card" type="button" id="homeLineupSlot" aria-label="오늘의 라인업 예시 영역 — 경기·순위 탭의 오늘 화면으로 이동">
+        <button class="teaser-card home-fact" type="button" id="homeLineupSlot" aria-label="오늘의 라인업 — 경기·순위 탭의 오늘 화면으로 이동">
           <span class="teaser-head">
             <span class="teaser-title">오늘의 라인업</span>
-            <span class="tag-example">예시 영역</span>
+            <span class="fact-badge" id="homeLineupBadge">비시즌</span>
           </span>
-          <span class="teaser-desc">오늘 경기 선발 매치업과 1~9번 타순</span>
-          <span class="teaser-val" aria-hidden="true">—</span>
+          <span class="teaser-val home-lineup-val" id="homeLineupVal">2027.03.20 개막전 대기 중</span>
+          <span class="teaser-desc" id="homeLineupDesc">NC vs 삼성 · 대구(홈)</span>
           <span class="teaser-go">오늘 경기 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="teaser-card" type="button" id="homeRankSlot" aria-label="현재 순위 예시 영역 — 경기·순위 탭의 순위 화면으로 이동">
+        <button class="teaser-card home-fact" type="button" id="homeRankSlot" aria-label="현재 순위 — 경기·순위 탭의 순위 화면으로 이동">
           <span class="teaser-head">
             <span class="teaser-title">현재 순위</span>
-            <span class="tag-example">예시 영역</span>
+            <span class="fact-badge gold" id="homeRankBadge">2026 최종 · 한국시리즈 우승</span>
           </span>
-          <span class="teaser-desc">팀 순위와 개인 기록 TOP 5</span>
-          <span class="teaser-val" aria-hidden="true">—</span>
+          <span class="teaser-val home-rank-val" id="homeRankVal">1위</span>
+          <span class="teaser-desc" id="homeRankDesc">83승 3무 58패 · .589</span>
           <span class="teaser-go">순위 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
       </div>
       <div class="slot-list">
-        <article class="slot-card">
+        <button class="slot-card slot-btn home-next" type="button" id="homeNextSlot" aria-label="다음 경기 — 경기·순위 탭의 일정 화면으로 이동">
+          <span class="slot-head">
+            <span class="slot-label">다음 경기</span>
+            <span class="slot-more" aria-hidden="true">일정 전체 보기 ›</span>
+          </span>
+          <span class="next-game-row" id="homeNextBody"><span class="next-state">다음 경기를 불러오는 중…</span></span>
+        </button>
+        <article class="slot-card home-news-card" id="homeNewsCard">
           <div class="slot-head">
-            <span class="slot-label">다음 경기 카드 영역</span>
-            <span class="tag-example">예시 영역</span>
+            <span class="slot-label">최신 소식</span>
+            <button class="slot-more slot-more-btn" type="button" id="homeNewsMore">전체 보기 ›</button>
           </div>
-          <p class="slot-desc">날짜 · 상대 팀 · 라팍 홈/원정 · 경기 시간이 이 자리에 표시됩니다. 일정을 연결하면 실제 다음 경기로 자동으로 채워집니다.</p>
-          <div class="skel-lines" aria-hidden="true">
-            <span class="skel w65"></span>
-            <span class="skel w45"></span>
-          </div>
-        </article>
-        <article class="slot-card">
-          <div class="slot-head">
-            <span class="slot-label">최신 소식 카드 영역</span>
-            <span class="tag-example">예시 영역</span>
-          </div>
-          <p class="slot-desc">최신순 · 인기순으로 정리한 삼성라이온즈 뉴스 1~2건이 이 자리에 표시됩니다.</p>
-          <div class="skel-lines" aria-hidden="true">
-            <span class="skel w90"></span>
-            <span class="skel w70"></span>
-          </div>
+          <div class="news-list home-news-list" id="homeNewsList" aria-label="최신 삼성 라이온즈 소식 2건"><div class="home-news-state">최신 소식을 불러오는 중…</div></div>
         </article>
       </div>
     </section>
@@ -4043,7 +4236,9 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         </button>
       </div>
 
+      <p class="sched-meta" id="scheduleMonthMeta">2027 KBO 정규시즌 · 삼성 라이온즈 135경기 우선 편성</p>
       <div class="stack two" id="scheduleStack"></div>
+      <p class="rank-foot" id="scheduleFoot">2027 KBO 정규시즌은 팀당 144경기 중 135경기(2027.03.20~08.29)가 우선 편성됐으며, 미편성 9경기(팀당)는 우천 등으로 취소되는 경기와 함께 추후 편성됩니다. 6월~9월 12일 주말·공휴일 경기와 3~5월 창원 토요일 경기는 18:00 개시, 그 외 개시 시간은 미정입니다. 출처: KBO 보도자료(2026-12-18).</p>
     </div>
 
     <div class="sub-panel" id="spanel-recent" data-subgroup="schedule" data-subkey="recent">
@@ -4073,14 +4268,14 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         <div class="rank-bar">
           <div class="rank-bar-main">
             <span class="rank-bar-title">KBO 팀 순위</span>
-            <span class="rank-bar-sub" id="teamRankSub">2026 정규시즌 최종 기록 · 10개 구단 · 144경기</span>
+            <span class="rank-bar-sub" id="teamRankSub">2026 KBO 최종 순위 · 10개 구단 · 144경기</span>
           </div>
-          <span class="pill-data" id="teamRankBadge">2026 정규시즌 최종 기록</span>
+          <span class="pill-data" id="teamRankBadge">2026 KBO 최종 순위</span>
         </div>
         <div class="rank-table-wrap">
-          <div class="rank-table" id="teamRankTable" role="table" aria-label="2026 KBO 정규시즌 최종 팀 순위"></div>
+          <div class="rank-table" id="teamRankTable" role="table" aria-label="2026 KBO 최종 팀 순위"></div>
         </div>
-        <p class="rank-foot" id="teamRankFoot">2026 KBO 정규시즌 최종 순위(승률 기준, 144경기)입니다. 포스트시즌(한국시리즈) 결과는 반영하지 않았습니다 — 2026 한국시리즈는 삼성 라이온즈가 우승했습니다. 출처: KBO 기록실.</p>
+        <p class="rank-foot" id="teamRankFoot">2026 KBO 공식 최종 순위입니다. 1·2위 최종 순위는 한국시리즈 결과(삼성 우승)를 반영했으며, 승·패·무·승률·게임차는 정규시즌 기록입니다. 출처: KBO 기록실.</p>
       </div>
 
       <div id="rankpanel-player" hidden>
@@ -10958,7 +11153,7 @@ if ('serviceWorker' in navigator) {
   }
 
   /* =========================================================
-     1) 홈
+     1) 홈 — 오늘의 브리핑 (순위·다음 경기·최신 소식·라인업 상태 실데이터)
      ========================================================= */
   var homeLineupSlot = $('homeLineupSlot');
   if (homeLineupSlot) homeLineupSlot.addEventListener('click', function () {
@@ -10971,6 +11166,134 @@ if ('serviceWorker' in navigator) {
     setRankMode('team');
     switchTab('schedule');
   });
+  var homeNextSlot = $('homeNextSlot');
+  if (homeNextSlot) homeNextSlot.addEventListener('click', function () {
+    if (homeNextGame && homeNextGame.date) {
+      var nextMonthKey = String(homeNextGame.date).slice(0, 7).replace('-', '.');
+      if (MONTHS.indexOf(nextMonthKey) !== -1) state.scheduleMonth = nextMonthKey;
+    }
+    setScheduleTab('upcoming', { animate: false });
+    switchTab('schedule');
+  });
+  var homeNewsMore = $('homeNewsMore');
+  if (homeNewsMore) homeNewsMore.addEventListener('click', function () { switchTab('news'); });
+
+  function renderHomeRank() {
+    var badge = $('homeRankBadge'), val = $('homeRankVal'), desc = $('homeRankDesc');
+    if (!badge || !val || !desc) return;
+    if (rankStatus !== 'ready' || !rankData) {
+      badge.textContent = '2026 최종';
+      badge.className = 'fact-badge gold';
+      val.textContent = rankStatus === 'error' ? '순위 불러오기 실패' : '순위 불러오는 중';
+      desc.textContent = rankStatus === 'error' ? '잠시 후 다시 확인해 주세요' : '2026 KBO 최종 순위';
+      return;
+    }
+    var sam = null;
+    (rankData.team_standings || []).forEach(function (t) { if (t.team === 'samsung') sam = t; });
+    if (!sam) { val.textContent = '순위 정보 없음'; desc.textContent = ''; return; }
+    var badgeText = (rankData.season || '2026') + ' 최종';
+    if (rankData.champion === 'samsung') badgeText += ' · ' + (rankData.champion_note || '한국시리즈 우승');
+    badge.textContent = badgeText;
+    badge.className = 'fact-badge gold';
+    val.textContent = sam.rank + '위';
+    var pct = String(sam.pct || '').replace(/^0\./, '.');
+    desc.textContent = sam.wins + '승 ' + sam.draws + '무 ' + sam.losses + '패 · ' + pct;
+  }
+
+  function renderHomeLineup() {
+    var badge = $('homeLineupBadge'), val = $('homeLineupVal'), desc = $('homeLineupDesc');
+    if (!badge || !val || !desc) return;
+    badge.className = 'fact-badge';
+    if (scheduleStatus !== 'ready' || !scheduleData) {
+      badge.textContent = '비시즌';
+      val.textContent = '2027.03.20 개막전 대기 중';
+      desc.textContent = scheduleStatus === 'error' ? '2027 일정을 불러오지 못했어요' : '2027 KBO 정규시즌 개막전';
+      return;
+    }
+    var info = homeScheduleInfo();
+    var today = info.today, first = info.first, last = info.last, next = info.next;
+    if (first && today < first.date) {
+      badge.textContent = '비시즌';
+      val.textContent = schedDotDate(first.date) + ' 개막전 대기 중';
+      desc.textContent = first.match + ' · ' + first.venue + (first.home_away === 'home' ? '(홈)' : '(원정)');
+    } else if (last && today > last.date) {
+      badge.textContent = '비시즌';
+      val.textContent = '2027 시즌 일정 종료';
+      desc.textContent = '오늘 경기 라인업은 시즌 중에만 표시됩니다';
+    } else if (next && next.date === today) {
+      badge.textContent = '경기일';
+      badge.className = 'fact-badge gold';
+      val.textContent = next.match + ' · ' + next.venue;
+      desc.textContent = (next.time ? next.time + ' 개시' : '개시 시간 미정') + ' · ' + (next.home_away === 'home' ? '홈' : '원정') + ' · 선발 라인업은 시즌 중 연동';
+    } else if (next) {
+      badge.textContent = '휴식일';
+      val.textContent = '다음 경기 ' + schedShortDate(next.date) + ' (' + next.weekday + ')';
+      desc.textContent = next.match + ' · ' + next.venue + (next.home_away === 'home' ? ' 홈' : ' 원정');
+    }
+  }
+
+  function renderHomeNext() {
+    var body = $('homeNextBody'), btn = $('homeNextSlot');
+    if (!body) return;
+    if (scheduleStatus !== 'ready' || !scheduleData) {
+      homeNextGame = null;
+      body.innerHTML = '<span class="next-state">' + esc(scheduleStatus === 'error' ? '다음 경기 일정을 불러오지 못했어요.' : '다음 경기를 불러오는 중…') + '</span>';
+      if (btn) btn.setAttribute('aria-label', '다음 경기 — 경기·순위 탭의 일정 화면으로 이동');
+      return;
+    }
+    var g = homeScheduleInfo().next;
+    homeNextGame = g;
+    if (!g) {
+      body.innerHTML = '<span class="next-state">2027 정규시즌 일정이 끝났어요. (마지막 경기 ' + esc(schedDotDate(scheduleData.schedule_end || '')) + ')</span>';
+      if (btn) btn.setAttribute('aria-label', '2027 정규시즌 일정 — 경기·순위 탭의 일정 화면으로 이동');
+      return;
+    }
+    var oppMeta = TEAM_BY_KEY[g.opponent] || {};
+    var haText = g.home_away === 'home' ? '홈' : '원정';
+    var timeText = g.time ? g.time + ' 개시' : '시간 미정';
+    body.innerHTML =
+      '<img class="next-game-logo" src="' + esc(oppMeta.logo || '') + '" alt="" width="30" height="30" loading="lazy" decoding="async">' +
+      '<span class="next-game-main">' +
+        '<span class="next-game-match">' + esc(g.match) + ' <span class="ha-badge ' + (g.home_away === 'home' ? 'home' : 'away') + '">' + haText + '</span></span>' +
+        '<span class="next-game-meta">' + esc(schedDotDate(g.date)) + ' (' + esc(g.weekday) + ') · ' + esc(g.venue) + ' · ' + esc(timeText) + '</span>' +
+      '</span>';
+    if (btn) btn.setAttribute('aria-label', '다음 경기 ' + schedDotDate(g.date) + ' (' + g.weekday + ') ' + g.match + ', ' + g.venue + ' ' + haText + ' — 경기·순위 탭의 일정 화면으로 이동');
+  }
+
+  function renderHomeNews() {
+    var list = $('homeNewsList');
+    if (!list) return;
+    if (newsStatus !== 'ready' || !newsData) {
+      list.innerHTML = '<div class="home-news-state">' + esc(newsStatus === 'error' ? '최신 소식을 불러오지 못했어요. 잠시 후 다시 불러와 주세요.' : '최신 소식을 불러오는 중…') + '</div>';
+      return;
+    }
+    var items = (newsData.latest || []).slice(0, 2);
+    if (!items.length) { list.innerHTML = '<div class="home-news-state">표시할 최신 소식이 없어요.</div>'; return; }
+    list.innerHTML = '';
+    items.forEach(function (n) {
+      var row = document.createElement('a');
+      row.className = 'news-row home-news-row';
+      row.setAttribute('href', n.link || '#');
+      row.setAttribute('target', '_blank');
+      row.setAttribute('rel', 'noopener');
+      row.setAttribute('aria-label', (n.title || '') + ' — ' + (n.source || '') + ' (새 창에서 열림)');
+      row.innerHTML = newsRowInnerHtml(n, 0);
+      list.appendChild(row);
+    });
+  }
+
+  function renderHome() {
+    renderHomeRank();
+    renderHomeLineup();
+    renderHomeNext();
+    renderHomeNews();
+    if (state.tab === 'home') setMainViewportHeight(0, false);
+  }
+  window.hubHomeSetToday = function (iso) {
+    homeTodayOverride = (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso)) ? iso : null;
+    renderHome();
+  };
+  window.hubHomeGetNextGame = function () { return homeNextGame; };
 
   /* =========================================================
      2) 선수단 · 1군 엔트리 · 응원가
@@ -11007,7 +11330,7 @@ if ('serviceWorker' in navigator) {
   ];
   var TEAM_BY_KEY = {};
   KBO_TEAMS.forEach(function (t) { TEAM_BY_KEY[t.key] = t; });
-  var MONTHS = ['2027.02', '2027.03', '2027.04', '2027.05', '2027.06', '2027.07', '2027.08', '2027.09', '2027.10'];
+  var MONTHS = ['2027.03', '2027.04', '2027.05', '2027.06', '2027.07', '2027.08'];
   var HIGHLIGHT_ITEMS = [
     { label: '하이라이트 1 자리' },
     { label: '하이라이트 2 자리' },
@@ -11134,10 +11457,186 @@ if ('serviceWorker' in navigator) {
       '</article>';
   }
 
-  function scheduleCardsHtml(upcoming) {
+  /* =========================================================
+     3-2) 2027 KBO 정규시즌 삼성 라이온즈 일정 (schedule-data.json 실데이터)
+     - KBO 2026-12-18 보도자료 별첨 일정표에서 파싱한 135경기(2027.03.20~08.29)
+     - 개시 시간은 공식 규칙(6~9월 12일 주말·공휴일, 3~5월 창원 토요일 18:00)이
+       해당하는 경기만 18:00, 나머지는 공식 발표 전이므로 '시간 미정'으로 둔다.
+     ========================================================= */
+  var scheduleData = null;
+  var scheduleStatus = 'loading';   /* loading | ready | error */
+  var homeTodayOverride = null;     /* 테스트용 오늘 날짜 고정 (YYYY-MM-DD) */
+  var homeNextGame = null;
+
+  function requestScheduleData(done, fail) {
+    if (typeof fetch !== 'function') { fail(); return; }
+    var req;
+    try { req = fetch('./schedule-data.json', { cache: 'no-store' }); }
+    catch (err) { fail(); return; }
+    if (!req || typeof req.then !== 'function') { fail(); return; }
+    req.then(function (res) {
+      if (!res || !res.ok) throw new Error('schedule-data ' + (res && res.status));
+      return typeof res.json === 'function' ? res.json() : JSON.parse('');
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.games) || !data.games.length) throw new Error('bad schedule-data');
+      done(data);
+    }).catch(function () { fail(); });
+  }
+
+  function applyScheduleData(data) {
+    scheduleData = data;
+    scheduleStatus = 'ready';
+    renderSchedule();
+    renderHome();
+    if (state.tab === 'schedule') refreshSubHeight('schedule');
+    if (state.tab === 'home') setMainViewportHeight(0, false);
+  }
+
+  function loadScheduleData() {
+    scheduleStatus = 'loading';
+    renderSchedule();
+    renderHome();
+    requestScheduleData(applyScheduleData, function () {
+      scheduleStatus = 'error';
+      renderSchedule();
+      renderHome();
+      if (state.tab === 'schedule') refreshSubHeight('schedule');
+    });
+  }
+  window.hubApplyScheduleData = applyScheduleData;
+  window.hubLoadScheduleData = loadScheduleData;
+
+  function teamLogoOf(key) {
+    var t = TEAM_BY_KEY[key];
+    return (t && t.logo) || '';
+  }
+
+  function schedDotDate(iso) {
+    return String(iso || '').replace(/-/g, '.');
+  }
+
+  function schedShortDate(iso) {
+    var p = String(iso || '').split('-');
+    return p.length === 3 ? (Number(p[1]) + '.' + Number(p[2])) : String(iso || '');
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 서울(Asia/Seoul, UTC+9) 기준 오늘 날짜 YYYY-MM-DD */
+  function seoulTodayIso(nowMs) {
+    if (homeTodayOverride) return homeTodayOverride;
+    var now = (typeof nowMs === 'number') ? nowMs : Date.now();
+    var d = new Date(now + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  function homeScheduleInfo() {
+    var today = seoulTodayIso();
+    if (scheduleStatus !== 'ready' || !scheduleData || !Array.isArray(scheduleData.games)) {
+      return { today: today, next: null, first: null, last: null };
+    }
+    var games = scheduleData.games;
+    var next = null;
+    for (var i = 0; i < games.length; i++) {
+      if (games[i].date >= today) { next = games[i]; break; }
+    }
+    return { today: today, next: next, first: games[0], last: games[games.length - 1] };
+  }
+
+  /* 일정 카드 한 장 — 날짜·요일, 홈/원정 배지, 개시 시간(또는 미정), 구단 로고, 구장 */
+  function schedTeamHtml(key, shortName) {
+    return '<div class="team sched-team' + (key === 'samsung' ? ' samsung' : '') + '">' +
+        '<img class="team-logo" src="' + esc(teamLogoOf(key)) + '" alt="" width="30" height="30" loading="lazy" decoding="async">' +
+        '<span class="team-name">' + esc(shortName) + '</span>' +
+      '</div>';
+  }
+
+  function schedCardHtml(g) {
+    var parts = String(g.match || '').split(' vs ');
+    var awayShort = parts[0] || '';
+    var homeShort = parts[1] || '';
+    var samIsHome = g.home_away === 'home';
+    var awayKey = samIsHome ? g.opponent : 'samsung';
+    var homeKey = samIsHome ? 'samsung' : g.opponent;
+    var dateDot = schedDotDate(g.date);
+    var haText = samIsHome ? '홈' : '원정';
+    var timeText = g.time ? g.time : '시간 미정';
+    var oppMeta = TEAM_BY_KEY[g.opponent] || {};
+    var label = dateDot + ' (' + g.weekday + ') ' + (g.match || '') + ' · ' + g.venue + ' · ' + haText + ' · ' + timeText;
+    return '<article class="game-card sched-card" data-date="' + esc(g.date) + '" data-opponent="' + esc(g.opponent) + '" aria-label="' + esc(label) + '">' +
+        '<div class="card-head-row">' +
+          '<span class="card-head-label">' + esc(dateDot) + ' (' + esc(g.weekday) + ')</span>' +
+          '<span class="sched-tags">' +
+            '<span class="ha-badge ' + (samIsHome ? 'home' : 'away') + '">' + haText + '</span>' +
+            '<span class="sched-time' + (g.time ? '' : ' tbd') + '"' + (g.time_basis ? ' title="' + esc(g.time_basis) + '"' : '') + '>' + esc(timeText) + '</span>' +
+          '</span>' +
+        '</div>' +
+        '<div class="game-teams">' +
+          schedTeamHtml(awayKey, awayShort) +
+          '<span class="game-vs">VS</span>' +
+          schedTeamHtml(homeKey, homeShort) +
+        '</div>' +
+        '<div class="game-meta">' +
+          '<span class="sched-venue">' + esc(g.venue) + '</span>' +
+          '<span class="sched-opp-name">' + esc(oppMeta.name || g.opponent_name || '') + '</span>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function scheduleCardsHtml() {
+    if (scheduleStatus !== 'ready' || !scheduleData) {
+      return '<div class="sched-state">' + esc(scheduleStatus === 'error'
+        ? '2027 일정을 불러오지 못했어요. 잠시 후 다시 불러와 주세요.'
+        : '2027 일정을 불러오는 중…') + '</div>';
+    }
+    var monthIso = state.scheduleMonth.replace('.', '-');
     var out = '';
-    for (var n = 1; n <= 4; n++) out += gameCardHtml(n, upcoming, false);
+    var brk = scheduleData.allstar_break;
+    if (brk && brk.start && brk.start.slice(0, 7) === monthIso) {
+      out += '<div class="sched-break-note" role="note">' +
+          '<span class="sched-break-title">' + esc(brk.label + ' · ' + schedShortDate(brk.start) + '~' + schedShortDate(brk.end)) + '</span>' +
+          '<span class="sched-break-desc">' + esc('올스타전 ' + schedShortDate(brk.allstar_game) + ' 개최 · 정규시즌 후반기 7.8(목) 시작(4연전)') + '</span>' +
+        '</div>';
+    }
+    var list = scheduleData.games.filter(function (g) { return String(g.date).slice(0, 7) === monthIso; });
+    if (!list.length) {
+      return out + '<div class="sched-state">이 달에는 편성된 삼성 라이온즈 경기가 없어요.</div>';
+    }
+    list.forEach(function (g) { out += schedCardHtml(g); });
     return out;
+  }
+
+  function renderScheduleMeta() {
+    var el = $('scheduleMonthMeta');
+    var foot = $('scheduleFoot');
+    if (scheduleStatus !== 'ready' || !scheduleData) {
+      if (el) el.textContent = '2027 KBO 정규시즌 · 삼성 라이온즈 135경기 우선 편성';
+      return;
+    }
+    var monthIso = state.scheduleMonth.replace('.', '-');
+    var list = scheduleData.games.filter(function (g) { return String(g.date).slice(0, 7) === monthIso; });
+    var h = list.filter(function (g) { return g.home_away === 'home'; }).length;
+    var m = Number(state.scheduleMonth.slice(5, 7));
+    if (el) el.textContent = state.scheduleMonth.slice(0, 4) + '년 ' + m + '월 · ' + list.length + '경기 · 홈 ' + h + ' / 원정 ' + (list.length - h);
+    if (foot) foot.textContent = (scheduleData.season_note || '') + ' ' + (scheduleData.time_rule_note || '');
+  }
+
+  function renderSchedule() {
+    var idx = Math.max(0, MONTHS.indexOf(state.scheduleMonth));
+    var label = MONTHS[idx];
+    var atStart = idx === 0;
+    var atEnd = idx === MONTHS.length - 1;
+    if ($('monthNum')) $('monthNum').textContent = label;
+    if ($('monthNumRecent')) $('monthNumRecent').textContent = label;
+    if ($('monthPrev')) $('monthPrev').disabled = atStart;
+    if ($('monthPrevRecent')) $('monthPrevRecent').disabled = atStart;
+    if ($('monthNext')) $('monthNext').disabled = atEnd;
+    if ($('monthNextRecent')) $('monthNextRecent').disabled = atEnd;
+    /* 일정(#scheduleStack): 2027 실제 일정 카드 (하이라이트 없음) */
+    if ($('scheduleStack')) $('scheduleStack').innerHTML = scheduleCardsHtml();
+    /* 결과(#scheduleStackRecent): 기존 결과+하이라이트 자리 유지 */
+    if ($('scheduleStackRecent')) $('scheduleStackRecent').innerHTML = scheduleResultGroupsHtml();
+    renderScheduleMeta();
   }
 
   /* '결과' 탭: 각 경기 결과 카드 바로 아래에 그 경기 하이라이트가 한 쌍으로 붙는다 */
@@ -11154,21 +11653,6 @@ if ('serviceWorker' in navigator) {
     return out;
   }
 
-  function renderSchedule() {
-    var idx = Math.max(0, MONTHS.indexOf(state.scheduleMonth));
-    var label = MONTHS[idx];
-    var atStart = idx === 0;
-    var atEnd = idx === MONTHS.length - 1;
-    if ($('monthNum')) $('monthNum').textContent = label;
-    if ($('monthNumRecent')) $('monthNumRecent').textContent = label;
-    if ($('monthPrev')) $('monthPrev').disabled = atStart;
-    if ($('monthPrevRecent')) $('monthPrevRecent').disabled = atStart;
-    if ($('monthNext')) $('monthNext').disabled = atEnd;
-    if ($('monthNextRecent')) $('monthNextRecent').disabled = atEnd;
-    /* 일정(#scheduleStack)에는 하이라이트를 붙이지 않는다 */
-    if ($('scheduleStack')) $('scheduleStack').innerHTML = scheduleCardsHtml(true);
-    if ($('scheduleStackRecent')) $('scheduleStackRecent').innerHTML = scheduleResultGroupsHtml();
-  }
 
   function syncRankModeUI(key) {
     document.querySelectorAll('[data-rank]').forEach(function (b) {
@@ -11219,16 +11703,22 @@ if ('serviceWorker' in navigator) {
     rankStatus = 'ready';
     if (data.team_note && $('teamRankFoot')) $('teamRankFoot').textContent = data.team_note;
     if (data.player_note && $('rankPlayerFoot')) $('rankPlayerFoot').textContent = data.player_note;
+    if (data.team_title && $('teamRankBadge')) $('teamRankBadge').textContent = data.team_title;
+    if (data.team_sub && $('teamRankSub')) $('teamRankSub').textContent = data.team_sub;
     renderRank();
+    renderHome();
     if (state.tab === 'schedule' && state.scheduleTab === 'rank') refreshSubHeight('schedule');
+    if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
   function loadRankData() {
     rankStatus = 'loading';
     renderRank();
+    renderHome();
     requestRankData(applyRankData, function () {
       rankStatus = 'error';
       renderRank();
+      renderHome();
       if (state.tab === 'schedule' && state.scheduleTab === 'rank') refreshSubHeight('schedule');
     });
   }
@@ -11305,7 +11795,7 @@ if ('serviceWorker' in navigator) {
       if (state.scheduleTab === 'rank') refreshSubHeight('schedule');
     });
     if ($('rankListTitle')) $('rankListTitle').textContent = cat.label + ' TOP 5';
-    if ($('rankListSub')) $('rankListSub').textContent = (rankData.title || '2026 정규시즌 최종') + (cat.rule ? ' · ' + cat.rule : '');
+    if ($('rankListSub')) $('rankListSub').textContent = (rankData.player_title || rankData.title || '2026 정규시즌 최종') + (cat.rule ? ' · ' + cat.rule : '');
     var leaders = cat.leaders || [];
     var rankCount = {};
     leaders.forEach(function (p) { rankCount[p.rank] = (rankCount[p.rank] || 0) + 1; });
@@ -11361,6 +11851,18 @@ if ('serviceWorker' in navigator) {
       '</span>';
   }
 
+  function newsRowInnerHtml(n, rankIndex) {
+    return newsThumbHtml(n) +
+      '<span class="news-row-main">' +
+        '<span class="news-row-title">' + esc(n.title) + '</span>' +
+        '<span class="news-row-meta">' +
+          (rankIndex ? '<span class="news-rank" aria-hidden="true">' + rankIndex + '</span>' : '') +
+          '<span class="news-source">' + esc(n.source) + '</span>' +
+          (n.published_kst ? '<span class="news-dot-sep" aria-hidden="true">·</span><span class="news-time">' + esc(n.published_kst) + '</span>' : '') +
+        '</span>' +
+      '</span>';
+  }
+
   function renderNewsEmpty(msg, withRetry) {
     var stack = $('newsStack');
     if (!stack) return;
@@ -11406,16 +11908,7 @@ if ('serviceWorker' in navigator) {
       row.setAttribute('target', '_blank');
       row.setAttribute('rel', 'noopener');
       row.setAttribute('aria-label', (n.title || '') + ' — ' + (n.source || '') + ' (새 창에서 열림)');
-      row.innerHTML =
-        newsThumbHtml(n) +
-        '<span class="news-row-main">' +
-          '<span class="news-row-title">' + esc(n.title) + '</span>' +
-          '<span class="news-row-meta">' +
-            (views ? '<span class="news-rank" aria-hidden="true">' + (i + 1) + '</span>' : '') +
-            '<span class="news-source">' + esc(n.source) + '</span>' +
-            (n.published_kst ? '<span class="news-dot-sep" aria-hidden="true">·</span><span class="news-time">' + esc(n.published_kst) + '</span>' : '') +
-          '</span>' +
-        '</span>';
+      row.innerHTML = newsRowInnerHtml(n, views ? (i + 1) : 0);
       stack.appendChild(row);
     });
   }
@@ -11425,7 +11918,9 @@ if ('serviceWorker' in navigator) {
     newsData = data;
     newsStatus = 'ready';
     renderNews();
+    renderHome();
     if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+    if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
   /* ---------- 뉴스 수동 새로고침 버튼 + 캐시 버스팅 ---------- */
@@ -11562,6 +12057,7 @@ if ('serviceWorker' in navigator) {
     renderSchedule();
     renderRank();
     renderNews();
+    renderHome();
     refreshSubHeight('schedule');
     refreshSubHeight('rules');
     if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab(state.ruleTab);
@@ -11592,6 +12088,7 @@ if ('serviceWorker' in navigator) {
   persistState();
   loadNews();
   loadRankData();
+  loadScheduleData();
   initSubHeightObservers();
 })();
 </script>
