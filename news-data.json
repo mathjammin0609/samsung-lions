@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-21T12:55:06Z",
- "updated_kst": "12.21 21:55",
- "updated_at_kst": "2026-12-21 21:55 KST",
+ "updated_at": "2026-12-21T13:58:40Z",
+ "updated_kst": "12.21 22:58",
+ "updated_at_kst": "2026-12-21 22:58 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,17 +9,33 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 210,
+  "fetched": 214,
   "photo_excluded": 0,
-  "kept": 98,
+  "kept": 99,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 36,
-  "thumb_popular": 23,
-  "thumb_unique_checked": 50,
-  "thumb_unique_found": 42
+  "thumb_latest": 37,
+  "thumb_popular": 26,
+  "thumb_unique_checked": 52,
+  "thumb_unique_found": 47
  },
  "latest": [
+  {
+   "title": "대구 수성구, 오승환 홍보대사 위촉",
+   "source": "양파티브이뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16dVdzNGUzaGtzNG16TGxjdDU5dlpsZllhYVdrQUZVOVJScTg1cEhiYno4ajkzeDh5Q1pSMDhjR1JRaFNLdnhoMDlNVjhhR083MmV4N1d4YmNsTVpQeUQxd04xdm5SbTA?oc=5",
+   "published_at": "2026-12-21T13:42:48Z",
+   "published_kst": "12.21 22:42",
+   "thumb": "https://cdn.yangpatv.kr/news/thumbnail/202612/29916_41750_210_v150.jpg"
+  },
+  {
+   "title": "오승환, 수성구 홍보대사 위촉…지역 명소 알린다",
+   "source": "공뉴스",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hOEd6TEpmaVpDMmZJZUNIVURRQ1hVa2wzaENFZF8xTGtPSW1EeU4zRmpnTVROeTVqeHNHUGdCTkpYclZ2NHFpNWxIRmZrRENOM1dXWWJQYnlYWVQwRkdRcjdUN0Rfck1WQ09zUA?oc=5",
+   "published_at": "2026-12-21T12:58:14Z",
+   "published_kst": "12.21 21:58",
+   "thumb": "https://cdn.bzeronews.com/news/photo/202612/827042_2037276_450.jpg"
+  },
   {
    "title": "NC, 내년 3월 20일 삼성과 개막전",
    "source": "경남매일",
@@ -70,7 +86,7 @@
   },
   {
    "title": "美 매체도 주목 \"삼성 또 한 번 최정상급 선발진 구축할 것\"…한국시리즈 2연패 도전 관심→'159km 강속구' 마타 영입 호평",
-   "source": "www.xportsnews.com",
+   "source": "엑스포츠뉴스",
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE84V29xVl8xZENDeUhfR1U3MTlaTTREQjEzUzhkM0RqcnVTeXdDb2doMmROZTJWQVQ0S3lFRFVqdVk2TmFtUXU2cDhRM0FxVU1JU1lNNQ?oc=5",
    "published_at": "2026-12-21T08:26:57Z",
    "published_kst": "12.21 17:26",
@@ -322,23 +338,7 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
    "published_at": "2026-12-20T03:05:13Z",
    "published_kst": "12.20 12:05",
-   "thumb": ""
-  },
-  {
-   "title": "삼성 외국인 선수 마지막 퍼즐 조각은 브라이언 마타",
-   "source": "매일신문",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9QT3ZnWkxmVFZmVWRJVnVxdlY2NnNsRmRNbHVBb1J0QVdFZ0lPbURiQnltcU9kRVlKbVI3UDlpUmpBSzVGOWNDNklnYlVGM0ItWTlLQzRmOEdBdDFTbjhNSG1R?oc=5",
-   "published_at": "2026-12-20T02:03:43Z",
-   "published_kst": "12.20 11:03",
-   "thumb": "https://www.imaeil.com/photos/2026/12/20/2026122010515973236_l.jpg"
-  },
-  {
-   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
-   "published_at": "2026-12-20T00:53:07Z",
-   "published_kst": "12.20 09:53",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
+   "thumb": "https://dgmbc.com/main/images/news/dg1.jpg"
   }
  ],
  "popular": [
@@ -351,12 +351,12 @@
    "thumb": ""
   },
   {
-   "title": "[오피셜] '느림의 미학' 백정현 현역 커리어 마침표, 하지만 삼성과 연 이어간다 \"코치를 맡기로 했습니다\"",
+   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
    "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5fR3BLQ3FYNzY5cENrbHpweEEwdmhDU1U1Nm9UbzRmd2E2ZXFhUkxiODY3YTBHLTlyOHFWS1FOLS1XTG5QWUlSNWM1Slp6X3lURXRUWVJhT2c4bDBLdDJKMGQ1eTZERUctUHVvdGZWRzA?oc=5",
-   "published_at": "2026-12-21T08:05:00Z",
-   "published_kst": "12.21 17:05",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026082_2056212_2767.jpg"
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
+   "published_at": "2026-12-20T00:53:07Z",
+   "published_kst": "12.20 09:53",
+   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
   },
   {
    "title": "[프로야구] '삼성 원클럽맨' 백정현, 20년 선수 생활 마침표...\"고민 끝에 코치 맡기로\"",
@@ -373,14 +373,6 @@
    "published_at": "2026-12-18T19:40:00Z",
    "published_kst": "12.19 04:40",
    "thumb": "https://cdn.sportalkorea.com/news/photo/202612/2025052909553797903_2926397_1450.jpg"
-  },
-  {
-   "title": "美 매체도 주목 \"삼성 또 한 번 최정상급 선발진 구축할 것\"…한국시리즈 2연패 도전 관심→'159km 강속구' 마타 영입 호평",
-   "source": "www.xportsnews.com",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE84V29xVl8xZENDeUhfR1U3MTlaTTREQjEzUzhkM0RqcnVTeXdDb2doMmROZTJWQVQ0S3lFRFVqdVk2TmFtUXU2cDhRM0FxVU1JU1lNNQ?oc=5",
-   "published_at": "2026-12-21T08:26:57Z",
-   "published_kst": "12.21 17:26",
-   "thumb": "https://image.xportsnews.com/contents/images/upload/article/2026/1221/1797820580543422.webp"
   },
   {
    "title": "이종열 단장에게 물었다, '외인 계약 마무리' 급한 숙제 끝→스토브리그 철수하나요? \"지켜보려고 한다\"",
@@ -415,14 +407,6 @@
    "thumb": "https://media.yonhapnewstv.co.kr/article/MYH/20261220/MYH20261220132717YU8.jpg"
   },
   {
-   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
-   "published_at": "2026-12-20T00:53:07Z",
-   "published_kst": "12.20 09:53",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
-  },
-  {
    "title": "'통산 2할5푼인데 55억이라니' 우승팀 중견수는 대체 얼마를 줘야하나?",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM2p6Wm4wSWx6bG9ZN3VxZTNoTXZiZ1ppcjFKNFFQZjNobm14dnhPal9Pd3RTQldTX3YydVJYYVY3Uy1oR1pESzNMVmxjUXhNUldMTnZicjZBU3JnTDNBMU5DV2UyYjJocVE3TjY2WXBJLVBaTTQxeEdwcFBLRjd2a3NmSQ?oc=5",
@@ -437,6 +421,30 @@
    "published_at": "2026-12-21T04:50:00Z",
    "published_kst": "12.21 13:50",
    "thumb": "https://newsimg.hankookilbo.com/2026/12/21/32d4fddb-32aa-466e-81cf-89080899fc16.jpg"
+  },
+  {
+   "title": "'161km' 실력은 기본, 'RESPECT' 인성까지 합격! 삼성 12억원에 이 선수 어떻게 잡았나…\"존중 없으면 좋은 사람 아냐\"",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVODVidi1aQzJHWGt6dG9nU0Vsdk1jdHpVdlhRRWliWDk0VEUtTVZGZU1HLWg5dUozdWRtYzc2Z1MwVUZhRHY5Zy1abnZmN1hXcGp3SzdWbzNrc3V6MG1ibQ?oc=5",
+   "published_at": "2026-12-20T15:41:00Z",
+   "published_kst": "12.21 00:41",
+   "thumb": "https://img.mydaily.co.kr/photos/2026/12/18/2026121816295079773_x.jpg"
+  },
+  {
+   "title": "삼성의 12억 짜리 도박, 성공할 수 있을까? 보스턴 전문 매체 \"건강만 하다면… 이미 日에서 경쟁력 입증\"",
+   "source": "SPOTV NEWS",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9KYUZLUE9fU2xOX1hyU3pPTHI4d21YTVRERjJrVUdxbGR6NlhUYVhzT2pZc0NNMG1UWHVrSjdKOUxaODZ1ZHpvLXJ5dllGaV91R3JsQUVvVThRaEFsSnpLSWVWVHR6dmljUWwwaFlHR3M?oc=5",
+   "published_at": "2026-12-19T15:35:00Z",
+   "published_kst": "12.20 00:35",
+   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025882_2055612_9812.jpg"
+  },
+  {
+   "title": "삼성, 마타 공식 발표 왜 오래 걸렸나→매닝 사태 재현 막는다…이종열 단장 \"(몸 상태) 생각보다 괜찮아, 관리가 관건\"",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE42ZUFMRzFUTFJoTktUQWZvQ3oyX1o2MzhWSWFON0cwMm8yX0szSElVb3FMaFplbHZlcHF3aEdQWXg5X05FOG5NbnduOE44T0RHWTNWVVVB?oc=5",
+   "published_at": "2026-12-19T02:42:00Z",
+   "published_kst": "12.19 11:42",
+   "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/19/2026121816295079773_l.jpg"
   },
   {
    "title": "'쉽지 않다'던 후라도·디아즈 재계약, 삼성은 어떻게 붙잡았나",
@@ -463,6 +471,14 @@
    "thumb": "https://file.sportsseoul.com/news/cms/2026/12/21/news-p.v1.20261220.3324dd0a0f674ec2819eb49ccc4adec6_T1.jpg"
   },
   {
+   "title": "美 매체도 주목 \"삼성 또 한 번 최정상급 선발진 구축할 것\"…한국시리즈 2연패 도전 관심→'159km 강속구' 마타 영입 호평",
+   "source": "엑스포츠뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE84V29xVl8xZENDeUhfR1U3MTlaTTREQjEzUzhkM0RqcnVTeXdDb2doMmROZTJWQVQ0S3lFRFVqdVk2TmFtUXU2cDhRM0FxVU1JU1lNNQ?oc=5",
+   "published_at": "2026-12-21T08:26:57Z",
+   "published_kst": "12.21 17:26",
+   "thumb": "https://image.xportsnews.com/contents/images/upload/article/2026/1221/1797820580543422.webp"
+  },
+  {
    "title": "308억 구자욱·100억 홍창기·67억 최지훈… 그렇다면 김지찬은 얼마일까, 삼성도 긴장할 수밖에 없다",
    "source": "파이낸셜뉴스",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqUzhFOGJfdTVvQzEyVDlIZHdaMkdwOE8tUVlnTW1RZkZnWVl3VVlSdUM3TlIwVDNXSVpQWWpPblpxWktHZXVXUGwtMFhacnhBM3lnSUk5MU1MQQ?oc=5",
@@ -479,14 +495,6 @@
    "thumb": "https://www.yeongnam.com/mnt/file/202612/news-p.v1.20261216.3d7262f957f4456194c2bdab45e556e4_R.jpg"
   },
   {
-   "title": "전 삼성 라이온즈 오승환 씨, 수성구 홍보대사 위촉",
-   "source": "대구신문",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GNDAxVHJCUlRRcm5JU2dfYXhKQVVENzhGQ0x5NG1XMWxqT3QwZXdUOWF6VGN5dDBEcXlzdXNCNk1iYm4weHpFcnVUOFkyMXpiSklyM3JwQ3hacTV2WVdFT2xXOXljaXBEbUc4?oc=5",
-   "published_at": "2026-12-21T12:35:08Z",
-   "published_kst": "12.21 21:35",
-   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000674100040101.jpg"
-  },
-  {
    "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
    "source": "KBS 뉴스",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qR1dieDhXa0Nna083cFktUXZaOGRBQWtHVHozQTNBVGdhQWg0V1FrQkJETHgyY0YyWExaTm1YSS1nX0I4R3cyS3d5N1l3Y3JFWkFyX1ZCUUNEV1QwU2o0cFdJUExjdw?oc=5",
@@ -495,12 +503,28 @@
    "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg"
   },
   {
+   "title": "전 삼성 라이온즈 오승환 씨, 수성구 홍보대사 위촉",
+   "source": "대구신문",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GNDAxVHJCUlRRcm5JU2dfYXhKQVVENzhGQ0x5NG1XMWxqT3QwZXdUOWF6VGN5dDBEcXlzdXNCNk1iYm4weHpFcnVUOFkyMXpiSklyM3JwQ3hacTV2WVdFT2xXOXljaXBEbUc4?oc=5",
+   "published_at": "2026-12-21T12:35:08Z",
+   "published_kst": "12.21 21:35",
+   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000674100040101.jpg"
+  },
+  {
    "title": "'끝판왕' 전 삼성라이온즈 오승환 선수, 대구 수성구 홍보대사 위촉",
    "source": "내외경제TV",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SRk9fV21MRi02dlFFalV5dUJIZjVITlR3N0xnZGxmRlAydnNsM2hyODJOU3MtQ2xZYWVSTEtHb1EwYTZaNGxmMEFBT0ZzRFBjcUVjU2ZpQlpvNzFpUy04aTcxdlRpUC1sM1g0?oc=5",
    "published_at": "2026-12-21T10:59:09Z",
    "published_kst": "12.21 19:59",
    "thumb": "https://cdn.nbntv.co.kr/news/photo/202612/4029419_305358_219.jpg"
+  },
+  {
+   "title": "오승환, 수성구 홍보대사 위촉…지역 명소 알린다",
+   "source": "공뉴스",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hOEd6TEpmaVpDMmZJZUNIVURRQ1hVa2wzaENFZF8xTGtPSW1EeU4zRmpnTVROeTVqeHNHUGdCTkpYclZ2NHFpNWxIRmZrRENOM1dXWWJQYnlYWVQwRkdRcjdUN0Rfck1WQ09zUA?oc=5",
+   "published_at": "2026-12-21T12:58:14Z",
+   "published_kst": "12.21 21:58",
+   "thumb": "https://cdn.bzeronews.com/news/photo/202612/827042_2037276_450.jpg"
   },
   {
    "title": "iM금융, ‘V9 달성’ 삼성 라이온즈와 홈런 기부금 전달…지역사회 나눔 실천",
@@ -516,7 +540,7 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
    "published_at": "2026-12-20T03:05:13Z",
    "published_kst": "12.20 12:05",
-   "thumb": ""
+   "thumb": "https://dgmbc.com/main/images/news/dg1.jpg"
   },
   {
    "title": "[부고] 홍승원(프로야구 삼성 라이온즈 선수)씨 부친상",
@@ -527,12 +551,20 @@
    "thumb": ""
   },
   {
-   "title": "‘끝판대장’ 오승환, 대구 수성구의 얼굴 된다",
+   "title": "iM금융·삼성라이온즈, ‘V9’ 기쁨 지역사회와 나눴다",
    "source": "경북매일",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OeE1BQjF2cjNYc2QtYWtDdXZrUi13VFRYcS1NUmp0ZUJZUEdncW9HRloxZmVteVo2YWlldmtrcHFZLTZSdVllbzh3dVB6aTlfaDc5dTNyYU5rQQ?oc=5",
-   "published_at": "2026-12-21T06:53:00Z",
-   "published_kst": "12.21 15:53",
-   "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/21/.cache/512/20261221500392.jpg"
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sbE0xTUhYQTJjdEJPVDNJVU9pY3QwYzJQR2lMTXBRNHdJb01GSkZMdm1lTXFHcjduV2tQbjlUQUNvaFQzRmhYQy1IS1J5bTROLV9OME81T1NjUQ?oc=5",
+   "published_at": "2026-12-20T06:07:00Z",
+   "published_kst": "12.20 15:07",
+   "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/20/.cache/512/20261220500506.jpg"
+  },
+  {
+   "title": "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간…'삼린이' 우승 여운, 책장으로",
+   "source": "한국일보",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBdjVUbkJORnZNTUFuTjY1T2FuekpsMzdhN2dpVjZIVHBwU0k2b1JZcTJyVVpSbDRHdzRJNGN2VzhURnF0aVVSMjlzdHloWkNqT1hRR0VfWDM0WmI5TGtodDl6MTBSSXBFWWR1TlZ30gFzQVVfeXFMTzNBd3JSUHNOemRGdUt3d2x6X0tLRVBYelVDdEFwR2FXbnVyN2ZwYlpycUtRb2FURnBKVU05eWdvV2ZsX2dUa195TjZzZVFzS092N3VtaEhfaDBNTmM4akY3NllodC1TamlTUnVnWEZWSElsYw?oc=5",
+   "published_at": "2026-12-18T10:11:00Z",
+   "published_kst": "12.18 19:11",
+   "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
   },
   {
    "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
@@ -549,38 +581,6 @@
    "published_at": "2026-12-19T12:09:49Z",
    "published_kst": "12.19 21:09",
    "thumb": "https://www.kbsm.net/data/newsThumb/1797681902ADD_thumb780.jpg"
-  },
-  {
-   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
-   "source": "Tbc.co.kr",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
-   "published_at": "2026-12-18T11:55:15Z",
-   "published_kst": "12.18 20:55",
-   "thumb": ""
-  },
-  {
-   "title": "삼성 라이온즈, 내년 3월 20일 홈에서 2027 정규시즌 개막전",
-   "source": "영남일보",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE95MXNPakNZR3dVX1BQRmszWDAteXpWQU5qMVhDSTQxWC13SGw5dC1Fbk04UEdPQldqczZqZ21jQUh5VTJ3MjRDeTBBX0pXNzQ3enNFMXJhbFo2OE9yVm1ocWx6dDM2SVNXSUgw?oc=5",
-   "published_at": "2026-12-20T04:48:40Z",
-   "published_kst": "12.20 13:48",
-   "thumb": "https://www.yeongnam.com/mnt/file/202612/news-p.v1.20261219.18b583192eb34a9fae18a241b67537f8_R.jpg"
-  },
-  {
-   "title": "2027 KBO리그 3월 20일 개막, 삼성라이온즈 NC 상대 개막전",
-   "source": "대구MBC",
-   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qMVVqT1FRZlJocTJfSTQ4TXJBRzRaTEloUWg4Q3F5VHRTVUkxdmFMbXo1eWttMmRiOTV3UXAtOE1CTFhTb1NLUXNfa3Y?oc=5",
-   "published_at": "2026-12-19T05:00:00Z",
-   "published_kst": "12.19 14:00",
-   "thumb": ""
-  },
-  {
-   "title": "iM금융·삼성라이온즈, ‘V9’ 기쁨 지역사회와 나눴다",
-   "source": "경북매일",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sbE0xTUhYQTJjdEJPVDNJVU9pY3QwYzJQR2lMTXBRNHdJb01GSkZMdm1lTXFHcjduV2tQbjlUQUNvaFQzRmhYQy1IS1J5bTROLV9OME81T1NjUQ?oc=5",
-   "published_at": "2026-12-20T06:07:00Z",
-   "published_kst": "12.20 15:07",
-   "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/20/.cache/512/20261220500506.jpg"
   }
  ]
 }
