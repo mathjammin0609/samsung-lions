@@ -1,11 +1,13 @@
 /* 삼성라이온즈 PWA 서비스 워커 — 오프라인 셸 캐시
    모든 경로는 서비스 워커 위치(scope) 기준 상대 경로라 GitHub Pages 프로젝트 경로
-   (/samsung-lions/) 에서도 그대로 동작합니다. 외부(YouTube 등) 요청은 건드리지 않습니다. */
-const CACHE_NAME = 'lions-web-v6';
+   (/samsung-lions/) 에서도 그대로 동작합니다. 외부(YouTube 등) 요청은 건드리지 않습니다.
+   v7: 5탭 통합 홈페이지(홈·선수단·경기·순위·뉴스·야구 룰) + rules-data.js 프리캐시 */
+const CACHE_NAME = 'lions-web-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
   './site-data.js',
+  './rules-data.js',
   './manifest.json',
   './photos/logo.png',
   './icons/icon-192.png',
