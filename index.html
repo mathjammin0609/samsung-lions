@@ -2720,6 +2720,18 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .hl-section .stack { margin-top: 0; }
 .hl-section .rank-foot { margin-top: 8px; }
 
+/* 뉴스 탭: 실데이터(news-data.json) 렌더링 보정 */
+.news-row { text-decoration: none; }
+.news-updated { font-size: 11.5px; font-weight: 600; color: #6F8AB0; }
+.news-thumb { position: relative; display: grid; place-items: center; overflow: hidden; }
+.news-thumb-icon { width: 30px; height: 30px; stroke: #8FB6EA; stroke-width: 1.6; fill: none; stroke-linecap: round; opacity: 0.85; }
+.news-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.news-source { color: #C9DCF8; font-weight: 700; }
+.news-dot-sep { color: #5B7396; }
+.news-empty { padding: 28px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.news-empty-msg { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.news-retry-btn { min-height: 44px; }
+
 /* 야구 룰 탭: 학습/퀴즈 패널 첫 여백 · 룰 카드 */
 #qpanel-learn, #qpanel-quiz { padding-top: 12px; }
 #qpanel-learn .controls { margin-top: 12px; }
@@ -4025,10 +4037,11 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
     </div>
     <div class="list-meta">
-      <span><strong id="newsCount">4건</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
-      <span class="pill-proto">속보 연동 준비 중 · 비실시간</span>
+      <span><strong id="newsCount">—</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
+      <span class="news-updated" id="newsUpdated"></span>
     </div>
     <div class="news-list" id="newsStack"></div>
+    <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
   </section>
 
   <!-- ================= 5. 야구 룰 ================= -->
@@ -11017,14 +11030,10 @@ if ('serviceWorker' in navigator) {
   }
 
   /* =========================================================
-     4) 뉴스 · 최신순 / 인기순 (예시 구조)
+     4) 뉴스 · 최신순 / 인기순 (news-data.json 실데이터)
      ========================================================= */
-  var NEWS_ITEMS = [
-    { label: '삼성라이온즈 뉴스 1 자리' },
-    { label: '삼성라이온즈 뉴스 2 자리' },
-    { label: '삼성라이온즈 뉴스 3 자리' },
-    { label: '삼성라이온즈 뉴스 4 자리' }
-  ];
+  var newsData = null;
+  var newsStatus = 'loading';   /* loading | ready | error */
 
   document.querySelectorAll('[data-nsort]').forEach(function (b) {
     b.addEventListener('click', function () { setNewsSort(b.dataset.nsort); });
@@ -11041,30 +11050,107 @@ if ('serviceWorker' in navigator) {
     if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
   }
 
-  function renderNews() {
-    var views = state.newsSort === 'views';
-    if ($('newsCount')) $('newsCount').textContent = NEWS_ITEMS.length + '건';
-    if ($('newsSortNote')) $('newsSortNote').textContent = views ? '인기순 정렬' : '최신순 정렬';
+  function newsThumbHtml(n) {
+    var icon = '<svg class="news-thumb-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="8.5"/>' +
+      '<path d="M6.4 5.9c2.6 1.7 4.2 4 4.8 6.1.6 2.1.5 4.2-.9 6.2M17.6 5.9c-2.6 1.7-4.2 4-4.8 6.1-.6 2.1-.5 4.2.9 6.2"/>' +
+      '</svg>';
+    var img = '';
+    if (n && n.thumb) {
+      img = '<img class="news-thumb-img" src="' + esc(n.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+    }
+    return '<span class="news-thumb" aria-hidden="true">' + icon + img + '</span>';
+  }
+
+  function renderNewsEmpty(msg, withRetry) {
     var stack = $('newsStack');
     if (!stack) return;
+    stack.innerHTML = '<div class="news-empty"><p class="news-empty-msg">' + esc(msg) + '</p>' +
+      (withRetry ? '<button class="ghost-btn news-retry-btn" id="newsRetryBtn" type="button">다시 불러오기</button>' : '') +
+      '</div>';
+    var retry = $('newsRetryBtn');
+    if (retry) retry.addEventListener('click', function () { loadNews(); });
+  }
+
+  function renderNews() {
+    var views = state.newsSort === 'views';
+    var sortNoteEl = $('newsSortNote');
+    var countEl = $('newsCount');
+    var updatedEl = $('newsUpdated');
+    var stack = $('newsStack');
+    if (!stack) return;
+
+    if (newsStatus !== 'ready' || !newsData) {
+      if (countEl) countEl.textContent = newsStatus === 'error' ? '0건' : '—';
+      if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬 (노출 순)' : '최신순 정렬';
+      if (updatedEl) updatedEl.textContent = '';
+      if (newsStatus === 'error') renderNewsEmpty('뉴스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', true);
+      else renderNewsEmpty('뉴스를 불러오는 중…', false);
+      return;
+    }
+
+    var list = (views ? newsData.popular : newsData.latest) || [];
+    if (countEl) countEl.textContent = list.length + '건';
+    if (sortNoteEl) sortNoteEl.textContent = views ? (newsData.popular_label || '인기순 정렬 (노출 순)') : '최신순 정렬';
+    if (updatedEl) updatedEl.textContent = newsData.updated_kst ? ('업데이트 ' + newsData.updated_kst) : '';
+    var footEl = $('newsFoot');
+    if (footEl && newsData.popular_note) {
+      footEl.textContent = '구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. ' + newsData.popular_note;
+    }
+    if (!list.length) { renderNewsEmpty('표시할 뉴스가 없어요.', false); return; }
+
     stack.innerHTML = '';
-    NEWS_ITEMS.forEach(function (n, i) {
-      var rank = i + 1;
-      var row = document.createElement('article');
-      row.className = 'news-row' + (views && rank === 1 ? ' top1' : '');
-      row.setAttribute('aria-label', n.label + (views ? ' 인기순 ' + rank + '위' : ' 최신순') + ' 예시 영역');
+    list.forEach(function (n, i) {
+      var row = document.createElement('a');
+      row.className = 'news-row' + (views && i === 0 ? ' top1' : '');
+      row.setAttribute('href', n.link || '#');
+      row.setAttribute('target', '_blank');
+      row.setAttribute('rel', 'noopener');
+      row.setAttribute('aria-label', (n.title || '') + ' — ' + (n.source || '') + ' (새 창에서 열림)');
       row.innerHTML =
-        '<span class="news-thumb" aria-hidden="true"></span>' +
+        newsThumbHtml(n) +
         '<span class="news-row-main">' +
-          '<span class="news-row-title">' + esc(n.label) + '</span>' +
+          '<span class="news-row-title">' + esc(n.title) + '</span>' +
           '<span class="news-row-meta">' +
-            (views ? '<span class="news-rank" aria-hidden="true">' + rank + '</span>' : '') +
-            (views ? '언론사 · 조회수 자리' : '언론사 · 시간 자리') +
+            (views ? '<span class="news-rank" aria-hidden="true">' + (i + 1) + '</span>' : '') +
+            '<span class="news-source">' + esc(n.source) + '</span>' +
+            (n.published_kst ? '<span class="news-dot-sep" aria-hidden="true">·</span><span class="news-time">' + esc(n.published_kst) + '</span>' : '') +
           '</span>' +
         '</span>';
       stack.appendChild(row);
     });
   }
+
+  function applyNewsData(data) {
+    if (!data || !Array.isArray(data.latest)) return;
+    newsData = data;
+    newsStatus = 'ready';
+    renderNews();
+    if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+  }
+
+  function loadNews() {
+    newsStatus = 'loading';
+    renderNews();
+    if (typeof fetch !== 'function') { newsStatus = 'error'; renderNews(); return; }
+    var req;
+    try { req = fetch('./news-data.json', { cache: 'no-store' }); }
+    catch (err) { newsStatus = 'error'; renderNews(); return; }
+    if (!req || typeof req.then !== 'function') { newsStatus = 'error'; renderNews(); return; }
+    req.then(function (res) {
+      if (!res || !res.ok) throw new Error('news-data ' + (res && res.status));
+      return typeof res.json === 'function' ? res.json() : JSON.parse('');
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.latest)) throw new Error('bad news-data');
+      applyNewsData(data);
+    }).catch(function () {
+      newsStatus = 'error';
+      renderNews();
+      if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+    });
+  }
+  window.hubApplyNewsData = applyNewsData;
+  window.hubLoadNews = loadNews;
 
   /* =========================================================
      5) 야구 룰 · 학습 / 퀴즈
@@ -11086,7 +11172,7 @@ if ('serviceWorker' in navigator) {
   renderSchedule();
   renderHighlight();
   renderRank();
-  renderNews();
+  loadNews();
 
   /* 하위 탭 트랙 초기 배치 + 높이 동기화 */
   Object.keys(SUBTABS).forEach(function (g) {

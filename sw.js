@@ -4,13 +4,15 @@
    v7: 5탭 통합 홈페이지(홈·선수단·경기·순위·뉴스·야구 룰) + rules-data.js 프리캐시
    v8: 홈 탭 상단 중복 히어로 배너 제거
    v9: 응원가 탭(팀·타자·투수) 상단 설명 박스 3개 제거
-   v10: 경기·순위 하이라이트 하위 탭을 없애고 '결과' 탭 안 결과 카드 아래로 통합 */
-const CACHE_NAME = 'lions-web-v10';
+   v10: 경기·순위 하이라이트 하위 탭을 없애고 '결과' 탭 안 결과 카드 아래로 통합
+   v11: 뉴스 탭 실데이터(news-data.json) 연결 — 30분마다 자동 갱신, 화보·포토 제외 */
+const CACHE_NAME = 'lions-web-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
   './site-data.js',
   './rules-data.js',
+  './news-data.json',
   './manifest.json',
   './photos/logo.png',
   './icons/icon-192.png',
