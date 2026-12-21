@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-21T04:57:42Z",
- "updated_kst": "12.21 13:57",
- "updated_at_kst": "2026-12-21 13:57 KST",
+ "updated_at": "2026-12-21T05:58:32Z",
+ "updated_kst": "12.21 14:58",
+ "updated_at_kst": "2026-12-21 14:58 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,24 +9,48 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 217,
+  "fetched": 216,
   "photo_excluded": 0,
-  "kept": 101,
+  "kept": 98,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 38,
-  "thumb_popular": 25,
+  "thumb_latest": 36,
+  "thumb_popular": 24,
   "thumb_unique_checked": 46,
-  "thumb_unique_found": 41
+  "thumb_unique_found": 39
  },
  "latest": [
   {
+   "title": "프로야구 오승환, 대구 수성구 홍보대사 위촉…\"수성구 매력 널리 알리겠다\"",
+   "source": "아시아경제",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ad2k0M3FocW5MN1p0TXpBaGR3RE1CTTlWRV9ILUMxZEtqajB6RWR3U3p1WkZmMnRkVkU4TE5VT1JJM1p0TjhEOUh6bEsyVDFaV0dJdE5SSWg3MF9GRzhFcQ?oc=5",
+   "published_at": "2026-12-21T05:48:46Z",
+   "published_kst": "12.21 14:48",
+   "thumb": "https://cphoto.asiae.co.kr/listimglink/1/2026122114451853605_1797831918.jpg"
+  },
+  {
+   "title": "대구 수성구, 전 프로야구 선수 오승환 홍보대사 위촉",
+   "source": "BBS불교방송",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAxQmphQWNYUUJrSWFna0xsbExYNWRuc2ZQZ2RiQWFQNkhtbnhzc05vS0E5MnRZUHhhSEtOR2kwR0ZESkFzcnptX0RFY2FCb0x3NzBqcHRMVFdtR3B1Q3pNUHc4THlfNzVfZ000?oc=5",
+   "published_at": "2026-12-21T05:27:13Z",
+   "published_kst": "12.21 14:27",
+   "thumb": "https://cdn.news.bbsi.co.kr/news/thumbnail/202612/4126213_796222_2635_v150.jpg"
+  },
+  {
+   "title": "끝판대장 오승환, 대구 수성구 홍보대사 위촉",
+   "source": "한국일보",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTElpLXc4Z1hXNEVYY3F0U2RUZGxfVzNtQXA3TmNDZGp1ZXVHbHJfZE80TFRzSlIwYzQ2aWdEcUxYZGdYUDFtZzdmRVNxTlZVWUxpQnBac1E5Smp2LXR1ZHlPTHZSVzA0eGphaFlB0gFzQVVfeXFMTnlYeU1TUUxubVEwRFBFYjV4SkEzY1lvUlBWS2d3S3ZXT3BxMUUxOUpYY09jZXdZY2V5VFo4OVJFYTZ6Y0tMeDZ1R2g4X3pWbzY1TF9QVUdqVUxsMGNBcmJpcFktcUZtS2lIdGs4UkJabGdFNA?oc=5",
+   "published_at": "2026-12-21T04:50:00Z",
+   "published_kst": "12.21 13:50",
+   "thumb": "https://newsimg.hankookilbo.com/2026/12/21/32d4fddb-32aa-466e-81cf-89080899fc16.jpg"
+  },
+  {
    "title": "우승했다고 쉴 줄 알았더니…한겨울 라팍에서 마주친 삼성의 79세 베테랑 듀오 [오!쎈 대구]",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SR3A4QlBUdnp6Y0ZTSy1wck4wVU1meUszMDExd1R2Rkd4X3JUdzdJdV9WOUVKNXkxcy04Z3g2ZjU2eWdVWEoxUjRZWWgwZFRRem1HTDVOajEyTDFuaEIyY0FQSU9MZGtYd2fSAW9BVV95cUxPemEzOHkyZWM2a2tuS0JaMndlVGhfVXEzdkJQTlRHbVN4TXU1Ul9YRnFkeXd6Ry1iOGpNcE5HNFF3TnhvNGNVYjZQV0FwR2VfV3h3LW8xZ3Fwam5LT2Q5TEpmRUpQYUtybVBqNElKcmc?oc=5",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVU9BUzE3R0dySUZVSkxienpRQmRscklYREVvRzBXb1hGSXdiLUVoU0JsLU00c1p5LW5QemJ4NTFFb29tbGFGem1yNlJ6XzJRWExkdlU5Sk44LVRQMEJWT1ZkdFVwY0xQNGsxbDBVNm1iVnRCU2VyYmY0QzMwT1g1aFJNRQ?oc=5",
    "published_at": "2026-12-21T04:10:00Z",
    "published_kst": "12.21 13:10",
-   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1529,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/21/202612211216775923_1.jpg"
+   "thumb": "https://www.chosun.com/resizer/v2/MEZWCM3FMIYDQZRTME2DSZDDGE.jpg?auth=e9d9a2af3294db15bfa21bd3b12fb33293b2ed06b1eac6d4812170901a7fe4be&width=530&height=278&smart=true"
   },
   {
    "title": "‘끝판대장’ 오승환, 수성구 홍보대사 위촉",
@@ -53,14 +77,6 @@
    "thumb": ""
   },
   {
-   "title": "2027 프로야구, 역대 가장 이른 3월 20일 개막",
-   "source": "천지일보",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1rZG00a0tpZlNTbGRLLUxHZzRqSW9CcHZVd0oxYkFJeWtjMlF1YTlSYjFLLW1mQWFwN1dCOGhmTmp1OWx2cFlCMVlfNlVzWWt1Y1ZWODVCc0JUXzBuZzlKQkdmMlR3MG5HMXc?oc=5",
-   "published_at": "2026-12-21T02:27:59Z",
-   "published_kst": "12.21 11:27",
-   "thumb": "https://cdn.newscj.com/news/thumbnail/202612/3459136_3590737_3117_v150.jpg"
-  },
-  {
    "title": "308억 구자욱·100억 홍창기·67억 최지훈… 그렇다면 김지찬은 얼마일까, 삼성도 긴장할 수밖에 없다",
    "source": "파이낸셜뉴스",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqUzhFOGJfdTVvQzEyVDlIZHdaMkdwOE8tUVlnTW1RZkZnWVl3VVlSdUM3TlIwVDNXSVpQWWpPblpxWktHZXVXUGwtMFhacnhBM3lnSUk5MU1MQQ?oc=5",
@@ -69,15 +85,7 @@
    "thumb": "https://image.fnnews.com/resource/media/image/2026/11/13/202611131046058863_e.jpg"
   },
   {
-   "title": "귀하디귀한 20대 센터라인, 김지찬·박성한 FA 시장 나오기 전에 잡을까",
-   "source": "일간스포츠",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzYVdTSUhubWIwUl93LThtNnItV0E3bGd0TWJlanBhMTk4bGJaSDQzYjdJMlhRWHJ3UDBkNnEyVDZEVE9HMmpTNHhXck13U3JSeDBQbHhtR25CR1U?oc=5",
-   "published_at": "2026-12-21T01:35:00Z",
-   "published_kst": "12.21 10:35",
-   "thumb": "https://isplus.com/data/isp/image/2026/12/21/isp20261221000045.800x.0.jpg"
-  },
-  {
-   "title": "최형우-박찬호-김호령에겐 그렇게 박하더니, 홍창기에게는 100억...KIA는 어떤 계산을 한 걸까",
+   "title": "최형우-박찬호-김호령은 보내고, 홍창기에게는 100억 투자...KIA는 어떤 계산을 한 걸까",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNT3JxZldsR1RwYk9abXZhUEZuZDZMYTlDT1RSUi0yTVFORjV6N2JJZzV5ZV9oN3psYkJQbnNSekgzd3NlSWMyNTNoY3FVY3lDWHU1Q0tYV2E2a1U3Y01Qajd6bTlNYlF6V1d6UkVFVW1nYjVDd1puYjZPLWRBQnljak5lSQ?oc=5",
    "published_at": "2026-12-21T01:33:00Z",
@@ -107,14 +115,6 @@
    "published_at": "2026-12-20T23:41:00Z",
    "published_kst": "12.21 08:41",
    "thumb": "https://img.mydaily.co.kr/photos/2025/11/19/2025111916073351949_x.jpg"
-  },
-  {
-   "title": "삼성 164km 새 외인 SNS에 낯익은 이름이 한둘이 아니네…KBO 적응에 든든한 조력자 될까",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBUN1dZX3g1cWY4eVp0TTZuUExjVlFTdDRpSU9qbFVmWXgzeDJwNDVKdFJIY0ZWY2JsMHh5OUVOWi10bXFWOWJObWo4ZW1jZmFJVk52R3dVVU1jQlR4UVFDWTBLWTJaZ0FNalHSAW9BVV95cUxPYWc0VzZpaDBYeWJOakhIQUdsV2tqeUx5UzVURkJmUlNCLWVnMExqRjk5M0d2b0p5Rzc2Ul9kRk1PMW9XSXB6ejVWWFY2MGtkNC14WDE5WDRlc0ZFbzJ3eHRYS29lbWs1ZFk5RlFla1U?oc=5",
-   "published_at": "2026-12-20T23:40:00Z",
-   "published_kst": "12.21 08:40",
-   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1517,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/21/202612210207771422_1.jpg"
   },
   {
    "title": "프로야구 최다승 투수 송진우, 볼넷도 1155개로 역대 1위",
@@ -150,11 +150,11 @@
   },
   {
    "title": "'통산 2할5푼인데 55억이라니' 우승팀 중견수는 대체 얼마를 줘야하나?",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM2p6Wm4wSWx6bG9ZN3VxZTNoTXZiZ1ppcjFKNFFQZjNobm14dnhPal9Pd3RTQldTX3YydVJYYVY3Uy1oR1pESzNMVmxjUXhNUldMTnZicjZBU3JnTDNBMU5DV2UyYjJocVE3TjY2WXBJLVBaTTQxeEdwcFBLRjd2a3NmSQ?oc=5",
-   "published_at": "2026-12-20T16:55:00Z",
-   "published_kst": "12.21 01:55",
-   "thumb": "https://www.chosun.com/resizer/v2/MJQWKM3EGFTDANDFHE3TCYRYGY.jpg?auth=875970e659347605ba45acf73394ebe21ccf2396b498a9774d4246d888be3c17&width=700&height=367&smart=true"
+   "source": "스포츠조선",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5xTUpFTDhULVU5TXVGblRPLU5nNnZXTnBONGtyRlUxVlQ1Wmt1eVNNUTIyS3ptMXNTSGhpNlRqSXBfMWtXRlZEazdIdTk1SUVKQTdwNDRSZTJDSnJuUXJ1UW51am5uQ2gzN3Rrc1J5YVZmTm8tVjZwU3RUQ3JJUQ?oc=5",
+   "published_at": "2026-12-20T15:45:02Z",
+   "published_kst": "12.21 00:45",
+   "thumb": "https://www.sportschosun.com/article/html/2026/12/21/2026122101001189100090961.jpg"
   },
   {
    "title": "'161km' 실력은 기본, 'RESPECT' 인성까지 합격! 삼성 12억원에 이 선수 어떻게 잡았나…\"존중 없으면 좋은 사람 아냐\"",
@@ -179,6 +179,14 @@
    "published_at": "2026-12-20T09:40:00Z",
    "published_kst": "12.20 18:40",
    "thumb": "https://www.chosun.com/resizer/v2/GA3DON3GMFRGIMBXGRRTGZBRG4.jpg?auth=db46b2b52b71245f0a1220f99f13fa6afa2badba2f418185c1e5d676e1288cb3&width=650&height=341&smart=true"
+  },
+  {
+   "title": "'삼성 1차 지명·AG 금메달'에서 방출까지… 최충연, 파란만장 11년 접고 지도자로 새 출발",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QSmNwcTZHUXZ5cFAyN09keGV2cnBmSzhCUWoyOXJ4VV9KbVVfbVV3blQ4ajNtc2Z3SkJGN3FKVUctVm85U3c5azJ4T0NBNlFIYjBGSWpJRzZTdw?oc=5",
+   "published_at": "2026-12-20T08:32:16Z",
+   "published_kst": "12.20 17:32",
+   "thumb": "https://image.fnnews.com/resource/media/image/2026/04/14/202604141110234491_e.jpg"
   },
   {
    "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
@@ -242,7 +250,7 @@
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
    "published_at": "2026-12-20T03:05:13Z",
    "published_kst": "12.20 12:05",
-   "thumb": "https://dgmbc.com/main/images/news/dg1.jpg"
+   "thumb": ""
   },
   {
    "title": "삼성 외국인 선수 영입 잔혹사, 이번엔 확실히 끊나",
@@ -269,28 +277,12 @@
    "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=1612,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026122009313740393_1.jpg"
   },
   {
-   "title": "[프로야구] 美매체 \"후라도·디아즈, 삼성과 재계약...훌륭한 선택\"",
-   "source": "뉴스핌",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQVEFOV2Ixc053bW9MbExlTHRkUjFsZUJRRHpaZUlsMXY2d0djaWs4RWlqV2xFMzRWY0xNYXRVRjNWakRGSXFRRkRhUkwtRng3cl91ZTVCUnIyMXl4?oc=5",
-   "published_at": "2026-12-20T00:58:00Z",
-   "published_kst": "12.20 09:58",
-   "thumb": "https://img.newspim.com/news/2026/12/20/2612200956019361_194_tc.jpg"
-  },
-  {
    "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
    "source": "SPOTV NEWS",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
    "published_at": "2026-12-20T00:53:07Z",
    "published_kst": "12.20 09:53",
    "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
-  },
-  {
-   "title": "삼성 1차 지명에 AG 금메달까지 땄던 그 투수, 은퇴 후 뭐 하나 했더니…인천서 지도자 변신",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTllLQnRtbGFrV09LdC1TRFowQWNpQnA1OVZ0ZDZNWG1JV0tCeTVCOFI3VG0xR3lDV3RON1djOFc1M3dHUTNFRzM5TUdsRmNtU24xUjR2LVdNV2xpakpHR3luY2ZXYk9Db2FIVkdQRVBaeWwzT2ZMNWs0ZEZ5QW1ON0ZEVQ?oc=5",
-   "published_at": "2026-12-20T00:42:00Z",
-   "published_kst": "12.20 09:42",
-   "thumb": "https://www.chosun.com/resizer/v2/GZQTAYTCMJRDGYZWMRQTMZBUGE.jpg?auth=f1ffa629a6bb014ea95c5882f02b555b15945286eb2ca9d08536ed3f593992f0&width=650&height=341&smart=true"
   },
   {
    "title": "'와 진짜?' 삼성 홈런왕은 왜 22억→19억 깎였을까…美 분석 떴다 \"MVP급 활약 펼쳤던 작년 비해 하락, 韓에서 54억 벌었다\"",
@@ -318,11 +310,11 @@
   },
   {
    "title": "최형우 소신 발언 \"30대 중반 넘으면 미래 가치 인정 안 해줘→나도 안 되면 미련 없이 그만둔다\"",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UNEl1UWpscTdrTm1XdmtOUXVUZ2VyTUM2b2pBVWNqSFRHcV9RcS1NOWdpdFZjbl9KbUtvRDNGRWp1bktoS3MwSEFlMWtIV0NmbUlfUTUyd3pKVmJVdzJPZVVUcnBkQkZIcGfSAW9BVV95cUxOX05zWUEzbGFIUms4ZFA1cjRzRGNHQU9ka2llN1Q3ak5HSFhTenB3NmNDQlc5NERDVWctd05TaTlFaUdCN0V6TjllYVJGbHllSkhvZGRUUjBma1Y2dTB6TVNweldVcGc0aENkU0Q5c1U?oc=5",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1BQW01YzlZSWQxbXpxNXkxUGdPelZvNTVNcWNJaUt0YUMzR2lLajU3dWUzWG1RcTFpdElnVnEtd1pnams1Sk9oTGdBaFFKM2ZsT1FyTGlR?oc=5",
    "published_at": "2026-12-19T16:11:00Z",
    "published_kst": "12.20 01:11",
-   "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/12/2026121921365153135_1.jpg"
+   "thumb": "https://news.nateimg.co.kr/orgImg/tn/2026/12/20/2026121921365153135_1.jpg"
   },
   {
    "title": "iM금융그룹·삼성라이온즈, 홈런 기부금 2800만원 전달",
@@ -339,16 +331,24 @@
    "published_at": "2026-12-19T05:57:53Z",
    "published_kst": "12.19 14:57",
    "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/19/135230212.1.jpg"
+  },
+  {
+   "title": "2027 KBO리그 3월 20일 개막, 삼성라이온즈 NC 상대 개막전",
+   "source": "대구MBC",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qMVVqT1FRZlJocTJfSTQ4TXJBRzRaTEloUWg4Q3F5VHRTVUkxdmFMbXo1eWttMmRiOTV3UXAtOE1CTFhTb1NLUXNfa3Y?oc=5",
+   "published_at": "2026-12-19T05:00:00Z",
+   "published_kst": "12.19 14:00",
+   "thumb": ""
   }
  ],
  "popular": [
   {
    "title": "우승했다고 쉴 줄 알았더니…한겨울 라팍에서 마주친 삼성의 79세 베테랑 듀오 [오!쎈 대구]",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SR3A4QlBUdnp6Y0ZTSy1wck4wVU1meUszMDExd1R2Rkd4X3JUdzdJdV9WOUVKNXkxcy04Z3g2ZjU2eWdVWEoxUjRZWWgwZFRRem1HTDVOajEyTDFuaEIyY0FQSU9MZGtYd2fSAW9BVV95cUxPemEzOHkyZWM2a2tuS0JaMndlVGhfVXEzdkJQTlRHbVN4TXU1Ul9YRnFkeXd6Ry1iOGpNcE5HNFF3TnhvNGNVYjZQV0FwR2VfV3h3LW8xZ3Fwam5LT2Q5TEpmRUpQYUtybVBqNElKcmc?oc=5",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVU9BUzE3R0dySUZVSkxienpRQmRscklYREVvRzBXb1hGSXdiLUVoU0JsLU00c1p5LW5QemJ4NTFFb29tbGFGem1yNlJ6XzJRWExkdlU5Sk44LVRQMEJWT1ZkdFVwY0xQNGsxbDBVNm1iVnRCU2VyYmY0QzMwT1g1aFJNRQ?oc=5",
    "published_at": "2026-12-21T04:10:00Z",
    "published_kst": "12.21 13:10",
-   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1529,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/21/202612211216775923_1.jpg"
+   "thumb": "https://www.chosun.com/resizer/v2/MEZWCM3FMIYDQZRTME2DSZDDGE.jpg?auth=e9d9a2af3294db15bfa21bd3b12fb33293b2ed06b1eac6d4812170901a7fe4be&width=530&height=278&smart=true"
   },
   {
    "title": "“끝났으니까 하는 말인데, (송구)입스 왔다” 최형우 충격고백…KIA전 특급보살 그 후, KS 내내 초비상",
@@ -359,28 +359,12 @@
    "thumb": "https://img.mydaily.co.kr/photos/2026/11/06/2026110620042890755_x.jpg"
   },
   {
-   "title": "전북 장수 찾은 삼성 4번 타자 최형우…이유는?",
-   "source": "연합뉴스TV",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1nNTBJaWxISzZGOGRMdGRVdVdua2FfQWdyVk1OU3ZPejdJWFlfUHA0REVrVnNpeFJRWjdvcjBHUXdobXVHSDEydENFdFh2WjV4Qm9hRXBGYmlxajRDLUNlZkM2eW4zcUU?oc=5",
-   "published_at": "2026-12-20T04:27:00Z",
-   "published_kst": "12.20 13:27",
-   "thumb": "https://media.yonhapnewstv.co.kr/article/MYH/20261220/MYH20261220132717YU8.jpg"
-  },
-  {
-   "title": "이종열 단장에게 물었다, '외인 계약 마무리' 급한 숙제 끝→스토브리그 철수하나요? \"지켜보려고 한다\"",
-   "source": "마이데일리",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ET3ZZTWVXc3lBZ3hIUW44Z25OZ3N2RTVZY0h3UU9yaVI1WTJydC1UcmotVzEtQ29NS1lBbUNDSlRhTF9tclU5Nm9HOWZmX2JTRHNTZVRyTFZBYXRrSGZnVQ?oc=5",
-   "published_at": "2026-12-21T00:41:00Z",
-   "published_kst": "12.21 09:41",
-   "thumb": "https://img.mydaily.co.kr/photos/2026/12/04/2026120412564138280_x.jpg"
-  },
-  {
-   "title": "'쉽지 않다'던 후라도·디아즈 재계약, 삼성은 어떻게 붙잡았나",
-   "source": "뉴스1",
-   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1CV29VM3VPalU3M2lOZk9NcGZCSEM0Q0ZiSmd0M3dwX0VMVHB3Wm4ydWNJM1NwUVI4WU9Fc1RZXzdvbVItVDhiallOM19COVBuNXh6WEZsaw?oc=5",
-   "published_at": "2026-12-21T03:01:00Z",
-   "published_kst": "12.21 12:01",
-   "thumb": ""
+   "title": "최형우 소신 발언 \"30대 중반 넘으면 미래 가치 인정 안 해줘→나도 안 되면 미련 없이 그만둔다\"",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1BQW01YzlZSWQxbXpxNXkxUGdPelZvNTVNcWNJaUt0YUMzR2lLajU3dWUzWG1RcTFpdElnVnEtd1pnams1Sk9oTGdBaFFKM2ZsT1FyTGlR?oc=5",
+   "published_at": "2026-12-19T16:11:00Z",
+   "published_kst": "12.20 01:11",
+   "thumb": "https://news.nateimg.co.kr/orgImg/tn/2026/12/20/2026121921365153135_1.jpg"
   },
   {
    "title": "'와 진짜?' 삼성 홈런왕은 왜 22억→19억 깎였을까…美 분석 떴다 \"MVP급 활약 펼쳤던 작년 비해 하락, 韓에서 54억 벌었다\"",
@@ -391,12 +375,28 @@
    "thumb": "https://img.mydaily.co.kr/photos/2026/11/04/2026110423052882887_x.jpg"
   },
   {
+   "title": "'쉽지 않다'던 후라도·디아즈 재계약, 삼성은 어떻게 붙잡았나",
+   "source": "뉴스1",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1CV29VM3VPalU3M2lOZk9NcGZCSEM0Q0ZiSmd0M3dwX0VMVHB3Wm4ydWNJM1NwUVI4WU9Fc1RZXzdvbVItVDhiallOM19COVBuNXh6WEZsaw?oc=5",
+   "published_at": "2026-12-21T03:01:00Z",
+   "published_kst": "12.21 12:01",
+   "thumb": ""
+  },
+  {
    "title": "ML 복귀 가능성 있다고? 디아즈-후라도 동반 잔류, 美 매체도 주목 \"삼성, 왕조 재건 발판 마련했다\"",
    "source": "머니투데이",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54OE10MVhIY2E1SjVLdjhOejhmUUFMaEh1a0p3OWpTUjFsUlktOWtjbml2WFMyME9HajN1Y28xSWo4aGM4dHFMYXFQY1g0OGxJdUJBN3VkaS15TEFaSTNLdV84Y0s4Q3VmMmfSAW9BVV95cUxOSFdaZVlrNWEtVGZxSDNuY25ZLVlzdEtLTDhCX1hVdm95dC1tWHVGQ0NMRDFZdzRpVUNLUUdPN0JISFhmV0hxdmo2UzB4Y3FyY2N5ZGpnVTBWZnBmcllVdno0elZiM2QzT3FhZ3JFclU?oc=5",
    "published_at": "2026-12-19T22:40:00Z",
    "published_kst": "12.20 07:40",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1545,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/20/202612200704772882_1.jpg"
+  },
+  {
+   "title": "308억 구자욱·100억 홍창기·67억 최지훈… 그렇다면 김지찬은 얼마일까, 삼성도 긴장할 수밖에 없다",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqUzhFOGJfdTVvQzEyVDlIZHdaMkdwOE8tUVlnTW1RZkZnWVl3VVlSdUM3TlIwVDNXSVpQWWpPblpxWktHZXVXUGwtMFhacnhBM3lnSUk5MU1MQQ?oc=5",
+   "published_at": "2026-12-21T02:00:00Z",
+   "published_kst": "12.21 11:00",
+   "thumb": "https://image.fnnews.com/resource/media/image/2026/11/13/202611131046058863_e.jpg"
   },
   {
    "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
@@ -407,20 +407,20 @@
    "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
   },
   {
-   "title": "'통산 2할5푼인데 55억이라니' 우승팀 중견수는 대체 얼마를 줘야하나?",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM2p6Wm4wSWx6bG9ZN3VxZTNoTXZiZ1ppcjFKNFFQZjNobm14dnhPal9Pd3RTQldTX3YydVJYYVY3Uy1oR1pESzNMVmxjUXhNUldMTnZicjZBU3JnTDNBMU5DV2UyYjJocVE3TjY2WXBJLVBaTTQxeEdwcFBLRjd2a3NmSQ?oc=5",
-   "published_at": "2026-12-20T16:55:00Z",
-   "published_kst": "12.21 01:55",
-   "thumb": "https://www.chosun.com/resizer/v2/MJQWKM3EGFTDANDFHE3TCYRYGY.jpg?auth=875970e659347605ba45acf73394ebe21ccf2396b498a9774d4246d888be3c17&width=700&height=367&smart=true"
-  },
-  {
    "title": "'161km' 실력은 기본, 'RESPECT' 인성까지 합격! 삼성 12억원에 이 선수 어떻게 잡았나…\"존중 없으면 좋은 사람 아냐\"",
    "source": "마이데일리",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVODVidi1aQzJHWGt6dG9nU0Vsdk1jdHpVdlhRRWliWDk0VEUtTVZGZU1HLWg5dUozdWRtYzc2Z1MwVUZhRHY5Zy1abnZmN1hXcGp3SzdWbzNrc3V6MG1ibQ?oc=5",
    "published_at": "2026-12-20T15:41:00Z",
    "published_kst": "12.21 00:41",
    "thumb": "https://img.mydaily.co.kr/photos/2026/12/18/2026121816295079773_x.jpg"
+  },
+  {
+   "title": "끝판대장 오승환, 대구 수성구 홍보대사 위촉",
+   "source": "한국일보",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTElpLXc4Z1hXNEVYY3F0U2RUZGxfVzNtQXA3TmNDZGp1ZXVHbHJfZE80TFRzSlIwYzQ2aWdEcUxYZGdYUDFtZzdmRVNxTlZVWUxpQnBac1E5Smp2LXR1ZHlPTHZSVzA0eGphaFlB0gFzQVVfeXFMTnlYeU1TUUxubVEwRFBFYjV4SkEzY1lvUlBWS2d3S3ZXT3BxMUUxOUpYY09jZXdZY2V5VFo4OVJFYTZ6Y0tMeDZ1R2g4X3pWbzY1TF9QVUdqVUxsMGNBcmJpcFktcUZtS2lIdGs4UkJabGdFNA?oc=5",
+   "published_at": "2026-12-21T04:50:00Z",
+   "published_kst": "12.21 13:50",
+   "thumb": "https://newsimg.hankookilbo.com/2026/12/21/32d4fddb-32aa-466e-81cf-89080899fc16.jpg"
   },
   {
    "title": "2027 프로야구, 3월 20일 개막…역대 가장 이르다",
@@ -455,6 +455,14 @@
    "thumb": "https://img.mydaily.co.kr/photos/2026/12/19/2026121901304931676_x.jpg"
   },
   {
+   "title": "'통산 2할5푼인데 55억이라니' 우승팀 중견수는 대체 얼마를 줘야하나?",
+   "source": "스포츠조선",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5xTUpFTDhULVU5TXVGblRPLU5nNnZXTnBONGtyRlUxVlQ1Wmt1eVNNUTIyS3ptMXNTSGhpNlRqSXBfMWtXRlZEazdIdTk1SUVKQTdwNDRSZTJDSnJuUXJ1UW51am5uQ2gzN3Rrc1J5YVZmTm8tVjZwU3RUQ3JJUQ?oc=5",
+   "published_at": "2026-12-20T15:45:02Z",
+   "published_kst": "12.21 00:45",
+   "thumb": "https://www.sportschosun.com/article/html/2026/12/21/2026122101001189100090961.jpg"
+  },
+  {
    "title": "삼성 1차지명→음주운전→롯데행→끝내 방출…한때 국대 투수 은퇴 선언, 코치로 새 인생 알리다 \"이렇게 선수 생활 마무리하지만\"",
    "source": "마이데일리",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9hNVZpUnF0a0dNMVVKWlM4T0FCNlIwazZ4SWZYSUhna2tVaWlJSVpWanpZdmxtOG92SzhFQ1RHeGtLMElaS2U1aGdDN1M0NkRSZGJGMEhSM18yV2l2dVQ2dA?oc=5",
@@ -471,20 +479,12 @@
    "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=1612,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026122009313740393_1.jpg"
   },
   {
-   "title": "삼성 1차 지명에 AG 금메달까지 땄던 그 투수, 은퇴 후 뭐 하나 했더니…인천서 지도자 변신",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTllLQnRtbGFrV09LdC1TRFowQWNpQnA1OVZ0ZDZNWG1JV0tCeTVCOFI3VG0xR3lDV3RON1djOFc1M3dHUTNFRzM5TUdsRmNtU24xUjR2LVdNV2xpakpHR3luY2ZXYk9Db2FIVkdQRVBaeWwzT2ZMNWs0ZEZ5QW1ON0ZEVQ?oc=5",
-   "published_at": "2026-12-20T00:42:00Z",
-   "published_kst": "12.20 09:42",
-   "thumb": "https://www.chosun.com/resizer/v2/GZQTAYTCMJRDGYZWMRQTMZBUGE.jpg?auth=f1ffa629a6bb014ea95c5882f02b555b15945286eb2ca9d08536ed3f593992f0&width=650&height=341&smart=true"
-  },
-  {
-   "title": "강민호, 은퇴 고민 고백…“삼성 미래 위해 후배에게 길 열어줘야 하나”",
-   "source": "동아일보",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SWVVONlF5eEs2Q1c3bFNuWXg0N0RXOHpLalVoT0pYZUVmcTRidHhCS2VPVTdoN2tUR3o0WmlyUU9aRFN0VG8zRFpDOWhLaTRzQjRvZG1qSVdabjJVc3JYMlZ0WnIzN1k2OTR4Rk03NXBVb1Vv0gFmQVVfeXFMTXRDRkc1dFloeDkzTWhmZ3VZd1lLS3ptcWZ2QVZOT29ObDdMZ2Z3bGZkYWJDZjBaN3pNMFl5RHVDYU05WnhzeTd5OWFUOE1YQkIzSXM2RURXcTQyUEV0eS1XWURIaUpR?oc=5",
-   "published_at": "2026-12-19T05:57:53Z",
-   "published_kst": "12.19 14:57",
-   "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/19/135230212.1.jpg"
+   "title": "'삼성 1차 지명·AG 금메달'에서 방출까지… 최충연, 파란만장 11년 접고 지도자로 새 출발",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9QSmNwcTZHUXZ5cFAyN09keGV2cnBmSzhCUWoyOXJ4VV9KbVVfbVV3blQ4ajNtc2Z3SkJGN3FKVUctVm85U3c5azJ4T0NBNlFIYjBGSWpJRzZTdw?oc=5",
+   "published_at": "2026-12-20T08:32:16Z",
+   "published_kst": "12.20 17:32",
+   "thumb": "https://image.fnnews.com/resource/media/image/2026/04/14/202604141110234491_e.jpg"
   },
   {
    "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
@@ -495,20 +495,12 @@
    "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg"
   },
   {
-   "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
-   "source": "경북일보",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Nay1IMDBDTEVudXMtOV9jc3Z2T3ktNVh1eEtNMjhCSDFRS3ZJbWZhMHVvUmRtZDhFTUZNM0NoOWtNODdNSkRTREFxQlppNDlfZXpHX1ExUlRmTWFEQVROc3g2OUdaZmwweVRha285dw?oc=5",
-   "published_at": "2026-12-20T07:19:01Z",
-   "published_kst": "12.20 16:19",
-   "thumb": "https://cdn.kyongbuk.co.kr/news/photo/202612/4094910_836020_1143.jpg"
-  },
-  {
    "title": "420만 달러 외인 구성 완료 삼성라이온즈…커지는 기대감, 경계할 대목은?",
    "source": "대구MBC",
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
    "published_at": "2026-12-20T03:05:13Z",
    "published_kst": "12.20 12:05",
-   "thumb": "https://dgmbc.com/main/images/news/dg1.jpg"
+   "thumb": ""
   },
   {
    "title": "삼성 라이온즈, 내년 3월 20일 홈에서 2027 정규시즌 개막전",
@@ -519,20 +511,12 @@
    "thumb": "https://www.yeongnam.com/mnt/file/202612/news-p.v1.20261219.18b583192eb34a9fae18a241b67537f8_R.jpg"
   },
   {
-   "title": "iM사회공헌재단, ‘삼성라이온즈 홈런 기부 캠페인’ 성금 2800만원 전달",
-   "source": "www.hidomin.com",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HNUtmWGpTODJKZ2J5QVdNa3pjRnBWbUhPRzVNTzY4Y1lnZzZTdTFMc0VaX3p5UmtfQk55V1d6cHpPZUNFX3hGeHFTc0JicjJyXzBCZ2EtQ0VRcjJOOTVwUVZYTkFIdlBOckE?oc=5",
-   "published_at": "2026-12-20T06:48:43Z",
-   "published_kst": "12.20 15:48",
-   "thumb": "https://cdn.hidomin.com/news/photo/202612/734627_438527_4843.jpg"
-  },
-  {
-   "title": "iM금융·삼성라이온즈, ‘V9’ 기쁨 지역사회와 나눴다",
-   "source": "경북매일",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sbE0xTUhYQTJjdEJPVDNJVU9pY3QwYzJQR2lMTXBRNHdJb01GSkZMdm1lTXFHcjduV2tQbjlUQUNvaFQzRmhYQy1IS1J5bTROLV9OME81T1NjUQ?oc=5",
-   "published_at": "2026-12-20T06:07:00Z",
-   "published_kst": "12.20 15:07",
-   "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/20/.cache/512/20261220500506.jpg"
+   "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
+   "source": "경북일보",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Nay1IMDBDTEVudXMtOV9jc3Z2T3ktNVh1eEtNMjhCSDFRS3ZJbWZhMHVvUmRtZDhFTUZNM0NoOWtNODdNSkRTREFxQlppNDlfZXpHX1ExUlRmTWFEQVROc3g2OUdaZmwweVRha285dw?oc=5",
+   "published_at": "2026-12-20T07:19:01Z",
+   "published_kst": "12.20 16:19",
+   "thumb": "https://cdn.kyongbuk.co.kr/news/photo/202612/4094910_836020_1143.jpg"
   },
   {
    "title": "[부고] 홍승원(프로야구 삼성 라이온즈 선수)씨 부친상",
@@ -551,20 +535,20 @@
    "thumb": ""
   },
   {
-   "title": "최형우-박찬호-김호령에겐 그렇게 박하더니, 홍창기에게는 100억...KIA는 어떤 계산을 한 걸까",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNT3JxZldsR1RwYk9abXZhUEZuZDZMYTlDT1RSUi0yTVFORjV6N2JJZzV5ZV9oN3psYkJQbnNSekgzd3NlSWMyNTNoY3FVY3lDWHU1Q0tYV2E2a1U3Y01Qajd6bTlNYlF6V1d6UkVFVW1nYjVDd1puYjZPLWRBQnljak5lSQ?oc=5",
-   "published_at": "2026-12-21T01:33:00Z",
-   "published_kst": "12.21 10:33",
-   "thumb": "https://www.chosun.com/resizer/v2/GE4TOOJUMU4GGOLBGBSDIYZZMI.jpg?auth=62f07fe16692523edc385ebb04c931e95ddb45f291c1bcead607727448bd0a15&width=700&height=367&smart=true"
+   "title": "iM사회공헌재단, ‘삼성라이온즈 홈런 기부 캠페인’ 성금 2800만원 전달",
+   "source": "www.hidomin.com",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5HNUtmWGpTODJKZ2J5QVdNa3pjRnBWbUhPRzVNTzY4Y1lnZzZTdTFMc0VaX3p5UmtfQk55V1d6cHpPZUNFX3hGeHFTc0JicjJyXzBCZ2EtQ0VRcjJOOTVwUVZYTkFIdlBOckE?oc=5",
+   "published_at": "2026-12-20T06:48:43Z",
+   "published_kst": "12.20 15:48",
+   "thumb": "https://cdn.hidomin.com/news/photo/202612/734627_438527_4843.jpg"
   },
   {
-   "title": "삼성, 페덱 빈자리 채울 마타 영입",
-   "source": "대구신문",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc0VqX2hDNjNiMDdJSWRmM1pqM2tscEw1dmdyQzdNVlNKTUdNVzFXQWFTbWppaW95YnpDcXpxMUJXYzdyaVRHVGdrZEdGdnFsTlVGamxkZEs4SzNZcHUxR2xRcVp1QVByVzNN?oc=5",
-   "published_at": "2026-12-20T12:17:00Z",
-   "published_kst": "12.20 21:17",
-   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
+   "title": "iM금융·삼성라이온즈, ‘V9’ 기쁨 지역사회와 나눴다",
+   "source": "경북매일",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sbE0xTUhYQTJjdEJPVDNJVU9pY3QwYzJQR2lMTXBRNHdJb01GSkZMdm1lTXFHcjduV2tQbjlUQUNvaFQzRmhYQy1IS1J5bTROLV9OME81T1NjUQ?oc=5",
+   "published_at": "2026-12-20T06:07:00Z",
+   "published_kst": "12.20 15:07",
+   "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/20/.cache/512/20261220500506.jpg"
   },
   {
    "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
@@ -573,6 +557,22 @@
    "published_at": "2026-12-18T11:55:15Z",
    "published_kst": "12.18 20:55",
    "thumb": ""
+  },
+  {
+   "title": "iM금융그룹·삼성라이온즈, 홈런 기부금 2800만원 전달",
+   "source": "경북신문",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Ib2ROY2pKNUluN1VMN0lqTy1Fck4yVWFGNjBHYkltX25lWXhzLUwxdkRBbjRQNFFfWUw3aHB4d2RYckYySndlV0RMckViekV5NmVwN2JyN2g?oc=5",
+   "published_at": "2026-12-19T12:09:49Z",
+   "published_kst": "12.19 21:09",
+   "thumb": "https://www.kbsm.net/data/newsThumb/1797681902ADD_thumb780.jpg"
+  },
+  {
+   "title": "삼성, 페덱 빈자리 채울 마타 영입",
+   "source": "대구신문",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc0VqX2hDNjNiMDdJSWRmM1pqM2tscEw1dmdyQzdNVlNKTUdNVzFXQWFTbWppaW95YnpDcXpxMUJXYzdyaVRHVGdrZEdGdnFsTlVGamxkZEs4SzNZcHUxR2xRcVp1QVByVzNN?oc=5",
+   "published_at": "2026-12-20T12:17:00Z",
+   "published_kst": "12.20 21:17",
+   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
   },
   {
    "title": "NC, 내년 3월 20일 삼성전 시작으로 프로야구 개막",
