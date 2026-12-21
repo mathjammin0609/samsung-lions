@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-21T15:47:06Z",
- "updated_kst": "12.22 00:47",
- "updated_at_kst": "2026-12-22 00:47 KST",
+ "updated_at": "2026-12-21T16:45:30Z",
+ "updated_kst": "12.22 01:45",
+ "updated_at_kst": "2026-12-22 01:45 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,9 +9,9 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 210,
+  "fetched": 209,
   "photo_excluded": 0,
-  "kept": 96,
+  "kept": 98,
   "latest": 40,
   "popular": 30,
   "thumb_latest": 37,
@@ -20,6 +20,14 @@
   "thumb_unique_found": 43
  },
  "latest": [
+  {
+   "title": "\"우승반지 없으면 겸상 안되지\"…이대호 앞에서 '꺼드럭' 댈수 있는 최형우·강민호 우승 토크",
+   "source": "스포츠조선",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBlRlBjQUpfV3RTbnRuM3pzVFZTS3BxNTBRc3lWVTlnVzhBazdKQ212SEZZZ19iZ3lUdEhTcU9LVTBKUTJqRXhndWNNTmZjREItazBKdkdtU2tkc2lMbFg0MU4tcmVQbDdyQTZKQ3JEaVBhX2NxMTlSQjVZSG1sdw?oc=5",
+   "published_at": "2026-12-21T16:21:02Z",
+   "published_kst": "12.22 01:21",
+   "thumb": "https://www.sportschosun.com/article/html/2026/12/21/2026122201001253100094421_w.jpg"
+  },
   {
    "title": "‘끝판대장’ 오승환, 수성구 홍보대사 위촉",
    "source": "시사뉴스",
@@ -251,14 +259,6 @@
    "published_at": "2026-12-20T21:40:00Z",
    "published_kst": "12.21 06:40",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=864,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/21/202612210141772041_1.jpg"
-  },
-  {
-   "title": "'통산 2할5푼인데 55억이라니' 우승팀 중견수는 대체 얼마를 줘야하나?",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM2p6Wm4wSWx6bG9ZN3VxZTNoTXZiZ1ppcjFKNFFQZjNobm14dnhPal9Pd3RTQldTX3YydVJYYVY3Uy1oR1pESzNMVmxjUXhNUldMTnZicjZBU3JnTDNBMU5DV2UyYjJocVE3TjY2WXBJLVBaTTQxeEdwcFBLRjd2a3NmSQ?oc=5",
-   "published_at": "2026-12-20T16:56:00Z",
-   "published_kst": "12.21 01:56",
-   "thumb": "https://www.chosun.com/resizer/v2/MJQWKM3EGFTDANDFHE3TCYRYGY.jpg?auth=875970e659347605ba45acf73394ebe21ccf2396b498a9774d4246d888be3c17&width=700&height=367&smart=true"
   },
   {
    "title": "'161km' 실력은 기본, 'RESPECT' 인성까지 합격! 삼성 12억원에 이 선수 어떻게 잡았나…\"존중 없으면 좋은 사람 아냐\"",
@@ -511,20 +511,20 @@
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000674100040101.jpg"
   },
   {
-   "title": "'끝판왕' 전 삼성라이온즈 오승환 선수, 대구 수성구 홍보대사 위촉",
-   "source": "내외경제TV",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SRk9fV21MRi02dlFFalV5dUJIZjVITlR3N0xnZGxmRlAydnNsM2hyODJOU3MtQ2xZYWVSTEtHb1EwYTZaNGxmMEFBT0ZzRFBjcUVjU2ZpQlpvNzFpUy04aTcxdlRpUC1sM1g0?oc=5",
-   "published_at": "2026-12-21T10:59:09Z",
-   "published_kst": "12.21 19:59",
-   "thumb": "https://cdn.nbntv.co.kr/news/photo/202612/4029419_305358_219.jpg"
-  },
-  {
    "title": "오승환, 수성구 홍보대사 위촉…지역 명소 알린다",
    "source": "공뉴스",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hOEd6TEpmaVpDMmZJZUNIVURRQ1hVa2wzaENFZF8xTGtPSW1EeU4zRmpnTVROeTVqeHNHUGdCTkpYclZ2NHFpNWxIRmZrRENOM1dXWWJQYnlYWVQwRkdRcjdUN0Rfck1WQ09zUA?oc=5",
    "published_at": "2026-12-21T12:58:14Z",
    "published_kst": "12.21 21:58",
    "thumb": "https://cdn.bzeronews.com/news/photo/202612/827042_2037276_450.jpg"
+  },
+  {
+   "title": "'끝판왕' 전 삼성라이온즈 오승환 선수, 대구 수성구 홍보대사 위촉",
+   "source": "내외경제TV",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SRk9fV21MRi02dlFFalV5dUJIZjVITlR3N0xnZGxmRlAydnNsM2hyODJOU3MtQ2xZYWVSTEtHb1EwYTZaNGxmMEFBT0ZzRFBjcUVjU2ZpQlpvNzFpUy04aTcxdlRpUC1sM1g0?oc=5",
+   "published_at": "2026-12-21T10:59:09Z",
+   "published_kst": "12.21 19:59",
+   "thumb": "https://cdn.nbntv.co.kr/news/photo/202612/4029419_305358_219.jpg"
   },
   {
    "title": "‘끝판대장’ 오승환, 수성구 홍보대사 위촉",
