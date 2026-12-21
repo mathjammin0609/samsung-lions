@@ -6,8 +6,10 @@
    v9: 응원가 탭(팀·타자·투수) 상단 설명 박스 3개 제거
    v10: 경기·순위 하이라이트 하위 탭을 없애고 '결과' 탭 안 결과 카드 아래로 통합
    v11: 뉴스 탭 실데이터(news-data.json) 연결 — 30분마다 자동 갱신, 화보·포토 제외
-   v12: 뉴스 기사 실제 썸네일 사진 연동 — 사진 없는 기사는 아이콘 상자 없이 텍스트만 */
-const CACHE_NAME = 'lions-web-v12';
+   v12: 뉴스 기사 실제 썸네일 사진 연동 — 사진 없는 기사는 아이콘 상자 없이 텍스트만
+   v13: 탭·하위 탭·정렬 상태를 URL 해시+sessionStorage로 복원, 뉴스 수동 새로고침 버튼·캐시 버스팅,
+        경기 결과 카드 바로 아래에 그 경기 하이라이트를 붙임, 팀 순위에 10개 구단 로고 추가 */
+const CACHE_NAME = 'lions-web-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,6 +18,15 @@ const CORE_ASSETS = [
   './news-data.json',
   './manifest.json',
   './photos/logo.png',
+  './photos/teams/kia.png',
+  './photos/teams/kt.png',
+  './photos/teams/lg.png',
+  './photos/teams/nc.png',
+  './photos/teams/ssg.png',
+  './photos/teams/doosan.png',
+  './photos/teams/lotte.png',
+  './photos/teams/kiwoom.png',
+  './photos/teams/hanwha.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
@@ -63,6 +74,23 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+    );
+    return;
+  }
+
+  /* 뉴스 데이터(news-data.json, ?t= 캐시 버스팅 쿼리 포함): url.pathname 기준으로 네트워크 우선.
+     성공하면 쿼리 없는 ./news-data.json 키로 캐시에 저장하고, 오프라인이면 그 캐시로 폴백한다. */
+  if (/\/news-data\.json$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./news-data.json', copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match('./news-data.json'))
     );
     return;
   }

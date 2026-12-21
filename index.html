@@ -2714,15 +2714,76 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .search-clear { width: 44px; height: 44px; right: 2px; font-size: 22px; line-height: 1; border-radius: 10px; }
 .search-clear:active { background: rgba(255, 255, 255, 0.12); }
 
-/* 경기·순위 '결과' 탭: 결과 카드 아래 하이라이트 섹션 */
-.hl-section { margin-top: 20px; }
-.hl-section .section-head { margin-bottom: 9px; }
-.hl-section .stack { margin-top: 0; }
-.hl-section .rank-foot { margin-top: 8px; }
+/* 팀 순위: 각 팀명 옇에 실제 구단 로고 + 모바일 폭에서도 표가 안 찌그러지는 열 폭 */
+.rank-row { grid-template-columns: 24px minmax(0, 1fr) 28px 22px 22px 22px 34px 36px; gap: 2px; padding: 8px 7px; }
+.rank-row .c-team { display: flex; align-items: center; gap: 5px; min-width: 0; padding-left: 2px; overflow: hidden; }
+.rank-row .c-team .team-logo { width: 21px; height: 21px; object-fit: contain; flex-shrink: 0; display: block; }
+.rank-row .c-team .c-team-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 경기·순위 '결과' 탭: 경기 결과 카드 + 그 경기 하이라이트를 한 쌍으로 묶은 카드 */
+.game-result-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+.game-result-group.priority {
+  border-color: rgba(244, 197, 66, 0.5);
+  background: linear-gradient(180deg, rgba(244, 197, 66, 0.09) 0%, var(--surface) 58%);
+}
+.game-result-group .game-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.game-result-group .hl-card {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: rgba(6, 22, 48, 0.42);
+  cursor: default;
+}
+.game-result-group .hl-card:active { transform: none; }
+#recentFoot { margin-top: 8px; }
 
 /* 뉴스 탭: 실데이터(news-data.json) 렌더링 보정 */
 .news-row { text-decoration: none; }
 .news-updated { font-size: 11.5px; font-weight: 600; color: #6F8AB0; }
+.news-meta { align-items: center; }
+.news-meta-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; min-width: 0; flex-wrap: wrap; }
+.news-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #C9DCF8;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.news-refresh-btn:active:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.news-refresh-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
+.news-refresh-btn:disabled { cursor: default; opacity: 0.72; }
+.news-refresh-icon { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.news-refresh-btn.is-loading .news-refresh-icon { animation: news-refresh-spin 0.8s linear infinite; }
+.news-refresh-btn.is-done { color: #BBF7D0; border-color: rgba(74, 222, 128, 0.45); background: rgba(34, 197, 94, 0.12); }
+.news-refresh-btn.is-fail { color: #FCA5A5; border-color: rgba(248, 113, 113, 0.45); background: rgba(239, 68, 68, 0.12); }
+@keyframes news-refresh-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .news-refresh-btn.is-loading .news-refresh-icon { animation: none; }
+}
 .news-thumb { position: relative; display: block; overflow: hidden; background: #0E2448; }
 .news-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .news-source { color: #C9DCF8; font-weight: 700; }
@@ -3974,15 +4035,7 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
 
       <div class="stack two" id="scheduleStackRecent"></div>
-
-      <div class="section hl-section" id="recentHighlightSection">
-        <div class="section-head">
-          <h2 class="section-title">하이라이트</h2>
-          <span class="pill-proto">하이라이트 연동 준비 중 · 비실시간</span>
-        </div>
-        <div class="stack two" id="highlightStack"></div>
-        <p class="rank-foot">하이라이트 영상은 아직 연결하지 않은 예시 자리입니다. 연동하면 최신 경기 하이라이트가 위 카드에 표시됩니다.</p>
-      </div>
+      <p class="rank-foot" id="recentFoot">결과와 하이라이트는 아직 연결하지 않은 예시 자리입니다. 연동하면 각 경기 결과 카드 바로 아래에 그 경기 하이라이트가 표시됩니다.</p>
     </div>
 
     <div class="sub-panel" id="spanel-rank" data-subgroup="schedule" data-subkey="rank">
@@ -4035,9 +4088,15 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         <button class="news-sort-btn" type="button" role="tab" aria-selected="false" data-nsort="views"><span class="news-dot" aria-hidden="true"></span>인기순</button>
       </div>
     </div>
-    <div class="list-meta">
+    <div class="list-meta news-meta">
       <span><strong id="newsCount">—</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
-      <span class="news-updated" id="newsUpdated"></span>
+      <span class="news-meta-right">
+        <span class="news-updated" id="newsUpdated"></span>
+        <button class="news-refresh-btn" id="newsRefreshBtn" type="button" aria-label="뉴스 새로고침" aria-busy="false">
+          <svg class="news-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>
+          <span class="news-refresh-label" id="newsRefreshLabel">새로고침</span>
+        </button>
+      </span>
     </div>
     <div class="news-list" id="newsStack"></div>
     <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
@@ -10250,6 +10309,12 @@ if ('serviceWorker' in navigator) {
   var SLIDE_MS = 260;
   var HERO_SCROLL_PX = 120;
 
+  /* =========================================================
+     탭 상태 저장·복원 — URL 해시(#news, #schedule/recent, #roster/songs, #rules/quiz …) +
+     sessionStorage. history.replaceState 로 히스토리를 쌓지 않고 주소만 갱신한다.
+     · 해시가 비어 있는 첫 방문: 기본값(home)
+     · 같은 탭 세션의 새로고침(F5·당겨서 새로고침): 해시/세션의 직전 탭·하위 탭·정렬 복원
+     ========================================================= */
   var state = {
     tab: 'home',
     rosterTab: 'players',
@@ -10260,6 +10325,106 @@ if ('serviceWorker' in navigator) {
     newsSort: 'latest',
     ruleTab: 'learn'
   };
+  var SESSION_KEY = 'lionsHubStateV1';
+  var DEFAULT_MONTH = '2027.03';
+  var DEFAULT_STATE = {
+    tab: 'home', rosterTab: 'players', scheduleTab: 'today', scheduleMonth: DEFAULT_MONTH,
+    rankMode: 'team', rankCat: '타율', newsSort: 'latest', ruleTab: 'learn'
+  };
+  var suppressPersist = false;
+
+  function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  function getLocationHash() {
+    try {
+      if (window.location && typeof window.location.hash === 'string') return window.location.hash;
+    } catch (e) {}
+    return '';
+  }
+
+  function sanitizeState(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    if (typeof raw.tab === 'string' && TAB_ORDER.indexOf(raw.tab) !== -1) out.tab = raw.tab;
+    if (typeof raw.rosterTab === 'string' && SUBTABS.roster.keys.indexOf(raw.rosterTab) !== -1) out.rosterTab = raw.rosterTab;
+    if (typeof raw.scheduleTab === 'string' && SUBTABS.schedule.keys.indexOf(raw.scheduleTab) !== -1) out.scheduleTab = raw.scheduleTab;
+    if (typeof raw.ruleTab === 'string' && SUBTABS.rules.keys.indexOf(raw.ruleTab) !== -1) out.ruleTab = raw.ruleTab;
+    if (typeof raw.scheduleMonth === 'string' && MONTHS.indexOf(raw.scheduleMonth) !== -1) out.scheduleMonth = raw.scheduleMonth;
+    if (raw.rankMode === 'team' || raw.rankMode === 'player') out.rankMode = raw.rankMode;
+    if (typeof raw.rankCat === 'string' && RANK_CATS.indexOf(raw.rankCat) !== -1) out.rankCat = raw.rankCat;
+    if (raw.newsSort === 'latest' || raw.newsSort === 'views') out.newsSort = raw.newsSort;
+    return out;
+  }
+
+  function stateToHash(s) {
+    var parts = [s.tab];
+    if (s.tab === 'roster') {
+      if (s.rosterTab !== 'players') parts.push(s.rosterTab);
+    } else if (s.tab === 'schedule') {
+      if (s.scheduleTab !== 'today') parts.push(s.scheduleTab);
+      if (s.scheduleTab === 'rank' && s.rankMode === 'player') parts.push('player');
+    } else if (s.tab === 'news') {
+      if (s.newsSort === 'views') parts.push('views');
+    } else if (s.tab === 'rules') {
+      if (s.ruleTab === 'quiz') parts.push('quiz');
+    }
+    var h = '#' + parts.join('/');
+    if (s.tab === 'schedule' && s.scheduleMonth && s.scheduleMonth !== DEFAULT_MONTH) {
+      h += '?m=' + encodeURIComponent(s.scheduleMonth);
+    }
+    return h;
+  }
+
+  /* 해시는 해당 탭의 하위 상태까지 명시한 것으로 본다 (빠지면 기본값).
+     해시에 담기지 않는 값(다른 탭의 하위 탭·rankMode 등)은 세션 값을 그대로 둔다. */
+  function parseHash(rawHash) {
+    var raw = String(rawHash || '').replace(/^#/, '');
+    if (!raw) return null;
+    var query = '';
+    var qi = raw.indexOf('?');
+    if (qi !== -1) { query = raw.slice(qi + 1); raw = raw.slice(0, qi); }
+    var segs = raw.split('/').filter(function (x) { return x !== ''; }).map(function (x) {
+      try { return decodeURIComponent(x); } catch (e) { return x; }
+    });
+    if (!segs.length) return null;
+    var tab = segs[0].toLowerCase();
+    if (TAB_ORDER.indexOf(tab) === -1) return null;
+    var out = { tab: tab };
+    if (tab === 'roster') {
+      out.rosterTab = (segs[1] === 'entry' || segs[1] === 'songs') ? segs[1] : 'players';
+    } else if (tab === 'schedule') {
+      var st = (segs[1] === 'upcoming' || segs[1] === 'recent' || segs[1] === 'rank') ? segs[1] : 'today';
+      out.scheduleTab = st;
+      if (st === 'rank') out.rankMode = (segs[2] === 'player') ? 'player' : 'team';
+      var mm = /(?:^|&)m=([^&]*)/.exec(query);
+      var month = mm ? decodeURIComponent(mm[1]) : '';
+      out.scheduleMonth = MONTHS.indexOf(month) !== -1 ? month : DEFAULT_MONTH;
+    } else if (tab === 'news') {
+      out.newsSort = (segs[1] === 'views') ? 'views' : 'latest';
+    } else if (tab === 'rules') {
+      out.ruleTab = (segs[1] === 'quiz') ? 'quiz' : 'learn';
+    }
+    return out;
+  }
+
+  function readSessionState() {
+    try {
+      var raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      return sanitizeState(JSON.parse(raw));
+    } catch (e) { return null; }
+  }
+
+  function persistState() {
+    if (suppressPersist) return;
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(state)); } catch (e) {}
+    var h = stateToHash(state);
+    if (getLocationHash() === h) return;
+    try {
+      if (window.history && typeof window.history.replaceState === 'function') window.history.replaceState(null, '', h);
+      else if (window.location) window.location.hash = h;
+    } catch (e2) {}
+  }
 
   var viewViewportEl = $('viewViewport');
   var viewTrackEl = $('viewTrack');
@@ -10428,10 +10593,7 @@ if ('serviceWorker' in navigator) {
     scrollTabIntoView(activeBtn);
   }
 
-  function switchTab(name) {
-    var idx = TAB_ORDER.indexOf(name);
-    if (idx < 0) return;
-    state.tab = name;
+  function applyTabUI(name) {
     document.querySelectorAll('#viewTrack .view').forEach(function (v) {
       v.classList.toggle('active', v.id === 'view-' + name);
     });
@@ -10440,10 +10602,18 @@ if ('serviceWorker' in navigator) {
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+  }
+
+  function switchTab(name) {
+    var idx = TAB_ORDER.indexOf(name);
+    if (idx < 0) return;
+    state.tab = name;
+    applyTabUI(name);
     moveTrack(idx, 0, true);
     setMainViewportHeight(idx, true);
     /* never scrollTo synchronously during the slide — soft scroll only after it settles */
     scheduleSoftScroll();
+    persistState();
   }
 
   /* ---------- 탭 바 · 빠른 이동 카드 ---------- */
@@ -10473,6 +10643,7 @@ if ('serviceWorker' in navigator) {
   };
   window.hubRefreshSubHeight = function (group) { refreshSubHeight(group); };
   window.hubOpenRulesSub = function (key) { setRuleTab(key === 'quiz' ? 'quiz' : 'learn'); };
+  window.hubInitialRuleTab = function () { return state.ruleTab; };
 
   /* =========================================================
      좌우 스와이프 — 1:1 손가락 추적 (메인 5탭 + 하위 탭 실제 트랙)
@@ -10787,22 +10958,26 @@ if ('serviceWorker' in navigator) {
     layoutSubGroup('roster', key, animate);
     /* 서브 탭 전환 뒤 높이가 바뀌었을 수 있어 한 번 더 맞춘다 */
     setSubViewportHeight(SUBTABS.roster, Math.max(0, SUBTABS.roster.keys.indexOf(key)), animate);
+    persistState();
   }
 
   /* =========================================================
      3) 경기 · 순위 (시즌 준비 중인 예시 구조)
      ========================================================= */
+  /* KBO 10개 구단 — 팀 순위표 팀명 옆 로고.
+     삼성은 기존 투명 로고(photos/logo.png), 나머지는 KBO 공식 엠블럼과 같은 디자인의
+     실제 구단 로고를 photos/teams/ 에 저장해 두었다. */
   var KBO_TEAMS = [
-    { name: '기아 타이거즈' },
-    { name: 'KT 위즈' },
-    { name: 'LG 트윈스' },
-    { name: 'NC 다이노스' },
-    { name: 'SSG 랜더스' },
-    { name: '두산 베어스' },
-    { name: '롯데 자이언츠' },
-    { name: '삼성 라이온즈' },
-    { name: '키움 히어로즈' },
-    { name: '한화 이글스' }
+    { name: '기아 타이거즈', logo: 'photos/teams/kia.png' },
+    { name: 'KT 위즈', logo: 'photos/teams/kt.png' },
+    { name: 'LG 트윈스', logo: 'photos/teams/lg.png' },
+    { name: 'NC 다이노스', logo: 'photos/teams/nc.png' },
+    { name: 'SSG 랜더스', logo: 'photos/teams/ssg.png' },
+    { name: '두산 베어스', logo: 'photos/teams/doosan.png' },
+    { name: '롯데 자이언츠', logo: 'photos/teams/lotte.png' },
+    { name: '삼성 라이온즈', logo: 'photos/logo.png' },
+    { name: '키움 히어로즈', logo: 'photos/teams/kiwoom.png' },
+    { name: '한화 이글스', logo: 'photos/teams/hanwha.png' }
   ];
   var RANK_CATS = ['타율', '홈런', '타점', '평균자책점', '탈삼진', '세이브'];
   var RANK_SKEL_W = ['w80', 'w65', 'w70', 'w55', 'w60'];
@@ -10855,12 +11030,9 @@ if ('serviceWorker' in navigator) {
     layoutSubGroup('schedule', key, animate);
     if (key === 'today') renderToday();
     else if (key === 'rank') renderRank();
-    else {
-      renderSchedule();
-      /* 하이라이트는 '결과' 탭 안 결과 카드 바로 아래에 함께 표시된다 */
-      if (key === 'recent') renderHighlight();
-    }
+    else renderSchedule();
     refreshSubHeight('schedule');
+    persistState();
   }
 
   function renderToday() {
@@ -10891,32 +11063,67 @@ if ('serviceWorker' in navigator) {
     state.scheduleMonth = MONTHS[next];
     renderSchedule();
     refreshSubHeight('schedule');
+    persistState();
   }
   document.querySelectorAll('[data-month-step]').forEach(function (b) {
     b.addEventListener('click', function () { stepMonth(Number(b.dataset.monthStep)); });
   });
 
-  function scheduleCardsHtml(upcoming) {
+  /* 경기 카드 한 장 (예시 자리). inGroup 이면 결과 카드 + 하이라이트를 감싸는
+     .game-result-group 안에 들어가므로 우선 배지 테두리는 그룹이 맡는다. */
+  function gameCardHtml(n, upcoming, inGroup) {
     var tag = upcoming ? '일정 준비 중' : '결과 준비 중';
     var priorityText = upcoming ? '오늘 · 해당일 경기 우선' : '최근 · 해당일 경기 우선';
+    var label = upcoming ? ('경기 ' + n + ' 자리') : ('최근 경기 ' + n + ' 자리');
+    var first = n === 1;
+    return '<article class="game-card' + (first && !inGroup ? ' priority' : '') + '">' +
+        '<div class="card-head-row">' +
+          '<span class="card-head-label">' + label + '</span>' +
+          '<span class="pill-proto">' + tag + '</span>' +
+        '</div>' +
+        (first ? '<span class="game-priority">' + priorityText + '</span>' : '') +
+        '<div class="game-teams">' +
+          '<div class="team"><span class="team-name">삼성</span><span class="team-note">홈/원정 자리</span></div>' +
+          '<span class="game-vs">' + (upcoming ? 'VS' : '—') + '</span>' +
+          '<div class="team"><span class="team-name">상대</span><span class="team-note">팀명 자리</span></div>' +
+        '</div>' +
+        '<div class="game-meta"><span>' + (upcoming ? '일시 자리' : '스코어 · 승패 자리') + '</span><span>구장 자리</span></div>' +
+      '</article>';
+  }
+
+  /* 그 경기의 하이라이트 자리 — 가짜 영상 링크·점수 없이 기존 예시 톤 유지 */
+  function highlightCardHtml(item) {
+    return '<article class="hl-card" aria-label="' + esc(item.label) + ' 예시 영역">' +
+        '<span class="hl-thumb">' +
+          '<span class="hl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
+          '<span class="hl-thumb-label">삼성 vs 상대 · 하이라이트 자리</span>' +
+        '</span>' +
+        '<span class="hl-body">' +
+          '<span class="card-head-row">' +
+            '<span class="card-head-label">' + esc(item.label) + '</span>' +
+            '<span class="pill-proto">하이라이트 연동 준비 중</span>' +
+          '</span>' +
+          '<span class="hl-desc">이 경기의 하이라이트가 여기에 표시됩니다 (홈페이지에서 바로 재생)</span>' +
+        '</span>' +
+      '</article>';
+  }
+
+  function scheduleCardsHtml(upcoming) {
+    var out = '';
+    for (var n = 1; n <= 4; n++) out += gameCardHtml(n, upcoming, false);
+    return out;
+  }
+
+  /* '결과' 탭: 각 경기 결과 카드 바로 아래에 그 경기 하이라이트가 한 쌍으로 붙는다 */
+  function scheduleResultGroupsHtml() {
     var out = '';
     for (var n = 1; n <= 4; n++) {
-      var label = upcoming ? ('경기 ' + n + ' 자리') : ('최근 경기 ' + n + ' 자리');
-      var first = n === 1;
+      var item = HIGHLIGHT_ITEMS[n - 1] || { label: '하이라이트 ' + n + ' 자리' };
       out +=
-        '<article class="game-card' + (first ? ' priority' : '') + '">' +
-          '<div class="card-head-row">' +
-            '<span class="card-head-label">' + label + '</span>' +
-            '<span class="pill-proto">' + tag + '</span>' +
-          '</div>' +
-          (first ? '<span class="game-priority">' + priorityText + '</span>' : '') +
-          '<div class="game-teams">' +
-            '<div class="team"><span class="team-name">삼성</span><span class="team-note">홈/원정 자리</span></div>' +
-            '<span class="game-vs">' + (upcoming ? 'VS' : '—') + '</span>' +
-            '<div class="team"><span class="team-name">상대</span><span class="team-note">팀명 자리</span></div>' +
-          '</div>' +
-          '<div class="game-meta"><span>' + (upcoming ? '일시 자리' : '스코어 · 승패 자리') + '</span><span>구장 자리</span></div>' +
-        '</article>';
+        '<div class="game-result-group' + (n === 1 ? ' priority' : '') + '" data-game-slot="' + n + '">' +
+          gameCardHtml(n, false, true) +
+          highlightCardHtml(item) +
+        '</div>';
     }
     return out;
   }
@@ -10932,36 +11139,12 @@ if ('serviceWorker' in navigator) {
     if ($('monthPrevRecent')) $('monthPrevRecent').disabled = atStart;
     if ($('monthNext')) $('monthNext').disabled = atEnd;
     if ($('monthNextRecent')) $('monthNextRecent').disabled = atEnd;
+    /* 일정(#scheduleStack)에는 하이라이트를 붙이지 않는다 */
     if ($('scheduleStack')) $('scheduleStack').innerHTML = scheduleCardsHtml(true);
-    if ($('scheduleStackRecent')) $('scheduleStackRecent').innerHTML = scheduleCardsHtml(false);
+    if ($('scheduleStackRecent')) $('scheduleStackRecent').innerHTML = scheduleResultGroupsHtml();
   }
 
-  function renderHighlight() {
-    var stack = $('highlightStack');
-    if (!stack) return;
-    stack.innerHTML = '';
-    HIGHLIGHT_ITEMS.forEach(function (h) {
-      var art = document.createElement('article');
-      art.className = 'hl-card';
-      art.setAttribute('aria-label', h.label + ' 예시 영역');
-      art.innerHTML =
-        '<span class="hl-thumb">' +
-          '<span class="hl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
-          '<span class="hl-thumb-label">삼성 vs 상대 · 하이라이트 자리</span>' +
-        '</span>' +
-        '<span class="hl-body">' +
-          '<span class="card-head-row">' +
-            '<span class="card-head-label">' + esc(h.label) + '</span>' +
-            '<span class="pill-proto">하이라이트 연동 준비 중</span>' +
-          '</span>' +
-          '<span class="hl-desc">최신 경기 하이라이트가 여기에 표시됩니다 (홈페이지에서 바로 재생)</span>' +
-        '</span>';
-      stack.appendChild(art);
-    });
-  }
-
-  function setRankMode(key) {
-    state.rankMode = key;
+  function syncRankModeUI(key) {
     document.querySelectorAll('[data-rank]').forEach(function (b) {
       var on = b.dataset.rank === key;
       b.classList.toggle('active', on);
@@ -10969,8 +11152,14 @@ if ('serviceWorker' in navigator) {
     });
     if ($('rankpanel-team')) $('rankpanel-team').hidden = key !== 'team';
     if ($('rankpanel-player')) $('rankpanel-player').hidden = key !== 'player';
+  }
+
+  function setRankMode(key) {
+    state.rankMode = key === 'player' ? 'player' : 'team';
+    syncRankModeUI(state.rankMode);
     renderRank();
     if (state.scheduleTab === 'rank') refreshSubHeight('schedule');
+    persistState();
   }
 
   function renderRank() {
@@ -10995,7 +11184,10 @@ if ('serviceWorker' in navigator) {
       rows +=
         '<div class="rank-row' + (sam ? ' samsung' : '') + '" role="row">' +
           '<span class="c-rank" role="cell">—</span>' +
-          '<span class="c-team" role="cell">' + esc(t.name) + '</span>' +
+          '<span class="c-team" role="cell">' +
+            '<img class="team-logo" src="' + esc(t.logo) + '" alt="" width="22" height="22" loading="lazy" decoding="async">' +
+            '<span class="c-team-name">' + esc(t.name) + '</span>' +
+          '</span>' +
           '<span class="c-val" role="cell">—</span>' +
           '<span class="c-val" role="cell">—</span>' +
           '<span class="c-val" role="cell">—</span>' +
@@ -11038,15 +11230,20 @@ if ('serviceWorker' in navigator) {
     b.addEventListener('click', function () { setNewsSort(b.dataset.nsort); });
   });
 
-  function setNewsSort(key) {
-    state.newsSort = key;
+  function syncNewsSortUI(key) {
     document.querySelectorAll('[data-nsort]').forEach(function (b) {
       var on = b.dataset.nsort === key;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+  }
+
+  function setNewsSort(key) {
+    state.newsSort = key === 'views' ? 'views' : 'latest';
+    syncNewsSortUI(state.newsSort);
     renderNews();
     if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+    persistState();
   }
 
   function newsThumbHtml(n) {
@@ -11125,26 +11322,95 @@ if ('serviceWorker' in navigator) {
     if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
   }
 
-  function loadNews() {
-    newsStatus = 'loading';
-    renderNews();
-    if (typeof fetch !== 'function') { newsStatus = 'error'; renderNews(); return; }
+  /* ---------- 뉴스 수동 새로고침 버튼 + 캐시 버스팅 ---------- */
+  var newsRefreshing = false;
+  var newsFeedbackTimer = null;
+  var NEWS_REFRESH_TEXT = { idle: '새로고침', loading: '불러오는 중', done: '완료', fail: '실패' };
+
+  function setNewsRefreshUI(mode) {
+    var btn = $('newsRefreshBtn');
+    var label = $('newsRefreshLabel');
+    if (btn) {
+      btn.disabled = (mode === 'loading');
+      btn.classList.toggle('is-loading', mode === 'loading');
+      btn.classList.toggle('is-done', mode === 'done');
+      btn.classList.toggle('is-fail', mode === 'fail');
+      btn.setAttribute('aria-busy', mode === 'loading' ? 'true' : 'false');
+      btn.setAttribute('aria-label', mode === 'loading' ? '뉴스를 불러오는 중' : '뉴스 새로고침');
+    }
+    if (label) label.textContent = NEWS_REFRESH_TEXT[mode] || NEWS_REFRESH_TEXT.idle;
+  }
+
+  function clearNewsFeedbackTimer() {
+    if (newsFeedbackTimer !== null && typeof clearTimeout === 'function') clearTimeout(newsFeedbackTimer);
+    newsFeedbackTimer = null;
+  }
+
+  /* 완료/실패 피드백을 잠깐 보여 준 뒤 기본 라벨로 되돌린다 */
+  function flashNewsRefresh(mode) {
+    clearNewsFeedbackTimer();
+    setNewsRefreshUI(mode);
+    if (typeof setTimeout !== 'function') return;
+    newsFeedbackTimer = setTimeout(function () {
+      newsFeedbackTimer = null;
+      if (!newsRefreshing) setNewsRefreshUI('idle');
+    }, 1400);
+  }
+
+  function requestNewsData(done, fail) {
+    if (typeof fetch !== 'function') { fail(); return; }
     var req;
-    try { req = fetch('./news-data.json', { cache: 'no-store' }); }
-    catch (err) { newsStatus = 'error'; renderNews(); return; }
-    if (!req || typeof req.then !== 'function') { newsStatus = 'error'; renderNews(); return; }
+    try { req = fetch('./news-data.json?t=' + Date.now(), { cache: 'no-store' }); }
+    catch (err) { fail(); return; }
+    if (!req || typeof req.then !== 'function') { fail(); return; }
     req.then(function (res) {
       if (!res || !res.ok) throw new Error('news-data ' + (res && res.status));
       return typeof res.json === 'function' ? res.json() : JSON.parse('');
     }).then(function (data) {
       if (!data || !Array.isArray(data.latest)) throw new Error('bad news-data');
+      done(data);
+    }).catch(function () { fail(); });
+  }
+
+  function loadNews(opts) {
+    var manual = Boolean(opts && opts.manual);
+    if (manual) {
+      if (newsRefreshing) return;
+      newsRefreshing = true;
+      clearNewsFeedbackTimer();
+      setNewsRefreshUI('loading');
+      requestNewsData(function (data) {
+        newsRefreshing = false;
+        applyNewsData(data);
+        flashNewsRefresh('done');
+      }, function () {
+        newsRefreshing = false;
+        if (newsStatus === 'ready' && newsData) {
+          /* 보고 있던 목록은 그대로 두고 실패만 짧게 알린다 */
+          flashNewsRefresh('fail');
+        } else {
+          newsStatus = 'error';
+          renderNews();
+          if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+          setNewsRefreshUI('idle');
+        }
+      });
+      return;
+    }
+    newsStatus = 'loading';
+    renderNews();
+    requestNewsData(function (data) {
       applyNewsData(data);
-    }).catch(function () {
+    }, function () {
       newsStatus = 'error';
       renderNews();
       if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
     });
   }
+
+  var newsRefreshBtn = $('newsRefreshBtn');
+  if (newsRefreshBtn) newsRefreshBtn.addEventListener('click', function () { loadNews({ manual: true }); });
+
   window.hubApplyNewsData = applyNewsData;
   window.hubLoadNews = loadNews;
 
@@ -11157,26 +11423,68 @@ if ('serviceWorker' in navigator) {
 
   function setRuleTab(key, opts) {
     var animate = !opts || opts.animate !== false;
-    state.ruleTab = key;
-    layoutSubGroup('rules', key, animate);
-    if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab(key);
+    state.ruleTab = key === 'quiz' ? 'quiz' : 'learn';
+    layoutSubGroup('rules', state.ruleTab, animate);
+    if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab(state.ruleTab);
     refreshSubHeight('rules');
+    persistState();
   }
 
-  /* ---------- 초기 렌더 ---------- */
-  renderToday();
-  renderSchedule();
-  renderHighlight();
-  renderRank();
-  loadNews();
+  /* ---------- 상태 복원 + 초기 렌더 ---------- */
+  function restoreInitialState() {
+    var next = {};
+    for (var k in DEFAULT_STATE) if (hasOwn(DEFAULT_STATE, k)) next[k] = DEFAULT_STATE[k];
+    var saved = readSessionState();
+    if (saved) for (var sk in saved) if (hasOwn(saved, sk)) next[sk] = saved[sk];
+    var fromHash = parseHash(getLocationHash());
+    if (fromHash) for (var hk in fromHash) if (hasOwn(fromHash, hk)) next[hk] = fromHash[hk];
+    for (var fk in DEFAULT_STATE) if (hasOwn(DEFAULT_STATE, fk)) state[fk] = next[fk];
+  }
 
-  /* 하위 탭 트랙 초기 배치 + 높이 동기화 */
-  Object.keys(SUBTABS).forEach(function (g) {
-    var conf = SUBTABS[g];
-    layoutSubGroup(g, state[conf.stateKey], false);
-  });
-  moveTrack(0, 0, false);
-  setMainViewportHeight(0, false);
+  /* 현재 state 를 화면 전체(하위 탭·정렬·순위 모드·메인 탭·높이)에 반영한다 */
+  function applyStateToUI(opts) {
+    var animate = Boolean(opts && opts.animate);
+    Object.keys(SUBTABS).forEach(function (g) {
+      var conf = SUBTABS[g];
+      var key = state[conf.stateKey];
+      layoutSubGroup(g, key, animate);
+      setSubViewportHeight(conf, Math.max(0, conf.keys.indexOf(key)), animate);
+    });
+    syncNewsSortUI(state.newsSort);
+    syncRankModeUI(state.rankMode);
+    renderToday();
+    renderSchedule();
+    renderRank();
+    renderNews();
+    refreshSubHeight('schedule');
+    refreshSubHeight('rules');
+    if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab(state.ruleTab);
+    applyTabUI(state.tab);
+    var idx = Math.max(0, TAB_ORDER.indexOf(state.tab));
+    moveTrack(idx, 0, animate);
+    setMainViewportHeight(idx, animate);
+    if (animate) scheduleSoftScroll();
+  }
+
+  /* 주소창 해시가 바뀌었을 때(직접 수정·링크 이동·뒤로/앞으로) 그 상태로 따라간다 */
+  function applyLocationHash() {
+    var fromHash = parseHash(getLocationHash());
+    if (!fromHash) return;
+    suppressPersist = true;
+    for (var k in fromHash) if (hasOwn(fromHash, k)) state[k] = fromHash[k];
+    applyStateToUI({ animate: true });
+    suppressPersist = false;
+    persistState();
+  }
+  window.addEventListener('hashchange', applyLocationHash);
+
+  suppressPersist = true;
+  restoreInitialState();
+  setNewsRefreshUI('idle');
+  applyStateToUI({ animate: false });
+  suppressPersist = false;
+  persistState();
+  loadNews();
   initSubHeightObservers();
 })();
 </script>
@@ -11977,6 +12285,10 @@ if ('serviceWorker' in navigator) {
   updateProgress();
   renderQuizSetupChips();
   updateQuizStartInfo();
+  /* 해시·세션으로 #rules/quiz 상태가 복원된 경우 퀴즈 첫 화면을 맞춘다 */
+  if (typeof window.hubInitialRuleTab === 'function' && window.hubInitialRuleTab() === 'quiz') {
+    window.rulesHubOnTab('quiz');
+  }
 })();
 </script>
 </body>
