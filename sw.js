@@ -2,8 +2,9 @@
    모든 경로는 서비스 워커 위치(scope) 기준 상대 경로라 GitHub Pages 프로젝트 경로
    (/samsung-lions/) 에서도 그대로 동작합니다. 외부(YouTube 등) 요청은 건드리지 않습니다.
    v7: 5탭 통합 홈페이지(홈·선수단·경기·순위·뉴스·야구 룰) + rules-data.js 프리캐시
-   v8: 홈 탭 상단 중복 히어로 배너 제거 */
-const CACHE_NAME = 'lions-web-v8';
+   v8: 홈 탭 상단 중복 히어로 배너 제거
+   v9: 응원가 탭(팀·타자·투수) 상단 설명 박스 3개 제거 */
+const CACHE_NAME = 'lions-web-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
