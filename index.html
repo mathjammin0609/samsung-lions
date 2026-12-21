@@ -2714,11 +2714,36 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .search-clear { width: 44px; height: 44px; right: 2px; font-size: 22px; line-height: 1; border-radius: 10px; }
 .search-clear:active { background: rgba(255, 255, 255, 0.12); }
 
-/* 팀 순위: 각 팀명 옇에 실제 구단 로고 + 모바일 폭에서도 표가 안 찌그러지는 열 폭 */
+/* 팀 순위: 각 팀명 옆에 실제 구단 로고 + 모바일 폭에서도 표가 안 찌그러지는 열 폭 */
 .rank-row { grid-template-columns: 24px minmax(0, 1fr) 28px 22px 22px 22px 34px 36px; gap: 2px; padding: 8px 7px; }
 .rank-row .c-team { display: flex; align-items: center; gap: 5px; min-width: 0; padding-left: 2px; overflow: hidden; }
 .rank-row .c-team .team-logo { width: 21px; height: 21px; object-fit: contain; flex-shrink: 0; display: block; }
 .rank-row .c-team .c-team-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 순위 · 개인 기록: 2026 정규시즌 최종 실데이터 표시 */
+.pill-data {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  background: rgba(59, 130, 246, 0.14);
+  color: #BFDBFE;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.rank-empty { padding: 22px 10px; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.rank-row .c-val { font-variant-numeric: tabular-nums; }
+.rank-row .c-val.c-pct, .rank-row .c-val.c-gb { color: #EAF2FF; font-weight: 700; }
+#rankList { margin-top: 10px; }
+.rank-item .rank-item-main { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.rank-player-name { font-size: 14px; font-weight: 800; color: #FFFFFF; line-height: 1.3; }
+.rank-player-team { font-size: 11.5px; font-weight: 600; color: #8FA9CC; line-height: 1.3; }
+.rank-item .rank-item-val { color: #EAF2FF; font-variant-numeric: tabular-nums; }
+.rank-item.samsung { background: linear-gradient(90deg, rgba(25, 113, 229, 0.26) 0%, rgba(25, 113, 229, 0.06) 100%); box-shadow: inset 3px 0 0 #60A5FA; }
+.rank-item.samsung .rank-player-team { color: #93C5FD; }
 
 /* 경기·순위 '결과' 탭: 경기 결과 카드 + 그 경기 하이라이트를 한 쌍으로 묶은 카드 */
 .game-result-group {
@@ -4048,14 +4073,14 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         <div class="rank-bar">
           <div class="rank-bar-main">
             <span class="rank-bar-title">KBO 팀 순위</span>
-            <span class="rank-bar-sub">정규시즌 10개 구단</span>
+            <span class="rank-bar-sub" id="teamRankSub">2026 정규시즌 최종 기록 · 10개 구단 · 144경기</span>
           </div>
-          <span class="pill-proto">순위 연동 준비 중 · 비실시간</span>
+          <span class="pill-data" id="teamRankBadge">2026 정규시즌 최종 기록</span>
         </div>
         <div class="rank-table-wrap">
-          <div class="rank-table" id="teamRankTable" role="table" aria-label="KBO 팀 순위 구조"></div>
+          <div class="rank-table" id="teamRankTable" role="table" aria-label="2026 KBO 정규시즌 최종 팀 순위"></div>
         </div>
-        <p class="rank-foot">표의 팀 순서는 가나다순으로 나열한 구조일 뿐 실제 순위가 아닙니다. 순위 · 경기 · 승 · 패 · 무 · 승률 · 게임차 숫자는 연동 후 채워집니다.</p>
+        <p class="rank-foot" id="teamRankFoot">2026 KBO 정규시즌 최종 순위(승률 기준, 144경기)입니다. 포스트시즌(한국시리즈) 결과는 반영하지 않았습니다 — 2026 한국시리즈는 삼성 라이온즈가 우승했습니다. 출처: KBO 기록실.</p>
       </div>
 
       <div id="rankpanel-player" hidden>
@@ -4063,12 +4088,12 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         <div class="rank-bar">
           <div class="rank-bar-main">
             <span class="rank-bar-title" id="rankListTitle">타율 TOP 5</span>
-            <span class="rank-bar-sub">리그 상위 5명 자리</span>
+            <span class="rank-bar-sub" id="rankListSub">2026 정규시즌 최종 기록 · 규정타석 이상</span>
           </div>
-          <span class="pill-proto">기록 연동 준비 중 · 비실시간</span>
+          <span class="pill-data" id="playerRankBadge">2026 정규시즌 최종 기록</span>
         </div>
-        <div class="rank-list" id="rankList" aria-label="개인 기록 TOP 5 구조"></div>
-        <p class="rank-foot">기록 종류를 누르면 그 부문 TOP 5 자리가 표시됩니다. 선수 이름 · 소속팀 · 기록 숫자는 연동 후 채워집니다.</p>
+        <div class="rank-list" id="rankList" aria-label="2026 정규시즌 개인 기록 순위"></div>
+        <p class="rank-foot" id="rankPlayerFoot">2026 KBO 정규시즌 최종 기록입니다. 타율·출루율은 규정타석, 평균자책점은 규정이닝, 승률은 10승 이상 기준이며 같은 기록은 공동 순위로 같은 순위 숫자를 표시합니다. 삼성 라이온즈 소속 선수는 파란색으로 강조했습니다. 출처: KBO 기록실.</p>
       </div>
     </div>
 
@@ -10321,7 +10346,7 @@ if ('serviceWorker' in navigator) {
     scheduleTab: 'today',
     scheduleMonth: '2027.03',
     rankMode: 'team',
-    rankCat: '타율',
+    rankCat: 'avg',
     newsSort: 'latest',
     ruleTab: 'learn'
   };
@@ -10329,8 +10354,9 @@ if ('serviceWorker' in navigator) {
   var DEFAULT_MONTH = '2027.03';
   var DEFAULT_STATE = {
     tab: 'home', rosterTab: 'players', scheduleTab: 'today', scheduleMonth: DEFAULT_MONTH,
-    rankMode: 'team', rankCat: '타율', newsSort: 'latest', ruleTab: 'learn'
+    rankMode: 'team', rankCat: 'avg', newsSort: 'latest', ruleTab: 'learn'
   };
+  var RANK_CAT_KEYS = ['avg', 'hr', 'rbi', 'hits', 'sb', 'obp', 'era', 'wins', 'so', 'sv', 'hld', 'wprate'];
   var suppressPersist = false;
 
   function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -10351,7 +10377,7 @@ if ('serviceWorker' in navigator) {
     if (typeof raw.ruleTab === 'string' && SUBTABS.rules.keys.indexOf(raw.ruleTab) !== -1) out.ruleTab = raw.ruleTab;
     if (typeof raw.scheduleMonth === 'string' && MONTHS.indexOf(raw.scheduleMonth) !== -1) out.scheduleMonth = raw.scheduleMonth;
     if (raw.rankMode === 'team' || raw.rankMode === 'player') out.rankMode = raw.rankMode;
-    if (typeof raw.rankCat === 'string' && RANK_CATS.indexOf(raw.rankCat) !== -1) out.rankCat = raw.rankCat;
+    if (typeof raw.rankCat === 'string' && RANK_CAT_KEYS.indexOf(raw.rankCat) !== -1) out.rankCat = raw.rankCat;
     if (raw.newsSort === 'latest' || raw.newsSort === 'views') out.newsSort = raw.newsSort;
     return out;
   }
@@ -10964,23 +10990,23 @@ if ('serviceWorker' in navigator) {
   /* =========================================================
      3) 경기 · 순위 (시즌 준비 중인 예시 구조)
      ========================================================= */
-  /* KBO 10개 구단 — 팀 순위표 팀명 옆 로고.
+  /* KBO 10개 구단 — 팀 순위표 팀명 옆 로고. 2026 정규시즌 최종 순위 순서.
      삼성은 기존 투명 로고(photos/logo.png), 나머지는 KBO 공식 엠블럼과 같은 디자인의
      실제 구단 로고를 photos/teams/ 에 저장해 두었다. */
   var KBO_TEAMS = [
-    { name: '기아 타이거즈', logo: 'photos/teams/kia.png' },
-    { name: 'KT 위즈', logo: 'photos/teams/kt.png' },
-    { name: 'LG 트윈스', logo: 'photos/teams/lg.png' },
-    { name: 'NC 다이노스', logo: 'photos/teams/nc.png' },
-    { name: 'SSG 랜더스', logo: 'photos/teams/ssg.png' },
-    { name: '두산 베어스', logo: 'photos/teams/doosan.png' },
-    { name: '롯데 자이언츠', logo: 'photos/teams/lotte.png' },
-    { name: '삼성 라이온즈', logo: 'photos/logo.png' },
-    { name: '키움 히어로즈', logo: 'photos/teams/kiwoom.png' },
-    { name: '한화 이글스', logo: 'photos/teams/hanwha.png' }
+    { key: 'kt', name: 'KT 위즈', logo: 'photos/teams/kt.png' },
+    { key: 'samsung', name: '삼성 라이온즈', logo: 'photos/logo.png' },
+    { key: 'kia', name: 'KIA 타이거즈', logo: 'photos/teams/kia.png' },
+    { key: 'lg', name: 'LG 트윈스', logo: 'photos/teams/lg.png' },
+    { key: 'doosan', name: '두산 베어스', logo: 'photos/teams/doosan.png' },
+    { key: 'ssg', name: 'SSG 랜더스', logo: 'photos/teams/ssg.png' },
+    { key: 'lotte', name: '롯데 자이언츠', logo: 'photos/teams/lotte.png' },
+    { key: 'nc', name: 'NC 다이노스', logo: 'photos/teams/nc.png' },
+    { key: 'hanwha', name: '한화 이글스', logo: 'photos/teams/hanwha.png' },
+    { key: 'kiwoom', name: '키움 히어로즈', logo: 'photos/teams/kiwoom.png' }
   ];
-  var RANK_CATS = ['타율', '홈런', '타점', '평균자책점', '탈삼진', '세이브'];
-  var RANK_SKEL_W = ['w80', 'w65', 'w70', 'w55', 'w60'];
+  var TEAM_BY_KEY = {};
+  KBO_TEAMS.forEach(function (t) { TEAM_BY_KEY[t.key] = t; });
   var MONTHS = ['2027.02', '2027.03', '2027.04', '2027.05', '2027.06', '2027.07', '2027.08', '2027.09', '2027.10'];
   var HIGHLIGHT_ITEMS = [
     { label: '하이라이트 1 자리' },
@@ -11167,7 +11193,57 @@ if ('serviceWorker' in navigator) {
     else renderPlayerRank();
   }
 
+  /* =========================================================
+     순위 · 개인 기록 — 2026 정규시즌 최종 기록(rank-data.json 실데이터)
+     ========================================================= */
+  var rankData = null;
+  var rankStatus = 'loading';   /* loading | ready | error */
+
+  function requestRankData(done, fail) {
+    if (typeof fetch !== 'function') { fail(); return; }
+    var req;
+    try { req = fetch('./rank-data.json', { cache: 'no-store' }); }
+    catch (err) { fail(); return; }
+    if (!req || typeof req.then !== 'function') { fail(); return; }
+    req.then(function (res) {
+      if (!res || !res.ok) throw new Error('rank-data ' + (res && res.status));
+      return typeof res.json === 'function' ? res.json() : JSON.parse('');
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.team_standings) || !Array.isArray(data.player_categories)) throw new Error('bad rank-data');
+      done(data);
+    }).catch(function () { fail(); });
+  }
+
+  function applyRankData(data) {
+    rankData = data;
+    rankStatus = 'ready';
+    if (data.team_note && $('teamRankFoot')) $('teamRankFoot').textContent = data.team_note;
+    if (data.player_note && $('rankPlayerFoot')) $('rankPlayerFoot').textContent = data.player_note;
+    renderRank();
+    if (state.tab === 'schedule' && state.scheduleTab === 'rank') refreshSubHeight('schedule');
+  }
+
+  function loadRankData() {
+    rankStatus = 'loading';
+    renderRank();
+    requestRankData(applyRankData, function () {
+      rankStatus = 'error';
+      renderRank();
+      if (state.tab === 'schedule' && state.scheduleTab === 'rank') refreshSubHeight('schedule');
+    });
+  }
+  window.hubApplyRankData = applyRankData;
+  window.hubLoadRankData = loadRankData;
+
+  function rankEmptyText() {
+    return rankStatus === 'error'
+      ? '2026 정규시즌 기록을 불러오지 못했어요. 잠시 후 다시 불러와 주세요.'
+      : '2026 정규시즌 기록을 불러오는 중…';
+  }
+
   function renderTeamRank() {
+    var table = $('teamRankTable');
+    if (!table) return;
     var rows =
       '<div class="rank-row head" role="row">' +
         '<span role="columnheader">순위</span>' +
@@ -11179,45 +11255,75 @@ if ('serviceWorker' in navigator) {
         '<span role="columnheader">승률</span>' +
         '<span role="columnheader">게임차</span>' +
       '</div>';
-    KBO_TEAMS.forEach(function (t) {
-      var sam = t.name.indexOf('삼성') === 0;
+    if (rankStatus !== 'ready' || !rankData) {
+      table.innerHTML = rows + '<div class="rank-empty">' + esc(rankEmptyText()) + '</div>';
+      return;
+    }
+    rankData.team_standings.forEach(function (t) {
+      var meta = TEAM_BY_KEY[t.team] || {};
+      var sam = t.team === 'samsung';
       rows +=
         '<div class="rank-row' + (sam ? ' samsung' : '') + '" role="row">' +
-          '<span class="c-rank" role="cell">—</span>' +
+          '<span class="c-rank" role="cell">' + esc(String(t.rank)) + '</span>' +
           '<span class="c-team" role="cell">' +
-            '<img class="team-logo" src="' + esc(t.logo) + '" alt="" width="22" height="22" loading="lazy" decoding="async">' +
-            '<span class="c-team-name">' + esc(t.name) + '</span>' +
+            '<img class="team-logo" src="' + esc(meta.logo || '') + '" alt="" width="22" height="22" loading="lazy" decoding="async">' +
+            '<span class="c-team-name">' + esc(t.name || meta.name || '') + '</span>' +
           '</span>' +
-          '<span class="c-val" role="cell">—</span>' +
-          '<span class="c-val" role="cell">—</span>' +
-          '<span class="c-val" role="cell">—</span>' +
-          '<span class="c-val" role="cell">—</span>' +
-          '<span class="c-val" role="cell">—</span>' +
-          '<span class="c-val" role="cell">—</span>' +
+          '<span class="c-val" role="cell">' + esc(String(t.games)) + '</span>' +
+          '<span class="c-val" role="cell">' + esc(String(t.wins)) + '</span>' +
+          '<span class="c-val" role="cell">' + esc(String(t.losses)) + '</span>' +
+          '<span class="c-val" role="cell">' + esc(String(t.draws)) + '</span>' +
+          '<span class="c-val c-pct" role="cell">' + esc(String(t.pct)) + '</span>' +
+          '<span class="c-val c-gb" role="cell">' + esc(String(t.gb)) + '</span>' +
         '</div>';
     });
-    if ($('teamRankTable')) $('teamRankTable').innerHTML = rows;
+    table.innerHTML = rows;
+  }
+
+  function findRankCategory(key) {
+    if (!rankData || !Array.isArray(rankData.player_categories)) return null;
+    var cats = rankData.player_categories;
+    for (var i = 0; i < cats.length; i++) if (cats[i].key === key) return cats[i];
+    return cats[0] || null;
   }
 
   function renderPlayerRank() {
-    makeChips($('rankCatChips'), RANK_CATS.map(function (c) { return { value: c, label: c }; }), state.rankCat, function (v) {
-      state.rankCat = v;
-      renderPlayerRank();
-    });
-    if ($('rankListTitle')) $('rankListTitle').textContent = state.rankCat + ' TOP 5';
-    var rows = '';
-    for (var n = 1; n <= 5; n++) {
-      rows +=
-        '<div class="rank-item' + (n === 1 ? ' top1' : '') + '">' +
-          '<span class="rank-no">' + n + '</span>' +
-          '<span class="rank-item-main">' +
-            '<span class="rank-item-label">선수명 · 소속팀 자리</span>' +
-            '<span class="skel ' + RANK_SKEL_W[n - 1] + '" aria-hidden="true"></span>' +
-          '</span>' +
-          '<span class="rank-item-val">—</span>' +
-        '</div>';
+    var chips = $('rankCatChips');
+    var list = $('rankList');
+    if (rankStatus !== 'ready' || !rankData) {
+      if (chips) chips.innerHTML = '';
+      if (list) list.innerHTML = '<div class="rank-empty">' + esc(rankEmptyText()) + '</div>';
+      return;
     }
-    if ($('rankList')) $('rankList').innerHTML = rows;
+    var cat = findRankCategory(state.rankCat);
+    if (!cat) return;
+    state.rankCat = cat.key;
+    makeChips(chips, rankData.player_categories.map(function (c) { return { value: c.key, label: c.label }; }), cat.key, function (v) {
+      state.rankCat = v;
+      persistState();
+      renderPlayerRank();
+      if (state.scheduleTab === 'rank') refreshSubHeight('schedule');
+    });
+    if ($('rankListTitle')) $('rankListTitle').textContent = cat.label + ' TOP 5';
+    if ($('rankListSub')) $('rankListSub').textContent = (rankData.title || '2026 정규시즌 최종') + (cat.rule ? ' · ' + cat.rule : '');
+    var leaders = cat.leaders || [];
+    var rankCount = {};
+    leaders.forEach(function (p) { rankCount[p.rank] = (rankCount[p.rank] || 0) + 1; });
+    var rows = '';
+    leaders.forEach(function (p) {
+      var sam = p.team === 'samsung';
+      var tied = rankCount[p.rank] > 1;
+      rows +=
+        '<div class="rank-item' + (p.rank === 1 ? ' top1' : '') + (sam ? ' samsung' : '') + (tied ? ' tied' : '') + '" role="listitem">' +
+          '<span class="rank-no" aria-label="' + (tied ? '공동 ' : '') + esc(String(p.rank)) + '위">' + esc(String(p.rank)) + '</span>' +
+          '<span class="rank-item-main">' +
+            '<span class="rank-player-name">' + esc(p.name) + '</span>' +
+            '<span class="rank-player-team">' + esc(p.teamName) + '</span>' +
+          '</span>' +
+          '<span class="rank-item-val">' + esc(String(p.value)) + '</span>' +
+        '</div>';
+    });
+    if (list) list.innerHTML = rows;
   }
 
   /* =========================================================
@@ -11485,6 +11591,7 @@ if ('serviceWorker' in navigator) {
   suppressPersist = false;
   persistState();
   loadNews();
+  loadRankData();
   initSubHeightObservers();
 })();
 </script>
