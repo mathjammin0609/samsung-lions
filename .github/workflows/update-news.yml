@@ -1,0 +1,41 @@
+name: Update Samsung Lions news
+
+on:
+  schedule:
+    # 30분마다 자동 갱신 (UTC 기준 */30 = 매시 00분·30분)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Fetch Samsung Lions news
+        run: python3 scripts/fetch_news.py
+
+      - name: Commit and push news-data.json only if changed
+        run: |
+          if git diff --quiet -- news-data.json; then
+            echo "news-data.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news-data.json
+          git commit -m "chore(news): 자동 뉴스 갱신 $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
