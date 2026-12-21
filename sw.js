@@ -3,8 +3,9 @@
    (/samsung-lions/) 에서도 그대로 동작합니다. 외부(YouTube 등) 요청은 건드리지 않습니다.
    v7: 5탭 통합 홈페이지(홈·선수단·경기·순위·뉴스·야구 룰) + rules-data.js 프리캐시
    v8: 홈 탭 상단 중복 히어로 배너 제거
-   v9: 응원가 탭(팀·타자·투수) 상단 설명 박스 3개 제거 */
-const CACHE_NAME = 'lions-web-v9';
+   v9: 응원가 탭(팀·타자·투수) 상단 설명 박스 3개 제거
+   v10: 경기·순위 하이라이트 하위 탭을 없애고 '결과' 탭 안 결과 카드 아래로 통합 */
+const CACHE_NAME = 'lions-web-v10';
 const CORE_ASSETS = [
   './',
   './index.html',

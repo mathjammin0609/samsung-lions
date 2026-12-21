@@ -2686,9 +2686,9 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   .sheet, .modal-backdrop, .quick-card, .card, .chip, .tab, .seg-tab, .teaser-card, .news-row { transition: none !important; }
 }
 
-/* 홈 빠른 이동 카드 5개 (선수단 · 응원가 · 경기·순위 · 뉴스 · 야구 룰) */
+/* 홈 빠른 이동 카드 4개 (선수단 · 경기·순위 · 뉴스 · 야구 룰) — 하단 4개 메인 탭과 맞춘 2×2 고정 */
 @media (min-width: 720px) {
-  .quick-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 
 /* 칩 공통 (선수단 필터 · 룰 카테고리 · 퀴즈 설정) — 터치 44px */
@@ -2713,6 +2713,12 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .search-input { height: 48px; padding: 0 44px 0 14px; border-radius: 14px; -webkit-appearance: none; appearance: none; }
 .search-clear { width: 44px; height: 44px; right: 2px; font-size: 22px; line-height: 1; border-radius: 10px; }
 .search-clear:active { background: rgba(255, 255, 255, 0.12); }
+
+/* 경기·순위 '결과' 탭: 결과 카드 아래 하이라이트 섹션 */
+.hl-section { margin-top: 20px; }
+.hl-section .section-head { margin-bottom: 9px; }
+.hl-section .stack { margin-top: 0; }
+.hl-section .rank-foot { margin-top: 8px; }
 
 /* 야구 룰 탭: 학습/퀴즈 패널 첫 여백 · 룰 카드 */
 #qpanel-learn, #qpanel-quiz { padding-top: 12px; }
@@ -2824,12 +2830,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <div class="quick-grid" aria-label="빠른 이동">
       <button class="quick-card" type="button" data-jump="roster" data-sub="players">
         <span class="quick-title">선수단</span>
-        <span class="quick-meta">선수 · 코칭스태프 · 영구결번</span>
-        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-      <button class="quick-card" type="button" data-jump="roster" data-sub="songs">
-        <span class="quick-title">응원가</span>
-        <span class="quick-meta">팀 · 타자 · 투수 응원가와 등장곡</span>
+        <span class="quick-meta">선수단 · 1군 엔트리 · 응원가</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="schedule" data-sub="today">
@@ -3902,7 +3903,6 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="upcoming">일정</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="recent">결과</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="rank">순위</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="highlight">하이라이트</button>
     </div>
 
     <div class="sub-viewport" id="ssubViewport">
@@ -3963,6 +3963,15 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
 
       <div class="stack two" id="scheduleStackRecent"></div>
+
+      <div class="section hl-section" id="recentHighlightSection">
+        <div class="section-head">
+          <h2 class="section-title">하이라이트</h2>
+          <span class="pill-proto">하이라이트 연동 준비 중 · 비실시간</span>
+        </div>
+        <div class="stack two" id="highlightStack"></div>
+        <p class="rank-foot">하이라이트 영상은 아직 연결하지 않은 예시 자리입니다. 연동하면 최신 경기 하이라이트가 위 카드에 표시됩니다.</p>
+      </div>
     </div>
 
     <div class="sub-panel" id="spanel-rank" data-subgroup="schedule" data-subkey="rank">
@@ -3999,17 +4008,6 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
     </div>
 
-    <div class="sub-panel" id="spanel-highlight" data-subgroup="schedule" data-subkey="highlight">
-      <div class="rank-bar">
-        <div class="rank-bar-main">
-          <span class="rank-bar-title">경기 하이라이트</span>
-          <span class="rank-bar-sub">최신 경기 하이라이트가 여기에 표시됩니다 (홈페이지에서 바로 재생)</span>
-        </div>
-        <span class="pill-proto">하이라이트 연동 준비 중 · 비실시간</span>
-      </div>
-      <div class="stack two" id="highlightStack"></div>
-      <p class="rank-foot">하이라이트 영상은 아직 연결하지 않은 예시 자리입니다. 연동하면 최신 경기 하이라이트가 위 카드에 표시됩니다.</p>
-    </div>
     </div>
     </div>
   </section>
@@ -10329,7 +10327,7 @@ if ('serviceWorker' in navigator) {
       set: function (k, o) { setRosterTab(k, o); }
     },
     schedule: {
-      viewKey: 'schedule', keys: ['today', 'upcoming', 'recent', 'rank', 'highlight'], stateKey: 'scheduleTab',
+      viewKey: 'schedule', keys: ['today', 'upcoming', 'recent', 'rank'], stateKey: 'scheduleTab',
       btnSel: '[data-stab]', btnData: 'stab', viewportId: 'ssubViewport', trackId: 'ssubTrack',
       panel: function (k) { return $('spanel-' + k); },
       set: function (k, o) { setScheduleTab(k, o); }
@@ -10845,8 +10843,11 @@ if ('serviceWorker' in navigator) {
     layoutSubGroup('schedule', key, animate);
     if (key === 'today') renderToday();
     else if (key === 'rank') renderRank();
-    else if (key === 'highlight') renderHighlight();
-    else renderSchedule();
+    else {
+      renderSchedule();
+      /* 하이라이트는 '결과' 탭 안 결과 카드 바로 아래에 함께 표시된다 */
+      if (key === 'recent') renderHighlight();
+    }
     refreshSubHeight('schedule');
   }
 
