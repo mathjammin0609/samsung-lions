@@ -16,7 +16,18 @@ iframe { position: absolute; left: 0; top: 0; display: block; width: 390px; heig
   var h = m ? decodeURIComponent(m[1]) : 'home';
   var v = /[?&]v=([^&]+)/.exec(location.search);
   var q = v ? ('?v=' + encodeURIComponent(v[1])) : '';
-  document.getElementById('preview').src = './' + q + '#' + h;
+  var f = document.getElementById('preview');
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      if (d && d.head) {
+        var st = d.createElement('style');
+        st.textContent = 'html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
+        d.head.appendChild(st);
+      }
+    } catch (e) {}
+  });
+  f.src = './' + q + '#' + h;
 })();
 </script>
 </body>
