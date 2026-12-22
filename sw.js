@@ -12,8 +12,10 @@
    v14: 2026 정규시즌 최종 팀 순위·개인 기록 순위(rank-data.json) 실제 기록으로 채움
    v15: 2026 KBO 최종 팀 순위(한국시리즈 반영, 삼성 1위) + 2027 KBO 정규시즌 삼성 135경기
         일정(schedule-data.json) 추가, 홈 '오늘의 브리핑' 실데이터 연동
-   v16: 개인 기록 순위 카테고리 칩 줄(#rankCatChips)과 상단 순위 탭 사이 여백 추가 */
-const CACHE_NAME = 'lions-web-v16';
+   v16: 개인 기록 순위 카테고리 칩 줄(#rankCatChips)과 상단 순위 탭 사이 여백 추가
+   v17: 응원가 탭 '팀 응원가·타자·투수' 칩 줄 위·아래 여백 18px 대칭 확대,
+        경기·순위 '결과' 카드 머리글을 '경기 날짜 자리'로 바꾸고 '최근 · 해당일 경기 우선' 줄 제거 */
+const CACHE_NAME = 'lions-web-v17';
 const CORE_ASSETS = [
   './',
   './index.html',

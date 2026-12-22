@@ -3115,6 +3115,14 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
    (칩 공통 .chips 는 다른 화면과 공유하므로 #rankCatChips 에만 적용)
    ========================================================= */
 #rankpanel-player > #rankCatChips { margin-top: 12px; }
+
+/* =========================================================
+   v17 — 응원가 탭: '팀 응원가 | 타자 | 투수' 칩 줄 위·아래 여백
+   (위 seg-tabs와 18px, 아래 응원가 카드와 18px로 위아래 대칭.
+    .songs-view·.sub-tabs 공통 규칙은 다른 화면과 공유하므로 #rpanel-songs 범위로 한정)
+   ========================================================= */
+#rpanel-songs > #songsView { margin-top: 16px; }
+#rpanel-songs .song-tab-panel { margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -11428,15 +11436,17 @@ if ('serviceWorker' in navigator) {
      .game-result-group 안에 들어가므로 우선 배지 테두리는 그룹이 맡는다. */
   function gameCardHtml(n, upcoming, inGroup) {
     var tag = upcoming ? '일정 준비 중' : '결과 준비 중';
-    var priorityText = upcoming ? '오늘 · 해당일 경기 우선' : '최근 · 해당일 경기 우선';
-    var label = upcoming ? ('경기 ' + n + ' 자리') : ('최근 경기 ' + n + ' 자리');
+    var priorityText = upcoming ? '오늘 · 해당일 경기 우선' : '';
+    /* v17: 결과 카드의 머리글은 '최근 경기 N 자리' 대신 날짜가 들어갈 '경기 날짜 자리',
+       노란 점 줄('최근 · 해당일 경기 우선')은 결과 카드에서 표시하지 않는다. */
+    var label = upcoming ? ('경기 ' + n + ' 자리') : '경기 날짜 자리';
     var first = n === 1;
     return '<article class="game-card' + (first && !inGroup ? ' priority' : '') + '">' +
         '<div class="card-head-row">' +
           '<span class="card-head-label">' + label + '</span>' +
           '<span class="pill-proto">' + tag + '</span>' +
         '</div>' +
-        (first ? '<span class="game-priority">' + priorityText + '</span>' : '') +
+        (first && upcoming ? '<span class="game-priority">' + priorityText + '</span>' : '') +
         '<div class="game-teams">' +
           '<div class="team"><span class="team-name">삼성</span><span class="team-note">홈/원정 자리</span></div>' +
           '<span class="game-vs">' + (upcoming ? 'VS' : '—') + '</span>' +
