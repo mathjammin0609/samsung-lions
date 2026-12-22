@@ -20,8 +20,10 @@
         최신 날짜순 정렬, 노란 '최근 · 해당일 경기 우선' 줄·빈 하이라이트 자리 제거
    v19: 결과 카드 바로 아래에 경기별 공식 하이라이트(KBO/LionsTV 유튜브) 연결 —
         실제 썸네일(i.ytimg.com/vi/{id}/hqdefault.jpg) + 재생 버튼 + 길이 배지, 탭하면
-        youtube-nocookie 임베드로 바로 재생, 월·탭 이동 시 iframe 언로드 */
-const CACHE_NAME = 'lions-web-v19';
+        youtube-nocookie 임베드로 바로 재생, 월·탭 이동 시 iframe 언로드
+   v20: 홈 빠른 이동 2×2 카드에 하단 탭과 같은 라인 아이콘 배지(.quick-icon) 추가 —
+        아이콘+제목을 한 줄(.quick-head)로 놓고 부제를 바로 붙여 가운데 빈 틈 제거(카드 높이 84px) */
+const CACHE_NAME = 'lions-web-v20';
 const CORE_ASSETS = [
   './',
   './index.html',

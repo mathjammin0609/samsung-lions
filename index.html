@@ -1715,8 +1715,8 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
-  min-height: 104px;
+  gap: 8px;
+  min-height: 84px;
   padding: 13px 13px 12px;
   border-radius: 15px;
   border: 1px solid var(--border);
@@ -1728,17 +1728,38 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .quick-card:active { transform: scale(0.97); }
 .quick-card:hover { border-color: rgba(255, 255, 255, 0.36); }
 .quick-card:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
+.quick-head { display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding-right: 22px; }
+.quick-icon { flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD; }
+.quick-icon svg { width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round; }
 .quick-title { font-size: 15px;
   font-weight: 800;
   line-height: 1.25;
-  color: #FFFFFF;
-  padding-right: 18px; }
-.quick-meta { margin-top: auto;
-  font-size: 12px;
+  color: #FFFFFF; }
+.quick-meta { font-size: 12px;
   line-height: 1.4;
   color: var(--muted); }
 .quick-arrow { position: absolute;
-  top: 12px;
+  top: 20px;
   right: 10px;
   width: 18px;
   height: 18px;
@@ -3230,22 +3251,34 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
   <section class="view active" id="view-home" aria-label="홈">
     <div class="quick-grid" aria-label="빠른 이동">
       <button class="quick-card" type="button" data-jump="roster" data-sub="players">
-        <span class="quick-title">선수단</span>
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/></svg></span>
+          <span class="quick-title">선수단</span>
+        </span>
         <span class="quick-meta">선수단 · 1군 엔트리 · 응원가</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="schedule" data-sub="today">
-        <span class="quick-title">경기·순위</span>
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span class="quick-title">경기·순위</span>
+        </span>
         <span class="quick-meta">오늘 · 일정 · 결과 · 순위</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="news">
-        <span class="quick-title">뉴스</span>
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6.5A2.5 2.5 0 0 1 4 16.5Z"/><path d="M17 9h2.5a1.5 1.5 0 0 1 1.5 1.5v6A2.5 2.5 0 0 1 18.5 19H17"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></svg></span>
+          <span class="quick-title">뉴스</span>
+        </span>
         <span class="quick-meta">최신순 · 인기순 삼성 소식</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="rules" data-sub="learn">
-        <span class="quick-title">야구 룰</span>
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M9 7.5h6"/></svg></span>
+          <span class="quick-title">야구 룰</span>
+        </span>
         <span class="quick-meta">90개 룰 · 학습 / 퀴즈</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
