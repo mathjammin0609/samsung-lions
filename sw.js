@@ -17,8 +17,11 @@
         경기·순위 '결과' 카드 머리글을 '경기 날짜 자리'로 바꾸고 '최근 · 해당일 경기 우선' 줄 제거
    v18: 경기·순위 '결과' 탭에 2026 KBO 포스트시즌(플레이오프 vs KIA · 한국시리즈 vs KT 우승)
         실데이터 10경기(results-data.json) 연결 — 결과 탭 전용 월(2026.10/2026.11),
-        최신 날짜순 정렬, 노란 '최근 · 해당일 경기 우선' 줄·빈 하이라이트 자리 제거 */
-const CACHE_NAME = 'lions-web-v18';
+        최신 날짜순 정렬, 노란 '최근 · 해당일 경기 우선' 줄·빈 하이라이트 자리 제거
+   v19: 결과 카드 바로 아래에 경기별 공식 하이라이트(KBO/LionsTV 유튜브) 연결 —
+        실제 썸네일(i.ytimg.com/vi/{id}/hqdefault.jpg) + 재생 버튼 + 길이 배지, 탭하면
+        youtube-nocookie 임베드로 바로 재생, 월·탭 이동 시 iframe 언로드 */
+const CACHE_NAME = 'lions-web-v19';
 const CORE_ASSETS = [
   './',
   './index.html',

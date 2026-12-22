@@ -3101,6 +3101,116 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .result-pitchers { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .result-pitchers .rp strong { color: #C9DCF8; font-weight: 800; }
 .result-pitchers .rp + .rp::before { content: "·"; margin-right: 6px; color: #5B7396; }
+
+/* =========================================================
+   v19 — 결과 카드 아래 붙는 경기 하이라이트 (KBO / LionsTV 공식 유튜브)
+   (결과 카드와 같은 어두운 네이비 그룹 박스. 초기에는 실제 유튜브 썸네일 + 재생 버튼 +
+    길이 배지, 썸네일을 누르면 youtube-nocookie 임베드 iframe으로 바뀌어 바로 재생)
+   ========================================================= */
+.result-group { display: flex; flex-direction: column; min-width: 0; }
+.result-group.has-hl > .result-card {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.hl-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0 0 15px 15px;
+  background: var(--surface);
+}
+.hl-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #030B1C;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hl-thumb:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
+.hl-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hl-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 22, 48, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.hl-thumb:active .hl-play { transform: translate(-50%, -50%) scale(0.94); background: rgba(25, 113, 229, 0.82); }
+.hl-play svg { width: 24px; height: 24px; margin-left: 3px; fill: #FFFFFF; display: block; }
+.hl-dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.hl-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000000;
+}
+.hl-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hl-box.playing .hl-thumb { display: none; }
+.hl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.hl-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: #C9DCF8;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hl-src-dot { width: 6px; height: 6px; border-radius: 50%; background: #F87171; flex-shrink: 0; }
+.hl-open {
+  flex-shrink: 0;
+  color: #93C5FD;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hl-open:active { opacity: 0.7; }
+.hl-open:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -10831,6 +10941,8 @@ if ('serviceWorker' in navigator) {
   function switchTab(name) {
     var idx = TAB_ORDER.indexOf(name);
     if (idx < 0) return;
+    /* 다른 탭으로 이동하면 재생 중인 결과 하이라이트 iframe을 언로드한다 */
+    if (name !== 'schedule') unloadResultHighlights();
     state.tab = name;
     applyTabUI(name);
     moveTrack(idx, 0, true);
@@ -11376,6 +11488,7 @@ if ('serviceWorker' in navigator) {
 
   function setScheduleTab(key, opts) {
     var animate = !opts || opts.animate !== false;
+    if (key !== 'recent') unloadResultHighlights();
     state.scheduleTab = key;
     layoutSubGroup('schedule', key, animate);
     if (key === 'today') renderToday();
@@ -11714,6 +11827,91 @@ if ('serviceWorker' in navigator) {
       '</article>';
   }
 
+  /* =========================================================
+     v19 — 결과 카드 바로 아래 붙는 경기 하이라이트
+     - 초기: 실제 유튜브 썸네일(i.ytimg.com/vi/{id}/hqdefault.jpg) + 가운데 재생 버튼 +
+       우측 하단 길이 배지 + 하단 '채널 · 하이라이트' / '유튜브에서 열기' 링크
+     - 썸네일을 누르면 youtube-nocookie 임베드 iframe으로 교체해 페이지 안에서 바로 재생
+     - 월을 바꾸거나 다른 탭·하위 탭으로 이동하면 재생 중인 iframe을 떼어 소리 겹침을 막는다
+     ========================================================= */
+  function resultHighlightHtml(g) {
+    var h = g && g.highlight;
+    if (!h || !h.youtube_id) return '';
+    var id = String(h.youtube_id);
+    var url = String(h.url || ('https://www.youtube.com/watch?v=' + id));
+    var channel = String(h.channel || 'KBO');
+    var duration = String(h.duration || '');
+    var title = String(h.title || ((g.round || '경기') + ' 하이라이트'));
+    return '<div class="hl-box" data-hl-id="' + esc(id) + '" data-hl-title="' + esc(title) + '">' +
+        '<button type="button" class="hl-thumb" data-hl-play="' + esc(id) + '" aria-label="' + esc(title + ' 재생') + '">' +
+          '<img class="hl-thumb-img" src="https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
+          '<span class="hl-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>' +
+          (duration ? '<span class="hl-dur">' + esc(duration) + '</span>' : '') +
+        '</button>' +
+        '<div class="hl-foot">' +
+          '<span class="hl-src"><span class="hl-src-dot" aria-hidden="true"></span>' + esc(channel) + ' · 하이라이트</span>' +
+          '<a class="hl-open" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">유튜브에서 열기</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function resultGroupHtml(g) {
+    var hl = resultHighlightHtml(g);
+    return '<div class="result-group' + (hl ? ' has-hl' : '') + '">' + resultCardHtml(g) + hl + '</div>';
+  }
+
+  function playResultHighlight(box) {
+    if (!box || box.classList.contains('playing')) return;
+    var id = box.getAttribute('data-hl-id') || '';
+    if (!/^[A-Za-z0-9_-]+$/.test(id)) return;
+    unloadResultHighlights();
+    var title = box.getAttribute('data-hl-title') || '하이라이트';
+    var frame = document.createElement('div');
+    frame.className = 'hl-frame';
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+    iframe.title = title + ' 재생';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    iframe.setAttribute('allowfullscreen', '');
+    frame.appendChild(iframe);
+    var thumb = box.querySelector('.hl-thumb');
+    if (thumb && thumb.parentNode === box) box.insertBefore(frame, thumb);
+    else box.appendChild(frame);
+    box.classList.add('playing');
+  }
+
+  /* 재생 중인 하이라이트 iframe을 떼어 소리를 멈추고 다시 썸네일 상태로 돌린다 */
+  function unloadResultHighlights() {
+    var stack = $('scheduleStackRecent');
+    if (!stack || typeof stack.querySelectorAll !== 'function') return;
+    var playing = stack.querySelectorAll('.hl-box.playing');
+    for (var i = 0; i < playing.length; i++) {
+      var box = playing[i];
+      var frames = box.querySelectorAll('.hl-frame');
+      for (var j = 0; j < frames.length; j++) {
+        if (frames[j].parentNode) frames[j].parentNode.removeChild(frames[j]);
+      }
+      box.classList.remove('playing');
+    }
+  }
+
+  /* 결과 카드 영역의 하이라이트는 렌더 때마다 innerHTML로 새로 만들어지므로
+     컨테이너에 클릭 위임을 한 번만 등록한다 */
+  function bindResultHighlightClicks() {
+    var stack = $('scheduleStackRecent');
+    if (!stack || typeof stack.addEventListener !== 'function') return;
+    stack.addEventListener('click', function (ev) {
+      var target = ev && ev.target;
+      if (!target || typeof target.closest !== 'function') return;
+      var btn = target.closest('.hl-thumb[data-hl-play]');
+      if (!btn) return;
+      var box = btn.closest('.hl-box');
+      if (box) playResultHighlight(box);
+    });
+  }
+  bindResultHighlightClicks();
+
   function resultsCardsHtml() {
     if (resultsStatus !== 'ready' || !resultsData) {
       return '<div class="sched-state">' + esc(resultsStatus === 'error'
@@ -11729,7 +11927,7 @@ if ('serviceWorker' in navigator) {
     });
     if (!list.length) return '<div class="sched-state">이 달에는 표시할 경기 결과가 없어요.</div>';
     var out = '';
-    list.forEach(function (g) { out += resultCardHtml(g); });
+    list.forEach(function (g) { out += resultGroupHtml(g); });
     return out;
   }
 
@@ -11742,6 +11940,8 @@ if ('serviceWorker' in navigator) {
   }
 
   function renderResults() {
+    /* 월 이동·재렌더 시 재생 중인 하이라이트 iframe을 먼저 떼어 소리가 겹치지 않게 한다 */
+    unloadResultHighlights();
     var idx = Math.max(0, RESULT_MONTHS.indexOf(state.resultMonth));
     var label = RESULT_MONTHS[idx];
     if ($('monthNumRecent')) $('monthNumRecent').textContent = label;
@@ -12143,6 +12343,7 @@ if ('serviceWorker' in navigator) {
   /* 현재 state 를 화면 전체(하위 탭·정렬·순위 모드·메인 탭·높이)에 반영한다 */
   function applyStateToUI(opts) {
     var animate = Boolean(opts && opts.animate);
+    if (state.tab !== 'schedule' || state.scheduleTab !== 'recent') unloadResultHighlights();
     Object.keys(SUBTABS).forEach(function (g) {
       var conf = SUBTABS[g];
       var key = state[conf.stateKey];
