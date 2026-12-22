@@ -22,8 +22,10 @@
         실제 썸네일(i.ytimg.com/vi/{id}/hqdefault.jpg) + 재생 버튼 + 길이 배지, 탭하면
         youtube-nocookie 임베드로 바로 재생, 월·탭 이동 시 iframe 언로드
    v20: 홈 빠른 이동 2×2 카드에 하단 탭과 같은 라인 아이콘 배지(.quick-icon) 추가 —
-        아이콘+제목을 한 줄(.quick-head)로 놓고 부제를 바로 붙여 가운데 빈 틈 제거(카드 높이 84px) */
-const CACHE_NAME = 'lions-web-v20';
+        아이콘+제목을 한 줄(.quick-head)로 놓고 부제를 바로 붙여 가운데 빈 틈 제거(카드 높이 84px)
+   v21: 앱 아이콘 전면 교체(새 스쿼클 로고를 흰 모서리 없는 full-bleed 정사각형으로 가공) —
+        any·maskable·apple-touch·favicon 6종 파일 교체 + manifest/index 아이콘 링크에 ?v=21 캐시 버스팅 */
+const CACHE_NAME = 'lions-web-v21';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -44,9 +46,12 @@ const CORE_ASSETS = [
   './photos/teams/lotte.png',
   './photos/teams/kiwoom.png',
   './photos/teams/hanwha.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/icon-192.png?v=21',
+  './icons/icon-512.png?v=21',
+  './icons/icon-maskable-192.png?v=21',
+  './icons/icon-maskable-512.png?v=21',
+  './icons/apple-touch-icon.png?v=21',
+  './icons/favicon-32.png?v=21'
 ];
 
 self.addEventListener('install', (event) => {

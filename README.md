@@ -20,7 +20,7 @@
   - **퀴즈**: 영상 룰 58개만 출제하는 4지선다 퀴즈(문제 영상은 정답 전 중립 라벨), 최고 기록·오답 복습
   - 모든 예시 영상 클립 98개는 모달/문제 안에서 유튜브 iframe으로 바로 재생하고 닫으면 iframe을 제거
 - **⚙️ 설정**: 관리자 비밀번호 잠금 해제 후 선수·코치·사진·응원가를 실시간 편집(Supabase `app_state` id=`main`)
-- **PWA**: 홈 화면에 추가, 오프라인 셸 캐시(`lions-web-v20`, `news-data.json`은 `?t=` 쿼리 포함 요청도 네트워크 우선), 앱 아이콘·매니페스트·서비스 워커
+- **PWA**: 홈 화면에 추가, 오프라인 셸 캐시(`lions-web-v21`, `news-data.json`은 `?t=` 쿼리 포함 요청도 네트워크 우선), 앱 아이콘·매니페스트·서비스 워커
 - **탭 상태 복원**: 새로고침해도 보던 탭·하위 탭·뉴스 정렬·순위 모드·일정 월·결과 월(`resultMonth`)을 URL 해시(`#news`, `#schedule/recent?rm=2026.10`, `#roster/songs`, `#rules/quiz` 등)와 `sessionStorage`로 되살림(`history.replaceState`로 히스토리를 쌓지 않음)
 
 ## 데이터에 대해
