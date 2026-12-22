@@ -14,8 +14,11 @@
         일정(schedule-data.json) 추가, 홈 '오늘의 브리핑' 실데이터 연동
    v16: 개인 기록 순위 카테고리 칩 줄(#rankCatChips)과 상단 순위 탭 사이 여백 추가
    v17: 응원가 탭 '팀 응원가·타자·투수' 칩 줄 위·아래 여백 18px 대칭 확대,
-        경기·순위 '결과' 카드 머리글을 '경기 날짜 자리'로 바꾸고 '최근 · 해당일 경기 우선' 줄 제거 */
-const CACHE_NAME = 'lions-web-v17';
+        경기·순위 '결과' 카드 머리글을 '경기 날짜 자리'로 바꾸고 '최근 · 해당일 경기 우선' 줄 제거
+   v18: 경기·순위 '결과' 탭에 2026 KBO 포스트시즌(플레이오프 vs KIA · 한국시리즈 vs KT 우승)
+        실데이터 10경기(results-data.json) 연결 — 결과 탭 전용 월(2026.10/2026.11),
+        최신 날짜순 정렬, 노란 '최근 · 해당일 경기 우선' 줄·빈 하이라이트 자리 제거 */
+const CACHE_NAME = 'lions-web-v18';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -24,6 +27,7 @@ const CORE_ASSETS = [
   './news-data.json',
   './rank-data.json',
   './schedule-data.json',
+  './results-data.json',
   './manifest.json',
   './photos/logo.png',
   './photos/teams/kia.png',

@@ -2009,63 +2009,6 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   line-height: 1;
   color: #BFDBFE; }
 .news-row.top1 .news-rank { background: var(--gold); border-color: #FFF3C4; color: #061630; }
-.game-card.priority { border-color: rgba(244, 197, 66, 0.5);
-  background: linear-gradient(180deg, rgba(244, 197, 66, 0.09) 0%, var(--surface) 58%); }
-.game-priority { display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #FDE68A; }
-.game-priority::before { content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  flex-shrink: 0; }
-.hl-card { display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding: 0 0 13px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  text-align: left;
-  color: inherit;
-  min-width: 0;
-  overflow: hidden;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.12s ease, border-color 0.15s ease; }
-.hl-card:active { transform: scale(0.985); }
-.hl-card:hover { border-color: rgba(255, 255, 255, 0.36); }
-.hl-card:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
-.hl-thumb { position: relative;
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 16 / 9;
-  padding: 10px 12px;
-  background:
-    radial-gradient(220px 120px at 78% 22%, rgba(96, 165, 250, 0.34) 0%, rgba(96, 165, 250, 0) 70%),
-    linear-gradient(135deg, #0F3268 0%, #0A2148 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.hl-play { position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(6, 22, 48, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  color: #FFFFFF; }
-.hl-play svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
-.hl-thumb-label { position: relative; font-size: 12.5px; font-weight: 700; color: #EAF2FF; }
-.hl-body { display: flex; flex-direction: column; gap: 6px; padding: 0 13px; min-width: 0; }
-.hl-desc { font-size: 12px; line-height: 1.45; color: var(--muted); }
 .tabbar { position: fixed;
   left: 0;
   right: 0;
@@ -2745,33 +2688,6 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .rank-item.samsung { background: linear-gradient(90deg, rgba(25, 113, 229, 0.26) 0%, rgba(25, 113, 229, 0.06) 100%); box-shadow: inset 3px 0 0 #60A5FA; }
 .rank-item.samsung .rank-player-team { color: #93C5FD; }
 
-/* 경기·순위 '결과' 탭: 경기 결과 카드 + 그 경기 하이라이트를 한 쌍으로 묶은 카드 */
-.game-result-group {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  overflow: hidden;
-}
-.game-result-group.priority {
-  border-color: rgba(244, 197, 66, 0.5);
-  background: linear-gradient(180deg, rgba(244, 197, 66, 0.09) 0%, var(--surface) 58%);
-}
-.game-result-group .game-card {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-.game-result-group .hl-card {
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0;
-  background: rgba(6, 22, 48, 0.42);
-  cursor: default;
-}
-.game-result-group .hl-card:active { transform: none; }
 #recentFoot { margin-top: 8px; }
 
 /* 뉴스 탭: 실데이터(news-data.json) 렌더링 보정 */
@@ -3123,6 +3039,68 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
    ========================================================= */
 #rpanel-songs > #songsView { margin-top: 16px; }
 #rpanel-songs .song-tab-panel { margin-top: 14px; }
+
+/* =========================================================
+   v18 — 경기·순위 '결과' 탭: 2026 포스트시즌 실제 결과 카드
+   (노란 '최근 · 해당일 경기 우선' 줄·빈 하이라이트 박스 없이 결과 카드만.
+    v17 톤: 어두운 네이비 카드 + 구단 로고 + 파란 포인트·승/패 배지)
+   ========================================================= */
+.result-card { gap: 8px; }
+.result-card.win {
+  border-color: rgba(96, 165, 250, 0.36);
+  background: linear-gradient(180deg, rgba(25, 113, 229, 0.16) 0%, var(--surface) 64%);
+}
+.result-tags { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.result-round {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.42);
+  background: rgba(59, 130, 246, 0.16);
+  color: #BFDBFE;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.wl-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.wl-badge.win {
+  border: 1px solid rgba(147, 197, 253, 0.7);
+  background: linear-gradient(135deg, #1971E5 0%, #0B4FB3 100%);
+  color: #FFFFFF;
+}
+.wl-badge.loss {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  color: #C9DCF8;
+}
+.result-card .result-score { padding: 10px 8px; gap: 6px; }
+.result-team { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.result-team-line { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.result-team .team-logo { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; display: block; }
+.result-team .team-name { font-size: 15px; font-weight: 800; line-height: 1.2; color: #FFFFFF; white-space: nowrap; }
+.result-team.samsung .team-name { color: #93C5FD; }
+.result-team .ha-badge { font-size: 10.5px; padding: 1px 6px; }
+.result-scoreline { display: inline-flex; align-items: baseline; justify-content: center; gap: 5px; white-space: nowrap; }
+.score-num { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 30px; font-weight: 700; line-height: 1; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.score-num.lose { color: #7E97BC; }
+.score-sep { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 20px; font-weight: 700; color: #5B7396; line-height: 1; }
+.result-card .game-meta { font-size: 11.5px; }
+.result-venue { font-weight: 800; color: #C9DCF8; }
+.result-mvp { color: var(--muted); font-weight: 600; }
+.result-mvp strong { color: #EAF2FF; font-weight: 800; }
+.result-pitchers { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.result-pitchers .rp strong { color: #C9DCF8; font-weight: 800; }
+.result-pitchers .rp + .rp::before { content: "·"; margin-right: 6px; color: #5B7396; }
 </style>
 </head>
 <body>
@@ -4257,19 +4235,20 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
 
     <div class="sub-panel" id="spanel-recent" data-subgroup="schedule" data-subkey="recent">
       <div class="month-nav" role="group" aria-label="결과 월 선택">
-        <button class="month-arrow" type="button" id="monthPrevRecent" data-month-step="-1" aria-label="이전 달">
+        <button class="month-arrow" type="button" id="monthPrevRecent" data-result-month-step="-1" aria-label="이전 달">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <div class="month-center" aria-live="polite">
-          <span class="month-num" id="monthNumRecent">2027.03</span>
+          <span class="month-num" id="monthNumRecent">2026.11</span>
         </div>
-        <button class="month-arrow" type="button" id="monthNextRecent" data-month-step="1" aria-label="다음 달">
+        <button class="month-arrow" type="button" id="monthNextRecent" data-result-month-step="1" aria-label="다음 달">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
 
+      <p class="sched-meta" id="recentMonthMeta">PO 5차전 · KS 1~5차전 · 한국시리즈 우승!</p>
       <div class="stack two" id="scheduleStackRecent"></div>
-      <p class="rank-foot" id="recentFoot">결과와 하이라이트는 아직 연결하지 않은 예시 자리입니다. 연동하면 각 경기 결과 카드 바로 아래에 그 경기 하이라이트가 표시됩니다.</p>
+      <p class="rank-foot" id="recentFoot">2026 KBO 포스트시즌(플레이오프 vs KIA 3승 2패 · 한국시리즈 vs KT 4승 1패 우승) 공식 경기 결과입니다. 정규시즌 결과는 추후 추가 예정입니다.</p>
     </div>
 
     <div class="sub-panel" id="spanel-rank" data-subgroup="schedule" data-subkey="rank">
@@ -10554,6 +10533,7 @@ if ('serviceWorker' in navigator) {
     rosterTab: 'players',
     scheduleTab: 'today',
     scheduleMonth: '2027.03',
+    resultMonth: '2026.11',
     rankMode: 'team',
     rankCat: 'avg',
     newsSort: 'latest',
@@ -10561,8 +10541,10 @@ if ('serviceWorker' in navigator) {
   };
   var SESSION_KEY = 'lionsHubStateV1';
   var DEFAULT_MONTH = '2027.03';
+  var DEFAULT_RESULT_MONTH = '2026.11';
   var DEFAULT_STATE = {
     tab: 'home', rosterTab: 'players', scheduleTab: 'today', scheduleMonth: DEFAULT_MONTH,
+    resultMonth: DEFAULT_RESULT_MONTH,
     rankMode: 'team', rankCat: 'avg', newsSort: 'latest', ruleTab: 'learn'
   };
   var RANK_CAT_KEYS = ['avg', 'hr', 'rbi', 'hits', 'sb', 'obp', 'era', 'wins', 'so', 'sv', 'hld', 'wprate'];
@@ -10585,6 +10567,7 @@ if ('serviceWorker' in navigator) {
     if (typeof raw.scheduleTab === 'string' && SUBTABS.schedule.keys.indexOf(raw.scheduleTab) !== -1) out.scheduleTab = raw.scheduleTab;
     if (typeof raw.ruleTab === 'string' && SUBTABS.rules.keys.indexOf(raw.ruleTab) !== -1) out.ruleTab = raw.ruleTab;
     if (typeof raw.scheduleMonth === 'string' && MONTHS.indexOf(raw.scheduleMonth) !== -1) out.scheduleMonth = raw.scheduleMonth;
+    if (typeof raw.resultMonth === 'string' && RESULT_MONTHS.indexOf(raw.resultMonth) !== -1) out.resultMonth = raw.resultMonth;
     if (raw.rankMode === 'team' || raw.rankMode === 'player') out.rankMode = raw.rankMode;
     if (typeof raw.rankCat === 'string' && RANK_CAT_KEYS.indexOf(raw.rankCat) !== -1) out.rankCat = raw.rankCat;
     if (raw.newsSort === 'latest' || raw.newsSort === 'views') out.newsSort = raw.newsSort;
@@ -10604,8 +10587,11 @@ if ('serviceWorker' in navigator) {
       if (s.ruleTab === 'quiz') parts.push('quiz');
     }
     var h = '#' + parts.join('/');
-    if (s.tab === 'schedule' && s.scheduleMonth && s.scheduleMonth !== DEFAULT_MONTH) {
-      h += '?m=' + encodeURIComponent(s.scheduleMonth);
+    if (s.tab === 'schedule') {
+      var q = [];
+      if (s.scheduleMonth && s.scheduleMonth !== DEFAULT_MONTH) q.push('m=' + encodeURIComponent(s.scheduleMonth));
+      if (s.resultMonth && s.resultMonth !== DEFAULT_RESULT_MONTH) q.push('rm=' + encodeURIComponent(s.resultMonth));
+      if (q.length) h += '?' + q.join('&');
     }
     return h;
   }
@@ -10634,6 +10620,9 @@ if ('serviceWorker' in navigator) {
       var mm = /(?:^|&)m=([^&]*)/.exec(query);
       var month = mm ? decodeURIComponent(mm[1]) : '';
       out.scheduleMonth = MONTHS.indexOf(month) !== -1 ? month : DEFAULT_MONTH;
+      var rm = /(?:^|&)rm=([^&]*)/.exec(query);
+      var rmonth = rm ? decodeURIComponent(rm[1]) : '';
+      out.resultMonth = RESULT_MONTHS.indexOf(rmonth) !== -1 ? rmonth : DEFAULT_RESULT_MONTH;
     } else if (tab === 'news') {
       out.newsSort = (segs[1] === 'views') ? 'views' : 'latest';
     } else if (tab === 'rules') {
@@ -11344,13 +11333,11 @@ if ('serviceWorker' in navigator) {
   ];
   var TEAM_BY_KEY = {};
   KBO_TEAMS.forEach(function (t) { TEAM_BY_KEY[t.key] = t; });
+  /* 결과 카드의 짧은 팀명 (PO 3·4차전 상대는 KIA, KS 1~5차전 상대는 KT) */
+  var TEAM_SHORT = { samsung: '삼성', kia: 'KIA', kt: 'KT' };
   var MONTHS = ['2027.03', '2027.04', '2027.05', '2027.06', '2027.07', '2027.08'];
-  var HIGHLIGHT_ITEMS = [
-    { label: '하이라이트 1 자리' },
-    { label: '하이라이트 2 자리' },
-    { label: '하이라이트 3 자리' },
-    { label: '하이라이트 4 자리' }
-  ];
+  /* '결과' 탭 전용 월 — 2026 KBO 포스트시즌(플레이오프·한국시리즈) 결과 */
+  var RESULT_MONTHS = ['2026.10', '2026.11'];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -11432,46 +11419,19 @@ if ('serviceWorker' in navigator) {
     b.addEventListener('click', function () { stepMonth(Number(b.dataset.monthStep)); });
   });
 
-  /* 경기 카드 한 장 (예시 자리). inGroup 이면 결과 카드 + 하이라이트를 감싸는
-     .game-result-group 안에 들어가므로 우선 배지 테두리는 그룹이 맡는다. */
-  function gameCardHtml(n, upcoming, inGroup) {
-    var tag = upcoming ? '일정 준비 중' : '결과 준비 중';
-    var priorityText = upcoming ? '오늘 · 해당일 경기 우선' : '';
-    /* v17: 결과 카드의 머리글은 '최근 경기 N 자리' 대신 날짜가 들어갈 '경기 날짜 자리',
-       노란 점 줄('최근 · 해당일 경기 우선')은 결과 카드에서 표시하지 않는다. */
-    var label = upcoming ? ('경기 ' + n + ' 자리') : '경기 날짜 자리';
-    var first = n === 1;
-    return '<article class="game-card' + (first && !inGroup ? ' priority' : '') + '">' +
-        '<div class="card-head-row">' +
-          '<span class="card-head-label">' + label + '</span>' +
-          '<span class="pill-proto">' + tag + '</span>' +
-        '</div>' +
-        (first && upcoming ? '<span class="game-priority">' + priorityText + '</span>' : '') +
-        '<div class="game-teams">' +
-          '<div class="team"><span class="team-name">삼성</span><span class="team-note">홈/원정 자리</span></div>' +
-          '<span class="game-vs">' + (upcoming ? 'VS' : '—') + '</span>' +
-          '<div class="team"><span class="team-name">상대</span><span class="team-note">팀명 자리</span></div>' +
-        '</div>' +
-        '<div class="game-meta"><span>' + (upcoming ? '일시 자리' : '스코어 · 승패 자리') + '</span><span>구장 자리</span></div>' +
-      '</article>';
+  /* '결과' 탭 전용 월 이동 (RESULT_MONTHS: 2026.10 ↔ 2026.11) */
+  function stepResultMonth(delta) {
+    var cur = RESULT_MONTHS.indexOf(state.resultMonth);
+    var next = (cur < 0 ? 0 : cur) + delta;
+    if (next < 0 || next >= RESULT_MONTHS.length) return;
+    state.resultMonth = RESULT_MONTHS[next];
+    renderResults();
+    refreshSubHeight('schedule');
+    persistState();
   }
-
-  /* 그 경기의 하이라이트 자리 — 가짜 영상 링크·점수 없이 기존 예시 톤 유지 */
-  function highlightCardHtml(item) {
-    return '<article class="hl-card" aria-label="' + esc(item.label) + ' 예시 영역">' +
-        '<span class="hl-thumb">' +
-          '<span class="hl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>' +
-          '<span class="hl-thumb-label">삼성 vs 상대 · 하이라이트 자리</span>' +
-        '</span>' +
-        '<span class="hl-body">' +
-          '<span class="card-head-row">' +
-            '<span class="card-head-label">' + esc(item.label) + '</span>' +
-            '<span class="pill-proto">하이라이트 연동 준비 중</span>' +
-          '</span>' +
-          '<span class="hl-desc">이 경기의 하이라이트가 여기에 표시됩니다 (홈페이지에서 바로 재생)</span>' +
-        '</span>' +
-      '</article>';
-  }
+  document.querySelectorAll('[data-result-month-step]').forEach(function (b) {
+    b.addEventListener('click', function () { stepResultMonth(Number(b.dataset.resultMonthStep)); });
+  });
 
   /* =========================================================
      3-2) 2027 KBO 정규시즌 삼성 라이온즈 일정 (schedule-data.json 실데이터)
@@ -11643,30 +11603,152 @@ if ('serviceWorker' in navigator) {
     var atStart = idx === 0;
     var atEnd = idx === MONTHS.length - 1;
     if ($('monthNum')) $('monthNum').textContent = label;
-    if ($('monthNumRecent')) $('monthNumRecent').textContent = label;
     if ($('monthPrev')) $('monthPrev').disabled = atStart;
-    if ($('monthPrevRecent')) $('monthPrevRecent').disabled = atStart;
     if ($('monthNext')) $('monthNext').disabled = atEnd;
-    if ($('monthNextRecent')) $('monthNextRecent').disabled = atEnd;
     /* 일정(#scheduleStack): 2027 실제 일정 카드 (하이라이트 없음) */
     if ($('scheduleStack')) $('scheduleStack').innerHTML = scheduleCardsHtml();
-    /* 결과(#scheduleStackRecent): 기존 결과+하이라이트 자리 유지 */
-    if ($('scheduleStackRecent')) $('scheduleStackRecent').innerHTML = scheduleResultGroupsHtml();
     renderScheduleMeta();
+    /* 결과(#scheduleStackRecent): 2026 포스트시즌 실데이터 카드 (별도 월 RESULT_MONTHS) */
+    renderResults();
   }
 
-  /* '결과' 탭: 각 경기 결과 카드 바로 아래에 그 경기 하이라이트가 한 쌍으로 붙는다 */
-  function scheduleResultGroupsHtml() {
-    var out = '';
-    for (var n = 1; n <= 4; n++) {
-      var item = HIGHLIGHT_ITEMS[n - 1] || { label: '하이라이트 ' + n + ' 자리' };
-      out +=
-        '<div class="game-result-group' + (n === 1 ? ' priority' : '') + '" data-game-slot="' + n + '">' +
-          gameCardHtml(n, false, true) +
-          highlightCardHtml(item) +
-        '</div>';
+  /* =========================================================
+     3-3) 2026 KBO 포스트시즌 결과 (results-data.json 실데이터)
+     - 플레이오프(vs KIA 3승 2패) + 한국시리즈(vs KT 4승 1패 우승) 10경기
+     - '일정'의 MONTHS(2027.03~08)와 분리된 RESULT_MONTHS(2026.10/2026.11)를 쓰고,
+       각 월 안에서 최신 경기 날짜순(내림차순)으로 보여 준다.
+     - 빈 하이라이트 박스·노란 '최근 · 해당일 경기 우선' 줄 없이 결과 카드만 표시.
+     ========================================================= */
+  var resultsData = null;
+  var resultsStatus = 'loading';   /* loading | ready | error */
+
+  function requestResultsData(done, fail) {
+    if (typeof fetch !== 'function') { fail(); return; }
+    var req;
+    try { req = fetch('./results-data.json', { cache: 'no-store' }); }
+    catch (err) { fail(); return; }
+    if (!req || typeof req.then !== 'function') { fail(); return; }
+    req.then(function (res) {
+      if (!res || !res.ok) throw new Error('results-data ' + (res && res.status));
+      return typeof res.json === 'function' ? res.json() : JSON.parse('');
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.games) || !data.games.length) throw new Error('bad results-data');
+      done(data);
+    }).catch(function () { fail(); });
+  }
+
+  function applyResultsData(data) {
+    resultsData = data;
+    resultsStatus = 'ready';
+    renderResults();
+    if (state.tab === 'schedule' && state.scheduleTab === 'recent') refreshSubHeight('schedule');
+  }
+
+  function loadResultsData() {
+    resultsStatus = 'loading';
+    renderResults();
+    requestResultsData(applyResultsData, function () {
+      resultsStatus = 'error';
+      renderResults();
+      if (state.tab === 'schedule' && state.scheduleTab === 'recent') refreshSubHeight('schedule');
+    });
+  }
+  window.hubApplyResultsData = applyResultsData;
+  window.hubLoadResultsData = loadResultsData;
+
+  function resultTeamHtml(key, side) {
+    return '<div class="team result-team ' + side + (key === 'samsung' ? ' samsung' : '') + '">' +
+        '<span class="result-team-line">' +
+          '<img class="team-logo" src="' + esc(teamLogoOf(key)) + '" alt="" width="26" height="26" loading="lazy" decoding="async">' +
+          '<span class="team-name">' + esc(TEAM_SHORT[key] || key) + '</span>' +
+        '</span>' +
+        '<span class="ha-badge ' + side + '">' + (side === 'home' ? '홈' : '원정') + '</span>' +
+      '</div>';
+  }
+
+  /* 결과 카드 한 장 — 머리글 왼쪽 날짜, 오른쪽 경기 배지 + 승/패 배지,
+     가운데 스코어(원정 왼쪽 · 홈 오른쪽), 아래 구장·경기 MVP·승/패/세 투수 */
+  function resultCardHtml(g) {
+    var isWin = g.samsung_result === 'win';
+    var resultText = isWin ? '승' : '패';
+    var badgeText = g.game_label || (g.round + (g.note ? ' · ' + g.note : ''));
+    var dateDot = schedDotDate(g.date);
+    var awayKey = g.away_team;
+    var homeKey = g.home_team;
+    var awayScore = Number(g.away_score);
+    var homeScore = Number(g.home_score);
+    var awayWin = awayScore > homeScore;
+    var mvp = g.mvp || {};
+    var mvpTeam = (mvp.team && TEAM_SHORT[mvp.team]) ? ' (' + TEAM_SHORT[mvp.team] + ')' : '';
+    var pitchers = g.pitchers || {};
+    var pRows = '';
+    if (pitchers.win) pRows += '<span class="rp">승 <strong>' + esc(pitchers.win) + '</strong></span>';
+    if (pitchers.loss) pRows += '<span class="rp">패 <strong>' + esc(pitchers.loss) + '</strong></span>';
+    if (pitchers.save) pRows += '<span class="rp">세 <strong>' + esc(pitchers.save) + '</strong></span>';
+    var aria = dateDot + ' (' + g.dow + ') ' + badgeText + ' · ' +
+      (TEAM_SHORT[awayKey] || awayKey) + ' ' + awayScore + ' : ' + homeScore + ' ' + (TEAM_SHORT[homeKey] || homeKey) +
+      ' · 삼성 ' + resultText;
+    return '<article class="game-card result-card ' + (isWin ? 'win' : 'loss') + '" data-date="' + esc(g.date) +
+        '" data-result="' + esc(g.samsung_result) + '" aria-label="' + esc(aria) + '">' +
+        '<div class="card-head-row">' +
+          '<span class="card-head-label">' + esc(dateDot) + ' (' + esc(g.dow) + ')</span>' +
+          '<span class="result-tags">' +
+            '<span class="result-round">' + esc(badgeText) + '</span>' +
+            '<span class="wl-badge ' + (isWin ? 'win' : 'loss') + '">' + resultText + '</span>' +
+          '</span>' +
+        '</div>' +
+        '<div class="game-teams result-score">' +
+          resultTeamHtml(awayKey, 'away') +
+          '<span class="result-scoreline">' +
+            '<span class="score-num' + (awayWin ? ' win' : ' lose') + '">' + awayScore + '</span>' +
+            '<span class="score-sep">:</span>' +
+            '<span class="score-num' + (!awayWin ? ' win' : ' lose') + '">' + homeScore + '</span>' +
+          '</span>' +
+          resultTeamHtml(homeKey, 'home') +
+        '</div>' +
+        '<div class="game-meta">' +
+          '<span class="result-venue">' + esc(g.stadium) + '</span>' +
+          '<span class="result-mvp">경기 MVP <strong>' + esc(mvp.name || '') + '</strong>' + esc(mvpTeam) + '</span>' +
+        '</div>' +
+        '<div class="result-pitchers">' + pRows + '</div>' +
+      '</article>';
+  }
+
+  function resultsCardsHtml() {
+    if (resultsStatus !== 'ready' || !resultsData) {
+      return '<div class="sched-state">' + esc(resultsStatus === 'error'
+        ? '2026 포스트시즌 결과를 불러오지 못했어요. 잠시 후 다시 불러와 주세요.'
+        : '2026 포스트시즌 결과를 불러오는 중…') + '</div>';
     }
+    var monthIso = state.resultMonth.replace('.', '-');
+    var list = (resultsData.games || []).filter(function (g) { return String(g.date).slice(0, 7) === monthIso; });
+    /* 최신 경기 날짜순(내림차순) — 맨 위가 그 달의 마지막 경기 */
+    list.sort(function (a, b) {
+      var d = String(b.date).localeCompare(String(a.date));
+      return d !== 0 ? d : String(b.id || '').localeCompare(String(a.id || ''));
+    });
+    if (!list.length) return '<div class="sched-state">이 달에는 표시할 경기 결과가 없어요.</div>';
+    var out = '';
+    list.forEach(function (g) { out += resultCardHtml(g); });
     return out;
+  }
+
+  function renderResultsMeta() {
+    if (resultsStatus !== 'ready' || !resultsData) return;
+    var meta = $('recentMonthMeta');
+    var foot = $('recentFoot');
+    if (meta) meta.textContent = (resultsData.month_summary || {})[state.resultMonth] || '';
+    if (foot && resultsData.foot) foot.textContent = resultsData.foot;
+  }
+
+  function renderResults() {
+    var idx = Math.max(0, RESULT_MONTHS.indexOf(state.resultMonth));
+    var label = RESULT_MONTHS[idx];
+    if ($('monthNumRecent')) $('monthNumRecent').textContent = label;
+    if ($('monthPrevRecent')) $('monthPrevRecent').disabled = idx === 0;
+    if ($('monthNextRecent')) $('monthNextRecent').disabled = idx === RESULT_MONTHS.length - 1;
+    if ($('scheduleStackRecent')) $('scheduleStackRecent').innerHTML = resultsCardsHtml();
+    renderResultsMeta();
   }
 
 
@@ -12105,6 +12187,7 @@ if ('serviceWorker' in navigator) {
   loadNews();
   loadRankData();
   loadScheduleData();
+  loadResultsData();
   initSubHeightObservers();
 })();
 </script>
