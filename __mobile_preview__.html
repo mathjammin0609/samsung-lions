@@ -14,7 +14,9 @@ iframe { position: absolute; left: 0; top: 0; display: block; width: 390px; heig
 (function () {
   var m = /[?&]h=([^&]+)/.exec(location.search);
   var h = m ? decodeURIComponent(m[1]) : 'home';
-  document.getElementById('preview').src = './#' + h;
+  var v = /[?&]v=([^&]+)/.exec(location.search);
+  var q = v ? ('?v=' + encodeURIComponent(v[1])) : '';
+  document.getElementById('preview').src = './' + q + '#' + h;
 })();
 </script>
 </body>
