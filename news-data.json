@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-22T17:42:03Z",
- "updated_kst": "12.23 02:42",
- "updated_at_kst": "2026-12-23 02:42 KST",
+ "updated_at": "2026-12-22T18:46:25Z",
+ "updated_kst": "12.23 03:46",
+ "updated_at_kst": "2026-12-23 03:46 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -14,10 +14,10 @@
   "kept": 98,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 36,
+  "thumb_latest": 35,
   "thumb_popular": 23,
-  "thumb_unique_checked": 58,
-  "thumb_unique_found": 48
+  "thumb_unique_checked": 57,
+  "thumb_unique_found": 47
  },
  "latest": [
   {
@@ -301,14 +301,6 @@
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
   },
   {
-   "title": "[스포츠10대뉴스] ⑤구자욱, 전격 SSG 이적…200억 건너뛴 프로야구 FA 300억 시대",
-   "source": "연합뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yS3k3MjJheTRueEFxTTFCNExuNXRkOGw1Wkl4NUtDUVR6U29IYkhHT1hNWXFyZXhoRC1KblpHVmIxZjJfRjEyMkxOWDVWRXl3UTlDbTFZMEY1OXPSAWBBVV95cUxQc1FFS3lnYy1GTkMwakNUQTBPMzFFbC1DQlY3M0ExMWNPZG12TFdRY3JBNTFZczRmN2ZjSkhLVkxocnN2R0t1eVRuNGFVMmM2UTVGUGxkN0wtYkpCbzllUHY?oc=5",
-   "published_at": "2026-12-20T10:47:00Z",
-   "published_kst": "12.20 19:47",
-   "thumb": "https://img1.yna.co.kr/photo/yna/YH/2026/12/10/PYH2026121015470006500_P4.jpg"
-  },
-  {
    "title": "\"이 도시에 우승 반지 선사하고 싶다\" 페덱의 첫 인터뷰가 떠올랐다…'164km' 새 외인도 첫 인사부터 'KS 2연패' 말하다",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOS1F0UEstSW01Z2V5ZGpTeWVfRlR1a1BRVkdJbEp1YldYVlJiem1qbmZkTGJnRlhaMmx0c3NTb2JtQ2hpWVZmVURQOW9RRl90Um9mSFhiZ2VXQWxBeHhuZlRfdURKR2Zoa3V5N0NKU2FsLXBadjMtaW1RZ21rYm5MNXlhaw?oc=5",
@@ -339,6 +331,14 @@
    "published_at": "2026-12-20T03:41:00Z",
    "published_kst": "12.20 12:41",
    "thumb": "https://www.imaeil.com/photos/2026/03/29/2026032917305436384_l.jpg"
+  },
+  {
+   "title": "420만 달러 외인 구성 완료 삼성라이온즈…커지는 기대감, 경계할 대목은?",
+   "source": "대구MBC",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
+   "published_at": "2026-12-20T03:05:13Z",
+   "published_kst": "12.20 12:05",
+   "thumb": ""
   }
  ],
  "popular": [
@@ -423,20 +423,20 @@
    "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMjBfNzkg/MDAxNzk3NzUyODE1NTIw.1QqhdiRQHvUD5zmuNDNJiBc1caQVXxZf6e3vgUkhxoIg.KaYqPFDo2gkQ6n2cDpqgeTsD3y992uI3N2KCJSblEi4g.JPEG/8003C200%A3%AD36C6%A3%AD4843%A3%ADA5C5%A3%ADA8B1A832D295.jpg?type=w2"
   },
   {
-   "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qR1dieDhXa0Nna083cFktUXZaOGRBQWtHVHozQTNBVGdhQWg0V1FrQkJETHgyY0YyWExaTm1YSS1nX0I4R3cyS3d5N1l3Y3JFWkFyX1ZCUUNEV1QwU2o0cFdJUExjdw?oc=5",
-   "published_at": "2026-12-18T10:40:00Z",
-   "published_kst": "12.18 19:40",
-   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg"
-  },
-  {
    "title": "후라도 동결·디아즈 삭감…프로야구 삼성, 외국인 선수 재계약",
    "source": "연합뉴스",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9zYWZvYmJZb05lUDhCa3JZTE9hWmNPbnlrc2dja04wUjFUN29NVjZIT0xJWUFFc2dmcGlKOWdZRHFabTRVRkhMU09QRTk4ZjVsOEYzWmRhZnVSbGfSAWBBVV95cUxPanlLTUNrYTV4WXdZajdaWVpHbHF6bE5zV2pMeXlxcWY5T1VQMm9iX0xzTzl0azdMTnRYNnhGcGd4bWVWLXA3SGJkUTg4QXNGWnRYb2swS1RzSGREMjgyc00?oc=5",
    "published_at": "2026-12-17T02:28:05Z",
    "published_kst": "12.17 11:28",
    "thumb": "https://img5.yna.co.kr/photo/yna/YH/2026/11/06/PYH2026110618090005300_P4.jpg"
+  },
+  {
+   "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
+   "source": "KBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qR1dieDhXa0Nna083cFktUXZaOGRBQWtHVHozQTNBVGdhQWg0V1FrQkJETHgyY0YyWExaTm1YSS1nX0I4R3cyS3d5N1l3Y3JFWkFyX1ZCUUNEV1QwU2o0cFdJUExjdw?oc=5",
+   "published_at": "2026-12-18T10:40:00Z",
+   "published_kst": "12.18 19:40",
+   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg"
   },
   {
    "title": "삼성 라이온즈, ‘완전체 불펜’으로 KS 2연패 노린다",
@@ -463,6 +463,14 @@
    "thumb": "https://www.chosun.com/resizer/v2/HEZGCZLDGVRTKZLCG5QTOYZZMI.jpg?auth=68e11651788d3a974839f0c82cabc9df8bc48d68cf309964a635b3d450b4a090&width=650&height=341&smart=true"
   },
   {
+   "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
+   "source": "뉴스N연합",
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1OWEJzMHludzhnSThDR0JYS1I2Z3g2MldVWFcwUGxpOU55VzNfWnQ4SzNjUnJvQ01TVTRwY2N3V3dIWHRxNTl6aGxB?oc=5",
+   "published_at": "2026-12-22T13:58:58Z",
+   "published_kst": "12.22 22:58",
+   "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
+  },
+  {
    "title": "iM금융, ‘V9 달성’ 삼성 라이온즈와 홈런 기부금 전달…지역사회 나눔 실천",
    "source": "더나은미래",
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IYWNBaGl6UENfdTBpTTB1NGZvQnJWQ2ZJaDNzQjc2TFhZdWR5MThKcmZjak1VWkduQ2I1al8wWGNnVTdVeUY5amwwODA4bnFiRVE?oc=5",
@@ -479,14 +487,6 @@
    "thumb": "https://www.kbsm.net/data/newsThumb/1797681902ADD_thumb780.jpg"
   },
   {
-   "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
-   "source": "뉴스N연합",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1OWEJzMHludzhnSThDR0JYS1I2Z3g2MldVWFcwUGxpOU55VzNfWnQ4SzNjUnJvQ01TVTRwY2N3V3dIWHRxNTl6aGxB?oc=5",
-   "published_at": "2026-12-22T13:58:58Z",
-   "published_kst": "12.22 22:58",
-   "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
-  },
-  {
    "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
    "source": "Tbc.co.kr",
    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
@@ -501,6 +501,14 @@
    "published_at": "2026-12-18T10:11:00Z",
    "published_kst": "12.18 19:11",
    "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
+  },
+  {
+   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
+   "source": "매일일보",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWOG9xZFFPcXNpbXhwWHBTZnZJZHpNTTNpemphYkFZNGl6aDQ0TlhSLWE5VVJBXzNveWU1WVF6NEFDUG1Jd1JVVWRZQVI2MFZQU0N6T2s0TlNWVWZvYkc2Q0lKRWM?oc=5",
+   "published_at": "2026-12-18T05:08:56Z",
+   "published_kst": "12.18 14:08",
+   "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
   },
   {
    "title": "삼성 라이온즈, 내년 3월 20일 홈에서 2027 정규시즌 개막전",
@@ -543,14 +551,6 @@
    "thumb": "https://www.yeongnam.com/mnt/thum/202612/news-a.v1.20261220.370121d95b764b699a5458ac390dc5d9_T1.png"
   },
   {
-   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
-   "source": "매일일보",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWOG9xZFFPcXNpbXhwWHBTZnZJZHpNTTNpemphYkFZNGl6aDQ0TlhSLWE5VVJBXzNveWU1WVF6NEFDUG1Jd1JVVWRZQVI2MFZQU0N6T2s0TlNWVWZvYkc2Q0lKRWM?oc=5",
-   "published_at": "2026-12-18T05:08:56Z",
-   "published_kst": "12.18 14:08",
-   "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
-  },
-  {
    "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
    "source": "KBS 뉴스",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
@@ -567,20 +567,20 @@
    "thumb": ""
   },
   {
+   "title": "삼성 라이온즈, 후라도·디아즈 재계약…12년 전 우승 뒤에도 주역들 떠났다, 2027년은?",
+   "source": "매일신문",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE50WkFNamQ5UVVhX081aXRvMkpRbld2OHEtcEZwTjUxSTRPOThoVHN2ZzJlN3VJY2VDSUtzNDNTOER5M21Fa2FyWk5QWFVTUWlOZy1YcjlYc1JuSnlzSm9Lb2VB?oc=5",
+   "published_at": "2026-12-17T03:14:51Z",
+   "published_kst": "12.17 12:14",
+   "thumb": "https://www.imaeil.com/photos/2026/12/17/2026121712433081140_l.jpg"
+  },
+  {
    "title": "삼성라이온즈, 외국인 선수 구성 완료…오른팔 투수 마타 영입",
    "source": "글로벌이코노믹",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPemF1X3c1TnpMS0VxX3BNd1BaNzU1dXRMbUQxZ2FPNDB6WW1XdE53V2RNeHJsYXlDdHFiM1NOeC13d1QwVFdpWm1ITWNMaEFvNjdoc1FSV2VaeDNUMXpWS2FwTDF3cVdyN1Ata1M4dU5MemRpVVp1SHpRbTJqbjZ3TnpiVQ?oc=5",
    "published_at": "2026-12-18T09:53:42Z",
    "published_kst": "12.18 18:53",
    "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
-  },
-  {
-   "title": "삼성 라이온즈 브라이언 마타 영입, 160㎞ 강속구로 페덱 빈자리 메운다",
-   "source": "제민일보",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9iX3NfbVpfcmM3Wk1wZ2h3X0U1bzdrbnNQT2J3VWtKZzhXQnNZN3o1TDMxbVpOcFp2czZDUllEMmc3bWN2dUJIMnVKdTRobnNIVzN6MG1NQmRYQXVYMjR0ak5qOWVMOHM?oc=5",
-   "published_at": "2026-12-18T11:54:13Z",
-   "published_kst": "12.18 20:54",
-   "thumb": "https://cdn.jemin.com/news/thumbnail/202612/852959_440691_5244_v150.jpg"
   }
  ]
 }
