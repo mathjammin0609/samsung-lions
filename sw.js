@@ -41,8 +41,10 @@
    v27: 앱 안의 모든 가로·세로 스크롤바 숨김 — 박스스코어 표(타자·투수·이닝 스코어)의 커스텀 6px
         스크롤바를 없앴고, 본문(html·body)·모달·설정 목록·순위표·탭 줄까지 포함해 모든 스크롤
         컨테이너에 scrollbar-width: none / -ms-overflow-style: none / ::-webkit-scrollbar display: none 적용
-        (스크롤·스와이프·sticky 고정 열 동작은 그대로) */
-const CACHE_NAME = 'lions-web-v27';
+        (스크롤·스와이프·sticky 고정 열 동작은 그대로)
+   v28: 박스스코어 모달 이닝 스코어 표 아래 작은 범례 안내 줄('R 득점 · H 안타 · E 실책 · B 4사구')과
+        .bs-legend 스타일 제거 — 이닝 스코어 박스 아래 바로 '삼성 타자 기록'으로 이어짐 */
+const CACHE_NAME = 'lions-web-v28';
 const CORE_ASSETS = [
   './',
   './index.html',

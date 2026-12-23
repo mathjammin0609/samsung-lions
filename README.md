@@ -20,7 +20,7 @@
   - **퀴즈**: 영상 룰 58개만 출제하는 4지선다 퀴즈(문제 영상은 정답 전 중립 라벨), 최고 기록·오답 복습
   - 모든 예시 영상 클립 98개는 모달/문제 안에서 유튜브 iframe으로 바로 재생하고 닫으면 iframe을 제거
 - **⚙️ 설정**: 관리자 비밀번호 잠금 해제 후 선수·코치·사진·응원가를 실시간 편집(Supabase `app_state` id=`main`)
-- **PWA**: 홈 화면에 추가, 오프라인 셸 캐시(`lions-web-v27`, `news-data.json`은 `?t=` 쿼리 포함 요청도 네트워크 우선), 앱 아이콘·매니페스트·서비스 워커. v27 — 앱 안의 모든 가로·세로 스크롤 영역(본문 `html`·`body`, 모달·설정 목록, 박스스코어 표·탭 줄·순위표)의 스크롤바를 숨긴다(`scrollbar-width: none`, `-ms-overflow-style: none`, `::-webkit-scrollbar { display: none; width: 0; height: 0; }`). 스크롤·스와이프·고정 열 동작은 그대로
+- **PWA**: 홈 화면에 추가, 오프라인 셸 캐시(`lions-web-v28`, `news-data.json`은 `?t=` 쿼리 포함 요청도 네트워크 우선), 앱 아이콘·매니페스트·서비스 워커. v27 — 앱 안의 모든 가로·세로 스크롤 영역(본문 `html`·`body`, 모달·설정 목록, 박스스코어 표·탭 줄·순위표)의 스크롤바를 숨긴다(`scrollbar-width: none`, `-ms-overflow-style: none`, `::-webkit-scrollbar { display: none; width: 0; height: 0; }`). 스크롤·스와이프·고정 열 동작은 그대로. v28 — 박스스코어 모달 이닝 스코어 표 아래 작은 범례 줄을 없애 이닝 스코어 박스 아래 바로 `삼성 타자 기록`으로 이어지게 하고, 섹션 사이 간격을 다른 섹션과 같은 8px로 맞춘다
 - **탭 상태 복원**: 새로고침해도 보던 탭·하위 탭·뉴스 정렬·순위 모드·일정 월·결과 월(`resultMonth`)을 URL 해시(`#news`, `#schedule/recent?rm=2026.10`, `#roster/songs`, `#rules/quiz` 등)와 `sessionStorage`로 되살림(`history.replaceState`로 히스토리를 쌓지 않음)
 
 ## 데이터에 대해
