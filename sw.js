@@ -43,8 +43,13 @@
         컨테이너에 scrollbar-width: none / -ms-overflow-style: none / ::-webkit-scrollbar display: none 적용
         (스크롤·스와이프·sticky 고정 열 동작은 그대로)
    v28: 박스스코어 모달 이닝 스코어 표 아래 작은 범례 안내 줄('R 득점 · H 안타 · E 실책 · B 4사구')과
-        .bs-legend 스타일 제거 — 이닝 스코어 박스 아래 바로 '삼성 타자 기록'으로 이어짐 */
-const CACHE_NAME = 'lions-web-v28';
+        .bs-legend 스타일 제거 — 이닝 스코어 박스 아래 바로 '삼성 타자 기록'으로 이어짐
+   v29: 테마 3종(기본 dark · 밝은 light · 우승 champion) + 첫 페인트 전 테마 적용(head 인라인 스크립트,
+        localStorage 'lions-web-theme' 는 테마를 선택했을 때만 저장) + 홈 히어로 포스터형 엠블럼
+        (고화질 1024px 라이온즈 엠블럼 215px · 공식 2026 V9 우승 엠블럼 172px) — 새 자산
+        ./photos/lions_emblem_1024.webp?v=29 · ./photos/v9_champions_emblem.webp?v=29 프리캐시,
+        ⚙️ 설정(홈 전용) = 테마 설정 모달, 히어로 로고 탭 = 기존 관리자 설정 */
+const CACHE_NAME = 'lions-web-v29';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -57,6 +62,8 @@ const CORE_ASSETS = [
   './boxscores-data.json',
   './manifest.json',
   './photos/logo.png',
+  './photos/lions_emblem_1024.webp?v=29',
+  './photos/v9_champions_emblem.webp?v=29',
   './photos/teams/kia.png',
   './photos/teams/kt.png',
   './photos/teams/lg.png',
