@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>390px mobile preview (temporary)</title>
+<style>
+html, body { margin: 0; padding: 0; background: #0b1a33; }
+iframe { position: absolute; left: 0; top: 0; display: block; width: 390px; height: 844px; border: 0; background: #061630; }
+</style>
+</head>
+<body>
+<iframe id="preview" title="390px 미리보기" src="./"></iframe>
+<script>
+(function () {
+  var m = /[?&]h=([^&]+)/.exec(location.search);
+  var h = m ? decodeURIComponent(m[1]) : 'home';
+  var v = /[?&]v=([^&]+)/.exec(location.search);
+  var q = v ? ('?v=' + encodeURIComponent(v[1])) : '';
+  var f = document.getElementById('preview');
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      if (d && d.head) {
+        var st = d.createElement('style');
+        st.textContent = 'html{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
+        d.head.appendChild(st);
+      }
+    } catch (e) {}
+  });
+  f.src = './' + q + '#' + h;
+})();
+</script>
+</body>
+</html>
