@@ -10630,6 +10630,8 @@ function initOwner() {
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState !== 'visible') return;
   refreshStateFromSupabase().catch(function () {}).then(function () { refreshRosterViews(); });
+  /* 앱으로 돌아오면 뉴스도 조용히 최신본으로 받아 둔다 (60초 간격 제한·실패 시 무시) */
+  if (typeof window.hubLoadNews === 'function') window.hubLoadNews({ silent: true });
 });
 
 initSongRuntime();
@@ -10983,6 +10985,8 @@ if ('serviceWorker' in navigator) {
     /* never scrollTo synchronously during the slide — soft scroll only after it settles */
     scheduleSoftScroll();
     persistState();
+    /* 뉴스 탭·홈(최신 소식 2건)으로 오면 뉴스를 조용히 새로고침 (60초 간격 제한) */
+    if (name === 'news' || name === 'home') loadNews({ silent: true });
   }
 
   /* ---------- 탭 바 · 빠른 이동 카드 ---------- */
@@ -12152,6 +12156,10 @@ if ('serviceWorker' in navigator) {
      ========================================================= */
   var newsData = null;
   var newsStatus = 'loading';   /* loading | ready | error */
+  var newsRefreshing = false;   /* 뉴스 요청(최초·수동·자동) 진행 중 겹침 방지 */
+  var newsLastFetchAt = 0;      /* 마지막으로 뉴스를 성공적으로 받아 온 시각(Date.now) — 자동 새로고침 간격 계산 */
+  var newsLastKey = '';         /* 마지막으로 받은 news-data.json 내용 지문 — 같으면 다시 그리지 않음 */
+  var NEWS_AUTO_MIN_INTERVAL_MS = 60000;   /* 자동(조용한) 새로고침은 최소 60초 간격 */
 
   document.querySelectorAll('[data-nsort]').forEach(function (b) {
     b.addEventListener('click', function () { setNewsSort(b.dataset.nsort); });
@@ -12244,10 +12252,21 @@ if ('serviceWorker' in navigator) {
     });
   }
 
+  function newsDataKey(data) {
+    try {
+      return JSON.stringify([
+        data.updated_at || '', data.updated_kst || '', data.popular_label || '', data.popular_note || '',
+        data.latest || [], data.popular || []
+      ]);
+    } catch (e) { return ''; }
+  }
+
   function applyNewsData(data) {
     if (!data || !Array.isArray(data.latest)) return;
     newsData = data;
     newsStatus = 'ready';
+    newsLastFetchAt = Date.now();
+    newsLastKey = newsDataKey(data);
     renderNews();
     renderHome();
     if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
@@ -12255,7 +12274,6 @@ if ('serviceWorker' in navigator) {
   }
 
   /* ---------- 뉴스 수동 새로고침 버튼 + 캐시 버스팅 ---------- */
-  var newsRefreshing = false;
   var newsFeedbackTimer = null;
   var NEWS_REFRESH_TEXT = { idle: '새로고침', loading: '불러오는 중', done: '완료', fail: '실패' };
 
@@ -12306,6 +12324,7 @@ if ('serviceWorker' in navigator) {
 
   function loadNews(opts) {
     var manual = Boolean(opts && opts.manual);
+    var silent = !manual && Boolean(opts && opts.silent);
     if (manual) {
       if (newsRefreshing) return;
       newsRefreshing = true;
@@ -12329,11 +12348,36 @@ if ('serviceWorker' in navigator) {
       });
       return;
     }
+    if (silent) {
+      /* 조용한 백그라운드 새로고침: 이미 표시 중인 목록이 있을 때만 동작하고,
+         화면은 로딩 표시로 바꾸지 않은 채 그대로 둔다.
+         겹침 방지 + 최소 60초 간격(마지막 성공 시각 기준). 수동 새로고침은 이 제한을 받지 않는다. */
+      if (newsStatus !== 'ready' || !newsData) return;
+      if (newsRefreshing) return;
+      if (newsLastFetchAt && (Date.now() - newsLastFetchAt) < NEWS_AUTO_MIN_INTERVAL_MS) return;
+      newsRefreshing = true;
+      requestNewsData(function (data) {
+        newsRefreshing = false;
+        /* 내용이 그대로면 다시 그리지 않아 깜빡임·스크롤 튐을 막는다 */
+        if (newsStatus === 'ready' && newsData && newsDataKey(data) === newsLastKey) {
+          newsLastFetchAt = Date.now();
+          return;
+        }
+        applyNewsData(data);
+      }, function () {
+        newsRefreshing = false;   /* 실패·오프라인이면 보고 있던 목록을 그대로 둔다 */
+      });
+      return;
+    }
+    if (newsRefreshing) return;
+    newsRefreshing = true;
     newsStatus = 'loading';
     renderNews();
     requestNewsData(function (data) {
+      newsRefreshing = false;
       applyNewsData(data);
     }, function () {
+      newsRefreshing = false;
       newsStatus = 'error';
       renderNews();
       if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
