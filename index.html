@@ -1931,16 +1931,25 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   flex-wrap: wrap;
   font-size: 12px;
   color: var(--muted); }
-.news-bar { margin-top: 8px;
+.news-bar { margin: 8px 2px 0;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 6px 10px;
-  flex-wrap: wrap; }
-.news-sort { margin-left: -7px;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap; }
+.news-bar .list-meta.news-meta { margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+.news-sort { margin: 0 -7px 0 0;
   display: inline-flex;
   align-items: center;
-  gap: 0; }
+  gap: 0;
+  flex-shrink: 0;
+  white-space: nowrap; }
 .news-sort-btn { min-height: 44px;
   padding: 0 9px;
   border: 0;
@@ -2012,20 +2021,6 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   font-weight: 600;
   line-height: 1.3;
   color: #8FA9CC; }
-.news-rank { display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 6px;
-  background: rgba(59, 130, 246, 0.22);
-  border: 1px solid rgba(96, 165, 250, 0.45);
-  font-family: "Barlow Condensed", Pretendard, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  color: #BFDBFE; }
-.news-row.top1 .news-rank { background: var(--gold); border-color: #FFF3C4; color: #061630; }
 .tabbar { position: fixed;
   left: 0;
   right: 0;
@@ -4401,13 +4396,13 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       <h1 class="page-title">뉴스</h1>
     </div>
     <div class="news-bar">
+      <div class="list-meta news-meta">
+        <span><strong id="newsCount">—</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
+      </div>
       <div class="news-sort" role="tablist" aria-label="뉴스 정렬">
         <button class="news-sort-btn active" type="button" role="tab" aria-selected="true" data-nsort="latest"><span class="news-dot" aria-hidden="true"></span>최신순</button>
         <button class="news-sort-btn" type="button" role="tab" aria-selected="false" data-nsort="views"><span class="news-dot" aria-hidden="true"></span>인기순</button>
       </div>
-    </div>
-    <div class="list-meta news-meta">
-      <span><strong id="newsCount">—</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
     </div>
     <div class="news-list" id="newsStack"></div>
     <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
@@ -11384,7 +11379,7 @@ if ('serviceWorker' in navigator) {
       row.setAttribute('target', '_blank');
       row.setAttribute('rel', 'noopener');
       row.setAttribute('aria-label', (n.title || '') + ' — ' + (n.source || '') + ' (새 창에서 열림)');
-      row.innerHTML = newsRowInnerHtml(n, 0);
+      row.innerHTML = newsRowInnerHtml(n);
       list.appendChild(row);
     });
   }
@@ -12145,12 +12140,11 @@ if ('serviceWorker' in navigator) {
       '</span>';
   }
 
-  function newsRowInnerHtml(n, rankIndex) {
+  function newsRowInnerHtml(n) {
     return newsThumbHtml(n) +
       '<span class="news-row-main">' +
         '<span class="news-row-title">' + esc(n.title) + '</span>' +
         '<span class="news-row-meta">' +
-          (rankIndex ? '<span class="news-rank" aria-hidden="true">' + rankIndex + '</span>' : '') +
           '<span class="news-source">' + esc(n.source) + '</span>' +
           (n.published_kst ? '<span class="news-dot-sep" aria-hidden="true">·</span><span class="news-time">' + esc(n.published_kst) + '</span>' : '') +
         '</span>' +
@@ -12176,7 +12170,7 @@ if ('serviceWorker' in navigator) {
 
     if (newsStatus !== 'ready' || !newsData) {
       if (countEl) countEl.textContent = newsStatus === 'error' ? '0건' : '—';
-      if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬 (노출 순)' : '최신순 정렬';
+      if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬' : '최신순 정렬';
       if (newsStatus === 'error') renderNewsEmpty('뉴스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       else renderNewsEmpty('뉴스를 불러오는 중…', false);
       return;
@@ -12184,7 +12178,7 @@ if ('serviceWorker' in navigator) {
 
     var list = (views ? newsData.popular : newsData.latest) || [];
     if (countEl) countEl.textContent = list.length + '건';
-    if (sortNoteEl) sortNoteEl.textContent = views ? (newsData.popular_label || '인기순 정렬 (노출 순)') : '최신순 정렬';
+    if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬' : '최신순 정렬';
     var footEl = $('newsFoot');
     if (footEl && newsData.popular_note) {
       footEl.textContent = '구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. ' + newsData.popular_note;
@@ -12194,12 +12188,12 @@ if ('serviceWorker' in navigator) {
     stack.innerHTML = '';
     list.forEach(function (n, i) {
       var row = document.createElement('a');
-      row.className = 'news-row' + (views && i === 0 ? ' top1' : '');
+      row.className = 'news-row';
       row.setAttribute('href', n.link || '#');
       row.setAttribute('target', '_blank');
       row.setAttribute('rel', 'noopener');
       row.setAttribute('aria-label', (n.title || '') + ' — ' + (n.source || '') + ' (새 창에서 열림)');
-      row.innerHTML = newsRowInnerHtml(n, views ? (i + 1) : 0);
+      row.innerHTML = newsRowInnerHtml(n);
       stack.appendChild(row);
     });
   }
