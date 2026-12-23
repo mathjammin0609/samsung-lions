@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T05:47:16Z",
- "updated_kst": "12.23 14:47",
- "updated_at_kst": "2026-12-23 14:47 KST",
+ "updated_at": "2026-12-23T06:57:46Z",
+ "updated_kst": "12.23 15:57",
+ "updated_at_kst": "2026-12-23 15:57 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -11,15 +11,31 @@
  "stats": {
   "fetched": 199,
   "photo_excluded": 4,
-  "kept": 95,
+  "kept": 98,
   "latest": 40,
   "popular": 30,
   "thumb_latest": 35,
   "thumb_popular": 24,
-  "thumb_unique_checked": 54,
-  "thumb_unique_found": 44
+  "thumb_unique_checked": 53,
+  "thumb_unique_found": 43
  },
  "latest": [
+  {
+   "title": "강민호-최형우 '정상에서 포효하는 사자들' 2026 올해의 야구보도사진상 수상",
+   "source": "스포츠조선",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBqZzVqOGsxeXpVaGg0YndtZkdiSk5LZm5BQTVMU2ZYYnN2RVZhNnpEQXExMlhraGxoN25CQS1kQlRLTHZ0c2E3VmlxTVN5Qy1yZ1c2b1pPQ21CQ00zOGd6bGJ2aXZTb1A3ODJYeGFnN1JWYlJRRFk4YXllNjNhdw?oc=5",
+   "published_at": "2026-12-23T05:54:48Z",
+   "published_kst": "12.23 14:54",
+   "thumb": "https://www.sportschosun.com/article/html/2026/12/23/2026122301001365500101911_w.jpg"
+  },
+  {
+   "title": "강민호X최형우, 얼굴 감싼 채 포효한 ‘역대급 투샷’...‘2026 올해의 야구보도사진상’ 선정",
+   "source": "스포츠서울",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE95YkhwQ1lKTGdoM3c5eDJJOWY5YW12ZFBPakk0cXJFNVFnakVoTzh1R0l0QVgxdFctQUtLa29iUHFWSWZtRHZIYkRYU1F3ekVzS29kOG92T3E?oc=5",
+   "published_at": "2026-12-23T05:53:50Z",
+   "published_kst": "12.23 14:53",
+   "thumb": "https://file.sportsseoul.com/news/cms/2026/12/23/news-p.v1.20261223.028b88e2a2474d578c0360a40a1b34d4_T1.jpeg"
+  },
   {
    "title": "프로야구 FA 15명에 998억 사상 첫 ‘1천억’ 시대 열리나?",
    "source": "동방일보",
@@ -141,14 +157,6 @@
    "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612221428779009_6b2a0b1e1bd6d.jpg"
   },
   {
-   "title": "지친 40대에게 희망과 용기를 준 최형우…그에게도 10여 년 만에 가슴 뛰는 목표가 생겼다 [오!쎈 대구]",
-   "source": "미주중앙일보",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1idDRIakJkczY5d1o3WVQzeVhrcWtYY2NQNko3QkJfbWI1b292SDJSbUI3ejZUU2o1TU82bHJTUkF1dmF5WlRXdHNfQ1gwZlZxOU5aZ2Y2UzFxQzdpbFpkWUFB?oc=5",
-   "published_at": "2026-12-22T03:40:00Z",
-   "published_kst": "12.22 12:40",
-   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/22/4595fa4e-c81b-4c2e-8511-bdb27b0596be.jpg"
-  },
-  {
    "title": "2위는 삼성 라이온즈 우승…올해 스포츠 톱뉴스 압도적 '1위'는 이것",
    "source": "위키트리",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1PUmtXODVtSzVXRlRWT2Jxa2VGQnZuYXZqQ2FQem9qYmU2QktmT2FYcWdlU3otc1oydmZiRDUwYnZUUzBKXzNjMVRQM1RDamRQWUdJSGF3?oc=5",
@@ -181,14 +189,6 @@
    "thumb": "https://www.sisa-news.com/data/photos/20261252/art_179786615847_ce3824.jpg"
   },
   {
-   "title": "오승환, 수성구 홍보대사 위촉…지역 명소 알린다",
-   "source": "공뉴스",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hOEd6TEpmaVpDMmZJZUNIVURRQ1hVa2wzaENFZF8xTGtPSW1EeU4zRmpnTVROeTVqeHNHUGdCTkpYclZ2NHFpNWxIRmZrRENOM1dXWWJQYnlYWVQwRkdRcjdUN0Rfck1WQ09zUA?oc=5",
-   "published_at": "2026-12-21T12:58:14Z",
-   "published_kst": "12.21 21:58",
-   "thumb": "https://cdn.bzeronews.com/news/photo/202612/827042_2037276_450.jpg"
-  },
-  {
    "title": "NC, 내년 3월 20일 삼성과 개막전",
    "source": "경남매일",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5nZEFxUG14bmR4Y01nbnZPZFBuZXFpeDB6cEY2V1FBVTBPVUk4b0hRc2FpWWFHRXR1THhzYjE4cWFoaDl4SmdoTzNGNnF2blNJNndwemJhRlFEYzZ5QVNxZmVQN0FSV2tKRFE?oc=5",
@@ -197,20 +197,20 @@
    "thumb": ""
   },
   {
-   "title": "전 삼성 라이온즈 오승환 씨, 수성구 홍보대사 위촉",
-   "source": "대구신문",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GNDAxVHJCUlRRcm5JU2dfYXhKQVVENzhGQ0x5NG1XMWxqT3QwZXdUOWF6VGN5dDBEcXlzdXNCNk1iYm4weHpFcnVUOFkyMXpiSklyM3JwQ3hacTV2WVdFT2xXOXljaXBEbUc4?oc=5",
-   "published_at": "2026-12-21T12:35:08Z",
-   "published_kst": "12.21 21:35",
-   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000674100040101.jpg"
-  },
-  {
    "title": "‘20년 푸른피’ 백정현, 마운드 떠난다",
    "source": "대구신문",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE85MnZXV1ZuYXA2ZlZ1QXRnbXBnbklodEI3dDd2eW9VLWxpU2l3ckNMWVhkSDFHbWwyMjczMVZZM3ZOUGpWUnNkaDl6b1lUdFJTV1lDaEhIYUJqb1oyaW5tZksxWHFhOHZBRDg0?oc=5",
    "published_at": "2026-12-21T12:14:00Z",
    "published_kst": "12.21 21:14",
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000691400039531.jpg"
+  },
+  {
+   "title": "[스포츠10대뉴스] ②프로야구 삼성, 12년 만에 한국시리즈 정상 탈환",
+   "source": "미주한국일보",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsXzNsMUhJVW5NUElRU1Vxbm5kbTlFUkpWUTV5NEFNQU9oUFRYeW9PSEV2bE1iTmJiR3duN0gtNHFYS1dkX1pkdDhOUUlQaTJSeFRHV1dn?oc=5",
+   "published_at": "2026-12-21T11:59:56Z",
+   "published_kst": "12.21 20:59",
+   "thumb": "https://wimg.koreatimes.com/news/cms/2026/12/21/news-a.v1.20261221.adc650dde67e4ef9bc4c980e35de06b2_T1.png"
   },
   {
    "title": "'끝판왕' 전 삼성라이온즈 오승환 선수, 대구 수성구 홍보대사 위촉",
@@ -400,19 +400,19 @@
   },
   {
    "title": "[스포츠10대뉴스] ②프로야구 삼성, 12년 만에 한국시리즈 정상 탈환",
-   "source": "연합뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Qb1NPcjFDVEtGckRLSjRNMVJCQWx2Qy1kZS1mQzVtUjQyNFJmYkhvZ3VhMlFzeE5adngxMUVYMTBSWHUyVUdrTmhDTU9ESTNRb256cHpWUHg0M2PSAWBBVV95cUxNZ0E2ODQ4aDJWQ2dhZ3dkQ3BrWlJ5ZDVucTYxTV9jTV9zSVNTeDBseDVzTGkxZ0NmQUJscUVBSjljSUxEWlc4bDExdW1DQ2xZWDVnMDlMandOeFMzckJBRks?oc=5",
-   "published_at": "2026-12-18T08:26:00Z",
-   "published_kst": "12.18 17:26",
-   "thumb": "https://img4.yna.co.kr/photo/yna/YH/2026/11/08/PYH2026110814420001300_P4.jpg"
+   "source": "미주한국일보",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsXzNsMUhJVW5NUElRU1Vxbm5kbTlFUkpWUTV5NEFNQU9oUFRYeW9PSEV2bE1iTmJiR3duN0gtNHFYS1dkX1pkdDhOUUlQaTJSeFRHV1dn?oc=5",
+   "published_at": "2026-12-21T11:59:56Z",
+   "published_kst": "12.21 20:59",
+   "thumb": "https://wimg.koreatimes.com/news/cms/2026/12/21/news-a.v1.20261221.adc650dde67e4ef9bc4c980e35de06b2_T1.png"
   },
   {
-   "title": "지친 40대에게 희망과 용기를 준 최형우…그에게도 10여 년 만에 가슴 뛰는 목표가 생겼다 [오!쎈 대구]",
-   "source": "미주중앙일보",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1idDRIakJkczY5d1o3WVQzeVhrcWtYY2NQNko3QkJfbWI1b292SDJSbUI3ejZUU2o1TU82bHJTUkF1dmF5WlRXdHNfQ1gwZlZxOU5aZ2Y2UzFxQzdpbFpkWUFB?oc=5",
-   "published_at": "2026-12-22T03:40:00Z",
-   "published_kst": "12.22 12:40",
-   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/22/4595fa4e-c81b-4c2e-8511-bdb27b0596be.jpg"
+   "title": "끝판대장 오승환, 대구 수성구 홍보대사 위촉",
+   "source": "한국일보",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rTElpLXc4Z1hXNEVYY3F0U2RUZGxfVzNtQXA3TmNDZGp1ZXVHbHJfZE80TFRzSlIwYzQ2aWdEcUxYZGdYUDFtZzdmRVNxTlZVWUxpQnBac1E5Smp2LXR1ZHlPTHZSVzA0eGphaFlB0gFzQVVfeXFMTnlYeU1TUUxubVEwRFBFYjV4SkEzY1lvUlBWS2d3S3ZXT3BxMUUxOUpYY09jZXdZY2V5VFo4OVJFYTZ6Y0tMeDZ1R2g4X3pWbzY1TF9QVUdqVUxsMGNBcmJpcFktcUZtS2lIdGs4UkJabGdFNA?oc=5",
+   "published_at": "2026-12-21T04:50:00Z",
+   "published_kst": "12.21 13:50",
+   "thumb": "https://newsimg.hankookilbo.com/2026/12/21/32d4fddb-32aa-466e-81cf-89080899fc16.jpg"
   },
   {
    "title": "후라도 동결·디아즈 삭감…프로야구 삼성, 외국인 선수 재계약",
@@ -439,20 +439,20 @@
    "thumb": "https://www.yeongnam.com/mnt/file/202612/news-p.v1.20261216.3d7262f957f4456194c2bdab45e556e4_R.jpg"
   },
   {
-   "title": "iM금융, ‘V9 달성’ 삼성 라이온즈와 홈런 기부금 전달…지역사회 나눔 실천",
-   "source": "더나은미래",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IYWNBaGl6UENfdTBpTTB1NGZvQnJWQ2ZJaDNzQjc2TFhZdWR5MThKcmZjak1VWkduQ2I1al8wWGNnVTdVeUY5amwwODA4bnFiRVE?oc=5",
-   "published_at": "2026-12-18T09:16:00Z",
-   "published_kst": "12.18 18:16",
-   "thumb": ""
-  },
-  {
    "title": "iM금융·삼성라이온즈, ‘V9’ 기쁨 지역사회와 나눴다",
    "source": "경북매일",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sbE0xTUhYQTJjdEJPVDNJVU9pY3QwYzJQR2lMTXBRNHdJb01GSkZMdm1lTXFHcjduV2tQbjlUQUNvaFQzRmhYQy1IS1J5bTROLV9OME81T1NjUQ?oc=5",
    "published_at": "2026-12-20T06:07:00Z",
    "published_kst": "12.20 15:07",
    "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/20/.cache/512/20261220500506.jpg"
+  },
+  {
+   "title": "iM금융, ‘V9 달성’ 삼성 라이온즈와 홈런 기부금 전달…지역사회 나눔 실천",
+   "source": "더나은미래",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IYWNBaGl6UENfdTBpTTB1NGZvQnJWQ2ZJaDNzQjc2TFhZdWR5MThKcmZjak1VWkduQ2I1al8wWGNnVTdVeUY5amwwODA4bnFiRVE?oc=5",
+   "published_at": "2026-12-18T09:16:00Z",
+   "published_kst": "12.18 18:16",
+   "thumb": ""
   },
   {
    "title": "420만 달러 외인 구성 완료 삼성라이온즈…커지는 기대감, 경계할 대목은?",
@@ -551,12 +551,12 @@
    "thumb": "https://cdn.coenworks.com/Files/434/News/202612/8485_20261223133334482.jpg"
   },
   {
-   "title": "삼성 라이온즈 12년 만에 한국시리즈 제패…디아즈 재계약",
-   "source": "재경일보",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52S0hlc1lhcTQ5RXh6YXhESGJ6ME1SSzl6clB4WmEtVzJwMHJ5QjdKQ1YzNXFzN1hIR2ttNHFLaTZTTGdlaktDSnRDNA?oc=5",
-   "published_at": "2026-12-22T23:21:00Z",
-   "published_kst": "12.23 08:21",
-   "thumb": ""
+   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
+   "source": "KBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
+   "published_at": "2026-12-17T12:59:00Z",
+   "published_kst": "12.17 21:59",
+   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
   },
   {
    "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
@@ -567,12 +567,12 @@
    "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
   },
   {
-   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
-   "published_at": "2026-12-17T12:59:00Z",
-   "published_kst": "12.17 21:59",
-   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
+   "title": "삼성 라이온즈 12년 만에 한국시리즈 제패…디아즈 재계약",
+   "source": "재경일보",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52S0hlc1lhcTQ5RXh6YXhESGJ6ME1SSzl6clB4WmEtVzJwMHJ5QjdKQ1YzNXFzN1hIR2ttNHFLaTZTTGdlaktDSnRDNA?oc=5",
+   "published_at": "2026-12-22T23:21:00Z",
+   "published_kst": "12.23 08:21",
+   "thumb": ""
   },
   {
    "title": "iM금융그룹·삼성라이온즈, 홈런 2800만원 기부로 지역 나눔",
