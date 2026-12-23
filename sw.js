@@ -48,8 +48,10 @@
         localStorage 'lions-web-theme' 는 테마를 선택했을 때만 저장) + 홈 히어로 포스터형 엠블럼
         (고화질 1024px 라이온즈 엠블럼 215px · 공식 2026 V9 우승 엠블럼 172px) — 새 자산
         ./photos/lions_emblem_1024.webp?v=29 · ./photos/v9_champions_emblem.webp?v=29 프리캐시,
-        ⚙️ 설정(홈 전용) = 테마 설정 모달, 히어로 로고 탭 = 기존 관리자 설정 */
-const CACHE_NAME = 'lions-web-v29';
+        ⚙️ 설정(홈 전용) = 테마 설정 모달, 히어로 로고 탭 = 기존 관리자 설정
+   v30: 홈 히어로 제목 아래 문구('선수단 · 응원가 · 경기·순위 · 뉴스 · 야구 룰') 제거 + 아래 여백 정리,
+        우승(champion) 테마 V9 우승 엠블럼을 일반 엠블럼과 같은 215px(max-width 70%)로 확대 */
+const CACHE_NAME = 'lions-web-v30';
 const CORE_ASSETS = [
   './',
   './index.html',

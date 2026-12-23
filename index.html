@@ -3881,7 +3881,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .hero {
   display: block;
   margin: 0 0 12px;
-  padding: 14px 16px 18px;
+  padding: 14px 16px 44px;
   border-radius: 18px;
   background: var(--hero-bg);
   border: 1px solid var(--hero-border);
@@ -3902,15 +3902,14 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .hero-emblem { display: flex; justify-content: center; margin: 0 0 9px; }
 .hero-emblem img { display: block; height: auto; }
 .hero-emblem-lions img { width: 215px; max-width: 70%; }
-.hero-emblem-champion img { width: 172px; max-width: 60%; }
+.hero-emblem-champion img { width: 215px; max-width: 70%; }
 .hero-emblem-champion { display: none; }
 html[data-theme="champion"] .hero-emblem-champion { display: flex; }
 html[data-theme="champion"] .hero-emblem-lions { display: none; }
 html[data-theme="champion"] .hero-emblem-champion img { filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 20px rgba(244, 197, 66, 0.32)); }
 html[data-theme="dark"] .hero-emblem-lions img { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.26)); }
 html[data-theme="light"] .hero-emblem-lions img { filter: drop-shadow(0 8px 16px rgba(4, 32, 82, 0.42)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.42)); }
-.hero-title, .hero-sub { text-align: center; }
-.hero-sub { margin: 7px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--on-hero-2); }
+.hero-title { text-align: center; }
 
 /* ---------- 테마 설정 모달 (제목 · × · 테마 카드 3개만) ---------- */
 .theme-modal { max-width: 420px; }
@@ -4126,7 +4125,6 @@ html.theme-transition body * {
         <div class="hero-emblem hero-emblem-champion"><img src="photos/v9_champions_emblem.webp?v=29" width="300" height="277" alt="삼성 라이온즈 2026 한국시리즈 V9 우승 엠블럼" decoding="async"></div>
       </div>
       <h1 class="hero-title">삼성라이온즈</h1>
-      <p class="hero-sub">선수단 · 응원가 · 경기·순위 · 뉴스 · 야구 룰</p>
     </header>
     <div class="quick-grid" aria-label="빠른 이동">
       <button class="quick-card" type="button" data-jump="roster" data-sub="players">
