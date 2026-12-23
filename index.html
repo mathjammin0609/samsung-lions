@@ -3082,7 +3082,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .result-pitchers .rp + .rp::before { content: "·"; margin-right: 6px; color: #5B7396; }
 
 /* =========================================================
-   v19 — 결과 카드 아래 붙는 경기 하이라이트 (KBO / LionsTV 공식 유튜브)
+   v19 — 결과 카드 아래 붙는 경기 하이라이트 (v25: 10경기 모두 KBO X TVING 공식 유튜브)
    (결과 카드와 같은 어두운 네이비 그룹 박스. 초기에는 실제 유튜브 썸네일 + 재생 버튼 +
     길이 배지, 썸네일을 누르면 youtube-nocookie 임베드 iframe으로 바뀌어 바로 재생)
    ========================================================= */
@@ -11816,6 +11816,7 @@ if ('serviceWorker' in navigator) {
 
   /* =========================================================
      v19 — 결과 카드 바로 아래 붙는 경기 하이라이트
+     - v25: PO 1~5차전·KS 1~5차전 10경기 모두 KBO 공식 채널의 KBO X TVING 하이라이트로 통일
      - 초기: 실제 유튜브 썸네일(i.ytimg.com/vi/{id}/hqdefault.jpg) + 가운데 재생 버튼 +
        우측 하단 길이 배지 + 하단 '채널 · 하이라이트' / '유튜브에서 열기' 링크
      - 썸네일을 누르면 youtube-nocookie 임베드 iframe으로 교체해 페이지 안에서 바로 재생
@@ -11826,7 +11827,7 @@ if ('serviceWorker' in navigator) {
     if (!h || !h.youtube_id) return '';
     var id = String(h.youtube_id);
     var url = String(h.url || ('https://www.youtube.com/watch?v=' + id));
-    var channel = String(h.channel || 'KBO');
+    var channel = String(h.channel || 'KBO X TVING');
     var duration = String(h.duration || '');
     var title = String(h.title || ((g.round || '경기') + ' 하이라이트'));
     return '<div class="hl-box" data-hl-id="' + esc(id) + '" data-hl-title="' + esc(title) + '">' +
