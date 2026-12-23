@@ -37,8 +37,12 @@
         표시 라벨도 10경기 모두 'KBO X TVING · 하이라이트' 로 통일
    v26: 결과 카드 탭 → 박스스코어 모달 — 결과 카드를 누르면 삼성 타자·투수 기록·합계·이닝 스코어
         모달이 열림(네이버 스포츠 기록 탭 스타일, boxscores-data.json 10경기 검증 데이터 프리캐시),
-        하이라이트 영역(썸네일·재생 버튼·유튜브 링크)은 눌러도 모달이 열리지 않음 */
-const CACHE_NAME = 'lions-web-v26';
+        하이라이트 영역(썸네일·재생 버튼·유튜브 링크)은 눌러도 모달이 열리지 않음
+   v27: 앱 안의 모든 가로·세로 스크롤바 숨김 — 박스스코어 표(타자·투수·이닝 스코어)의 커스텀 6px
+        스크롤바를 없앴고, 본문(html·body)·모달·설정 목록·순위표·탭 줄까지 포함해 모든 스크롤
+        컨테이너에 scrollbar-width: none / -ms-overflow-style: none / ::-webkit-scrollbar display: none 적용
+        (스크롤·스와이프·sticky 고정 열 동작은 그대로) */
+const CACHE_NAME = 'lions-web-v27';
 const CORE_ASSETS = [
   './',
   './index.html',
