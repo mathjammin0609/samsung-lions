@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T00:56:46Z",
- "updated_kst": "12.23 09:56",
- "updated_at_kst": "2026-12-23 09:56 KST",
+ "updated_at": "2026-12-23T01:58:59Z",
+ "updated_kst": "12.23 10:58",
+ "updated_at_kst": "2026-12-23 10:58 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,17 +9,33 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 205,
+  "fetched": 203,
   "photo_excluded": 2,
-  "kept": 99,
+  "kept": 96,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 37,
+  "thumb_latest": 36,
   "thumb_popular": 24,
   "thumb_unique_checked": 54,
-  "thumb_unique_found": 46
+  "thumb_unique_found": 45
  },
  "latest": [
+  {
+   "title": "임기영, 2024년 KS 엔트리 탈락에 \"분한 마음이 컸다\"…\"그래서 KIA를 더 이기고 싶었다\"",
+   "source": "MHN스포츠",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5CcVhEZi1zeEtZdTU3NHNGYUpGdGw4Mk40TUx3MkFFNFlWUWZueDFJREdsZEFWNFA5S3VwT1pVQU96dzZPRklKUHZHV0Q4bjZkZ3JxeHNGVV84a0FnZ05ZWWNCMA?oc=5",
+   "published_at": "2026-12-23T01:26:25Z",
+   "published_kst": "12.23 10:26",
+   "thumb": ""
+  },
+  {
+   "title": "[A-포커스] 사상 첫 KBO리그 FA 1천억원 시대… 장기 계약의 손익계산서",
+   "source": "https://www.asportstv.kr/",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5LVmdaM3Q3REJrWFBmUm5aTi1qWk5ab1Bpb3JwYlI4eXpjV0wzV2hhWWJsdWJtbzM4N0ZuMS11aGNiUUVqazdBREZsMk9TcDJFWG40amZvLWdTRzlidTZCd0lzOWdzWF9J?oc=5",
+   "published_at": "2026-12-23T00:50:40Z",
+   "published_kst": "12.23 09:50",
+   "thumb": "https://www.asportstv.kr/news/photo/202612/2491_4155_5025.jpg"
+  },
   {
    "title": "삼성 라이온즈 12년 만에 한국시리즈 제패…디아즈 재계약",
    "source": "재경일보",
@@ -85,14 +101,6 @@
    "thumb": "https://www.chosun.com/resizer/v2/GIYWGMJVHE4TCNBTHFSDOY3CGA.jpg?auth=30842f10da15886f97e1a2fec412cbf59b183d1ef4dc239f9ee68b792db7e255&width=700&height=367&smart=true"
   },
   {
-   "title": "삼성, 현대모비스에 99대96으로 극적 역전승...공동 선두로 올라서",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMm5Ic3FpcS16cEpfZDNwWUFwZlRObzc5d2Q3Z09EVnc3U0huTlZSYmJFQnl1Ql9IcFRhaWpzVUlwUVMyVGExcnU3TkZHWGMxdlZ1RFVka2lmQmNMVE9tQml0WFBMNnh2T0M4OGlDb3JoWjl0MjNRSVNMUlUwVHZLME04cy0zQQ?oc=5",
-   "published_at": "2026-12-22T13:06:00Z",
-   "published_kst": "12.22 22:06",
-   "thumb": "https://www.chosun.com/resizer/v2/DCMPM22BNVH5DOAJOGFRA22ZD4.jpg?auth=20407132425df7b1ec4543f5e7c3dc5640214308c58507ccc1d7014c03c6936a&width=1200&height=630&focal=1179,920"
-  },
-  {
    "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
    "source": "네이트",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fNlFhTldRd2wzTnVRYVJKbFVaTEhFUHlLMTJkSkszZF9DWDN1LW1vUnBRTXJTRVpENkpGWmhxc2xGZG5TWVJQZUw3X1k3WklldUJURGVn?oc=5",
@@ -110,11 +118,11 @@
   },
   {
    "title": "지친 40대에게 희망과 용기를 준 최형우…그에게도 10여 년 만에 가슴 뛰는 목표가 생겼다 [오!쎈 대구]",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5UTDBBa21ZTWNYMWhqNGRfR25JdUVIaXpDSTA0eFNrYU4zZmVXS2piU29QdFZzZGl6cnUwc083Y3FRekxkRFl6M04wc1VmTmctUmVkcmNiSmdLeUFEbzJtVzZ2RHVJRFZIcVHSAW9BVV95cUxOM2JHbW9DWHZjSXhlMnN1MlFPZkFmcXNmSE5YOGcyRUZQZHJqUTNGcU5PMmVSbC1icVdSLXdNM0xIVExCUXlqbC12eUw1am12TjQ5MDVqWGhxR0liQ1RKdTZVdGRzNG43OE82dkpTNzQ?oc=5",
+   "source": "미주중앙일보",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1idDRIakJkczY5d1o3WVQzeVhrcWtYY2NQNko3QkJfbWI1b292SDJSbUI3ejZUU2o1TU82bHJTUkF1dmF5WlRXdHNfQ1gwZlZxOU5aZ2Y2UzFxQzdpbFpkWUFB?oc=5",
    "published_at": "2026-12-22T03:40:00Z",
    "published_kst": "12.22 12:40",
-   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1456,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/22/202612220219770636_1.jpg"
+   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/22/4595fa4e-c81b-4c2e-8511-bdb27b0596be.jpg"
   },
   {
    "title": "2위는 삼성 라이온즈 우승…올해 스포츠 톱뉴스 압도적 '1위'는 이것",
@@ -189,6 +197,14 @@
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000691400039531.jpg"
   },
   {
+   "title": "[스포츠10대뉴스] ②프로야구 삼성, 12년 만에 한국시리즈 정상 탈환",
+   "source": "미주한국일보",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsXzNsMUhJVW5NUElRU1Vxbm5kbTlFUkpWUTV5NEFNQU9oUFRYeW9PSEV2bE1iTmJiR3duN0gtNHFYS1dkX1pkdDhOUUlQaTJSeFRHV1dn?oc=5",
+   "published_at": "2026-12-21T11:59:56Z",
+   "published_kst": "12.21 20:59",
+   "thumb": "https://wimg.koreatimes.com/news/cms/2026/12/21/news-a.v1.20261221.adc650dde67e4ef9bc4c980e35de06b2_T1.png"
+  },
+  {
    "title": "'끝판왕' 전 삼성라이온즈 오승환 선수, 대구 수성구 홍보대사 위촉",
    "source": "내외경제TV",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5SRk9fV21MRi02dlFFalV5dUJIZjVITlR3N0xnZGxmRlAydnNsM2hyODJOU3MtQ2xZYWVSTEtHb1EwYTZaNGxmMEFBT0ZzRFBjcUVjU2ZpQlpvNzFpUy04aTcxdlRpUC1sM1g0?oc=5",
@@ -205,28 +221,12 @@
    "thumb": "https://img.newspim.com/news/2026/12/21/2612211733122920_856_tc.jpg"
   },
   {
-   "title": "[오피셜] '느림의 미학' 백정현 현역 커리어 마침표, 하지만 삼성과 연 이어간다 \"코치를 맡기로 했습니다\"",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5fR3BLQ3FYNzY5cENrbHpweEEwdmhDU1U1Nm9UbzRmd2E2ZXFhUkxiODY3YTBHLTlyOHFWS1FOLS1XTG5QWUlSNWM1Slp6X3lURXRUWVJhT2c4bDBLdDJKMGQ1eTZERUctUHVvdGZWRzA?oc=5",
-   "published_at": "2026-12-21T08:05:00Z",
-   "published_kst": "12.21 17:05",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026082_2056212_2767.jpg"
-  },
-  {
    "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
    "source": "뉴스N연합",
    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1OWEJzMHludzhnSThDR0JYS1I2Z3g2MldVWFcwUGxpOU55VzNfWnQ4SzNjUnJvQ01TVTRwY2N3V3dIWHRxNTl6aGxB?oc=5",
    "published_at": "2026-12-21T08:00:00Z",
    "published_kst": "12.21 17:00",
    "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
-  },
-  {
-   "title": "'삼성 왕조 핵심' 나바로, 여전히 살아있네! KBO 떠난 지 벌써 11년…39세에 대타 결승타 폭발→통산 400안타 금자탑",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNLXVOVWVHVmN4WXY0dnh2bGloRWc4c0lObTlMaDdCRl9MLVY3WnRhMDFWWl9yeFJpNXRNa0lhaTNFU3NvbVFxMTlZZ1RvUm9McHVQS3h3?oc=5",
-   "published_at": "2026-12-21T07:32:00Z",
-   "published_kst": "12.21 16:32",
-   "thumb": "https://news.nateimg.co.kr/orgImg/sk/2026/12/21/2025052909553802637_2933368_724.jpg"
   },
   {
    "title": "‘끝판대장’ 오승환, 대구 수성구의 얼굴 된다",
@@ -254,11 +254,11 @@
   },
   {
    "title": "우승했다고 쉴 줄 알았더니…한겨울 라팍에서 마주친 삼성의 79세 베테랑 듀오 [오!쎈 대구]",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVU9BUzE3R0dySUZVSkxienpRQmRscklYREVvRzBXb1hGSXdiLUVoU0JsLU00c1p5LW5QemJ4NTFFb29tbGFGem1yNlJ6XzJRWExkdlU5Sk44LVRQMEJWT1ZkdFVwY0xQNGsxbDBVNm1iVnRCU2VyYmY0QzMwT1g1aFJNRQ?oc=5",
-   "published_at": "2026-12-21T04:12:00Z",
-   "published_kst": "12.21 13:12",
-   "thumb": "https://www.chosun.com/resizer/v2/MEZWCM3FMIYDQZRTME2DSZDDGE.jpg?auth=e9d9a2af3294db15bfa21bd3b12fb33293b2ed06b1eac6d4812170901a7fe4be&width=530&height=278&smart=true"
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SR3A4QlBUdnp6Y0ZTSy1wck4wVU1meUszMDExd1R2Rkd4X3JUdzdJdV9WOUVKNXkxcy04Z3g2ZjU2eWdVWEoxUjRZWWgwZFRRem1HTDVOajEyTDFuaEIyY0FQSU9MZGtYd2fSAW9BVV95cUxPemEzOHkyZWM2a2tuS0JaMndlVGhfVXEzdkJQTlRHbVN4TXU1Ul9YRnFkeXd6Ry1iOGpNcE5HNFF3TnhvNGNVYjZQV0FwR2VfV3h3LW8xZ3Fwam5LT2Q5TEpmRUpQYUtybVBqNElKcmc?oc=5",
+   "published_at": "2026-12-21T04:10:00Z",
+   "published_kst": "12.21 13:10",
+   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1529,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/21/202612211216775923_1.jpg"
   },
   {
    "title": "최형우-박찬호-김호령은 보내고, 홍창기에게는 100억 투자...KIA는 어떤 계산을 한 걸까",
@@ -293,12 +293,28 @@
    "thumb": "https://www.chosun.com/resizer/v2/MJQWKM3EGFTDANDFHE3TCYRYGY.jpg?auth=875970e659347605ba45acf73394ebe21ccf2396b498a9774d4246d888be3c17&width=700&height=367&smart=true"
   },
   {
+   "title": "‘삼성이 계약금과 이적료를 합쳐 7억을 투자한’ 미국 유턴파로 큰 기대를 모았던, 삼성 최창양(KBO)",
+   "source": "블로그",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5QNEZtSWhuS0dIUGhDVktmclBXanBXUDJrbE1ma1dHSWh3VTNRNFFKcmlDMnRncENtOHhnVEhFX3pxbWxTem5YUUNMVjdHc0tuV2NOUm5xWUI2NExieFBz?oc=5",
+   "published_at": "2026-12-20T15:30:00Z",
+   "published_kst": "12.21 00:30",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMjBfNzkg/MDAxNzk3NzUyODE1NTIw.1QqhdiRQHvUD5zmuNDNJiBc1caQVXxZf6e3vgUkhxoIg.KaYqPFDo2gkQ6n2cDpqgeTsD3y992uI3N2KCJSblEi4g.JPEG/8003C200%A3%AD36C6%A3%AD4843%A3%ADA5C5%A3%ADA8B1A832D295.jpg?type=w2"
+  },
+  {
    "title": "삼성, 페덱 빈자리 채울 마타 영입",
    "source": "대구신문",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc0VqX2hDNjNiMDdJSWRmM1pqM2tscEw1dmdyQzdNVlNKTUdNVzFXQWFTbWppaW95YnpDcXpxMUJXYzdyaVRHVGdrZEdGdnFsTlVGamxkZEs4SzNZcHUxR2xRcVp1QVByVzNN?oc=5",
    "published_at": "2026-12-20T12:17:00Z",
    "published_kst": "12.20 21:17",
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
+  },
+  {
+   "title": "[스포츠10대뉴스] ⑤구자욱, 전격 SSG 이적…200억 건너뛴 프로야구 FA 300억 시대",
+   "source": "연합뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yS3k3MjJheTRueEFxTTFCNExuNXRkOGw1Wkl4NUtDUVR6U29IYkhHT1hNWXFyZXhoRC1KblpHVmIxZjJfRjEyMkxOWDVWRXl3UTlDbTFZMEY1OXPSAWBBVV95cUxQc1FFS3lnYy1GTkMwakNUQTBPMzFFbC1DQlY3M0ExMWNPZG12TFdRY3JBNTFZczRmN2ZjSkhLVkxocnN2R0t1eVRuNGFVMmM2UTVGUGxkN0wtYkpCbzllUHY?oc=5",
+   "published_at": "2026-12-20T10:47:00Z",
+   "published_kst": "12.20 19:47",
+   "thumb": "https://img1.yna.co.kr/photo/yna/YH/2026/12/10/PYH2026121015470006500_P4.jpg"
   },
   {
    "title": "\"이 도시에 우승 반지 선사하고 싶다\" 페덱의 첫 인터뷰가 떠올랐다…'164km' 새 외인도 첫 인사부터 'KS 2연패' 말하다",
@@ -323,48 +339,16 @@
    "published_at": "2026-12-20T06:48:43Z",
    "published_kst": "12.20 15:48",
    "thumb": "https://cdn.hidomin.com/news/photo/202612/734627_438527_4843.jpg"
-  },
-  {
-   "title": "iM금융·삼성라이온즈, ‘V9’ 기쁨 지역사회와 나눴다",
-   "source": "경북매일",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9sbE0xTUhYQTJjdEJPVDNJVU9pY3QwYzJQR2lMTXBRNHdJb01GSkZMdm1lTXFHcjduV2tQbjlUQUNvaFQzRmhYQy1IS1J5bTROLV9OME81T1NjUQ?oc=5",
-   "published_at": "2026-12-20T06:07:00Z",
-   "published_kst": "12.20 15:07",
-   "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/20/.cache/512/20261220500506.jpg"
-  },
-  {
-   "title": "포커페이스로 그 누구보다 삼성을 사랑한 선수…‘마운드 위의 철학자’ 진심이 담긴 백정현의 편지",
-   "source": "스포츠경향",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MYkZycFpYSGtkRFZIa2k5dzR6QVJpcFhsYkJEbmZzcFFCZkthdTJsQjdSWUpTZ2pNcmhvc0FvZ3pWM0VkcWVFRXRySEtFTjNnRXkwMnN0ZDdJNHdyWVHSAWNBVV95cUxPUHJNUm1mOWlnaU9uanFXMEdxVDhFQnpIUGpwdlVfbWRha29UREFONjc5QmVjd2V3aUstY1lYWlNBTldGMGJmNy1BSHF3UUtUd2FZUF8tNjRoLVY3MkJ3SXNFbEE?oc=5",
-   "published_at": "2026-12-20T05:21:00Z",
-   "published_kst": "12.20 14:21",
-   "thumb": "https://images.khan.co.kr/article/2026/12/20/news-p.v1.20261220.5c497983e3a04d238b78ee21862b6d48_P1.jpg"
   }
  ],
  "popular": [
   {
-   "title": "삼성 의리 살아있네! 20년 원클럽맨 헌신 기린다…\"2027시즌 중 은퇴식 계획 있어\"",
-   "source": "마이데일리",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5NS3liV2sybjZrTWhxbU56V0RsOU9WR2lELU9HYkVJUWNXZm9NdGtZaUJVMEZjMjFfYjRzZkprSlBFSWF2emhXYUZLTk1jY0d2YmNIRHpzUU5SN3lPOG5lNw?oc=5",
-   "published_at": "2026-12-22T20:41:00Z",
-   "published_kst": "12.23 05:41",
-   "thumb": "https://img.mydaily.co.kr/photos/2026/12/19/2026121901304931676_x.jpg"
-  },
-  {
-   "title": "포커페이스로 그 누구보다 삼성을 사랑한 선수…‘마운드 위의 철학자’ 진심이 담긴 백정현의 편지",
-   "source": "스포츠경향",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MYkZycFpYSGtkRFZIa2k5dzR6QVJpcFhsYkJEbmZzcFFCZkthdTJsQjdSWUpTZ2pNcmhvc0FvZ3pWM0VkcWVFRXRySEtFTjNnRXkwMnN0ZDdJNHdyWVHSAWNBVV95cUxPUHJNUm1mOWlnaU9uanFXMEdxVDhFQnpIUGpwdlVfbWRha29UREFONjc5QmVjd2V3aUstY1lYWlNBTldGMGJmNy1BSHF3UUtUd2FZUF8tNjRoLVY3MkJ3SXNFbEE?oc=5",
-   "published_at": "2026-12-20T05:21:00Z",
-   "published_kst": "12.20 14:21",
-   "thumb": "https://images.khan.co.kr/article/2026/12/20/news-p.v1.20261220.5c497983e3a04d238b78ee21862b6d48_P1.jpg"
-  },
-  {
-   "title": "[오피셜] '느림의 미학' 백정현 현역 커리어 마침표, 하지만 삼성과 연 이어간다 \"코치를 맡기로 했습니다\"",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5fR3BLQ3FYNzY5cENrbHpweEEwdmhDU1U1Nm9UbzRmd2E2ZXFhUkxiODY3YTBHLTlyOHFWS1FOLS1XTG5QWUlSNWM1Slp6X3lURXRUWVJhT2c4bDBLdDJKMGQ1eTZERUctUHVvdGZWRzA?oc=5",
-   "published_at": "2026-12-21T08:05:00Z",
-   "published_kst": "12.21 17:05",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026082_2056212_2767.jpg"
+   "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fNlFhTldRd2wzTnVRYVJKbFVaTEhFUHlLMTJkSkszZF9DWDN1LW1vUnBRTXJTRVpENkpGWmhxc2xGZG5TWVJQZUw3X1k3WklldUJURGVn?oc=5",
+   "published_at": "2026-12-22T09:11:00Z",
+   "published_kst": "12.22 18:11",
+   "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612221428779009_6b2a0b1e1bd6d.jpg"
   },
   {
    "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…‘삼성 복덩이’ 디아즈, 팬들과 행복한 저녁 식사",
@@ -373,14 +357,6 @@
    "published_at": "2026-12-22T20:40:00Z",
    "published_kst": "12.23 05:40",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1180,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612230215779756_1.jpg"
-  },
-  {
-   "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fNlFhTldRd2wzTnVRYVJKbFVaTEhFUHlLMTJkSkszZF9DWDN1LW1vUnBRTXJTRVpENkpGWmhxc2xGZG5TWVJQZUw3X1k3WklldUJURGVn?oc=5",
-   "published_at": "2026-12-22T09:11:00Z",
-   "published_kst": "12.22 18:11",
-   "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612221428779009_6b2a0b1e1bd6d.jpg"
   },
   {
    "title": "2위는 삼성 라이온즈 우승…올해 스포츠 톱뉴스 압도적 '1위'는 이것",
@@ -399,12 +375,20 @@
    "thumb": "https://file.osen.co.kr/article_thumb/2026/12/22/202612220308776703_6b296cb82d46d_300x.jpeg"
   },
   {
+   "title": "삼성 의리 살아있네! 20년 원클럽맨 헌신 기린다…\"2027시즌 중 은퇴식 계획 있어\"",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5NS3liV2sybjZrTWhxbU56V0RsOU9WR2lELU9HYkVJUWNXZm9NdGtZaUJVMEZjMjFfYjRzZkprSlBFSWF2emhXYUZLTk1jY0d2YmNIRHpzUU5SN3lPOG5lNw?oc=5",
+   "published_at": "2026-12-22T20:41:00Z",
+   "published_kst": "12.23 05:41",
+   "thumb": "https://img.mydaily.co.kr/photos/2026/12/19/2026121901304931676_x.jpg"
+  },
+  {
    "title": "[스포츠10대뉴스] ②프로야구 삼성, 12년 만에 한국시리즈 정상 탈환",
-   "source": "연합뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Qb1NPcjFDVEtGckRLSjRNMVJCQWx2Qy1kZS1mQzVtUjQyNFJmYkhvZ3VhMlFzeE5adngxMUVYMTBSWHUyVUdrTmhDTU9ESTNRb256cHpWUHg0M2PSAWBBVV95cUxNZ0E2ODQ4aDJWQ2dhZ3dkQ3BrWlJ5ZDVucTYxTV9jTV9zSVNTeDBseDVzTGkxZ0NmQUJscUVBSjljSUxEWlc4bDExdW1DQ2xZWDVnMDlMandOeFMzckJBRks?oc=5",
-   "published_at": "2026-12-18T08:26:00Z",
-   "published_kst": "12.18 17:26",
-   "thumb": "https://img4.yna.co.kr/photo/yna/YH/2026/11/08/PYH2026110814420001300_P4.jpg"
+   "source": "미주한국일보",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsXzNsMUhJVW5NUElRU1Vxbm5kbTlFUkpWUTV5NEFNQU9oUFRYeW9PSEV2bE1iTmJiR3duN0gtNHFYS1dkX1pkdDhOUUlQaTJSeFRHV1dn?oc=5",
+   "published_at": "2026-12-21T11:59:56Z",
+   "published_kst": "12.21 20:59",
+   "thumb": "https://wimg.koreatimes.com/news/cms/2026/12/21/news-a.v1.20261221.adc650dde67e4ef9bc4c980e35de06b2_T1.png"
   },
   {
    "title": "\"100점 만점에 100점 이상 주고 싶다\" 10년 만에 돌아와 12년 만의 우승 안긴 퉁버지의 행복한 고백 [오!쎈 대구]",
@@ -415,20 +399,36 @@
    "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612220132773945_6b2962b7d948d.jpg"
   },
   {
-   "title": "[단독] 'KS 우승' 삼성, 코치진 새판 짠다…채상병 수석코치→최일언 육성군 이동",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQR2RnenJjZ1B4NEkyVHFXVHhMeVNnTDV1NmVkeUI1RklSdHdrTUwtQVhpemRHdy13TEZBdVJsU2dTdXdaSUVxTUVaNTJaVVZGcFltUG9leVFHamlxcm9fd2h1a25OcURZTW1GVEl1U3dZR3h1dnJwSzBTNEFaTEVMOUU3QQ?oc=5",
-   "published_at": "2026-12-21T22:21:00Z",
-   "published_kst": "12.22 07:21",
-   "thumb": "https://www.chosun.com/resizer/v2/GU3GKOLCMEYWEY3FMFSWKNTDMQ.jpg?auth=b92f597093667c1bb32e53f3bbc24b3589d11e9ca544aeaaf4948908d70a430a&width=649&height=340&smart=true"
+   "title": "우승했다고 쉴 줄 알았더니…한겨울 라팍에서 마주친 삼성의 79세 베테랑 듀오 [오!쎈 대구]",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SR3A4QlBUdnp6Y0ZTSy1wck4wVU1meUszMDExd1R2Rkd4X3JUdzdJdV9WOUVKNXkxcy04Z3g2ZjU2eWdVWEoxUjRZWWgwZFRRem1HTDVOajEyTDFuaEIyY0FQSU9MZGtYd2fSAW9BVV95cUxPemEzOHkyZWM2a2tuS0JaMndlVGhfVXEzdkJQTlRHbVN4TXU1Ul9YRnFkeXd6Ry1iOGpNcE5HNFF3TnhvNGNVYjZQV0FwR2VfV3h3LW8xZ3Fwam5LT2Q5TEpmRUpQYUtybVBqNElKcmc?oc=5",
+   "published_at": "2026-12-21T04:10:00Z",
+   "published_kst": "12.21 13:10",
+   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1529,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/21/202612211216775923_1.jpg"
   },
   {
-   "title": "'삼성 왕조 핵심' 나바로, 여전히 살아있네! KBO 떠난 지 벌써 11년…39세에 대타 결승타 폭발→통산 400안타 금자탑",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNLXVOVWVHVmN4WXY0dnh2bGloRWc4c0lObTlMaDdCRl9MLVY3WnRhMDFWWl9yeFJpNXRNa0lhaTNFU3NvbVFxMTlZZ1RvUm9McHVQS3h3?oc=5",
-   "published_at": "2026-12-21T07:32:00Z",
-   "published_kst": "12.21 16:32",
-   "thumb": "https://news.nateimg.co.kr/orgImg/sk/2026/12/21/2025052909553802637_2933368_724.jpg"
+   "title": "지친 40대에게 희망과 용기를 준 최형우…그에게도 10여 년 만에 가슴 뛰는 목표가 생겼다 [오!쎈 대구]",
+   "source": "미주중앙일보",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1idDRIakJkczY5d1o3WVQzeVhrcWtYY2NQNko3QkJfbWI1b292SDJSbUI3ejZUU2o1TU82bHJTUkF1dmF5WlRXdHNfQ1gwZlZxOU5aZ2Y2UzFxQzdpbFpkWUFB?oc=5",
+   "published_at": "2026-12-22T03:40:00Z",
+   "published_kst": "12.22 12:40",
+   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/22/4595fa4e-c81b-4c2e-8511-bdb27b0596be.jpg"
+  },
+  {
+   "title": "포커페이스로 그 누구보다 삼성을 사랑한 선수…‘마운드 위의 철학자’ 진심이 담긴 백정현의 편지",
+   "source": "스포츠경향",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MYkZycFpYSGtkRFZIa2k5dzR6QVJpcFhsYkJEbmZzcFFCZkthdTJsQjdSWUpTZ2pNcmhvc0FvZ3pWM0VkcWVFRXRySEtFTjNnRXkwMnN0ZDdJNHdyWVHSAWNBVV95cUxPUHJNUm1mOWlnaU9uanFXMEdxVDhFQnpIUGpwdlVfbWRha29UREFONjc5QmVjd2V3aUstY1lYWlNBTldGMGJmNy1BSHF3UUtUd2FZUF8tNjRoLVY3MkJ3SXNFbEE?oc=5",
+   "published_at": "2026-12-20T05:21:00Z",
+   "published_kst": "12.20 14:21",
+   "thumb": "https://images.khan.co.kr/article/2026/12/20/news-p.v1.20261220.5c497983e3a04d238b78ee21862b6d48_P1.jpg"
+  },
+  {
+   "title": "‘삼성이 계약금과 이적료를 합쳐 7억을 투자한’ 미국 유턴파로 큰 기대를 모았던, 삼성 최창양(KBO)",
+   "source": "블로그",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5QNEZtSWhuS0dIUGhDVktmclBXanBXUDJrbE1ma1dHSWh3VTNRNFFKcmlDMnRncENtOHhnVEhFX3pxbWxTem5YUUNMVjdHc0tuV2NOUm5xWUI2NExieFBz?oc=5",
+   "published_at": "2026-12-20T15:30:00Z",
+   "published_kst": "12.21 00:30",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMjBfNzkg/MDAxNzk3NzUyODE1NTIw.1QqhdiRQHvUD5zmuNDNJiBc1caQVXxZf6e3vgUkhxoIg.KaYqPFDo2gkQ6n2cDpqgeTsD3y992uI3N2KCJSblEi4g.JPEG/8003C200%A3%AD36C6%A3%AD4843%A3%ADA5C5%A3%ADA8B1A832D295.jpg?type=w2"
   },
   {
    "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
@@ -503,6 +503,14 @@
    "thumb": "https://cdn.hidomin.com/news/photo/202612/734627_438527_4843.jpg"
   },
   {
+   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
+   "source": "Tbc.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
+   "published_at": "2026-12-18T11:55:15Z",
+   "published_kst": "12.18 20:55",
+   "thumb": ""
+  },
+  {
    "title": "삼성 라이온즈 12년 만에 한국시리즈 제패…디아즈 재계약",
    "source": "재경일보",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE52S0hlc1lhcTQ5RXh6YXhESGJ6ME1SSzl6clB4WmEtVzJwMHJ5QjdKQ1YzNXFzN1hIR2ttNHFLaTZTTGdlaktDSnRDNA?oc=5",
@@ -511,12 +519,12 @@
    "thumb": ""
   },
   {
-   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
-   "source": "Tbc.co.kr",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
-   "published_at": "2026-12-18T11:55:15Z",
-   "published_kst": "12.18 20:55",
-   "thumb": ""
+   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
+   "source": "매일일보",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWOG9xZFFPcXNpbXhwWHBTZnZJZHpNTTNpemphYkFZNGl6aDQ0TlhSLWE5VVJBXzNveWU1WVF6NEFDUG1Jd1JVVWRZQVI2MFZQU0N6T2s0TlNWVWZvYkc2Q0lKRWM?oc=5",
+   "published_at": "2026-12-18T05:08:56Z",
+   "published_kst": "12.18 14:08",
+   "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
   },
   {
    "title": "삼성 라이온즈, 내년 3월 20일 홈에서 2027 정규시즌 개막전",
@@ -543,20 +551,20 @@
    "thumb": ""
   },
   {
+   "title": "[단독] 'KS 우승' 삼성, 코치진 새판 짠다…채상병 수석코치→최일언 육성군 이동",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQR2RnenJjZ1B4NEkyVHFXVHhMeVNnTDV1NmVkeUI1RklSdHdrTUwtQVhpemRHdy13TEZBdVJsU2dTdXdaSUVxTUVaNTJaVVZGcFltUG9leVFHamlxcm9fd2h1a25OcURZTW1GVEl1U3dZR3h1dnJwSzBTNEFaTEVMOUU3QQ?oc=5",
+   "published_at": "2026-12-21T22:21:00Z",
+   "published_kst": "12.22 07:21",
+   "thumb": "https://www.chosun.com/resizer/v2/GU3GKOLCMEYWEY3FMFSWKNTDMQ.jpg?auth=b92f597093667c1bb32e53f3bbc24b3589d11e9ca544aeaaf4948908d70a430a&width=649&height=340&smart=true"
+  },
+  {
    "title": "삼성 라이온즈, 우완 브라이언 마타 영입…차기 시즌 외국인 선수 구성 완료",
    "source": "영남일보",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5qaVRCU2dyODhXYWJKWXJmdTlPVzV4NkJ6ZW1BUFNMbk16UTBBX29iYndieEFla3NyU2xoTW8zazE2QmpOSDJwVXNTUHhCbzZZNTYybldFYlpEU0o0QnhialRxTW1zZEZwb0FN?oc=5",
    "published_at": "2026-12-18T08:01:47Z",
    "published_kst": "12.18 17:01",
    "thumb": "https://www.yeongnam.com/mnt/thum/202612/news-a.v1.20261220.370121d95b764b699a5458ac390dc5d9_T1.png"
-  },
-  {
-   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
-   "source": "매일일보",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWOG9xZFFPcXNpbXhwWHBTZnZJZHpNTTNpemphYkFZNGl6aDQ0TlhSLWE5VVJBXzNveWU1WVF6NEFDUG1Jd1JVVWRZQVI2MFZQU0N6T2s0TlNWVWZvYkc2Q0lKRWM?oc=5",
-   "published_at": "2026-12-18T05:08:56Z",
-   "published_kst": "12.18 14:08",
-   "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
   },
   {
    "title": "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간…'삼린이' 우승 여운, 책장으로",
@@ -573,14 +581,6 @@
    "published_at": "2026-12-22T22:40:00Z",
    "published_kst": "12.23 07:40",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1461,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612230156778324_1.jpg"
-  },
-  {
-   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
-   "published_at": "2026-12-17T12:59:00Z",
-   "published_kst": "12.17 21:59",
-   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
   }
  ]
 }
