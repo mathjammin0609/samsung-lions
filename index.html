@@ -3764,46 +3764,94 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .count-live { display: inline-flex; align-items: baseline; gap: 6px; }
 .count-live strong { font-family: "Do Hyeon", "Pretendard", sans-serif; font-weight: 400; font-size: 24px; line-height: 1; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
 .count-live-sub { font-size: 12px; font-weight: 600; color: var(--muted); }
-.count-range {
-  -webkit-appearance: none; appearance: none;
-  width: 100%; height: 28px; margin: 4px 0 0; padding: 0;
-  background: transparent; cursor: pointer; touch-action: manipulation;
+/* v35: 슬라이더 정렬 — 반투명 input 위에 track·fill 을 따로 그리고, fill 은 thumb 중심에서 끝난다.
+   thumb 지름(--thumb-d)과 반지름(--thumb-r)을 한 변수로 묶어 fill 폭 계산과 thumb 크기가 항상 같다. */
+.quiz-range-wrap {
+  --thumb-d: 24px;
+  --thumb-r: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 28px;
+  margin-top: 4px;
+  box-sizing: border-box;
 }
-.count-range::-webkit-slider-runnable-track {
-  height: 10px; border-radius: 999px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--gold) var(--fill, 0%), var(--seg-bg) var(--fill, 0%), var(--seg-bg) 100%);
-  border: 1px solid var(--border);
+.quiz-range-track,
+.quiz-range-fill {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  pointer-events: none;
 }
-.count-range::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none;
-  width: 26px; height: 26px; margin-top: -9px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 3px solid var(--surface);
-  box-shadow: 0 2px 8px var(--shadow-md);
-  cursor: grab;
-}
-.count-range::-moz-range-track {
-  height: 10px; border-radius: 999px;
+.quiz-range-track {
+  left: 0; right: 0;
   background: var(--seg-bg);
   border: 1px solid var(--border);
+  box-sizing: border-box;
+  z-index: 0;
 }
-.count-range::-moz-range-progress {
-  height: 10px; border-radius: 999px;
+.quiz-range-fill {
+  left: 0;
+  width: calc(var(--thumb-r) + (100% - var(--thumb-d)) * var(--p, 0));
   background: var(--gold);
+  z-index: 1;
 }
-.count-range::-moz-range-thumb {
-  width: 20px; height: 20px;
+.quiz-range {
+  -webkit-appearance: none; appearance: none;
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.quiz-range::-webkit-slider-runnable-track {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 28px;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+.quiz-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: var(--thumb-d); height: var(--thumb-d);
+  margin-top: calc((28px - var(--thumb-d)) / 2);
+  border: 0; padding: 0;
   border-radius: 50%;
   background: var(--gold);
-  border: 3px solid var(--surface);
-  box-shadow: 0 2px 8px var(--shadow-md);
+  box-shadow: inset 0 0 0 2px var(--surface), 0 2px 8px var(--shadow-md);
+  box-sizing: border-box;
   cursor: grab;
 }
-.count-range:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.count-range:disabled { opacity: 0.55; cursor: default; }
-.count-range:disabled::-webkit-slider-thumb { cursor: default; }
-.count-range.is-locked { opacity: 0.75; }
+.quiz-range::-moz-range-track {
+  width: 100%; height: 28px;
+  margin: 0; padding: 0; border: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+.quiz-range::-moz-range-progress {
+  height: 28px; background: transparent; border: 0;
+}
+.quiz-range::-moz-range-thumb {
+  width: var(--thumb-d); height: var(--thumb-d);
+  border: 0; padding: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--surface), 0 2px 8px var(--shadow-md);
+  box-sizing: border-box;
+  cursor: grab;
+}
+.quiz-range:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; }
+.quiz-range:disabled { opacity: 0.55; cursor: default; }
+.quiz-range:disabled::-webkit-slider-thumb { cursor: default; }
+.quiz-range.is-locked { opacity: 0.75; }
 .count-scale { display: flex; justify-content: space-between; margin-top: -2px; padding: 0 2px; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .count-quick { margin-top: 6px; }
 .quiz-prompt-title {
@@ -3820,6 +3868,17 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .choice.ox-choice { justify-content: center; min-height: 64px; font-size: 22px; font-weight: 900; }
 .choice.ox-choice .choice-text { text-align: center; }
 .result-unchecked { margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--bad-fb-bg); border: 1px solid var(--bad-fb-border); }
+/* v35: 퀴즈 2모드 토글 · 실력 테스트 카테고리별 정답 */
+.quiz-mode-seg { margin: 0 0 14px; }
+.quiz-mode-seg .seg-tab { min-height: 42px; font-size: 14px; }
+.result-breakdown { margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--ghost); border: 1px solid var(--border); }
+.breakdown-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--text-strong); }
+.breakdown-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.breakdown-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.breakdown-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.breakdown-score { display: inline-flex; align-items: baseline; gap: 6px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.breakdown-frac { font-weight: 800; color: var(--text-strong); }
+.breakdown-pct { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 
 /* 스와이프 중 글자 선택 방지 */ 
 .view-viewport, .tabbar { -webkit-user-select: none; user-select: none; }
@@ -5873,12 +5932,16 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     <div class="sub-panel" id="qpanel-quiz" data-subgroup="rules" data-subkey="quiz">
       <!-- 퀴즈 시작 -->
       <div class="quiz-card" id="quizStart">
-        <h2 class="quiz-card-title">익힘 검증 퀴즈</h2>
-        <p class="quiz-card-desc">익힘 표시한 룰에서만 문제가 나와요. 맞히면 익힘이 유지되고, 틀리면 그 룰의 익힘이 바로 풀려요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 확인해요.</p>
+        <div class="seg-tabs quiz-mode-seg" id="quizModeTabs" role="tablist" aria-label="퀴즈 종류">
+          <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-quiz-mode="learned">익힘 검증</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-quiz-mode="all">실력 테스트</button>
+        </div>
+        <h2 class="quiz-card-title" id="quizStartTitle">익힘 검증 퀴즈</h2>
+        <p class="quiz-card-desc" id="quizStartDesc">익힘 표시한 룰에서만 문제가 나와요. 맞히면 익힘이 유지되고, 틀리면 그 룰의 익힘이 바로 풀려요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 확인해요.</p>
         <div class="quiz-stats">
-          <div class="stat"><span class="stat-label">익힘 룰</span><span class="stat-value" id="statLearned">0개</span></div>
-          <div class="stat"><span class="stat-label">역대 최고 연속</span><span class="stat-value" id="statBestStreak">0</span></div>
-          <div class="stat"><span class="stat-label">이 조건 최고</span><span class="stat-value" id="statBest">-</span></div>
+          <div class="stat"><span class="stat-label" id="statPoolLabel">익힘 룰</span><span class="stat-value" id="statLearned">0개</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="statBestStreak">0</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고</span><span class="stat-value" id="statBest">-</span></div>
         </div>
         <div class="quiz-empty" id="quizEmpty" hidden>
           <p class="quiz-empty-msg">아직 익힘 표시한 룰이 없어요.<br>학습 탭에서 룰을 보고 <strong>익힘</strong>을 눌러야 퀴즈에 출제돼요.</p>
@@ -5890,7 +5953,11 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
               <span class="setup-label">문제 수</span>
               <span class="count-live"><strong id="quizCountValue">10문제</strong><span class="count-live-sub" id="quizCountPool">익힘 0개 중</span></span>
             </div>
-            <input class="count-range" id="quizCountRange" type="range" min="1" max="1" step="1" value="1" aria-label="문제 수 선택">
+            <div class="quiz-range-wrap" id="quizCountWrap">
+              <div class="quiz-range-track" aria-hidden="true"></div>
+              <div class="quiz-range-fill" id="quizCountFill" aria-hidden="true"></div>
+              <input class="quiz-range" id="quizCountRange" type="range" min="1" max="1" step="1" value="1" aria-label="문제 수 선택">
+            </div>
             <div class="count-scale"><span>1</span><span id="quizCountRangeMax">1</span></div>
             <div class="chips count-quick" id="quizCountChips" role="tablist" aria-label="퀴즈 문제 수 전체 선택"></div>
           </div>
@@ -5937,16 +6004,20 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         </div>
         <div class="quiz-stats">
           <div class="stat"><span class="stat-label">이번 최고 연속</span><span class="stat-value" id="resultStreak">0</span></div>
-          <div class="stat"><span class="stat-label">역대 최고 연속</span><span class="stat-value" id="resultBestStreak">0</span></div>
-          <div class="stat"><span class="stat-label">이 조건 최고</span><span class="stat-value" id="resultBest">-</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="resultBestStreak">0</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고</span><span class="stat-value" id="resultBest">-</span></div>
+        </div>
+        <div class="result-breakdown" id="resultBreakdown" hidden>
+          <div class="breakdown-head"><span>카테고리별 정답</span></div>
+          <div class="breakdown-list" id="resultBreakdownList"></div>
         </div>
         <div class="result-unchecked" id="resultUnchecked" hidden>
-          <div class="wrong-head"><span>익힘이 풀린 룰</span><span id="resultUncheckedCount"></span></div>
+          <div class="wrong-head"><span id="resultListTitle">익힘이 풀린 룰</span><span id="resultUncheckedCount"></span></div>
           <div class="wrong-list" id="resultUncheckedList"></div>
         </div>
         <div class="result-actions">
           <button class="primary-btn" id="resultRetryBtn" type="button">다시 검증하기</button>
-          <button class="ghost-btn" id="resultUnlearnedBtn" type="button">미익힘 목록 보기</button>
+          <button class="ghost-btn" id="resultUnlearnedBtn" type="button">모름 목록 보기</button>
           <button class="ghost-btn" id="resultLearnBtn" type="button">학습으로 돌아가기</button>
         </div>
       </div>
@@ -14431,12 +14502,14 @@ if ('serviceWorker' in navigator) {
   var K_WRONG = 'wrong_';
   var K_QUIZ_BEST = 'quiz_best_';
   var K_QUIZ_STREAK = 'quiz_best_streak';
+  var K_QUIZ_STREAK_ALL = 'quiz_best_streak_all';
   var K_QUIZ_HISTORY = 'lions-rules-quiz-history';
 
   var state = {
     learned: new Set(),
     wrong: new Map(),
-    bestStreak: 0
+    bestStreak: 0,
+    bestStreakAll: 0
   };
   var quizHistory = {};
 
@@ -14465,6 +14538,8 @@ if ('serviceWorker' in navigator) {
     });
     var bs = parseInt(LS.get(K_QUIZ_STREAK) || '0', 10);
     state.bestStreak = isNaN(bs) ? 0 : bs;
+    var bsa = parseInt(LS.get(K_QUIZ_STREAK_ALL) || '0', 10);
+    state.bestStreakAll = isNaN(bsa) ? 0 : bsa;
     loadQuizHistory();
   }
 
@@ -14628,7 +14703,7 @@ if ('serviceWorker' in navigator) {
     });
   }
 
-  /* v33: 학습 목록 상단 전체 · 익힘 · 미익힘 필터 (실시간 개수) */
+  /* v33: 학습 목록 상단 전체 · 익힘 · 모름 필터 (실시간 개수) */
   function renderStatusFilter() {
     var box = $('ruleStatusChips');
     if (!box) return;
@@ -14637,7 +14712,7 @@ if ('serviceWorker' in navigator) {
     var items = [
       { id: 'all', name: '전체', count: total },
       { id: 'learned', name: '익힘', count: learnedN },
-      { id: 'unlearned', name: '미익힘', count: total - learnedN }
+      { id: 'unlearned', name: '모름', count: total - learnedN }
     ];
     box.textContent = '';
     items.forEach(function (it) {
@@ -14930,7 +15005,7 @@ if ('serviceWorker' in navigator) {
     } catch (e) { return false; }
   }
 
-  /* 모달을 연 목록 캡쳐 — 지금 보이는 필터(전체/익힘/미익힘 · 카테고리 · 검색) 순서 그대로.
+  /* 모달을 연 목록 캡쳐 — 지금 보이는 필터(전체/익힘/모름 · 카테고리 · 검색) 순서 그대로.
      퀴즈 결과처럼 지금 목록 밖에서 연 룰이면 전체 93개(RULES) 순서로 넘긴다. */
   function buildModalSwipeList(id) {
     var list = filteredRules().map(function (r) { return r.id; });
@@ -15164,8 +15239,21 @@ if ('serviceWorker' in navigator) {
     ruleModal.addEventListener('click', function (ev) { ruleSwipeSwallowClick(ev); }, true);
   }
 
-  /* ---------- 퀴즈: 익힘 검증 + 5가지 유형 + 영상 퀴즈 (v33) ---------- */
-  var quizCfg = { count: 10, all: false };
+  /* ---------- 퀴즈: 익힘 검증 · 실력 테스트 2모드 + 5가지 유형 + 영상 퀴즈 (v33 → v35) ---------- */
+  var quizCfg = {
+    learned: { count: 10, all: false },
+    all: { count: 10, all: false }
+  };
+  var QUIZ_MODE_META = {
+    learned: {
+      title: '익힘 검증 퀴즈',
+      desc: '익힘 표시한 룰에서만 문제가 나와요. 맞히면 익힘이 유지되고, 틀리면 그 룰의 익힘이 바로 풀려요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 확인해요.'
+    },
+    all: {
+      title: '실력 테스트',
+      desc: '익힘 표시와 상관없이 전체 ' + RULES.length + '개 룰에서 문제가 나와요. 맞혀도 틀려도 익힘 표시는 그대로 두고 지금 실력을 확인해요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 풀어요.'
+    }
+  };
   var QUIZ_TYPE_LABEL = {
     video: '이 영상 속 장면은 어떤 룰일까요?',
     desc_to_name: '이 설명은 어떤 룰일까요?',
@@ -15174,9 +15262,9 @@ if ('serviceWorker' in navigator) {
     point_to_name: '이 한 줄 요약이 가리키는 룰은?'
   };
   var quiz = {
-    active: false, total: 0, idx: 0, score: 0, streak: 0,
+    active: false, total: 0, idx: 0, score: 0, streak: 0, mode: 'learned',
     bestStreakSession: 0, questions: [], answers: [], choices: [], answered: false,
-    uncheckedRules: [], key: 'learned'
+    uncheckedRules: [], wrongRules: [], key: 'learned'
   };
 
   /* 익힘 체크된 룰만 출제 풀 (오답 보기는 전체 93개 룰 풀에서) */
@@ -15184,15 +15272,34 @@ if ('serviceWorker' in navigator) {
     return RULES.filter(function (r) { return state.learned.has(r.id); });
   }
 
+  /* 현재 모드의 출제 풀 — 익힘 검증 = 익힘 표시한 룰 / 실력 테스트 = 전체 93개 룰 */
+  function quizPoolRules() {
+    return quiz.mode === 'all' ? RULES : learnedRules();
+  }
+  function quizPoolSize() {
+    return quizPoolRules().length;
+  }
+  function quizCfgFor(mode) {
+    return quizCfg[mode === 'all' ? 'all' : 'learned'];
+  }
+
   function effectiveCount() {
-    var n = learnedRules().length;
+    var n = quizPoolSize();
     if (n === 0) return 0;
-    if (quizCfg.all) return n;
-    return Math.max(1, Math.min(quizCfg.count, n));
+    var cfg = quizCfgFor(quiz.mode);
+    if (cfg.all) return n;
+    return Math.max(1, Math.min(cfg.count, n));
   }
 
   function quizBestKey() {
-    return K_QUIZ_BEST + 'learned';
+    return K_QUIZ_BEST + (quiz.mode === 'all' ? 'all' : 'learned');
+  }
+  function bestStreakFor(mode) {
+    return mode === 'all' ? state.bestStreakAll : state.bestStreak;
+  }
+  function setBestStreakFor(mode, v) {
+    if (mode === 'all') { state.bestStreakAll = v; LS.set(K_QUIZ_STREAK_ALL, String(v)); }
+    else { state.bestStreak = v; LS.set(K_QUIZ_STREAK, String(v)); }
   }
 
   function readBest(key) {
@@ -15306,11 +15413,23 @@ if ('serviceWorker' in navigator) {
   }
 
   /* ── 문제 수 선택 (동그란 손잡이 슬라이더 + 실시간 문제 수 + 전체 칩) ── */
+  function renderQuizModeTabs() {
+    var box = $('quizModeTabs');
+    if (!box) return;
+    var tabs = box.querySelectorAll('.seg-tab');
+    Array.prototype.forEach.call(tabs, function (b) {
+      var on = b.getAttribute('data-quiz-mode') === quiz.mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
   function renderQuizCountChips() {
     var box = $('quizCountChips');
     if (!box) return;
-    var n = learnedRules().length;
-    var activeAll = quizCfg.all || quizCfg.count >= n;
+    var n = quizPoolSize();
+    var cfg = quizCfgFor(quiz.mode);
+    var activeAll = cfg.all || cfg.count >= n;
     box.textContent = '';
     var b = el('button', 'chip' + (activeAll ? ' active' : ''));
     b.type = 'button';
@@ -15323,8 +15442,8 @@ if ('serviceWorker' in navigator) {
     b.appendChild(el('span', 'chip-label', '전체'));
     b.addEventListener('click', function () {
       if (b.disabled) return;
-      quizCfg.all = true;
-      quizCfg.count = n;
+      cfg.all = true;
+      cfg.count = n;
       updateQuizStartInfo();
       refreshRulesHeight();
     });
@@ -15332,51 +15451,61 @@ if ('serviceWorker' in navigator) {
   }
 
   function setQuizCountFromSlider(v) {
-    var n = learnedRules().length;
+    var n = quizPoolSize();
     if (n === 0) return;
+    var cfg = quizCfgFor(quiz.mode);
     var c = Math.max(1, Math.min(n, parseInt(v, 10) || 1));
-    quizCfg.count = c;
-    quizCfg.all = (c >= n);
+    cfg.count = c;
+    cfg.all = (c >= n);
     updateQuizStartInfo();
     refreshRulesHeight();
   }
 
   function updateQuizStartInfo() {
-    var n = learnedRules().length;
-    var empty = n === 0;
+    var isAll = quiz.mode === 'all';
+    var meta = QUIZ_MODE_META[isAll ? 'all' : 'learned'];
+    var learnedN = learnedRules().length;
+    var poolN = isAll ? RULES.length : learnedN;
+    var empty = !isAll && learnedN === 0;
+    renderQuizModeTabs();
+    if ($('quizStartTitle')) $('quizStartTitle').textContent = meta.title;
+    if ($('quizStartDesc')) $('quizStartDesc').textContent = meta.desc;
+    if ($('statPoolLabel')) $('statPoolLabel').textContent = isAll ? '전체 룰' : '익힘 룰';
     if ($('quizEmpty')) $('quizEmpty').hidden = !empty;
     if ($('quizSetup')) $('quizSetup').hidden = empty;
     if ($('quizStartBtn')) $('quizStartBtn').hidden = empty;
-    if ($('statLearned')) $('statLearned').textContent = n + '개';
-    if ($('statBestStreak')) $('statBestStreak').textContent = state.bestStreak + '연속';
+    if ($('statLearned')) $('statLearned').textContent = poolN + '개';
+    if ($('statBestStreak')) $('statBestStreak').textContent = bestStreakFor(quiz.mode) + '연속';
     if ($('statBest')) $('statBest').textContent = bestText(readBest(quizBestKey()));
     if (empty) {
       if ($('quizPoolInfo')) { $('quizPoolInfo').textContent = ''; $('quizPoolInfo').hidden = true; }
       return;
     }
     var eff = effectiveCount();
-    var pct = n > 1 ? Math.round(((eff - 1) / (n - 1)) * 100) : 100;
+    /* v35: --p = 0..1 (thumb 중심이 track 안에서 움직이는 비율). min===max면 thumb 이 왼쪽 끝에 있으므로 0 */
+    var p = poolN > 1 ? Math.round(((eff - 1) / (poolN - 1)) * 10000) / 10000 : 0;
     if ($('quizCountValue')) $('quizCountValue').textContent = eff + '문제';
-    if ($('quizCountPool')) $('quizCountPool').textContent = '익힘 ' + n + '개 중';
-    if ($('quizCountRangeMax')) $('quizCountRangeMax').textContent = String(n);
+    if ($('quizCountPool')) $('quizCountPool').textContent = (isAll ? '전체 ' : '익힘 ') + poolN + '개 중';
+    if ($('quizCountRangeMax')) $('quizCountRangeMax').textContent = String(poolN);
     var range = $('quizCountRange');
     if (range) {
       range.setAttribute('min', '1');
-      range.setAttribute('max', String(n));
+      range.setAttribute('max', String(poolN));
       range.value = String(eff);
-      if (n <= 1) range.setAttribute('disabled', 'disabled');
+      if (poolN <= 1) range.setAttribute('disabled', 'disabled');
       else range.removeAttribute('disabled');
-      range.disabled = n <= 1;
-      range.classList.toggle('is-locked', n <= 1);
-      range.style.setProperty('--fill', pct + '%');
+      range.disabled = poolN <= 1;
+      range.classList.toggle('is-locked', poolN <= 1);
     }
+    var wrap = $('quizCountWrap');
+    if (wrap) wrap.style.setProperty('--p', String(p));
     if ($('quizStartBtn')) {
       $('quizStartBtn').disabled = false;
       $('quizStartBtn').textContent = '퀴즈 시작 (' + eff + '문제)';
     }
     if ($('quizPoolInfo')) {
       $('quizPoolInfo').hidden = false;
-      $('quizPoolInfo').textContent = '익힘 표시한 룰 ' + n + '개 · 이번 퀴즈는 ' + eff + '문제';
+      $('quizPoolInfo').textContent = (isAll ? '전체 룰 ' : '익힘 표시한 룰 ') + poolN + '개 · 이번 퀴즈는 ' + eff + '문제';
     }
     renderQuizCountChips();
   }
@@ -15402,11 +15531,11 @@ if ('serviceWorker' in navigator) {
   }
 
   function startQuiz() {
-    var pool = learnedRules();
+    var pool = quizPoolRules();
     if (pool.length === 0) { showQuizStart(); return; }
     var count = Math.max(1, Math.min(effectiveCount(), pool.length));
     quiz.active = true;
-    quiz.key = 'learned';
+    quiz.key = quiz.mode;
     quiz.questions = shuffle(pool).slice(0, count).map(function (r) { return buildQuestion(r); });
     quiz.total = quiz.questions.length;
     quiz.idx = 0;
@@ -15416,6 +15545,7 @@ if ('serviceWorker' in navigator) {
     quiz.answers = [];
     quiz.choices = [];
     quiz.uncheckedRules = [];
+    quiz.wrongRules = [];
     quiz.answered = false;
     if ($('quizStart')) $('quizStart').hidden = true;
     if ($('quizResult')) $('quizResult').hidden = true;
@@ -15506,12 +15636,17 @@ if ('serviceWorker' in navigator) {
       quiz.score += 1;
       quiz.streak += 1;
       if (quiz.streak > quiz.bestStreakSession) quiz.bestStreakSession = quiz.streak;
-      if (quiz.streak > state.bestStreak) { state.bestStreak = quiz.streak; LS.set(K_QUIZ_STREAK, String(state.bestStreak)); }
+      if (quiz.streak > bestStreakFor(quiz.mode)) setBestStreakFor(quiz.mode, quiz.streak);
     } else {
       quiz.streak = 0;
-      /* v33: 틀리면 그 룰의 익힘을 바로 해제하고 세션 목록에 기록 */
-      if (state.learned.has(q.ruleId)) setLearned(q.ruleId, false);
-      if (quiz.uncheckedRules.indexOf(q.ruleId) === -1) quiz.uncheckedRules.push(q.ruleId);
+      if (quiz.mode === 'learned') {
+        /* v33: 익힘 검증은 틀리면 그 룰의 익힘을 바로 해제하고 세션 목록에 기록 */
+        if (state.learned.has(q.ruleId)) setLearned(q.ruleId, false);
+        if (quiz.uncheckedRules.indexOf(q.ruleId) === -1) quiz.uncheckedRules.push(q.ruleId);
+      } else if (quiz.wrongRules.indexOf(q.ruleId) === -1) {
+        /* v35: 실력 테스트는 익힘 표시를 건드리지 않고 틀린 룰만 기록 */
+        quiz.wrongRules.push(q.ruleId);
+      }
     }
     quiz.answers.push({ id: q.ruleId, chosen: chosenId, ok: ok, type: q.type });
 
@@ -15535,6 +15670,7 @@ if ('serviceWorker' in navigator) {
     var res = $('answerResult');
     res.className = 'answer-result ' + (ok ? 'ok' : 'no');
     if (ok) res.textContent = '정답이에요!';
+    else if (quiz.mode === 'all') res.textContent = '아쉬워요! 정답은 ' + (q.type === 'ox' ? correctKey + '예요.' : '아래 룰이에요.');
     else if (q.type === 'ox') res.textContent = '아쉬워요! 정답은 ' + correctKey + '예요. 익힘 표시가 풀렸어요.';
     else res.textContent = '아쉬워요! 정답은 아래 룰이에요. 익힘 표시가 풀렸어요.';
     $('answerTitle').textContent = r.title;
@@ -15575,9 +15711,20 @@ if ('serviceWorker' in navigator) {
       setQuizCountFromSlider(ev && ev.target ? ev.target.value : rangeEl.value);
     });
   }
+  /* v35: 퀴즈 2모드 토글 — 익힘 검증 / 실력 테스트 */
+  var quizModeBtns = document.querySelectorAll('#quizModeTabs .seg-tab');
+  Array.prototype.forEach.call(quizModeBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.getAttribute('data-quiz-mode') === 'all' ? 'all' : 'learned';
+      if (quiz.mode === m) return;
+      quiz.mode = m;
+      updateQuizStartInfo();
+      refreshRulesHeight();
+    });
+  });
   if ($('resultRetryBtn')) {
     $('resultRetryBtn').addEventListener('click', function () {
-      if (learnedRules().length === 0) { showQuizStart(); return; }
+      if (quizPoolRules().length === 0) { showQuizStart(); return; }
       startQuiz();
     });
   }
@@ -15605,18 +15752,26 @@ if ('serviceWorker' in navigator) {
     if ($('quizResult')) $('quizResult').hidden = false;
     var total = quiz.total, score = quiz.score;
     var pct = total ? Math.round((score / total) * 100) : 0;
+    var isAll = quiz.mode === 'all';
 
-    $('resultKicker').textContent = '익힘 검증 결과';
+    $('resultKicker').textContent = isAll ? '실력 테스트 결과' : '익힘 검증 결과';
     $('resultScore').textContent = score + ' / ' + total;
     $('resultPct').textContent = '정답률 ' + pct + '%';
     var msg;
-    if (pct === 100) msg = '완벽해요! 익힘 룰을 모두 통과했어요. 삼성 라이온즈 해설위원급 야구 룰 실력이에요.';
-    else if (pct >= 80) msg = '훌륭해요! 틀린 룰은 익힘이 풀렸어요. 미익힘 목록에서 다시 보고 익혀요.';
-    else if (pct >= 50) msg = '감이 좋아요! 익힘이 풀린 룰을 학습 탭에서 영상과 함께 다시 봐요.';
-    else msg = '첫걸음이에요. 익힘이 풀린 룰을 학습 탭에서 하나씩 다시 익혀 보세요.';
+    if (isAll) {
+      if (pct === 100) msg = '완벽해요! 전체 룰을 모두 꿰고 있어요. 삼성 라이온즈 해설위원급 야구 룰 실력이에요.';
+      else if (pct >= 80) msg = '훌륭해요! 틀린 룰은 아래 목록에서 다시 확인해요. 익힘 표시는 바뀌지 않았어요.';
+      else if (pct >= 50) msg = '감이 좋아요! 틀린 룰을 눌러 학습 탭에서 영상과 함께 다시 봐요. 익힘 표시는 바뀌지 않았어요.';
+      else msg = '첫걸음이에요. 틀린 룰을 하나씩 다시 익혀 보세요. 익힘 표시는 바뀌지 않았어요.';
+    } else {
+      if (pct === 100) msg = '완벽해요! 익힘 룰을 모두 통과했어요. 삼성 라이온즈 해설위원급 야구 룰 실력이에요.';
+      else if (pct >= 80) msg = '훌륭해요! 틀린 룰은 익힘이 풀렸어요. 모름 목록에서 다시 보고 익혀요.';
+      else if (pct >= 50) msg = '감이 좋아요! 익힘이 풀린 룰을 학습 탭에서 영상과 함께 다시 봐요.';
+      else msg = '첫걸음이에요. 익힘이 풀린 룰을 학습 탭에서 하나씩 다시 익혀 보세요.';
+    }
     $('resultMsg').textContent = msg;
 
-    /* 최고 기록 저장 (사용자 동작으로만 기록) */
+    /* 최고 기록 저장 (사용자 동작으로만 기록, 모드별로 분리) */
     var best = readBest(quizBestKey());
     var isNewBest = !best || pct > Math.round(best.score / best.total * 100) || (pct === Math.round(best.score / best.total * 100) && score > best.score);
     if (isNewBest) {
@@ -15624,11 +15779,42 @@ if ('serviceWorker' in navigator) {
       LS.set(quizBestKey(), JSON.stringify(best));
     }
     $('resultStreak').textContent = quiz.bestStreakSession + '연속';
-    $('resultBestStreak').textContent = state.bestStreak + '연속';
+    $('resultBestStreak').textContent = bestStreakFor(quiz.mode) + '연속';
     $('resultBest').textContent = bestText(best) + (isNewBest ? ' (신기록!)' : '');
 
-    /* 이번 세션에서 익힘이 풀린 룰 목록 (눌러서 바로 룰 모달로 복습) */
-    var ids = quiz.uncheckedRules.slice();
+    /* v35: 실력 테스트 — 카테고리별 정답 (세션에 나온 카테고리만, 나온 순서대로) */
+    var bd = $('resultBreakdown');
+    var bdList = $('resultBreakdownList');
+    if (bd) bd.hidden = !isAll;
+    if (bdList) {
+      bdList.textContent = '';
+      if (isAll) {
+        var order = [], catStats = {};
+        quiz.answers.forEach(function (a) {
+          var rr = RULE_BY_ID[a.id];
+          if (!rr) return;
+          var cid = rr.cat || '';
+          if (!catStats[cid]) { catStats[cid] = { ok: 0, total: 0 }; order.push(cid); }
+          catStats[cid].total += 1;
+          if (a.ok) catStats[cid].ok += 1;
+        });
+        order.forEach(function (cid) {
+          var s = catStats[cid];
+          var row = el('div', 'breakdown-row');
+          row.setAttribute('data-cat', cid);
+          row.appendChild(el('span', 'breakdown-name', (CAT_BY_ID[cid] || {}).name || cid));
+          var right = el('span', 'breakdown-score');
+          right.appendChild(el('span', 'breakdown-frac', s.ok + '/' + s.total));
+          right.appendChild(el('span', 'breakdown-pct', Math.round(s.ok / s.total * 100) + '%'));
+          row.appendChild(right);
+          bdList.appendChild(row);
+        });
+      }
+    }
+
+    /* 이번 세션 목록 — 익힘 검증: 익힘이 풀린 룰 / 실력 테스트: 틀린 룰 (눌러서 바로 룰 모달로 복습) */
+    var ids = (isAll ? quiz.wrongRules : quiz.uncheckedRules).slice();
+    if ($('resultListTitle')) $('resultListTitle').textContent = isAll ? '틀린 룰' : '익힘이 풀린 룰';
     var unWrap = $('resultUnchecked');
     if (unWrap) unWrap.hidden = ids.length === 0;
     if ($('resultUncheckedCount')) $('resultUncheckedCount').textContent = ids.length + '개';
@@ -15647,6 +15833,9 @@ if ('serviceWorker' in navigator) {
         list.appendChild(b);
       });
     }
+
+    if ($('resultRetryBtn')) $('resultRetryBtn').textContent = isAll ? '다시 풀기' : '다시 검증하기';
+    if ($('resultUnlearnedBtn')) $('resultUnlearnedBtn').hidden = isAll;
 
     if (typeof $('quizResult').scrollIntoView === 'function') {
       try { $('quizResult').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
