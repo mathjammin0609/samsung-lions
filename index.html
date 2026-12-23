@@ -1934,14 +1934,10 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .news-bar { margin-top: 8px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 6px 10px;
   flex-wrap: wrap; }
-.news-note { font-size: 11.5px;
-  line-height: 1.4;
-  color: #8FA9CC;
-  word-break: keep-all; }
-.news-sort { margin-left: auto;
+.news-sort { margin-left: -7px;
   display: inline-flex;
   align-items: center;
   gap: 0; }
@@ -2713,39 +2709,6 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 
 /* 뉴스 탭: 실데이터(news-data.json) 렌더링 보정 */
 .news-row { text-decoration: none; }
-.news-updated { font-size: 11.5px; font-weight: 600; color: #6F8AB0; }
-.news-meta { align-items: center; }
-.news-meta-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; min-width: 0; flex-wrap: wrap; }
-.news-refresh-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 34px;
-  padding: 0 11px 0 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
-  color: #C9DCF8;
-  font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-}
-.news-refresh-btn:active:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
-.news-refresh-btn:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
-.news-refresh-btn:disabled { cursor: default; opacity: 0.72; }
-.news-refresh-icon { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-.news-refresh-btn.is-loading .news-refresh-icon { animation: news-refresh-spin 0.8s linear infinite; }
-.news-refresh-btn.is-done { color: #BBF7D0; border-color: rgba(74, 222, 128, 0.45); background: rgba(34, 197, 94, 0.12); }
-.news-refresh-btn.is-fail { color: #FCA5A5; border-color: rgba(248, 113, 113, 0.45); background: rgba(239, 68, 68, 0.12); }
-@keyframes news-refresh-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .news-refresh-btn.is-loading .news-refresh-icon { animation: none; }
-}
 .news-thumb { position: relative; display: block; overflow: hidden; background: #0E2448; }
 .news-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .news-source { color: #C9DCF8; font-weight: 700; }
@@ -4438,7 +4401,6 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       <h1 class="page-title">뉴스</h1>
     </div>
     <div class="news-bar">
-      <span class="news-note">화보기사 제외 · 삼성라이온즈 뉴스</span>
       <div class="news-sort" role="tablist" aria-label="뉴스 정렬">
         <button class="news-sort-btn active" type="button" role="tab" aria-selected="true" data-nsort="latest"><span class="news-dot" aria-hidden="true"></span>최신순</button>
         <button class="news-sort-btn" type="button" role="tab" aria-selected="false" data-nsort="views"><span class="news-dot" aria-hidden="true"></span>인기순</button>
@@ -4446,13 +4408,6 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     </div>
     <div class="list-meta news-meta">
       <span><strong id="newsCount">—</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
-      <span class="news-meta-right">
-        <span class="news-updated" id="newsUpdated"></span>
-        <button class="news-refresh-btn" id="newsRefreshBtn" type="button" aria-label="뉴스 새로고침" aria-busy="false">
-          <svg class="news-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>
-          <span class="news-refresh-label" id="newsRefreshLabel">새로고침</span>
-        </button>
-      </span>
     </div>
     <div class="news-list" id="newsStack"></div>
     <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
@@ -12156,7 +12111,7 @@ if ('serviceWorker' in navigator) {
      ========================================================= */
   var newsData = null;
   var newsStatus = 'loading';   /* loading | ready | error */
-  var newsRefreshing = false;   /* 뉴스 요청(최초·수동·자동) 진행 중 겹침 방지 */
+  var newsRefreshing = false;   /* 뉴스 요청(최초·자동) 진행 중 겹침 방지 */
   var newsLastFetchAt = 0;      /* 마지막으로 뉴스를 성공적으로 받아 온 시각(Date.now) — 자동 새로고침 간격 계산 */
   var newsLastKey = '';         /* 마지막으로 받은 news-data.json 내용 지문 — 같으면 다시 그리지 않음 */
   var NEWS_AUTO_MIN_INTERVAL_MS = 60000;   /* 자동(조용한) 새로고침은 최소 60초 간격 */
@@ -12216,14 +12171,12 @@ if ('serviceWorker' in navigator) {
     var views = state.newsSort === 'views';
     var sortNoteEl = $('newsSortNote');
     var countEl = $('newsCount');
-    var updatedEl = $('newsUpdated');
     var stack = $('newsStack');
     if (!stack) return;
 
     if (newsStatus !== 'ready' || !newsData) {
       if (countEl) countEl.textContent = newsStatus === 'error' ? '0건' : '—';
       if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬 (노출 순)' : '최신순 정렬';
-      if (updatedEl) updatedEl.textContent = '';
       if (newsStatus === 'error') renderNewsEmpty('뉴스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       else renderNewsEmpty('뉴스를 불러오는 중…', false);
       return;
@@ -12232,7 +12185,6 @@ if ('serviceWorker' in navigator) {
     var list = (views ? newsData.popular : newsData.latest) || [];
     if (countEl) countEl.textContent = list.length + '건';
     if (sortNoteEl) sortNoteEl.textContent = views ? (newsData.popular_label || '인기순 정렬 (노출 순)') : '최신순 정렬';
-    if (updatedEl) updatedEl.textContent = newsData.updated_kst ? ('업데이트 ' + newsData.updated_kst) : '';
     var footEl = $('newsFoot');
     if (footEl && newsData.popular_note) {
       footEl.textContent = '구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. ' + newsData.popular_note;
@@ -12273,40 +12225,7 @@ if ('serviceWorker' in navigator) {
     if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
-  /* ---------- 뉴스 수동 새로고침 버튼 + 캐시 버스팅 ---------- */
-  var newsFeedbackTimer = null;
-  var NEWS_REFRESH_TEXT = { idle: '새로고침', loading: '불러오는 중', done: '완료', fail: '실패' };
-
-  function setNewsRefreshUI(mode) {
-    var btn = $('newsRefreshBtn');
-    var label = $('newsRefreshLabel');
-    if (btn) {
-      btn.disabled = (mode === 'loading');
-      btn.classList.toggle('is-loading', mode === 'loading');
-      btn.classList.toggle('is-done', mode === 'done');
-      btn.classList.toggle('is-fail', mode === 'fail');
-      btn.setAttribute('aria-busy', mode === 'loading' ? 'true' : 'false');
-      btn.setAttribute('aria-label', mode === 'loading' ? '뉴스를 불러오는 중' : '뉴스 새로고침');
-    }
-    if (label) label.textContent = NEWS_REFRESH_TEXT[mode] || NEWS_REFRESH_TEXT.idle;
-  }
-
-  function clearNewsFeedbackTimer() {
-    if (newsFeedbackTimer !== null && typeof clearTimeout === 'function') clearTimeout(newsFeedbackTimer);
-    newsFeedbackTimer = null;
-  }
-
-  /* 완료/실패 피드백을 잠깐 보여 준 뒤 기본 라벨로 되돌린다 */
-  function flashNewsRefresh(mode) {
-    clearNewsFeedbackTimer();
-    setNewsRefreshUI(mode);
-    if (typeof setTimeout !== 'function') return;
-    newsFeedbackTimer = setTimeout(function () {
-      newsFeedbackTimer = null;
-      if (!newsRefreshing) setNewsRefreshUI('idle');
-    }, 1400);
-  }
-
+  /* ---------- 뉴스 데이터 요청 + 캐시 버스팅 ---------- */
   function requestNewsData(done, fail) {
     if (typeof fetch !== 'function') { fail(); return; }
     var req;
@@ -12323,35 +12242,11 @@ if ('serviceWorker' in navigator) {
   }
 
   function loadNews(opts) {
-    var manual = Boolean(opts && opts.manual);
-    var silent = !manual && Boolean(opts && opts.silent);
-    if (manual) {
-      if (newsRefreshing) return;
-      newsRefreshing = true;
-      clearNewsFeedbackTimer();
-      setNewsRefreshUI('loading');
-      requestNewsData(function (data) {
-        newsRefreshing = false;
-        applyNewsData(data);
-        flashNewsRefresh('done');
-      }, function () {
-        newsRefreshing = false;
-        if (newsStatus === 'ready' && newsData) {
-          /* 보고 있던 목록은 그대로 두고 실패만 짧게 알린다 */
-          flashNewsRefresh('fail');
-        } else {
-          newsStatus = 'error';
-          renderNews();
-          if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
-          setNewsRefreshUI('idle');
-        }
-      });
-      return;
-    }
+    var silent = Boolean(opts && opts.silent);
     if (silent) {
       /* 조용한 백그라운드 새로고침: 이미 표시 중인 목록이 있을 때만 동작하고,
          화면은 로딩 표시로 바꾸지 않은 채 그대로 둔다.
-         겹침 방지 + 최소 60초 간격(마지막 성공 시각 기준). 수동 새로고침은 이 제한을 받지 않는다. */
+         겹침 방지 + 최소 60초 간격(마지막 성공 시각 기준). 최초 로딩·다시 불러오기는 이 제한을 받지 않는다. */
       if (newsStatus !== 'ready' || !newsData) return;
       if (newsRefreshing) return;
       if (newsLastFetchAt && (Date.now() - newsLastFetchAt) < NEWS_AUTO_MIN_INTERVAL_MS) return;
@@ -12383,9 +12278,6 @@ if ('serviceWorker' in navigator) {
       if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
     });
   }
-
-  var newsRefreshBtn = $('newsRefreshBtn');
-  if (newsRefreshBtn) newsRefreshBtn.addEventListener('click', function () { loadNews({ manual: true }); });
 
   window.hubApplyNewsData = applyNewsData;
   window.hubLoadNews = loadNews;
@@ -12458,7 +12350,6 @@ if ('serviceWorker' in navigator) {
 
   suppressPersist = true;
   restoreInitialState();
-  setNewsRefreshUI('idle');
   applyStateToUI({ animate: false });
   suppressPersist = false;
   persistState();

@@ -26,8 +26,10 @@
    v21: 앱 아이콘 전면 교체(새 스쿼클 로고를 흰 모서리 없는 full-bleed 정사각형으로 가공) —
         any·maskable·apple-touch·favicon 6종 파일 교체 + manifest/index 아이콘 링크에 ?v=21 캐시 버스팅
    v22: 뉴스 자동 새로고침 — 앱으로 돌아오기(visibilitychange)·뉴스/홈 탭 전환 시 조용한 백그라운드 새로고침
-        (목록 유지·내용 같으면 재렌더 생략·겹침 방지·최소 60초 간격, 수동 새로고침은 그대로) */
-const CACHE_NAME = 'lions-web-v22';
+        (목록 유지·내용 같으면 재렌더 생략·겹침 방지·최소 60초 간격)
+   v23: 뉴스 탭 정리 — 상시 새로고침 버튼·업데이트 시각·화보기사 제외 안내 줄 제거,
+        최신순/인기순 토글은 왼쪽 정렬 (조용한 자동 새로고침과 오류 시 '다시 불러오기'는 유지) */
+const CACHE_NAME = 'lions-web-v23';
 const CORE_ASSETS = [
   './',
   './index.html',
