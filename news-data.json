@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T17:43:36Z",
- "updated_kst": "12.24 02:43",
- "updated_at_kst": "2026-12-24 02:43 KST",
+ "updated_at": "2026-12-23T18:47:53Z",
+ "updated_kst": "12.24 03:47",
+ "updated_at_kst": "2026-12-24 03:47 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -15,8 +15,8 @@
   "latest": 40,
   "popular": 30,
   "thumb_latest": 38,
-  "thumb_popular": 26,
-  "thumb_unique_checked": 51,
+  "thumb_popular": 27,
+  "thumb_unique_checked": 50,
   "thumb_unique_found": 46
  },
  "latest": [
@@ -26,7 +26,7 @@
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwNTdnMFJJR3RnN2lkNTFxZ3k0cTBqREhrZmlvbk4yQkRJb0JZaWdYa05xQ0FDQXRYQW02TVNxZEFDMXZiaEd4ck9RQ3lfdW1xQTVObk10YjUwT2pxby1J?oc=5",
    "published_at": "2026-12-23T17:26:22Z",
    "published_kst": "12.24 02:26",
-   "thumb": ""
+   "thumb": "https://rk-img-news.s3.us-west-2.amazonaws.com/2026/12/23/513632/1.jpg"
   },
   {
    "title": "박진만 vs 마쓰이 맞대결이라니…‘KBO 챔피언’ 삼성, 日 명문 요미우리와 격돌",
@@ -107,14 +107,6 @@
    "published_at": "2026-12-23T00:50:40Z",
    "published_kst": "12.23 09:50",
    "thumb": "https://www.asportstv.kr/news/photo/202612/2491_4155_5025.jpg"
-  },
-  {
-   "title": "데뷔 첫 타이틀 획득과 우승에도 “100점 만점에 60~70점” 혹평 왜? 58억 FA 마지막 시즌, 김재윤이 꿈꾸는 최고의 시나리오 [오!쎈 대구]",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FN3k2T1hnNnRhWV9yMWpaT3JfWjJ5U1RzWF9qOFVxX2IzbjRXUDhSMlB1UllzSnBINzRFWmF5YU9ib0pEamxKd0c3dkctSlJhVFo3N3lSWldGcTkwMlVDTUpMd1ZRM3pndkHSAW9BVV95cUxOZjR3UjVpYmdfUkt4ZXNaVjNHOWZQaGxBNUdlemxhQ2RBb1ZQQkhveE5jd3p2Zl9OdXRSbmxEOUVlMzlxdmI1YXk2ZlhMQzNqRkNZVGhLUjJUbnV1cXhkWmpMSVlMQ0pPYUxpT2hKM0k?oc=5",
-   "published_at": "2026-12-22T22:40:00Z",
-   "published_kst": "12.23 07:40",
-   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1461,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612230156778324_1.jpg"
   },
   {
    "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
@@ -261,6 +253,14 @@
    "thumb": "https://img1.yna.co.kr/photo/yna/YH/2026/12/10/PYH2026121015470006500_P4.jpg"
   },
   {
+   "title": "\"이 도시에 우승 반지 선사하고 싶다\" 페덱의 첫 인터뷰가 떠올랐다…'164km' 새 외인도 첫 인사부터 'KS 2연패' 말하다",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOS1F0UEstSW01Z2V5ZGpTeWVfRlR1a1BRVkdJbEp1YldYVlJiem1qbmZkTGJnRlhaMmx0c3NTb2JtQ2hpWVZmVURQOW9RRl90Um9mSFhiZ2VXQWxBeHhuZlRfdURKR2Zoa3V5N0NKU2FsLXBadjMtaW1RZ21rYm5MNXlhaw?oc=5",
+   "published_at": "2026-12-20T09:40:00Z",
+   "published_kst": "12.20 18:40",
+   "thumb": "https://www.chosun.com/resizer/v2/GA3DON3GMFRGIMBXGRRTGZBRG4.jpg?auth=db46b2b52b71245f0a1220f99f13fa6afa2badba2f418185c1e5d676e1288cb3&width=650&height=341&smart=true"
+  },
+  {
    "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
    "source": "경북일보",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Nay1IMDBDTEVudXMtOV9jc3Z2T3ktNVh1eEtNMjhCSDFRS3ZJbWZhMHVvUmRtZDhFTUZNM0NoOWtNODdNSkRTREFxQlppNDlfZXpHX1ExUlRmTWFEQVROc3g2OUdaZmwweVRha285dw?oc=5",
@@ -301,22 +301,6 @@
    "thumb": "https://www.imaeil.com/photos/2026/12/20/2026122010515973236_l.jpg"
   },
   {
-   "title": "[프로야구] 美매체 \"후라도·디아즈, 삼성과 재계약...훌륭한 선택\"",
-   "source": "뉴스핌",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQVEFOV2Ixc053bW9MbExlTHRkUjFsZUJRRHpaZUlsMXY2d0djaWs4RWlqV2xFMzRWY0xNYXRVRjNWakRGSXFRRkRhUkwtRng3cl91ZTVCUnIyMXl4?oc=5",
-   "published_at": "2026-12-20T00:58:00Z",
-   "published_kst": "12.20 09:58",
-   "thumb": "https://img.newspim.com/news/2026/12/20/2612200956019361_194_tc.jpg"
-  },
-  {
-   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
-   "published_at": "2026-12-20T00:53:07Z",
-   "published_kst": "12.20 09:53",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
-  },
-  {
    "title": "삼성 1차 지명에 AG 금메달까지 땄던 그 투수, 은퇴 후 뭐 하나 했더니…인천서 지도자 변신",
    "source": "미주중앙일보",
    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE05VlBOQVNIMlltV0w5UVdUNkxDbzNOOG5ETXVjSGl0NGhMQkNJbWJDR21OTVVadzZzX2xVYThBNFJvRFJaZXZadVdtVUlBVzlwTHpCZF94dnZKbmxqOGd1emp3?oc=5",
@@ -339,9 +323,33 @@
    "published_at": "2026-12-19T12:02:00Z",
    "published_kst": "12.19 21:02",
    "thumb": "https://www.kbsm.net/data/newsThumb/1797681902ADD_thumb780.jpg"
+  },
+  {
+   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
+   "source": "Tbc.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
+   "published_at": "2026-12-18T11:55:15Z",
+   "published_kst": "12.18 20:55",
+   "thumb": ""
+  },
+  {
+   "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
+   "source": "KBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qR1dieDhXa0Nna083cFktUXZaOGRBQWtHVHozQTNBVGdhQWg0V1FrQkJETHgyY0YyWExaTm1YSS1nX0I4R3cyS3d5N1l3Y3JFWkFyX1ZCUUNEV1QwU2o0cFdJUExjdw?oc=5",
+   "published_at": "2026-12-18T10:40:00Z",
+   "published_kst": "12.18 19:40",
+   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg"
   }
  ],
  "popular": [
+  {
+   "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rN1N2ejduZ01pamhpNkgwQnVzY2ZuNXkySmlFbjhBMlZKMGxSSzVZZ0V0WUo1dUFpc0k4Sm1wS0VOWGptZmRJWEl2UGJmWFRjSDJIVzRLc0ZFUThp?oc=5",
+   "published_at": "2026-12-22T20:41:00Z",
+   "published_kst": "12.23 05:41",
+   "thumb": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/pt/2026/12/23/202612230215779756_6b2ab2dabaa1d.jpg"
+  },
   {
    "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
    "source": "조선일보",
@@ -357,14 +365,6 @@
    "published_at": "2026-12-23T05:05:00Z",
    "published_kst": "12.23 14:05",
    "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg"
-  },
-  {
-   "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rN1N2ejduZ01pamhpNkgwQnVzY2ZuNXkySmlFbjhBMlZKMGxSSzVZZ0V0WUo1dUFpc0k4Sm1wS0VOWGptZmRJWEl2UGJmWFRjSDJIVzRLc0ZFUThp?oc=5",
-   "published_at": "2026-12-22T20:41:00Z",
-   "published_kst": "12.23 05:41",
-   "thumb": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/pt/2026/12/23/202612230215779756_6b2ab2dabaa1d.jpg"
   },
   {
    "title": "박진만 vs 마쓰이 맞대결이라니…‘KBO 챔피언’ 삼성, 日 명문 요미우리와 격돌",
@@ -495,12 +495,12 @@
    "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
   },
   {
-   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
-   "source": "매일일보",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWOG9xZFFPcXNpbXhwWHBTZnZJZHpNTTNpemphYkFZNGl6aDQ0TlhSLWE5VVJBXzNveWU1WVF6NEFDUG1Jd1JVVWRZQVI2MFZQU0N6T2s0TlNWVWZvYkc2Q0lKRWM?oc=5",
-   "published_at": "2026-12-18T05:08:56Z",
-   "published_kst": "12.18 14:08",
-   "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
+   "title": "삼성 라이온즈, 우완 브라이언 마타 영입…차기 시즌 외국인 선수 구성 완료",
+   "source": "영남일보",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5qaVRCU2dyODhXYWJKWXJmdTlPVzV4NkJ6ZW1BUFNMbk16UTBBX29iYndieEFla3NyU2xoTW8zazE2QmpOSDJwVXNTUHhCbzZZNTYybldFYlpEU0o0QnhialRxTW1zZEZwb0FN?oc=5",
+   "published_at": "2026-12-18T08:01:47Z",
+   "published_kst": "12.18 17:01",
+   "thumb": "https://www.yeongnam.com/mnt/thum/202612/news-a.v1.20261220.370121d95b764b699a5458ac390dc5d9_T1.png"
   },
   {
    "title": "[단독] 'KS 우승' 삼성, 코치진 새판 짠다…채상병 수석코치→최일언 육성군 이동",
@@ -509,6 +509,14 @@
    "published_at": "2026-12-21T22:21:00Z",
    "published_kst": "12.22 07:21",
    "thumb": "https://www.chosun.com/resizer/v2/GU3GKOLCMEYWEY3FMFSWKNTDMQ.jpg?auth=b92f597093667c1bb32e53f3bbc24b3589d11e9ca544aeaaf4948908d70a430a&width=649&height=340&smart=true"
+  },
+  {
+   "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
+   "source": "매일일보",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWOG9xZFFPcXNpbXhwWHBTZnZJZHpNTTNpemphYkFZNGl6aDQ0TlhSLWE5VVJBXzNveWU1WVF6NEFDUG1Jd1JVVWRZQVI2MFZQU0N6T2s0TlNWVWZvYkc2Q0lKRWM?oc=5",
+   "published_at": "2026-12-18T05:08:56Z",
+   "published_kst": "12.18 14:08",
+   "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
   },
   {
    "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
@@ -556,15 +564,7 @@
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwNTdnMFJJR3RnN2lkNTFxZ3k0cTBqREhrZmlvbk4yQkRJb0JZaWdYa05xQ0FDQXRYQW02TVNxZEFDMXZiaEd4ck9RQ3lfdW1xQTVObk10YjUwT2pxby1J?oc=5",
    "published_at": "2026-12-23T17:26:22Z",
    "published_kst": "12.24 02:26",
-   "thumb": ""
-  },
-  {
-   "title": "8년 308억, 4년 195억, 일본보다 더 비싼 KBO 선수 연봉",
-   "source": "월간중앙",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFByRWxoMEZjZWM3dE1sRHVwX0pSLVN4U1JzZmNYSEpCMnNEel9oNEFDdGNaQUlIWGFaMmp2cFhTMm9qY3l4YnhCMlRBWE9ham03UWJhVmFqSGRLQUZGUk1ONFhYUTlZNUlMNDlpWmdR?oc=5",
-   "published_at": "2026-12-23T01:42:51Z",
-   "published_kst": "12.23 10:42",
-   "thumb": "https://cdn.m-joongang.com/news/photo/202612/403463_58648_432.jpg"
+   "thumb": "https://rk-img-news.s3.us-west-2.amazonaws.com/2026/12/23/513632/1.jpg"
   },
   {
    "title": "[부고] 홍승원(프로야구 삼성 라이온즈 선수)씨 부친상",
@@ -575,12 +575,12 @@
    "thumb": ""
   },
   {
-   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
-   "published_at": "2026-12-20T00:53:07Z",
-   "published_kst": "12.20 09:53",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
+   "title": "8년 308억, 4년 195억, 일본보다 더 비싼 KBO 선수 연봉",
+   "source": "월간중앙",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFByRWxoMEZjZWM3dE1sRHVwX0pSLVN4U1JzZmNYSEpCMnNEel9oNEFDdGNaQUlIWGFaMmp2cFhTMm9qY3l4YnhCMlRBWE9ham03UWJhVmFqSGRLQUZGUk1ONFhYUTlZNUlMNDlpWmdR?oc=5",
+   "published_at": "2026-12-23T01:42:51Z",
+   "published_kst": "12.23 10:42",
+   "thumb": "https://cdn.m-joongang.com/news/photo/202612/403463_58648_432.jpg"
   }
  ]
 }
