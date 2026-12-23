@@ -1559,6 +1559,27 @@ body.modal-open {
 }
 .supplement-title { color: var(--gold-text); font-size: 13.5px; font-weight: 800; }
 .supplement-desc { margin: 0; color: var(--text-2); font-size: 12.5px; line-height: 1.5; }
+.supplement-copy-btn {
+  align-self: stretch;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-border-55);
+  background: var(--gold-bg);
+  color: var(--gold-text-strong);
+  font-family: Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+.supplement-copy-btn:active { transform: scale(0.97); }
+.supplement-copy-btn[hidden] { display: none; }
+.supplement-status { margin: 0; color: var(--gold-text); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.supplement-status.error { color: var(--danger-text); }
+.supplement-target { margin: 0 0 8px; color: var(--gold-text); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.supplement-empty { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 
 .settings-modal { max-width: 520px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .settings-head {
@@ -5519,7 +5540,8 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       <div class="supplement-box" id="modalSupplement" hidden>
         <div class="supplement-title">보충 설명이 아직 비어 있어요</div>
         <p class="supplement-desc">생년월일·입단·소속팀 정보를 아직 확인하지 못했어요. 아래 버튼으로 지우몬에게 조사를 요청할 수 있어요.</p>
-        
+        <button class="supplement-copy-btn" id="modalSupplementBtn" type="button">📋 지우몬에게 조사 요청 복사</button>
+        <div class="supplement-status" id="modalSupplementStatus" role="status" hidden></div>
       </div>
       <button class="song-jump-btn" id="modalSongBtn" type="button">🎵 이 선수의 응원가·등장곡 보기</button>
       <label class="memo-label" for="memoInput">한줄 메모 (최애 포인트, 특징 등)</label>
@@ -5686,14 +5708,18 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         <button class="btn btn-save settings-submit" id="addSubmit" type="button">＋ 추가하기</button>
         <div class="add-result" id="addResult" role="status" hidden>
           <div class="add-result-text" id="addResultText"></div>
-          
+          <button class="supplement-copy-btn" id="addResultCopyBtn" type="button">📋 지우몬에게 조사 요청 복사</button>
+          <div class="supplement-status" id="addResultCopyStatus" role="status" hidden></div>
         </div>
       </section>
 
       <section class="settings-section">
         <h3 class="settings-section-title">보충 설명 요청</h3>
-        <p class="settings-desc">방금 추가한 선수의 생년월일·입단·소속팀·경력이 비어 있어요. 아래 버튼을 누르면 지우몬에게 조사를 요청할 수 있어요.</p>
-        
+        <p class="settings-desc">생년월일·입단·소속팀·경력이 비어 있는 추가 선수가 있으면 아래 버튼으로 지우몬에게 조사를 요청할 수 있어요.</p>
+        <p class="supplement-empty" id="settingsSupplementEmpty" hidden>보충 설명이 필요한 선수가 없어요</p>
+        <div class="supplement-target" id="settingsSupplementTarget" hidden></div>
+        <button class="supplement-copy-btn" id="settingsSupplementBtn" type="button" hidden>📋 지우몬에게 조사 요청 복사</button>
+        <div class="supplement-status" id="settingsSupplementStatus" role="status" hidden></div>
       </section>
 
       <section class="settings-section">
@@ -6725,6 +6751,12 @@ const modalPhotoFallback = document.getElementById('modalPhotoFallback');
 const modalNoteRow = document.getElementById('modalNoteRow');
 const modalNote = document.getElementById('modalNote');
 const modalSupplement = document.getElementById('modalSupplement');
+const modalSupplementBtn = document.getElementById('modalSupplementBtn');
+const modalSupplementStatus = document.getElementById('modalSupplementStatus');
+const addResultCopyBtn = document.getElementById('addResultCopyBtn');
+const addResultCopyStatus = document.getElementById('addResultCopyStatus');
+const settingsSupplementBtn = document.getElementById('settingsSupplementBtn');
+const settingsSupplementStatus = document.getElementById('settingsSupplementStatus');
 const modalStats = document.getElementById('modalStats');
 const modalStatsBadge = document.getElementById('modalStatsBadge');
 const modalStatsGrid = document.getElementById('modalStatsGrid');
@@ -6831,6 +6863,7 @@ const STATIC_PHOTO_VERSIONS = {
 };
 let adminHasPassword = false;
 let pendingAddPhoto = null;
+let lastAddedPlayer = null;
 let photoTargetPlayer = null;
 
 function esc(s) {
@@ -7276,12 +7309,71 @@ function baseSiteData() {
   };
 }
 
+/* 추가 선수 항목의 등번호 정규화 (빈 값·범위 밖 = 미정 null) */
+function addedEntryNum(v) {
+  const n = (v === null || v === undefined || v === '') ? NaN : Number(v);
+  return (Number.isInteger(n) && n >= 0 && n <= 99) ? n : null;
+}
+
+/* 같은 추가 선수로 볼지: id 가 같거나 이름 + 등번호가 같으면 같은 선수.
+   (지원님이 관리자 설정에서 추가한 마타[id:4]처럼 Supabase 편집층에만 있는 선수도
+    정적 기본층의 같은 이름·id 항목과 하나로 합친다 — 중복 카드 방지) */
+function sameAddedEntry(a, b) {
+  if (!a || !b) return false;
+  if (a.id != null && b.id != null && String(a.id) === String(b.id)) return true;
+  const an = String(a.name || '').trim();
+  const bn = String(b.name || '').trim();
+  return an !== '' && an === bn && addedEntryNum(a.num) === addedEntryNum(b.num);
+}
+
+function nonEmptyStr(v) { return (typeof v === 'string' && v.trim() !== '') ? v : ''; }
+
+/* Supabase 편집층의 추가 선수 항목은 그대로 두고, 기본층(site-data.js)에 같은 선수가 있는데
+   편집층 값이 비어 있는 칸(생년월일·입단·삼성 합류·소속팀)만 기본층 값으로 채운다.
+   - 사진 키가 편집층 레코드의 id:N / num:N 을 따라가도록 id·num 은 편집층 값을 우선한다.
+   - 메모가 비었거나 보직(role)과 같은 자리표시자면 기본층 메모를 쓴다.
+   - 편집층에서 직접 채운 값이 있으면 언제나 편집층이 이긴다 (관리자 수정 내용 유지).
+   - 편집층 목록에 없는 기본층 선수는 되살리지 않는다 (관리자 삭제 유지). */
+function mergeAddedEntry(base, remote) {
+  const out = Object.assign({}, base || {});
+  const hasRemoteNum = Object.prototype.hasOwnProperty.call(remote || {}, 'num');
+  out.id = (remote && remote.id != null) ? remote.id : (base && base.id != null ? base.id : null);
+  out.num = hasRemoteNum ? addedEntryNum(remote.num) : addedEntryNum(base && base.num);
+  out.name = nonEmptyStr(remote && remote.name) || nonEmptyStr(base && base.name);
+  out.role = nonEmptyStr(remote && remote.role) || nonEmptyStr(base && base.role);
+  out.coach_group = nonEmptyStr(remote && remote.coach_group) || nonEmptyStr(base && base.coach_group);
+  out.birth = nonEmptyStr(remote && remote.birth) || nonEmptyStr(base && base.birth);
+  out.entry = nonEmptyStr(remote && remote.entry) || nonEmptyStr(base && base.entry);
+  out.join = nonEmptyStr(remote && remote.join) || nonEmptyStr(base && base.join);
+  const rTeams = (remote && Array.isArray(remote.teams)) ? remote.teams.filter(function (t) { return typeof t === 'string' && t.trim(); }) : [];
+  const bTeams = (base && Array.isArray(base.teams)) ? base.teams.filter(function (t) { return typeof t === 'string' && t.trim(); }) : [];
+  out.teams = rTeams.length ? rTeams.slice() : bTeams.slice();
+  const rNote = nonEmptyStr(remote && remote.note);
+  const rRole = nonEmptyStr(remote && remote.role);
+  const bNote = nonEmptyStr(base && base.note);
+  out.note = (rNote && rNote !== rRole) ? rNote : (bNote || rNote);
+  return out;
+}
+
+function mergeAddedLists(baseList, remoteList) {
+  const base = Array.isArray(baseList) ? baseList : [];
+  const remote = Array.isArray(remoteList) ? remoteList : [];
+  return remote.map(function (r) {
+    if (!r || typeof r !== 'object') return r;
+    let match = null;
+    for (let i = 0; i < base.length; i++) {
+      if (sameAddedEntry(base[i], r)) { match = base[i]; break; }
+    }
+    return match ? mergeAddedEntry(match, r) : cloneJson(r);
+  });
+}
+
 /* 정적 site-data.js(기본층) 위에 Supabase state(편집분)를 덮어쓴다.
    state 가 비어 있거나({}) 아직 SQL 초기화 전이면 site-data.js 그대로 사용. */
 function mergeSiteData(base, remote) {
   const out = cloneJson(base);
   if (!hasRecognizedStateKey(remote)) return out;
-  if (Array.isArray(remote.added)) out.added = cloneJson(remote.added);
+  if (Array.isArray(remote.added)) out.added = mergeAddedLists(out.added, remote.added);
   if (Array.isArray(remote.deleted)) out.deleted = cloneJson(remote.deleted);
   if (remote.photos && typeof remote.photos === 'object' && !Array.isArray(remote.photos)) {
     const m = Object.assign({}, out.photos || {});
@@ -8376,8 +8468,10 @@ function openModal(p, navDir) {
     modalNote.textContent = '';
   }
 
-  /* 보충 설명 안내는 지금은 쓰지 않는다(요청 버튼 없음) */
-  modalSupplement.hidden = true;
+  /* 보충 설명이 비어 있는 관리자 추가 선수: 아래 복사 버튼으로 지우몬에게 조사를 요청 */
+  const missingInfo = playerMissingProfile(p);
+  modalSupplement.hidden = !(isOwner && p.added && missingInfo);
+  resetCopyButtonUI(modalSupplementBtn, modalSupplementStatus);
 
   /* 📊 시즌 성적 카드 (STATS_BY_KEY 기준) */
   renderModalStats(p);
@@ -8589,6 +8683,134 @@ document.addEventListener('keydown', function (e) {
   else if (modalBackdrop.classList.contains('open')) closeModal();
 });
 document.addEventListener('keydown', handleModalNavKey);
+
+/* ===== 보충 설명 조사 요청 복사 (지우몬 채팅에 붙여넣기) ===== */
+const SUPPLEMENT_COPY_LABEL = '📋 지우몬에게 조사 요청 복사';
+
+function supplementRequestText(name, role) {
+  const nm = String(name || '').trim();
+  const r = String(role || '').trim();
+  return nm + (r ? ' (' + r + ')' : '') + ' 선수 생년월일·입단·삼성 합류·경력 정보 조사해서 홈페이지에 추가해 줘';
+}
+
+function playerMissingProfile(p) {
+  const d = playerDetail(p);
+  return !d.birth || !d.entry || !(d.teams && d.teams.length);
+}
+
+function resetCopyButtonUI(btn, statusEl) {
+  if (btn) btn.textContent = btn.dataset.copyLabel || SUPPLEMENT_COPY_LABEL;
+  if (statusEl) { statusEl.hidden = true; statusEl.textContent = ''; statusEl.className = 'supplement-status'; }
+}
+
+/* 클립보드 복사: navigator.clipboard 우선, 안 되면 숨은 textarea + execCommand('copy') 로 대체 */
+function copyTextToClipboard(text) {
+  const value = String(text == null ? '' : text);
+  function legacyCopy() {
+    let ok = false;
+    let ta = null;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      if (typeof ta.focus === 'function') ta.focus();
+      if (typeof ta.select === 'function') ta.select();
+      if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, value.length);
+      ok = Boolean(document.execCommand && document.execCommand('copy'));
+      if (document.body && ta.parentNode) document.body.removeChild(ta);
+      ta = null;
+    } catch (e) {
+      ok = false;
+      if (ta && document.body && ta.parentNode) {
+        try { document.body.removeChild(ta); } catch (e2) {}
+      }
+    }
+    return ok;
+  }
+  if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      return navigator.clipboard.writeText(value).then(function () { return true; }, function () { return legacyCopy(); });
+    } catch (e) {
+      return Promise.resolve(legacyCopy());
+    }
+  }
+  return Promise.resolve(legacyCopy());
+}
+
+function showSupplementCopyResult(btn, statusEl, ok) {
+  if (statusEl) {
+    statusEl.hidden = false;
+    statusEl.className = 'supplement-status' + (ok ? '' : ' error');
+    statusEl.textContent = ok ? '복사 완료! 지우몬 채팅에 붙여넣어 줘.' : '복사하지 못했어요. 잠시 후 다시 눌러 줘.';
+  }
+  if (btn && ok) {
+    if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.textContent;
+    btn.textContent = '✅ 복사 완료!';
+    if (btn._copyResetTimer) clearTimeout(btn._copyResetTimer);
+    btn._copyResetTimer = setTimeout(function () {
+      btn.textContent = btn.dataset.copyLabel || SUPPLEMENT_COPY_LABEL;
+    }, 2200);
+  }
+}
+
+function wireSupplementCopyButton(btn, statusEl, getText) {
+  if (!btn) return;
+  if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.textContent || SUPPLEMENT_COPY_LABEL;
+  btn.addEventListener('click', function () {
+    const text = getText();
+    if (!text) return;
+    copyTextToClipboard(text).then(function (ok) {
+      showSupplementCopyResult(btn, statusEl, ok);
+    });
+  });
+}
+
+/* 보충 설명이 필요한(=생년월일·입단·소속팀이 빈) 관리자 추가 선수 — 최근 추가순 */
+function missingProfileAddedPlayers() {
+  return PLAYERS.filter(function (p) { return Boolean(p && p.name && p.added && playerMissingProfile(p)); })
+    .sort(function (a, b) { return (Number(b.addedId) || 0) - (Number(a.addedId) || 0); });
+}
+
+function updateSettingsSupplementSection() {
+  const emptyEl = document.getElementById('settingsSupplementEmpty');
+  const targetEl = document.getElementById('settingsSupplementTarget');
+  const btn = settingsSupplementBtn;
+  if (!btn) return;
+  const list = missingProfileAddedPlayers();
+  const has = list.length > 0;
+  if (emptyEl) emptyEl.hidden = has;
+  if (targetEl) {
+    targetEl.hidden = !has;
+    if (has) {
+      const top = list[0];
+      targetEl.textContent = '요청 대상: ' + playerName(top) + ' (' + (top.role || '-') + ')' + (list.length > 1 ? ' 외 ' + (list.length - 1) + '명' : '');
+    } else {
+      targetEl.textContent = '';
+    }
+  }
+  btn.hidden = !has;
+  btn.disabled = !has;
+  resetCopyButtonUI(btn, settingsSupplementStatus);
+}
+
+function initSupplementCopyButtons() {
+  wireSupplementCopyButton(modalSupplementBtn, modalSupplementStatus, function () {
+    return currentPlayer ? supplementRequestText(playerName(currentPlayer), currentPlayer.role) : '';
+  });
+  wireSupplementCopyButton(addResultCopyBtn, addResultCopyStatus, function () {
+    return lastAddedPlayer ? supplementRequestText(lastAddedPlayer.name, lastAddedPlayer.role) : '';
+  });
+  wireSupplementCopyButton(settingsSupplementBtn, settingsSupplementStatus, function () {
+    const top = missingProfileAddedPlayers()[0];
+    return top ? supplementRequestText(playerName(top), top.role) : '';
+  });
+  updateSettingsSupplementSection();
+}
 
 /* ===== 관리자(owner) 전용 설정: 추가 · 삭제 · 복원 · 보충 설명 요청 ===== */
 function showSettingsStatus(msg, isError) {
@@ -9118,8 +9340,10 @@ function submitAddPlayer() {
     }
     const photoNote = photoData ? ' · 사진 등록 완료!' : '';
     const addedNum = num == null ? '번호 미정' : ('No.' + num);
-    addResultText.textContent = '✅ ' + addedNum + ' ' + name + ' (' + role + ')' + photoNote + ' 추가 완료!';
+    lastAddedPlayer = { name: name, role: role };
+    addResultText.textContent = '✅ ' + addedNum + ' ' + name + ' (' + role + ')' + photoNote + ' 추가 완료! 보충 설명이 필요하면 아래 버튼을 눌러 주세요.';
     addResult.hidden = false;
+    resetCopyButtonUI(addResultCopyBtn, addResultCopyStatus);
     addName.value = '';
     addNote.value = '';
     addNum.value = '';
@@ -9688,6 +9912,7 @@ function renderSettingsLists() {
   renderSettingsRoster();
   renderRestoreList();
   updatePhotoOmittedNotice();
+  updateSettingsSupplementSection();
 }
 
 function deletePlayerFromSettings(p) {
@@ -11581,6 +11806,7 @@ applyRosterData(baseSiteData());
 render();
 setSongTab(activeSongTab);
 initOwner();
+initSupplementCopyButtons();
 /* 페이지 로드 직후 Supabase 편집분을 조용히 읽어와 덮어쓴다 (미초기화·오프라인이면 정적 데이터 유지) */
 refreshStateFromSupabase();
 

@@ -50,8 +50,12 @@
         ./photos/lions_emblem_1024.webp?v=29 · ./photos/v9_champions_emblem.webp?v=29 프리캐시,
         ⚙️ 설정(홈 전용) = 테마 설정 모달, 히어로 로고 탭 = 기존 관리자 설정
    v30: 홈 히어로 제목 아래 문구('선수단 · 응원가 · 경기·순위 · 뉴스 · 야구 룰') 제거 + 아래 여백 정리,
-        우승(champion) 테마 V9 우승 엠블럼을 일반 엠블럼과 같은 215px(max-width 70%)로 확대 */
-const CACHE_NAME = 'lions-web-v30';
+        우승(champion) 테마 V9 우승 엠블럼을 일반 엠블럼과 같은 215px(max-width 70%)로 확대
+   v31: 포팅 때 빠졌던 '보충 설명 요청' 버튼 3곳 복구(선수 상세 모달 · 선수 추가 결과 · 관리자 설정 —
+        📋 지우몬에게 조사 요청 복사 + navigator.clipboard/execCommand 대체 복사 + 복사 완료 안내),
+        외국인 투수 브라이언 마타(마타 · 번호 미정) 공식 프로필을 기본층(site-data.js)에 추가하고
+        Supabase 편집층의 같은 선수(id:4 · 업로드 사진)와 합쳐 카드 한 장으로 표시(사진 유지) */
+const CACHE_NAME = 'lions-web-v31';
 const CORE_ASSETS = [
   './',
   './index.html',
