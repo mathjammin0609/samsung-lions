@@ -4607,6 +4607,10 @@ html.theme-transition body * {
   html.theme-transition body * { transition: none !important; }
 }
 
+/* ===== v34 — 룰 모달 좌우 스와이프 ===== */
+#ruleModal { touch-action: pan-y; will-change: transform; }
+#ruleModal.rule-swipe-dragging { user-select: none; -webkit-user-select: none; }
+
 </style>
 </head>
 <body>
@@ -14795,9 +14799,18 @@ if ('serviceWorker' in navigator) {
   var currentModalRule = null;
   var rulePullDown = null;
 
-  function openRuleModal(id) {
+  function openRuleModal(id, opts) {
     var r = RULE_BY_ID[id];
     if (!r) return;
+    /* v34: 새로 열 때는 지금 보이는 목록(필터·검색 순서)을 캡쳐한다. 스와이프/키보드로 넘길 때는 캡쳐를 유지 */
+    if (!(opts && opts.keepList)) {
+      modalSwipeList = buildModalSwipeList(id);
+      clearRuleSwipeTimer();
+      ruleSwipeAnim = false;
+      ruleSwipeDrag = null;
+      if (ruleModal && ruleModal.classList) ruleModal.classList.remove('nav-anim-next', 'nav-anim-prev');
+      resetRuleSwipeStyles();
+    }
     currentModalRule = r;
     var cat = CAT_BY_ID[r.cat] || { name: '', color: '#3B82F6' };
     var tags = $('ruleModalTags');
@@ -14842,6 +14855,11 @@ if ('serviceWorker' in navigator) {
 
   function closeRuleModal() {
     if (!ruleBackdrop || !ruleBackdrop.classList.contains('open')) return;
+    clearRuleSwipeTimer();
+    ruleSwipeAnim = false;
+    ruleSwipeDrag = null;
+    if (ruleModal && ruleModal.classList) ruleModal.classList.remove('nav-anim-next', 'nav-anim-prev');
+    resetRuleSwipeStyles();
     ruleBackdrop.classList.remove('open');
     ruleBackdrop.setAttribute('aria-hidden', 'true');
     if ($('ruleModalClipSlot')) clearEmbeds($('ruleModalClipSlot'));   /* iframe 제거 → 재생 정지 */
@@ -14851,20 +14869,31 @@ if ('serviceWorker' in navigator) {
     refreshRulesHeight();
   }
 
-  if ($('ruleModalClose')) $('ruleModalClose').addEventListener('click', closeRuleModal);
+  if ($('ruleModalClose')) $('ruleModalClose').addEventListener('click', function (ev) {
+    if (ruleSwipeSwallowClick(ev)) return;
+    closeRuleModal();
+  });
   if (ruleBackdrop) {
     ruleBackdrop.addEventListener('click', function (ev) {
       if (ev.target === ruleBackdrop) closeRuleModal();
     });
   }
   if ($('ruleModalLearnBtn')) {
-    $('ruleModalLearnBtn').addEventListener('click', function () {
+    $('ruleModalLearnBtn').addEventListener('click', function (ev) {
+      if (ruleSwipeSwallowClick(ev)) return;
       if (!currentModalRule) return;
       setLearned(currentModalRule.id, !state.learned.has(currentModalRule.id));
     });
   }
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && ruleBackdrop && ruleBackdrop.classList.contains('open')) closeRuleModal();
+    if (!ruleBackdrop || !ruleBackdrop.classList.contains('open')) return;
+    if (ev.key === 'Escape') { closeRuleModal(); return; }
+    /* v34: 룰 모달이 열려 있으면 ←/→ 키로 이전/다음 룰 */
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (isEditableElement(ev.target) || isEditableElement(document.activeElement)) return;
+    if (typeof ev.preventDefault === 'function') ev.preventDefault();
+    navigateRuleModal(ev.key === 'ArrowRight' ? 1 : -1);
   });
 
   /* 맨 위에서 아래로 당겨 닫기 (공통 createModalPullDown — touchmove passive:false) */
@@ -14875,6 +14904,264 @@ if ('serviceWorker' in navigator) {
       close: closeRuleModal
     });
     if (rulePullDown && typeof window.attachModalPullDown === 'function') window.attachModalPullDown(rulePullDown);
+  }
+
+  /* ---------- v34: 룰 모달 좌우 스와이프 (손가락 1:1 추적 · 경계 고무줄 · 키보드 ←/→) ---------- */
+  var RULE_SWIPE_LOCK_PX = 8;          /* |dx| > |dy| 이고 |dx| > 8px 이면 가로 드래그로 잠금 */
+  var RULE_SWIPE_THRESHOLD = 56;       /* 이 이상 밀고 놓으면 다음/이전 룰로 이동 */
+  var RULE_SWIPE_RUBBER = 0.25;        /* 첫/마지막 룰 경계에서만 고무줄 저항(dx * 0.25) */
+  var RULE_SWIPE_FLICK_VX = 0.45;      /* 빠르게 튕길 때 속도(px/ms) */
+  var RULE_SWIPE_FLICK_MIN_DX = 36;    /* 아주 짧은 실수 튕김은 무시 */
+  var RULE_SWIPE_FLICK_MS = 120;       /* 마지막 이동 뒤 이 시간 안에 떼면 튕김으로 봄 */
+  var RULE_SWIPE_RETURN_MS = 220;      /* 임계값 미만 복귀 애니메이션(ms) */
+  var RULE_SWIPE_EXIT_MS = 140;        /* 밀어내기(exit) 애니메이션(ms) */
+  var RULE_SWIPE_IN_MS = 200;          /* 새 룰 슬라이드 인(ms) */
+
+  var modalSwipeList = [];             /* 모달을 열 때 캡쳐한 현재 목록(필터·검색 순서)의 룰 id */
+  var ruleSwipeDrag = null;            /* 진행 중인 가로 드래그 상태 */
+  var ruleSwipeAnim = false;           /* 밀어내기·슬라이드 인 전환 중 */
+  var ruleSwipeAnimTimer = null;
+  var ruleSwipeTimerToken = 0;
+  var ruleSwipeSuppressClickUntil = 0;
+
+  function ruleSwipeReduced() {
+    try {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+
+  /* 모달을 연 목록 캡쳐 — 지금 보이는 필터(전체/익힘/미익힘 · 카테고리 · 검색) 순서 그대로.
+     퀴즈 결과처럼 지금 목록 밖에서 연 룰이면 전체 93개(RULES) 순서로 넘긴다. */
+  function buildModalSwipeList(id) {
+    var list = filteredRules().map(function (r) { return r.id; });
+    if (list.indexOf(id) === -1) list = RULES.map(function (r) { return r.id; });
+    return list;
+  }
+
+  function modalSwipeNeighbor(dir) {
+    if (!currentModalRule) return null;
+    var idx = modalSwipeList.indexOf(currentModalRule.id);
+    if (idx < 0) return null;
+    var target = idx + dir;
+    if (target < 0 || target >= modalSwipeList.length) return null;   /* 첫/마지막에서 순환하지 않음 */
+    return RULE_BY_ID[modalSwipeList[target]] || null;
+  }
+
+  function clearRuleSwipeTimer() {
+    ruleSwipeTimerToken++;
+    if (ruleSwipeAnimTimer) { clearTimeout(ruleSwipeAnimTimer); ruleSwipeAnimTimer = null; }
+  }
+
+  function laterRuleSwipe(fn, ms) {
+    var token = ++ruleSwipeTimerToken;
+    ruleSwipeAnimTimer = setTimeout(function () {
+      if (token !== ruleSwipeTimerToken) return;
+      ruleSwipeAnimTimer = null;
+      fn();
+    }, ms);
+  }
+
+  function resetRuleSwipeStyles() {
+    if (!ruleModal) return;
+    ruleModal.style.transform = '';
+    ruleModal.style.transition = '';
+    ruleModal.classList.remove('rule-swipe-dragging');
+  }
+
+  function suppressRuleSwipeClick() { ruleSwipeSuppressClickUntil = Date.now() + 350; }
+
+  /* 스와이프 뒤 따라오는 click(X 닫기·익힘 토글 오작동)을 삼킨다. 평소 탭(<8px)은 그대로 통과 */
+  function ruleSwipeSwallowClick(ev) {
+    if (Date.now() >= ruleSwipeSuppressClickUntil) return false;
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    return true;
+  }
+
+  function setRuleSwipeTransform(offset) {
+    if (!ruleModal) return;
+    ruleModal.style.transition = 'none';
+    ruleModal.style.transform = 'translateX(' + offset + 'px)';
+  }
+
+  /* 손가락을 그대로 따라간다(dx 1:1). 다음/이전 룰이 없는 경계에서는 dx * 0.25 고무줄 저항 */
+  function applyRuleSwipeDrag(dx) {
+    var dir = dx < 0 ? 1 : -1;   /* 왼쪽으로 밀면 다음 룰 · 오른쪽으로 밀면 이전 룰 */
+    var canMove = modalSwipeNeighbor(dir) !== null;
+    var offset = canMove ? dx : dx * RULE_SWIPE_RUBBER;
+    setRuleSwipeTransform(offset);
+    return canMove;
+  }
+
+  function snapBackRuleSwipe() {
+    if (!ruleModal) return;
+    clearRuleSwipeTimer();
+    if (ruleSwipeReduced()) { resetRuleSwipeStyles(); return; }
+    ruleModal.style.transition = 'transform ' + RULE_SWIPE_RETURN_MS + 'ms cubic-bezier(0.22, 1, 0.36, 1)';
+    ruleModal.style.transform = 'translateX(0px)';
+    laterRuleSwipe(function () { resetRuleSwipeStyles(); }, RULE_SWIPE_RETURN_MS);
+  }
+
+  /* 임계값 이상/빠른 튕김: 지금 방향으로 매끄럽게 밀어낸 뒤 내용을 바꾸고 반대쪽에서 슬라이드 인 */
+  function finishRuleSwipe(dir) {
+    var next = modalSwipeNeighbor(dir);
+    if (!next) { snapBackRuleSwipe(); return; }
+    if (ruleSwipeReduced()) {
+      resetRuleSwipeStyles();
+      openRuleModal(next.id, { keepList: true });
+      return;
+    }
+    ruleSwipeAnim = true;
+    suppressRuleSwipeClick();
+    clearRuleSwipeTimer();
+    ruleModal.style.transition = 'transform ' + RULE_SWIPE_EXIT_MS + 'ms ease-in';
+    ruleModal.style.transform = dir > 0 ? 'translateX(-100%)' : 'translateX(100%)';
+    laterRuleSwipe(function () {
+      resetRuleSwipeStyles();
+      openRuleModal(next.id, { keepList: true });   /* 내용 교체 + 클립 슬롯 iframe 제거(재생 정지) */
+      var from = dir > 0 ? 'translateX(100%)' : 'translateX(-100%)';
+      ruleModal.style.transition = 'none';
+      ruleModal.style.transform = from;
+      void ruleModal.offsetWidth;   /* 반대쪽 시작 위치를 확정한 뒤 */
+      ruleModal.style.transition = 'transform ' + RULE_SWIPE_IN_MS + 'ms cubic-bezier(0.22, 1, 0.36, 1)';
+      ruleModal.style.transform = 'translateX(0px)';
+      laterRuleSwipe(function () {
+        ruleSwipeAnim = false;
+        resetRuleSwipeStyles();
+      }, RULE_SWIPE_IN_MS);
+    }, RULE_SWIPE_EXIT_MS);
+  }
+
+  function ruleSwipeTouchStart(ev) {
+    ruleSwipeDrag = null;
+    if (!ruleBackdrop || !ruleBackdrop.classList.contains('open')) return;
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    if (ruleSwipeAnim) return;
+    if (rulePullDown && typeof rulePullDown.isClosing === 'function' && rulePullDown.isClosing()) return;
+    if (!ev || (ev.touches && ev.touches.length > 1)) return;
+    var target = ev.target;
+    if (target && typeof target.closest === 'function' &&
+        target.closest('iframe, input, textarea, select')) return;   /* 영상·입력칸 위 터치는 무시 */
+    var t = firstTouchPoint(ev);
+    if (!t) return;
+    if (ruleSwipeAnimTimer) {
+      clearRuleSwipeTimer();
+      ruleSwipeAnim = false;
+      if (ruleModal && ruleModal.classList) ruleModal.classList.remove('nav-anim-next', 'nav-anim-prev');
+      resetRuleSwipeStyles();
+    }
+    var x = Number(t.clientX) || 0;
+    var y = Number(t.clientY) || 0;
+    ruleSwipeDrag = {
+      id: t.identifier, x: x, y: y, lastX: x, lastT: Date.now(), vx: 0,
+      locked: false
+    };
+  }
+
+  function ruleSwipeTouchMove(ev) {
+    var s = ruleSwipeDrag;
+    if (!s) return;
+    if (!ruleBackdrop || !ruleBackdrop.classList.contains('open')) { ruleSwipeDrag = null; return; }
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    if (ev && ev.touches && ev.touches.length > 1) {
+      ruleSwipeDrag = null;
+      if (s.locked) snapBackRuleSwipe();
+      return;
+    }
+    var t = firstTouchPoint(ev);
+    if (!t) return;
+    var x = Number(t.clientX) || 0;
+    var y = Number(t.clientY) || 0;
+    var dx = x - s.x;
+    var dy = y - s.y;
+    var adx = Math.abs(dx);
+    var ady = Math.abs(dy);
+
+    if (!s.locked) {
+      /* 가로 방향이 뚜렷할 때만 잠근다: |dx| > |dy| 이고 |dx| > 8px.
+         세로가 먼저 우세하면 이 제스처는 세로 스크롤·당겨 닫기에 맡기고 추적하지 않는다. */
+      if (adx > RULE_SWIPE_LOCK_PX && adx > ady) {
+        s.locked = true;
+        if (rulePullDown && typeof rulePullDown.cancel === 'function') rulePullDown.cancel();
+        if (ruleModal && ruleModal.classList) ruleModal.classList.add('rule-swipe-dragging');
+      } else if (ady > RULE_SWIPE_LOCK_PX && ady >= adx) {
+        ruleSwipeDrag = null;
+        return;
+      } else {
+        return;   /* 8px 미만: 탭(버튼 클릭·영상 재생) 판정을 그대로 유지 */
+      }
+    }
+
+    var now = Date.now();
+    var dt = Math.max(1, now - s.lastT);
+    s.vx = (x - s.lastX) / dt;
+    s.lastX = x;
+    s.lastT = now;
+
+    if (ev && ev.cancelable !== false && typeof ev.preventDefault === 'function') ev.preventDefault();
+    if (ruleSwipeReduced()) return;   /* 모션 최소화: 추적 없이 떼었을 때 바로 교체 */
+    applyRuleSwipeDrag(dx);
+  }
+
+  function ruleSwipeTouchEnd(ev) {
+    var s = ruleSwipeDrag;
+    ruleSwipeDrag = null;
+    if (!s) return;
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    if (!ruleBackdrop || !ruleBackdrop.classList.contains('open')) { resetRuleSwipeStyles(); return; }
+    if (!s.locked) return;   /* 탭: 버튼 클릭이 그대로 동작한다 */
+    var t = firstTouchPoint(ev);
+    var x = t ? (Number(t.clientX) || 0) : s.lastX;
+    var y = t ? (Number(t.clientY) || 0) : s.y;
+    var dx = x - s.x;
+    var dy = y - s.y;
+    var adx = Math.abs(dx);
+    var dir = dx < 0 ? 1 : -1;
+    var canMove = modalSwipeNeighbor(dir) !== null;
+    var quickFlick = (Date.now() - s.lastT) <= RULE_SWIPE_FLICK_MS && Math.abs(s.vx) > RULE_SWIPE_FLICK_VX &&
+      ((s.vx < 0) === (dx < 0)) && adx >= RULE_SWIPE_FLICK_MIN_DX;
+    var passed = canMove && adx > Math.abs(dy) && (adx >= RULE_SWIPE_THRESHOLD || quickFlick);
+    suppressRuleSwipeClick();   /* 스와이프 뒤 따라오는 click 차단 */
+    if (passed) finishRuleSwipe(dir);
+    else snapBackRuleSwipe();
+  }
+
+  function ruleSwipeTouchCancel() {
+    var s = ruleSwipeDrag;
+    ruleSwipeDrag = null;
+    if (s && s.locked) snapBackRuleSwipe();
+  }
+
+  /* 키보드 ←/→: 선수 상세 모달과 같은 짧은 슬라이드·페이드(nav-anim-next/prev)로 교체 */
+  function restartRuleModalNavAnim(dir) {
+    if (!ruleModal) return;
+    ruleModal.classList.remove('nav-anim-next', 'nav-anim-prev');
+    void ruleModal.offsetWidth;
+    ruleModal.classList.add(dir < 0 ? 'nav-anim-prev' : 'nav-anim-next');
+    laterRuleSwipe(function () {
+      ruleModal.classList.remove('nav-anim-next', 'nav-anim-prev');
+    }, 230);
+  }
+
+  function navigateRuleModal(dir) {
+    if (!dir) return false;
+    if (!ruleBackdrop || !ruleBackdrop.classList.contains('open')) return false;
+    if (ruleSwipeAnim) return false;
+    if (rulePullDown && typeof rulePullDown.isClosing === 'function' && rulePullDown.isClosing()) return false;
+    var next = modalSwipeNeighbor(dir);
+    if (!next) return false;
+    openRuleModal(next.id, { keepList: true });
+    if (!ruleSwipeReduced()) restartRuleModalNavAnim(dir);
+    return true;
+  }
+
+  /* 룰 모달 카드에 좌우 스와이프 리스너 연결 (pull-down 다음에 붙어 가로 잠금 시 pull-down 을 취소한다) */
+  if (ruleModal) {
+    ruleModal.addEventListener('touchstart', ruleSwipeTouchStart, { passive: true });
+    ruleModal.addEventListener('touchmove', ruleSwipeTouchMove, { passive: false });
+    ruleModal.addEventListener('touchend', ruleSwipeTouchEnd, { passive: true });
+    ruleModal.addEventListener('touchcancel', ruleSwipeTouchCancel, { passive: true });
+    ruleModal.addEventListener('click', function (ev) { ruleSwipeSwallowClick(ev); }, true);
   }
 
   /* ---------- 퀴즈: 익힘 검증 + 5가지 유형 + 영상 퀴즈 (v33) ---------- */
