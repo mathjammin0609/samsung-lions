@@ -3871,6 +3871,22 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 /* v35: 퀴즈 2모드 토글 · 실력 테스트 카테고리별 정답 */
 .quiz-mode-seg { margin: 0 0 14px; }
 .quiz-mode-seg .seg-tab { min-height: 42px; font-size: 14px; }
+/* v36: 실력 테스트 전용 분야 선택 칩 · 결과 분야 배지 */
+.quiz-cat-chips { margin: 12px 0 0; }
+.result-scope {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--soft-border);
+  background: var(--chip-tint-bg);
+  color: var(--accent-ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  vertical-align: middle;
+}
 .result-breakdown { margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--ghost); border: 1px solid var(--border); }
 .breakdown-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--text-strong); }
 .breakdown-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
@@ -5938,6 +5954,8 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         </div>
         <h2 class="quiz-card-title" id="quizStartTitle">익힘 검증 퀴즈</h2>
         <p class="quiz-card-desc" id="quizStartDesc">익힘 표시한 룰에서만 문제가 나와요. 맞히면 익힘이 유지되고, 틀리면 그 룰의 익힘이 바로 풀려요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 확인해요.</p>
+        <!-- v36: 실력 테스트 전용 분야 선택 칩 (익힘 검증에서는 숨김) -->
+        <div class="chips quiz-cat-chips" id="quizCatChips" role="tablist" aria-label="실력 테스트 분야" hidden></div>
         <div class="quiz-stats">
           <div class="stat"><span class="stat-label" id="statPoolLabel">익힘 룰</span><span class="stat-value" id="statLearned">0개</span></div>
           <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="statBestStreak">0</span></div>
@@ -5998,6 +6016,7 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       <div class="quiz-card" id="quizResult" hidden>
         <div class="result-head">
           <span class="result-kicker" id="resultKicker">익힘 검증 결과</span>
+          <span class="result-scope" id="resultScope" hidden></span>
           <div class="result-score" id="resultScore">0 / 0</div>
           <div class="result-pct" id="resultPct">0%</div>
           <p class="result-msg" id="resultMsg"></p>
@@ -15262,7 +15281,7 @@ if ('serviceWorker' in navigator) {
     point_to_name: '이 한 줄 요약이 가리키는 룰은?'
   };
   var quiz = {
-    active: false, total: 0, idx: 0, score: 0, streak: 0, mode: 'learned',
+    active: false, total: 0, idx: 0, score: 0, streak: 0, mode: 'learned', scope: 'all', scopeKey: 'all',
     bestStreakSession: 0, questions: [], answers: [], choices: [], answered: false,
     uncheckedRules: [], wrongRules: [], key: 'learned'
   };
@@ -15272,9 +15291,23 @@ if ('serviceWorker' in navigator) {
     return RULES.filter(function (r) { return state.learned.has(r.id); });
   }
 
-  /* 현재 모드의 출제 풀 — 익힘 검증 = 익힘 표시한 룰 / 실력 테스트 = 전체 93개 룰 */
+  /* v36: 실력 테스트 분야 선택 — CATS 기준 분야명·실시간 룰 개수 */
+  function quizScopeName(catId) {
+    if (!catId || catId === 'all') return '전체';
+    return (CAT_BY_ID[catId] || {}).name || catId;
+  }
+  function quizCatCount(catId) {
+    if (!catId || catId === 'all') return RULES.length;
+    return RULES.filter(function (r) { return r.cat === catId; }).length;
+  }
+  function quizScopeRules() {
+    if (!quiz.scope || quiz.scope === 'all' || !CAT_BY_ID[quiz.scope]) return RULES;
+    return RULES.filter(function (r) { return r.cat === quiz.scope; });
+  }
+
+  /* 현재 모드의 출제 풀 — 익힘 검증 = 익힘 표시한 룰 / 실력 테스트 = 전체 93개(고른 분야만) 룰 */
   function quizPoolRules() {
-    return quiz.mode === 'all' ? RULES : learnedRules();
+    return quiz.mode === 'all' ? quizScopeRules() : learnedRules();
   }
   function quizPoolSize() {
     return quizPoolRules().length;
@@ -15424,6 +15457,51 @@ if ('serviceWorker' in navigator) {
     });
   }
 
+  /* v36: 실력 테스트 전용 분야 칩 — 전체 93 + CATS 각 분야의 실시간 룰 개수. 익힘 검증에서는 숨긴다 */
+  function renderQuizCatChips() {
+    var box = $('quizCatChips');
+    if (!box) return;
+    var show = quiz.mode === 'all';
+    box.hidden = !show;
+    box.textContent = '';
+    if (!show) return;
+    var items = [{ id: 'all', name: '전체', count: quizCatCount('all') }].concat(
+      CATS.map(function (c) { return { id: c.id, name: c.name, color: c.color, count: quizCatCount(c.id) }; })
+    );
+    items.forEach(function (it) {
+      var b = el('button', 'chip' + (quiz.scope === it.id ? ' active' : ''));
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-quiz-cat', it.id);
+      b.setAttribute('aria-selected', quiz.scope === it.id ? 'true' : 'false');
+      if (it.color) {
+        var dot = el('span', 'chip-dot');
+        dot.style.setProperty('--cc', it.color);
+        b.appendChild(dot);
+      }
+      b.appendChild(el('span', 'chip-label', it.name));
+      b.appendChild(el('span', 'chip-n', String(it.count)));
+      b.addEventListener('click', function () { setQuizScope(it.id); });
+      box.appendChild(b);
+    });
+  }
+
+  /* v36: 분야를 고르면 출제 풀이 그 분야 룰로 좁혀지고, 슬라이더 max 와 문제 수를 풀 크기에 맞게 clamp */
+  function setQuizScope(catId) {
+    if (quiz.mode !== 'all') return;
+    var next = (catId !== 'all' && CAT_BY_ID[catId]) ? catId : 'all';
+    if (quiz.scope === next) return;
+    quiz.scope = next;
+    var n = quizPoolSize();
+    var cfg = quizCfgFor('all');
+    if (n > 0) {
+      cfg.count = Math.max(1, Math.min(cfg.count, n));
+      cfg.all = cfg.count >= n;
+    }
+    updateQuizStartInfo();
+    refreshRulesHeight();
+  }
+
   function renderQuizCountChips() {
     var box = $('quizCountChips');
     if (!box) return;
@@ -15465,12 +15543,18 @@ if ('serviceWorker' in navigator) {
     var isAll = quiz.mode === 'all';
     var meta = QUIZ_MODE_META[isAll ? 'all' : 'learned'];
     var learnedN = learnedRules().length;
-    var poolN = isAll ? RULES.length : learnedN;
+    var scopeId = isAll ? quiz.scope : 'all';
+    var poolN = isAll ? quizPoolSize() : learnedN;
     var empty = !isAll && learnedN === 0;
     renderQuizModeTabs();
+    renderQuizCatChips();
     if ($('quizStartTitle')) $('quizStartTitle').textContent = meta.title;
-    if ($('quizStartDesc')) $('quizStartDesc').textContent = meta.desc;
-    if ($('statPoolLabel')) $('statPoolLabel').textContent = isAll ? '전체 룰' : '익힘 룰';
+    if ($('quizStartDesc')) {
+      var descText = meta.desc;
+      if (isAll && scopeId !== 'all') descText = descText.replace('전체 ' + RULES.length + '개 룰', quizScopeName(scopeId) + ' ' + poolN + '개 룰');
+      $('quizStartDesc').textContent = descText;
+    }
+    if ($('statPoolLabel')) $('statPoolLabel').textContent = isAll ? (scopeId === 'all' ? '전체 룰' : quizScopeName(scopeId) + ' 룰') : '익힘 룰';
     if ($('quizEmpty')) $('quizEmpty').hidden = !empty;
     if ($('quizSetup')) $('quizSetup').hidden = empty;
     if ($('quizStartBtn')) $('quizStartBtn').hidden = empty;
@@ -15485,7 +15569,7 @@ if ('serviceWorker' in navigator) {
     /* v35: --p = 0..1 (thumb 중심이 track 안에서 움직이는 비율). min===max면 thumb 이 왼쪽 끝에 있으므로 0 */
     var p = poolN > 1 ? Math.round(((eff - 1) / (poolN - 1)) * 10000) / 10000 : 0;
     if ($('quizCountValue')) $('quizCountValue').textContent = eff + '문제';
-    if ($('quizCountPool')) $('quizCountPool').textContent = (isAll ? '전체 ' : '익힘 ') + poolN + '개 중';
+    if ($('quizCountPool')) $('quizCountPool').textContent = (isAll ? (scopeId === 'all' ? '전체 ' : quizScopeName(scopeId) + ' ') : '익힘 ') + poolN + '개 중';
     if ($('quizCountRangeMax')) $('quizCountRangeMax').textContent = String(poolN);
     var range = $('quizCountRange');
     if (range) {
@@ -15505,7 +15589,7 @@ if ('serviceWorker' in navigator) {
     }
     if ($('quizPoolInfo')) {
       $('quizPoolInfo').hidden = false;
-      $('quizPoolInfo').textContent = (isAll ? '전체 룰 ' : '익힘 표시한 룰 ') + poolN + '개 · 이번 퀴즈는 ' + eff + '문제';
+      $('quizPoolInfo').textContent = (isAll ? (scopeId === 'all' ? '전체 룰 ' : quizScopeName(scopeId) + ' ') : '익힘 표시한 룰 ') + poolN + '개 · 이번 퀴즈는 ' + eff + '문제';
     }
     renderQuizCountChips();
   }
@@ -15536,6 +15620,7 @@ if ('serviceWorker' in navigator) {
     var count = Math.max(1, Math.min(effectiveCount(), pool.length));
     quiz.active = true;
     quiz.key = quiz.mode;
+    quiz.scopeKey = quiz.mode === 'all' ? quiz.scope : 'all';
     quiz.questions = shuffle(pool).slice(0, count).map(function (r) { return buildQuestion(r); });
     quiz.total = quiz.questions.length;
     quiz.idx = 0;
@@ -15753,13 +15838,19 @@ if ('serviceWorker' in navigator) {
     var total = quiz.total, score = quiz.score;
     var pct = total ? Math.round((score / total) * 100) : 0;
     var isAll = quiz.mode === 'all';
+    var scopeId = isAll ? (quiz.scopeKey || 'all') : 'all';
+    var scopeName = quizScopeName(scopeId);
 
     $('resultKicker').textContent = isAll ? '실력 테스트 결과' : '익힘 검증 결과';
+    if ($('resultScope')) {
+      $('resultScope').hidden = !isAll;
+      $('resultScope').textContent = isAll ? scopeName : '';
+    }
     $('resultScore').textContent = score + ' / ' + total;
     $('resultPct').textContent = '정답률 ' + pct + '%';
     var msg;
     if (isAll) {
-      if (pct === 100) msg = '완벽해요! 전체 룰을 모두 꿰고 있어요. 삼성 라이온즈 해설위원급 야구 룰 실력이에요.';
+      if (pct === 100) msg = scopeId === 'all' ? '완벽해요! 전체 룰을 모두 꿰고 있어요. 삼성 라이온즈 해설위원급 야구 룰 실력이에요.' : '완벽해요! ' + scopeName + ' 분야를 모두 맞혔어요. 삼성 라이온즈 해설위원급 야구 룰 실력이에요.';
       else if (pct >= 80) msg = '훌륭해요! 틀린 룰은 아래 목록에서 다시 확인해요. 익힘 표시는 바뀌지 않았어요.';
       else if (pct >= 50) msg = '감이 좋아요! 틀린 룰을 눌러 학습 탭에서 영상과 함께 다시 봐요. 익힘 표시는 바뀌지 않았어요.';
       else msg = '첫걸음이에요. 틀린 룰을 하나씩 다시 익혀 보세요. 익힘 표시는 바뀌지 않았어요.';
@@ -15782,13 +15873,13 @@ if ('serviceWorker' in navigator) {
     $('resultBestStreak').textContent = bestStreakFor(quiz.mode) + '연속';
     $('resultBest').textContent = bestText(best) + (isNewBest ? ' (신기록!)' : '');
 
-    /* v35: 실력 테스트 — 카테고리별 정답 (세션에 나온 카테고리만, 나온 순서대로) */
+    /* v35: 실력 테스트 — 카테고리별 정답 (세션에 나온 카테고리만, 나온 순서대로) · v36: 한 분야만 고른 경우엔 1줄 표가 전체 점수와 같으니 숨김 */
     var bd = $('resultBreakdown');
     var bdList = $('resultBreakdownList');
-    if (bd) bd.hidden = !isAll;
+    if (bd) bd.hidden = !isAll || scopeId !== 'all';
     if (bdList) {
       bdList.textContent = '';
-      if (isAll) {
+      if (isAll && scopeId === 'all') {
         var order = [], catStats = {};
         quiz.answers.forEach(function (a) {
           var rr = RULE_BY_ID[a.id];
