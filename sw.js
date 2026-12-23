@@ -54,8 +54,13 @@
    v31: 포팅 때 빠졌던 '보충 설명 요청' 버튼 3곳 복구(선수 상세 모달 · 선수 추가 결과 · 관리자 설정 —
         📋 지우몬에게 조사 요청 복사 + navigator.clipboard/execCommand 대체 복사 + 복사 완료 안내),
         외국인 투수 브라이언 마타(마타 · 번호 미정) 공식 프로필을 기본층(site-data.js)에 추가하고
-        Supabase 편집층의 같은 선수(id:4 · 업로드 사진)와 합쳐 카드 한 장으로 표시(사진 유지) */
-const CACHE_NAME = 'lions-web-v31';
+        Supabase 편집층의 같은 선수(id:4 · 업로드 사진)와 합쳐 카드 한 장으로 표시(사진 유지)
+   v32: 테마 4종(기본 royal #074CA1 · 밝은 light · 어두운 dark · 우승 champion #074CA1+gold) —
+        허브 시안의 exact 팔레트를 lions-web 에 포팅, 기본값은 royal(#074CA1)이며 저장값이 없거나
+        잘못되면 royal 로 켜진다(localStorage 'lions-web-theme' 는 테마 카드를 눌렀을 때만 기록),
+        테마 설정 모달은 2×2 미리보기 카드(기본·밝은 / 어두운·우승, swatch+label 만)로 정리,
+        우승 테마 히어로 V9 엠블럼 뒤에 골드 방사형 halo 추가(엠블럼은 둘 다 215px · max-width 70% 유지) */
+const CACHE_NAME = 'lions-web-v32';
 const CORE_ASSETS = [
   './',
   './index.html',
