@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T15:46:08Z",
- "updated_kst": "12.24 00:46",
- "updated_at_kst": "2026-12-24 00:46 KST",
+ "updated_at": "2026-12-23T16:46:57Z",
+ "updated_kst": "12.24 01:46",
+ "updated_at_kst": "2026-12-24 01:46 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -11,13 +11,13 @@
  "stats": {
   "fetched": 101,
   "photo_excluded": 2,
-  "kept": 93,
+  "kept": 95,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 38,
+  "thumb_latest": 37,
   "thumb_popular": 27,
-  "thumb_unique_checked": 51,
-  "thumb_unique_found": 46
+  "thumb_unique_checked": 50,
+  "thumb_unique_found": 45
  },
  "latest": [
   {
@@ -27,14 +27,6 @@
    "published_at": "2026-12-23T08:02:00Z",
    "published_kst": "12.23 17:02",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1443,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612231656779441_1.jpg"
-  },
-  {
-   "title": "“가족 같은 관계 맺고 싶었다” KBO 삼성 디아즈 아내 칼리키오, 팬 초청 저녁 식사 후 진심 어린 감사",
-   "source": "파이트타임즈",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE85djRLcEJEeFFDdmJwY1R5UlRJWUtHZUhWYjhIYTdCNUJCTjhPVXhpZWtuMl92ZUxSQ0lmUkRESTFQOEFMcmJZTENyVDBaYk9Od1ktWWVCZ0J2Yk9UMXdyaWJqRjJVdw?oc=5",
-   "published_at": "2026-12-23T07:15:57Z",
-   "published_kst": "12.23 16:15",
-   "thumb": "https://www.ftimes.kr/news/thumbnail/202612/41841_51086_1548_v150.jpg"
   },
   {
    "title": "강민호-최형우 '정상에서 포효하는 사자들' 2026 올해의 야구보도사진상 수상",
@@ -339,9 +331,25 @@
    "published_at": "2026-12-19T12:02:00Z",
    "published_kst": "12.19 21:02",
    "thumb": "https://www.kbsm.net/data/newsThumb/1797681902ADD_thumb780.jpg"
+  },
+  {
+   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
+   "source": "Tbc.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
+   "published_at": "2026-12-18T11:55:15Z",
+   "published_kst": "12.18 20:55",
+   "thumb": ""
   }
  ],
  "popular": [
+  {
+   "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rN1N2ejduZ01pamhpNkgwQnVzY2ZuNXkySmlFbjhBMlZKMGxSSzVZZ0V0WUo1dUFpc0k4Sm1wS0VOWGptZmRJWEl2UGJmWFRjSDJIVzRLc0ZFUThp?oc=5",
+   "published_at": "2026-12-22T20:41:00Z",
+   "published_kst": "12.23 05:41",
+   "thumb": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/pt/2026/12/23/202612230215779756_6b2ab2dabaa1d.jpg"
+  },
   {
    "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
    "source": "조선일보",
@@ -357,14 +365,6 @@
    "published_at": "2026-12-23T05:05:00Z",
    "published_kst": "12.23 14:05",
    "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg"
-  },
-  {
-   "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rN1N2ejduZ01pamhpNkgwQnVzY2ZuNXkySmlFbjhBMlZKMGxSSzVZZ0V0WUo1dUFpc0k4Sm1wS0VOWGptZmRJWEl2UGJmWFRjSDJIVzRLc0ZFUThp?oc=5",
-   "published_at": "2026-12-22T20:41:00Z",
-   "published_kst": "12.23 05:41",
-   "thumb": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/pt/2026/12/23/202612230215779756_6b2ab2dabaa1d.jpg"
   },
   {
    "title": "박진만 vs 마쓰이 맞대결이라니…‘KBO 챔피언’ 삼성, 日 명문 요미우리와 격돌",
@@ -511,12 +511,12 @@
    "thumb": "https://www.chosun.com/resizer/v2/GU3GKOLCMEYWEY3FMFSWKNTDMQ.jpg?auth=b92f597093667c1bb32e53f3bbc24b3589d11e9ca544aeaaf4948908d70a430a&width=649&height=340&smart=true"
   },
   {
-   "title": "8년 308억, 4년 195억, 일본보다 더 비싼 KBO 선수 연봉",
-   "source": "월간중앙",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFByRWxoMEZjZWM3dE1sRHVwX0pSLVN4U1JzZmNYSEpCMnNEel9oNEFDdGNaQUlIWGFaMmp2cFhTMm9qY3l4YnhCMlRBWE9ham03UWJhVmFqSGRLQUZGUk1ONFhYUTlZNUlMNDlpWmdR?oc=5",
-   "published_at": "2026-12-23T01:42:51Z",
-   "published_kst": "12.23 10:42",
-   "thumb": "https://cdn.m-joongang.com/news/photo/202612/403463_58648_432.jpg"
+   "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
+   "source": "경북일보",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Nay1IMDBDTEVudXMtOV9jc3Z2T3ktNVh1eEtNMjhCSDFRS3ZJbWZhMHVvUmRtZDhFTUZNM0NoOWtNODdNSkRTREFxQlppNDlfZXpHX1ExUlRmTWFEQVROc3g2OUdaZmwweVRha285dw?oc=5",
+   "published_at": "2026-12-20T07:19:01Z",
+   "published_kst": "12.20 16:19",
+   "thumb": "https://cdn.kyongbuk.co.kr/news/photo/202612/4094910_836020_1143.jpg"
   },
   {
    "title": "삼성라이온즈, 외국인 선수 구성 완료…오른팔 투수 마타 영입",
@@ -525,14 +525,6 @@
    "published_at": "2026-12-18T09:53:42Z",
    "published_kst": "12.18 18:53",
    "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
-  },
-  {
-   "title": "iM사회공헌재단·삼성 라이온즈, 홈런 기부금 2800만원 전달",
-   "source": "경북일보",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Nay1IMDBDTEVudXMtOV9jc3Z2T3ktNVh1eEtNMjhCSDFRS3ZJbWZhMHVvUmRtZDhFTUZNM0NoOWtNODdNSkRTREFxQlppNDlfZXpHX1ExUlRmTWFEQVROc3g2OUdaZmwweVRha285dw?oc=5",
-   "published_at": "2026-12-20T07:19:01Z",
-   "published_kst": "12.20 16:19",
-   "thumb": "https://cdn.kyongbuk.co.kr/news/photo/202612/4094910_836020_1143.jpg"
   },
   {
    "title": "iM금융그룹·삼성라이온즈, 홈런 2800만원 기부로 지역 나눔",
@@ -551,6 +543,14 @@
    "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
   },
   {
+   "title": "8년 308억, 4년 195억, 일본보다 더 비싼 KBO 선수 연봉",
+   "source": "월간중앙",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFByRWxoMEZjZWM3dE1sRHVwX0pSLVN4U1JzZmNYSEpCMnNEel9oNEFDdGNaQUlIWGFaMmp2cFhTMm9qY3l4YnhCMlRBWE9ham03UWJhVmFqSGRLQUZGUk1ONFhYUTlZNUlMNDlpWmdR?oc=5",
+   "published_at": "2026-12-23T01:42:51Z",
+   "published_kst": "12.23 10:42",
+   "thumb": "https://cdn.m-joongang.com/news/photo/202612/403463_58648_432.jpg"
+  },
+  {
    "title": "[부고] 프로야구 삼성라이온즈 홍승원 선수 부친상",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZU1EQ19KUlNncm4wQlFfa0t6NGxLQW5XdEhza2Q2Sm90a0xId3ZjSk11S05ld1p6OHd1YnFFazJvcEUzOWFNZkpxN0RaSzh5bGx0cWszT3Y1Z0x1cXVyakg2b01iOVFDaHAzV1lOTjhjUjJ3ako1SFNob2dvMEU3Rm4xQQ?oc=5",
@@ -567,23 +567,23 @@
    "thumb": ""
   },
   {
-   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
-   "source": "SPOTV NEWS",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
-   "published_at": "2026-12-20T00:53:07Z",
-   "published_kst": "12.20 09:53",
-   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
-  },
-  {
    "title": "삼성, 페덱 빈자리 채울 마타 영입",
    "source": "대구신문",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc0VqX2hDNjNiMDdJSWRmM1pqM2tscEw1dmdyQzdNVlNKTUdNVzFXQWFTbWppaW95YnpDcXpxMUJXYzdyaVRHVGdrZEdGdnFsTlVGamxkZEs4SzNZcHUxR2xRcVp1QVByVzNN?oc=5",
    "published_at": "2026-12-20T12:17:00Z",
    "published_kst": "12.20 21:17",
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
+  },
+  {
+   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
+   "source": "SPOTV NEWS",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
+   "published_at": "2026-12-20T00:53:07Z",
+   "published_kst": "12.20 09:53",
+   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
   }
  ],
  "warnings": [
-  "google[삼성라이온즈]: HTTP Error 429: Too Many Requests"
+  "google[\"삼성 라이온즈\"]: HTTP Error 429: Too Many Requests"
  ]
 }
