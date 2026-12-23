@@ -34,8 +34,11 @@
         인기순 정렬 안내의 '(노출 순)' 괄호와 행별 순위 숫자 배지 제거
    v25: 포스트시즌 하이라이트 10경기(PO 1~5차전·KS 1~5차전) 전부 KBO 공식 채널의
         KBO X TVING 하이라이트로 통일 — 남은 4경기(PO 5차전·KS 3·4·5차전) LionsTV → KBO X TVING 교체,
-        표시 라벨도 10경기 모두 'KBO X TVING · 하이라이트' 로 통일 */
-const CACHE_NAME = 'lions-web-v25';
+        표시 라벨도 10경기 모두 'KBO X TVING · 하이라이트' 로 통일
+   v26: 결과 카드 탭 → 박스스코어 모달 — 결과 카드를 누르면 삼성 타자·투수 기록·합계·이닝 스코어
+        모달이 열림(네이버 스포츠 기록 탭 스타일, boxscores-data.json 10경기 검증 데이터 프리캐시),
+        하이라이트 영역(썸네일·재생 버튼·유튜브 링크)은 눌러도 모달이 열리지 않음 */
+const CACHE_NAME = 'lions-web-v26';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -45,6 +48,7 @@ const CORE_ASSETS = [
   './rank-data.json',
   './schedule-data.json',
   './results-data.json',
+  './boxscores-data.json',
   './manifest.json',
   './photos/logo.png',
   './photos/teams/kia.png',
