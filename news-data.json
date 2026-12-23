@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T10:21:09Z",
- "updated_kst": "12.23 19:21",
- "updated_at_kst": "2026-12-23 19:21 KST",
+ "updated_at": "2026-12-23T11:14:51Z",
+ "updated_kst": "12.23 20:14",
+ "updated_at_kst": "2026-12-23 20:14 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -16,8 +16,8 @@
   "popular": 30,
   "thumb_latest": 35,
   "thumb_popular": 25,
-  "thumb_unique_checked": 53,
-  "thumb_unique_found": 44
+  "thumb_unique_checked": 54,
+  "thumb_unique_found": 45
  },
  "latest": [
   {
@@ -527,20 +527,20 @@
    "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
   },
   {
-   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
-   "published_at": "2026-12-17T12:59:00Z",
-   "published_kst": "12.17 21:59",
-   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
-  },
-  {
    "title": "삼성라이온즈, 외국인 선수 구성 완료…오른팔 투수 마타 영입",
    "source": "글로벌이코노믹",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPemF1X3c1TnpMS0VxX3BNd1BaNzU1dXRMbUQxZ2FPNDB6WW1XdE53V2RNeHJsYXlDdHFiM1NOeC13d1QwVFdpWm1ITWNMaEFvNjdoc1FSV2VaeDNUMXpWS2FwTDF3cVdyN1Ata1M4dU5MemRpVVp1SHpRbTJqbjZ3TnpiVQ?oc=5",
    "published_at": "2026-12-18T09:53:42Z",
    "published_kst": "12.18 18:53",
    "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
+  },
+  {
+   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
+   "source": "KBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
+   "published_at": "2026-12-17T12:59:00Z",
+   "published_kst": "12.17 21:59",
+   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
   },
   {
    "title": "iM금융그룹·삼성라이온즈, 홈런 2800만원 기부로 지역 나눔",
@@ -567,12 +567,12 @@
    "thumb": "https://image.chosun.com/thumb_meta.png"
   },
   {
-   "title": "NC 김주원, 10년 310억 '계약 총액 역대 최고'…구자욱·노시환 넘었다",
-   "source": "포커스타임즈",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA2QUY2SEFpU25yWURYYW0yTnFKTXZVUE03QWFiY2Q1c1VuUmV3aGhVbGhJVzk3OEhzdmFaZHFNakVlSE1pOUI3LVR0THJpUm1KekFiSXFmMWo?oc=5",
-   "published_at": "2026-12-23T04:53:22Z",
-   "published_kst": "12.23 13:53",
-   "thumb": "https://cdn.coenworks.com/Files/434/News/202612/8485_20261223133334482.jpg"
+   "title": "삼성 숨은 우승 주역, 또 SSG로 떠났다…\"라이온즈와 함께해 행복했다\"는 김동호 코치",
+   "source": "SPOTV NEWS",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RcWRLWWN0V29PdmR4Q1RISUE2TFN3T2dNeHhWR3dxcHVUR0EtSDI2ekxIeHpYdjVBS2ItNHVOVzZZMWxRT2t4eldBbkt3dC1nQWFaYnBUM1JscWhfTURSMlZwd2xmdUpheU5NUWxRWmo?oc=5",
+   "published_at": "2026-12-20T00:53:07Z",
+   "published_kst": "12.20 09:53",
+   "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
   },
   {
    "title": "삼성, 페덱 빈자리 채울 마타 영입",
