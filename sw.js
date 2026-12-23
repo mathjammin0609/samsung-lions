@@ -59,8 +59,13 @@
         허브 시안의 exact 팔레트를 lions-web 에 포팅, 기본값은 royal(#074CA1)이며 저장값이 없거나
         잘못되면 royal 로 켜진다(localStorage 'lions-web-theme' 는 테마 카드를 눌렀을 때만 기록),
         테마 설정 모달은 2×2 미리보기 카드(기본·밝은 / 어두운·우승, swatch+label 만)로 정리,
-        우승 테마 히어로 V9 엠블럼 뒤에 골드 방사형 halo 추가(엠블럼은 둘 다 215px · max-width 70% 유지) */
-const CACHE_NAME = 'lions-web-v32';
+        우승 테마 히어로 V9 엠블럼 뒤에 골드 방사형 halo 추가(엠블럼은 둘 다 215px · max-width 70% 유지)
+   v33: 야구 룰 93개(인사이드 더 파크 홈런 · 만루 홈런 · 연타석 홈런 추가) — 룰 모달의 노란 삼성 배지·
+        삼성 영상 N개·글로 배우는 룰 표시/박스 4개 제거, 학습 목록 전체·익힘·미익힘 필터(실시간 개수),
+        익힘 검증 퀴즈 재구축(익힘 룰에서만 출제 · 틀리면 익힘 자동 해제 + 결과 목록 · 문제 수 슬라이더
+        · 영상/설명→이름/이름→설명/O,X/한 줄 요약→이름 5유형 · 스포일러 없는 youtube-nocookie 영상
+        · lions-rules-quiz-history 반복 방지) */
+const CACHE_NAME = 'lions-web-v33';
 const CORE_ASSETS = [
   './',
   './index.html',
