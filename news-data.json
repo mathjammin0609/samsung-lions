@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T14:50:26Z",
- "updated_kst": "12.23 23:50",
- "updated_at_kst": "2026-12-23 23:50 KST",
+ "updated_at": "2026-12-23T15:46:08Z",
+ "updated_kst": "12.24 00:46",
+ "updated_at_kst": "2026-12-24 00:46 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,14 +9,14 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 201,
-  "photo_excluded": 4,
-  "kept": 96,
+  "fetched": 101,
+  "photo_excluded": 2,
+  "kept": 93,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 37,
+  "thumb_latest": 38,
   "thumb_popular": 27,
-  "thumb_unique_checked": 52,
+  "thumb_unique_checked": 51,
   "thumb_unique_found": 46
  },
  "latest": [
@@ -91,14 +91,6 @@
    "published_at": "2026-12-23T01:42:51Z",
    "published_kst": "12.23 10:42",
    "thumb": "https://cdn.m-joongang.com/news/photo/202612/403463_58648_432.jpg"
-  },
-  {
-   "title": "임기영, 2024년 KS 엔트리 탈락에 \"분한 마음이 컸다\"…\"그래서 KIA를 더 이기고 싶었다\"",
-   "source": "MHN스포츠",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5CcVhEZi1zeEtZdTU3NHNGYUpGdGw4Mk40TUx3MkFFNFlWUWZueDFJREdsZEFWNFA5S3VwT1pVQU96dzZPRklKUHZHV0Q4bjZkZ3JxeHNGVV84a0FnZ05ZWWNCMA?oc=5",
-   "published_at": "2026-12-23T01:26:25Z",
-   "published_kst": "12.23 10:26",
-   "thumb": ""
   },
   {
    "title": "[A-포커스] 사상 첫 KBO리그 FA 1천억원 시대… 장기 계약의 손익계산서",
@@ -197,28 +189,12 @@
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=794,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/22/202612220132773945_1.jpg"
   },
   {
-   "title": "‘20년 푸른피’ 백정현, 마운드 떠난다",
-   "source": "대구신문",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE85MnZXV1ZuYXA2ZlZ1QXRnbXBnbklodEI3dDd2eW9VLWxpU2l3ckNMWVhkSDFHbWwyMjczMVZZM3ZOUGpWUnNkaDl6b1lUdFJTV1lDaEhIYUJqb1oyaW5tZksxWHFhOHZBRDg0?oc=5",
-   "published_at": "2026-12-21T12:14:00Z",
-   "published_kst": "12.21 21:14",
-   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122201000691400039531.jpg"
-  },
-  {
    "title": "[스포츠10대뉴스] ②프로야구 삼성, 12년 만에 한국시리즈 정상 탈환",
    "source": "미주한국일보",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsXzNsMUhJVW5NUElRU1Vxbm5kbTlFUkpWUTV5NEFNQU9oUFRYeW9PSEV2bE1iTmJiR3duN0gtNHFYS1dkX1pkdDhOUUlQaTJSeFRHV1dn?oc=5",
    "published_at": "2026-12-21T11:59:56Z",
    "published_kst": "12.21 20:59",
    "thumb": "https://wimg.koreatimes.com/news/cms/2026/12/21/news-a.v1.20261221.adc650dde67e4ef9bc4c980e35de06b2_T1.png"
-  },
-  {
-   "title": "[프로야구] '삼성 원클럽맨' 백정현, 20년 선수 생활 마침표...\"고민 끝에 코치 맡기로\"",
-   "source": "뉴스핌",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1VNHpkR2t3SEpmaHNNRTczMC1xOEsxdFh2MUItZFNCR2FMazJxZGpBQVIweFo3cGRXRl8xZHpITnVGQVZZSlpyOTRFZlZQSWRDUE1YWUlBNEozaVRH?oc=5",
-   "published_at": "2026-12-21T08:35:00Z",
-   "published_kst": "12.21 17:35",
-   "thumb": "https://img.newspim.com/news/2026/12/21/2612211733122920_856_tc.jpg"
   },
   {
    "title": "삼성 라이온즈, ‘완전체 불펜’으로 KS 2연패 노린다",
@@ -339,17 +315,33 @@
    "published_at": "2026-12-20T00:53:07Z",
    "published_kst": "12.20 09:53",
    "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1025918_2055713_116.jpg"
+  },
+  {
+   "title": "삼성 1차 지명에 AG 금메달까지 땄던 그 투수, 은퇴 후 뭐 하나 했더니…인천서 지도자 변신",
+   "source": "미주중앙일보",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE05VlBOQVNIMlltV0w5UVdUNkxDbzNOOG5ETXVjSGl0NGhMQkNJbWJDR21OTVVadzZzX2xVYThBNFJvRFJaZXZadVdtVUlBVzlwTHpCZF94dnZKbmxqOGd1emp3?oc=5",
+   "published_at": "2026-12-20T00:40:00Z",
+   "published_kst": "12.20 09:40",
+   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/20/99389ad2-244c-4771-a646-184f04bfb6ec.jpg"
+  },
+  {
+   "title": "최형우 소신 발언 \"30대 중반 넘으면 미래 가치 인정 안 해줘→나도 안 되면 미련 없이 그만둔다\"",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UNEl1UWpscTdrTm1XdmtOUXVUZ2VyTUM2b2pBVWNqSFRHcV9RcS1NOWdpdFZjbl9KbUtvRDNGRWp1bktoS3MwSEFlMWtIV0NmbUlfUTUyd3pKVmJVdzJPZVVUcnBkQkZIcGfSAW9BVV95cUxOX05zWUEzbGFIUms4ZFA1cjRzRGNHQU9ka2llN1Q3ak5HSFhTenB3NmNDQlc5NERDVWctd05TaTlFaUdCN0V6TjllYVJGbHllSkhvZGRUUjBma1Y2dTB6TVNweldVcGc0aENkU0Q5c1U?oc=5",
+   "published_at": "2026-12-19T16:11:00Z",
+   "published_kst": "12.20 01:11",
+   "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/12/2026121921365153135_1.jpg"
+  },
+  {
+   "title": "iM금융그룹·삼성라이온즈, 홈런 기부금 2800만원 전달",
+   "source": "경북신문",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Ib2ROY2pKNUluN1VMN0lqTy1Fck4yVWFGNjBHYkltX25lWXhzLUwxdkRBbjRQNFFfWUw3aHB4d2RYckYySndlV0RMckViekV5NmVwN2JyN2g?oc=5",
+   "published_at": "2026-12-19T12:02:00Z",
+   "published_kst": "12.19 21:02",
+   "thumb": "https://www.kbsm.net/data/newsThumb/1797681902ADD_thumb780.jpg"
   }
  ],
  "popular": [
-  {
-   "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rN1N2ejduZ01pamhpNkgwQnVzY2ZuNXkySmlFbjhBMlZKMGxSSzVZZ0V0WUo1dUFpc0k4Sm1wS0VOWGptZmRJWEl2UGJmWFRjSDJIVzRLc0ZFUThp?oc=5",
-   "published_at": "2026-12-22T20:41:00Z",
-   "published_kst": "12.23 05:41",
-   "thumb": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/pt/2026/12/23/202612230215779756_6b2ab2dabaa1d.jpg"
-  },
   {
    "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
    "source": "조선일보",
@@ -365,6 +357,14 @@
    "published_at": "2026-12-23T05:05:00Z",
    "published_kst": "12.23 14:05",
    "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg"
+  },
+  {
+   "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…'삼성 복덩이' 디아즈, 팬들과 행복한 저녁 식사",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rN1N2ejduZ01pamhpNkgwQnVzY2ZuNXkySmlFbjhBMlZKMGxSSzVZZ0V0WUo1dUFpc0k4Sm1wS0VOWGptZmRJWEl2UGJmWFRjSDJIVzRLc0ZFUThp?oc=5",
+   "published_at": "2026-12-22T20:41:00Z",
+   "published_kst": "12.23 05:41",
+   "thumb": "https://thumbnews.nateimg.co.kr/view610///news.nateimg.co.kr/orgImg/pt/2026/12/23/202612230215779756_6b2ab2dabaa1d.jpg"
   },
   {
    "title": "박진만 vs 마쓰이 맞대결이라니…‘KBO 챔피언’ 삼성, 日 명문 요미우리와 격돌",
@@ -582,5 +582,8 @@
    "published_kst": "12.20 21:17",
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
   }
+ ],
+ "warnings": [
+  "google[삼성라이온즈]: HTTP Error 429: Too Many Requests"
  ]
 }
