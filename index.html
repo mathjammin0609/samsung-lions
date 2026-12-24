@@ -2596,9 +2596,12 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   max-width: 100%;
   box-sizing: border-box;
   padding: 0 14px; }
+/* v40: 서브탭 트랙도 메인 5탭(.view, padding 0 14px)과 같은 전체 폭 단위로 넘긴다 —
+   sub-viewport 를 .view 좌우 패딩(14px) 밖까지 음수 마진으로 넓혀 화면 가장자리에서 자르고,
+   좌우 여백은 각 sub-panel 안쪽 padding(14px)으로 옮겨 인접 페이지 사이에 28px 간격을 둔다 */
 .sub-viewport { position: relative;
-  width: 100%;
-  margin: 0;
+  width: auto;
+  margin: 0 -14px;
   padding: 0;
   overflow-x: hidden;
   box-sizing: border-box;
@@ -2619,7 +2622,7 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   min-width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 0; }
+  padding: 0 14px; }
 .page-head { display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3586,7 +3589,7 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .view { padding: 0 14px 10px; }
 .sub-viewport { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .view-track, .sub-track, .sub-viewport, .view-viewport { transition: none !important; }
+  .view-track, .sub-track, .sub-viewport, .view-viewport, .seg-indicator { transition: none !important; }
   .sheet, .modal-backdrop, .quick-card, .card, .chip, .tab, .seg-tab, .teaser-card, .news-row { transition: none !important; }
 }
 
@@ -4811,6 +4814,68 @@ html.theme-transition body * {
   display: flex; justify-content: center; align-items: center; gap: 7px;
 }
 .pq-review-num .pq-digit-img { height: 78px; }
+
+/* ===== v40 — 서브탭 스와이프 개선: 세그먼트 슬라이딩 인디케이터 =====
+   선수단(선수단·1군 엔트리·응원가·퀴즈) · 경기·순위(오늘·일정·결과·순위) · 야구 룰(학습·퀴즈)
+   세그먼트 바에 position:absolute 슬라이딩 배경(.seg-indicator)을 두고, 드래그 중에는
+   손가락 진행률(pos = idx - dx / subW)에 맞춰 1:1 translateX 이동(transition none).
+   탭 클릭·스와이프 완료 시에는 본문 sub-track 과 같은 260ms cubic-bezier(0.22, 1, 0.36, 1)로 안착.
+   배경·그림자·글자색은 기존 4테마 토큰(--seg-active-bg·--seg-active-ink·--seg-text) 그대로 —
+   버튼 글자(.seg-tab)는 항상 --seg-text(어두운 바 위 비활성 색), 그 위에 겹쳐 놓은 ::after
+   (content: attr(data-seg-label), aria-label 로 원문 유지)는 --seg-active-ink(흰 칸 위 활성 색)로 칠하고,
+   슬라이딩 칸과 겹치는 구간만 --seg-clip-l/r px 만큼 clip-path: inset 으로 보여 준다. 그래서 드래그·이동 중 어느 순간에도 글자는 '자기 배경에 맞는 색'
+   (흰 칸 위 = --seg-active-ink / 바 위 = --seg-text)으로 유지돼 4테마 모두 대비 4.5:1 이상이다.
+   seg-ready 는 인디케이터를 실제로 배치한 뒤 JS 가 단다(그 전에는 기존 .seg-tab.active 정적 스타일). */
+.seg-tabs.seg-slide { position: relative; }
+.seg-tabs.seg-slide > .seg-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--seg-active-bg);
+  box-shadow: 0 4px 12px var(--shadow-md);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.seg-tabs.compact.seg-slide > .seg-indicator { top: 4px; bottom: 4px; }
+.seg-tabs.seg-slide > .seg-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.seg-tabs.seg-slide.seg-ready > .seg-tab,
+.seg-tabs.seg-slide.seg-ready > .seg-tab.active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--seg-text);
+}
+.seg-tabs.seg-slide > .seg-tab::after {
+  content: attr(data-seg-label);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--seg-active-ink);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  clip-path: inset(0 var(--seg-clip-r, 100%) 0 var(--seg-clip-l, 0px));
+}
+.seg-tabs.seg-slide.seg-dragging > .seg-indicator { transition: none; }
 </style>
 </head>
 <body>
@@ -4913,7 +4978,8 @@ html.theme-transition body * {
     <div class="page-head">
       <h1 class="page-title">선수단 · 응원가</h1>
     </div>
-    <div class="seg-tabs" role="tablist" aria-label="선수단 구분">
+    <div class="seg-tabs seg-slide" role="tablist" aria-label="선수단 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
       <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rtab="players">선수단</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="entry">1군 엔트리</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="songs">응원가</button>
@@ -5984,7 +6050,8 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     <div class="page-head">
       <h1 class="page-title">경기 · 순위</h1>
     </div>
-    <div class="seg-tabs compact" role="tablist" aria-label="경기·순위 구분">
+    <div class="seg-tabs compact seg-slide" role="tablist" aria-label="경기·순위 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
       <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-stab="today">오늘</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="upcoming">일정</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="recent">결과</button>
@@ -6116,7 +6183,8 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     <div class="page-head">
       <h1 class="page-title">야구 룰</h1>
     </div>
-    <div class="seg-tabs" role="tablist" aria-label="학습·퀴즈 구분">
+    <div class="seg-tabs seg-slide" role="tablist" aria-label="학습·퀴즈 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
       <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-qtab="learn">학습</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-qtab="quiz">퀴즈</button>
     </div>
@@ -12909,12 +12977,158 @@ if ('serviceWorker' in navigator) {
     return (typeof w === 'number' && w > 0) ? w : trackPanelWidth();
   }
 
+  /* ---------- v40: 서브탭 세그먼트 바 슬라이딩 인디케이터 ----------
+     본문 sub-track 이 손가락을 1:1 로 따라가는 동안 세그먼트 바의 활성 칸(.seg-indicator)도
+     같은 진행률(pos = idx - dx / subW)로 버튼 사이를 1:1 로 따라간다.
+     탭 클릭·스와이프 완료 시에는 sub-track 과 같은 260ms cubic-bezier(0.22, 1, 0.36, 1)로 안착.
+     글자는 두 겹(.seg-tab 원문 = --seg-text · ::after = --seg-active-ink)이고,
+     인디케이터가 덮은 구간만 --seg-clip-l/r px 로 clip-path inset 해서 어느 순간에도 대비를 지킨다. */
+  var segRafAsync = null;
+  function segRafIsAsync() {
+    /* quickjs 테스트 스텁은 rAF 를 동기 호출하므로 그때는 애니메이션 없이 최종 위치로 바로 맞춘다 */
+    if (segRafAsync === null) {
+      var ran = false;
+      try { requestAnimationFrame(function () { ran = true; }); } catch (e) { ran = true; }
+      segRafAsync = !ran;
+    }
+    return segRafAsync;
+  }
+
+  function segBarOf(conf) {
+    var n = conf ? document.querySelector(conf.btnSel) : null;
+    while (n && n !== document.body && n !== document.documentElement) {
+      if (n.classList && n.classList.contains('seg-tabs')) return n;
+      n = n.parentElement;
+    }
+    return null;
+  }
+
+  function segChildrenOf(bar, cls) {
+    var out = [];
+    if (!bar || !bar.children) return out;
+    for (var i = 0; i < bar.children.length; i++) {
+      var c = bar.children[i];
+      if (c && c.nodeType === 1 && c.classList && c.classList.contains(cls)) out.push(c);
+    }
+    return out;
+  }
+
+  /* 활성 글자 겹(::after content: attr(data-seg-label))에 쓸 원문 라벨을 버튼마다 붙인다.
+     aria-label 도 같은 값으로 둬 보조기기가 원문을 한 번만 읽게 한다(textContent 는 그대로) */
+  function initSegLabels() {
+    Object.keys(SUBTABS).forEach(function (g) {
+      var bar = segBarOf(SUBTABS[g]);
+      if (!bar) return;
+      segChildrenOf(bar, 'seg-tab').forEach(function (btn) {
+        if (btn.getAttribute('data-seg-label') !== null) return;
+        var label = String(btn.textContent || '').trim();
+        btn.setAttribute('data-seg-label', label);
+        btn.setAttribute('aria-label', label);
+      });
+    });
+  }
+
+  function segGeometry(conf) {
+    var bar = segBarOf(conf);
+    if (!bar) return null;
+    if (conf._segGeo && conf._segGeoBar === bar) return conf._segGeo;
+    var btns = segChildrenOf(bar, 'seg-tab');
+    var boxes = [];
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var left = b.offsetLeft, w = b.offsetWidth;
+      if (typeof left !== 'number' || typeof w !== 'number' || !(w > 0)) {
+        /* offsetLeft/Width 를 못 읽는 환경(헤드리스 DOM 등)에서는 경계 사각형으로 계산 */
+        var rr = (typeof b.getBoundingClientRect === 'function') ? b.getBoundingClientRect() : null;
+        var br = (typeof bar.getBoundingClientRect === 'function') ? bar.getBoundingClientRect() : null;
+        if (rr && br && rr.width > 0) {
+          left = rr.left - br.left - (bar.clientLeft || 0) + (bar.scrollLeft || 0);
+          w = rr.width;
+        } else { left = 0; w = 0; }
+      }
+      boxes.push({ left: left, width: w });
+    }
+    conf._segGeo = boxes;
+    conf._segGeoBar = bar;
+    return boxes;
+  }
+
+  /* 인디케이터 [x, x+w] 가 각 버튼을 덮은 구간을 --seg-clip-l / --seg-clip-r px 로 설정 */
+  function setSegClips(conf, x, w) {
+    var bar = segBarOf(conf);
+    var geo = segGeometry(conf);
+    if (!bar || !geo) return;
+    var btns = segChildrenOf(bar, 'seg-tab');
+    for (var i = 0; i < btns.length && i < geo.length; i++) {
+      var g = geo[i];
+      var bw = g.width > 0 ? g.width : 1;
+      var L = Math.max(0, Math.min(bw, x - g.left));
+      var R = Math.max(0, Math.min(bw, g.left + bw - (x + w)));
+      if (w <= 0) { L = 0; R = bw; }
+      var st = btns[i].style;
+      if (!st || !st.setProperty) continue;
+      st.setProperty('--seg-clip-l', L.toFixed(2) + 'px');
+      st.setProperty('--seg-clip-r', R.toFixed(2) + 'px');
+    }
+  }
+
+  /* 탭 클릭·스와이프 완료 뒤 CSS transition 으로 미끄러지는 동안, 실제 그려지는 인디케이터 위치를
+     매 프레임 읽어 글자 clip 을 같은 위치로 따라 붙인다(같은 260ms · 같은 easing) */
+  function followSegClip(conf) {
+    var token = { on: true };
+    conf._segClipToken = token;
+    var frames = 0;
+    function step() {
+      if (!token.on || conf._segClipToken !== token) return;
+      var bar = segBarOf(conf);
+      var ind = bar ? segChildrenOf(bar, 'seg-indicator')[0] : null;
+      var geo = segGeometry(conf);
+      if (!bar || !ind || !geo) return;
+      var br = bar.getBoundingClientRect();
+      var ir = ind.getBoundingClientRect();
+      var xLocal = ir.left - br.left - (bar.clientLeft || 0) + (bar.scrollLeft || 0);
+      setSegClips(conf, xLocal, ir.width);
+      frames++;
+      if (frames < 60) requestAnimationFrame(step);
+      else conf._segClipToken = null;
+    }
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(step);
+  }
+
+  function applySegIndicator(conf, pos, animate, dragging) {
+    var bar = segBarOf(conf);
+    if (!bar) return;
+    var ind = segChildrenOf(bar, 'seg-indicator')[0];
+    var geo = segGeometry(conf);
+    if (!ind || !geo || !geo.length) return;
+    var n = geo.length;
+    var p = Math.max(0, Math.min(n - 1, pos));
+    var i0 = Math.floor(p);
+    var i1 = Math.min(n - 1, i0 + 1);
+    var frac = p - i0;
+    var x = geo[i0].left + (geo[i1].left - geo[i0].left) * frac;
+    var w = geo[i0].width + (geo[i1].width - geo[i0].width) * frac;
+    var canAnimate = Boolean(animate) && !dragging && !prefersReducedMotion();
+    if (conf._segClipToken) { conf._segClipToken.on = false; conf._segClipToken = null; }
+    bar.classList.add('seg-ready');
+    bar.classList.toggle('seg-dragging', Boolean(dragging));
+    ind.style.transition = canAnimate ? '' : 'none';
+    ind.style.width = (w > 0 ? w.toFixed(2) : 0) + 'px';
+    ind.style.transform = 'translate3d(' + x.toFixed(2) + 'px, 0, 0)';
+    if (!canAnimate || !segRafIsAsync()) setSegClips(conf, x, w);
+    else followSegClip(conf);
+  }
+
   function moveSubTrack(conf, idx, dx, animate) {
     if (!conf) return;
     var trackEl = $(conf.trackId);
     if (!trackEl) return;
     trackEl.style.transition = (animate && !prefersReducedMotion()) ? '' : 'none';
     trackEl.style.transform = pctTransform(idx, dx);
+    /* v40: 본문 트랙과 같은 진행률로 세그먼트 슬라이딩 인디케이터도 함께 이동 */
+    var subW = subViewportWidth(conf);
+    var pos = idx - (dx && subW > 0 ? dx / subW : 0);
+    applySegIndicator(conf, pos, Boolean(animate), Boolean(dx));
   }
 
   function panelHeight(el) { return rectHeight(el); }
@@ -12959,6 +13173,7 @@ if ('serviceWorker' in navigator) {
   function layoutSubGroup(group, key, animate) {
     var conf = SUBTABS[group];
     if (!conf) return;
+    conf._segGeo = null;   /* v40: 레이아웃·리사이즈마다 세그먼트 버튼 위치를 다시 잰다 */
     var idx = Math.max(0, conf.keys.indexOf(key));
     var activeBtn = null;
     document.querySelectorAll(conf.btnSel).forEach(function (b) {
@@ -14688,6 +14903,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('hashchange', applyLocationHash);
 
   suppressPersist = true;
+  initSegLabels();
   restoreInitialState();
   applyStateToUI({ animate: false });
   suppressPersist = false;
@@ -14696,6 +14912,20 @@ if ('serviceWorker' in navigator) {
   loadRankData();
   loadScheduleData();
   loadResultsData();
+  /* v40: 웹폰트·이미지 로드로 세그먼트 버튼 폭이 바뀔 수 있어 load·fonts.ready 뒤 인디케이터 위치를 다시 잡는다 */
+  function refreshSegIndicators() {
+    if (swipe) return;
+    Object.keys(SUBTABS).forEach(function (g) {
+      var conf = SUBTABS[g];
+      conf._segGeo = null;
+      var idx = Math.max(0, conf.keys.indexOf(state[conf.stateKey]));
+      applySegIndicator(conf, idx, false, false);
+    });
+  }
+  window.addEventListener('load', refreshSegIndicators);
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(refreshSegIndicators, function () {});
+  }
   initSubHeightObservers();
 })();
 </script>
