@@ -86,8 +86,15 @@
         · 유형 칩 전체/얼굴/응원가 + 문제 수 슬라이더(quiz-range-wrap · --p · 유형 전환 clamp)
         · 4지선다 같은 포지션 우선 오답 3개(이름 중복 0) · 정답·오답 피드백 · 결과(점수·정답률·
         유형별 최고 기록 lions-player-quiz-best-v1·최고 연속·틀린 문제 복습·틀린 문제만 다시 풀기)
-        · 슬라이더 터치 시 탭 스와이프 차단(.quiz-range) */
-const CACHE_NAME = 'lions-web-v37';
+        · 슬라이더 터치 시 탭 스와이프 차단(.quiz-range)
+   v38: 선수 퀴즈에 '등번호' 유형 추가(유형 칩 전체·얼굴·응원가·등번호) — 지원님이 제공한 삼성
+        유니폼 자수 0~9 이미지를 숫자별로 크롭·투명 알파 처리해 photos/digits/0.webp~9.webp 로 저장
+        (높이 360px · 3× DPR 대응 · 프리캐시 포함) · #074CA1 유니폼 배경 위에 이음새 없이 합성 ·
+        현역 선수 중 등번호가 정해진 선수만 출제(0번 포함, 번호 미정 제외, 코치·감독·영구결번·숨김 제외)
+        · 문제 화면에는 숫자만 표시(이름 스포일러 0) · 정답 뒤 유니폼 아래에 선수 사진·이름·포지션
+        공개 · 얼굴 사진 카드 240px→200px 축소로 390×844에서 4번 보기까지 하단 탭 바 위에 노출
+        · 등번호 기록은 유형별(lions-player-quiz-best-v1·streak) */
+const CACHE_NAME = 'lions-web-v38';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -102,6 +109,16 @@ const CORE_ASSETS = [
   './photos/logo.png',
   './photos/lions_emblem_1024.webp?v=29',
   './photos/v9_champions_emblem.webp?v=29',
+  './photos/digits/0.webp',
+  './photos/digits/1.webp',
+  './photos/digits/2.webp',
+  './photos/digits/3.webp',
+  './photos/digits/4.webp',
+  './photos/digits/5.webp',
+  './photos/digits/6.webp',
+  './photos/digits/7.webp',
+  './photos/digits/8.webp',
+  './photos/digits/9.webp',
   './photos/teams/kia.png',
   './photos/teams/kt.png',
   './photos/teams/lg.png',

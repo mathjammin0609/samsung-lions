@@ -4693,7 +4693,7 @@ html.theme-transition body * {
 #rpanel-quiz .quiz-cat-chips { margin: 12px 0 0; }
 .pq-face {
   margin: 12px auto 0;
-  width: min(100%, 240px);
+  width: min(100%, 200px); /* v38: 240px → 200px (390×844에서 4번 보기까지 하단 탭 바 위에) */
   aspect-ratio: 3 / 4;
   border-radius: 16px;
   overflow: hidden;
@@ -4761,6 +4761,57 @@ html.theme-transition body * {
   white-space: pre-line;
 }
 
+/* ===== v38 — 등번호 퀴즈 (삼성 유니폼 자수 스타일 숫자) ===== */
+#rpanel-quiz #pqTypeChips { gap: 5px; overflow-x: visible; }
+#rpanel-quiz #pqTypeChips .chip { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; gap: 4px; font-size: 12.5px; letter-spacing: -0.2px; }
+#rpanel-quiz #pqTypeChips .chip .chip-n { font-size: 11px; }
+.pq-jersey {
+  margin: 12px auto 0;
+  width: min(100%, 272px);
+  padding: 14px 12px 12px;
+  border-radius: 18px;
+  background-color: #074CA1;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.4px),
+    linear-gradient(180deg, #0D5BB8 0%, #074CA1 52%, #063F86 100%);
+  background-size: 4px 4px, 100% 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.pq-jersey-digits { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 136px; }
+.pq-jersey-digits[data-len="1"] { min-height: 160px; }
+.pq-digit-img { display: block; height: 136px; width: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.pq-jersey-digits[data-len="1"] .pq-digit-img { height: 160px; }
+.pq-jersey-reveal {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.20);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  text-align: left;
+}
+.pq-jersey-reveal img {
+  width: 46px; height: 58px;
+  object-fit: cover; object-position: top center;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+.pq-jersey-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pq-jersey-name { font-size: 16px; font-weight: 800; line-height: 1.25; color: #FFFFFF; }
+.pq-jersey-role { font-size: 12px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, 0.84); }
+
+.pq-review-num {
+  margin: 0 auto 10px;
+  padding: 10px 10px 8px;
+  width: 132px;
+  border-radius: 12px;
+  background-color: #074CA1;
+  background-image: linear-gradient(180deg, #0D5BB8 0%, #074CA1 52%, #063F86 100%);
+  display: flex; justify-content: center; align-items: center; gap: 2px;
+}
+.pq-review-num .pq-digit-img { height: 68px; }
 </style>
 </head>
 <body>
@@ -5880,6 +5931,13 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
           <span class="quiz-prompt-badge" id="pqPromptBadge">얼굴 맞추기</span>
           <div class="pq-face" id="pqFaceSlot" hidden><img id="pqFaceImg" alt=""></div>
           <blockquote class="pq-lyrics" id="pqLyrics" hidden></blockquote>
+          <div class="pq-jersey" id="pqJersey" hidden>
+            <div class="pq-jersey-digits" id="pqJerseyDigits" data-len="0"></div>
+            <div class="pq-jersey-reveal" id="pqJerseyReveal" hidden>
+              <img id="pqJerseyPhoto" alt="">
+              <div class="pq-jersey-meta"><strong class="pq-jersey-name" id="pqJerseyName"></strong><span class="pq-jersey-role" id="pqJerseyRole"></span></div>
+            </div>
+          </div>
         </div>
         <div class="quiz-choices" id="pqChoices"></div>
         <div class="quiz-answer" id="pqAnswer" hidden>
@@ -16134,10 +16192,10 @@ if ('serviceWorker' in navigator) {
   var K_BEST = 'lions-player-quiz-best-v1';
   var K_STREAK = 'lions-player-quiz-streak-v1';
   var K_HISTORY = 'lions-player-quiz-history-v1';
-  var TYPES = ['all', 'face', 'song'];
-  var TYPE_LABEL = { all: '전체', face: '얼굴', song: '응원가' };
-  var TYPE_KICKER = { all: '선수 퀴즈 결과', face: '얼굴 맞추기 결과', song: '응원가 가사 결과' };
-  var TYPE_PROMPT = { face: '얼굴 맞추기', song: '응원가 가사' };
+  var TYPES = ['all', 'face', 'song', 'number'];
+  var TYPE_LABEL = { all: '전체', face: '얼굴', song: '응원가', number: '등번호' };
+  var TYPE_KICKER = { all: '선수 퀴즈 결과', face: '얼굴 맞추기 결과', song: '응원가 가사 결과', number: '등번호 맞추기 결과' };
+  var TYPE_PROMPT = { face: '얼굴 맞추기', song: '응원가 가사', number: '등번호 맞추기' };
 
   var LS = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -16225,8 +16283,8 @@ if ('serviceWorker' in navigator) {
   function pqNumLabel(num) { return (num == null) ? '등번호 미정' : ('No.' + num); }
   function pqTitleLine(q) { return ((q.num != null) ? ('No.' + q.num + ' ') : '') + q.name; }
 
-  /* 지금 현역 삼성 선수만 (코치·감독·영구결번·숨김 제외, 사진이 있는 선수만) */
-  function pqRoster() {
+  /* 지금 현역 삼성 선수만 (코치·감독·영구결번·숨김 제외) — 등번호 출제 풀·보기 후보 */
+  function pqActiveRoster() {
     var out = [];
     if (typeof PLAYERS === 'undefined' || !PLAYERS) return out;
     for (var i = 0; i < PLAYERS.length; i++) {
@@ -16236,10 +16294,67 @@ if ('serviceWorker' in navigator) {
       if (typeof isRetired === 'function' && isRetired(p)) continue;
       var pid = (typeof playerId === 'function') ? playerId(p) : String(p.num);
       if (typeof COACH_GROUPS !== 'undefined' && COACH_GROUPS && COACH_GROUPS[pid]) continue;
+      out.push(p);
+    }
+    return out;
+  }
+
+  /* 얼굴 출제 풀 — 사진이 있는 현역 선수만 */
+  function pqRoster() {
+    var active = pqActiveRoster(), out = [];
+    for (var i = 0; i < active.length; i++) {
+      var p = active[i];
       if (!p.photo) continue;
       out.push(p);
     }
     return out;
+  }
+
+  /* v38 등번호 출제 풀 — 현역 선수 중 등번호가 정해진 선수만 (0번 포함, 미정·빈 값 제외) */
+  function pqHasNumber(p) {
+    if (!p || p.num === null || p.num === undefined) return false;
+    var s = String(p.num).trim();
+    if (s === '') return false;
+    return !isNaN(Number(s));
+  }
+  function pqNumberQuestions(active) {
+    var out = [];
+    for (var i = 0; i < active.length; i++) {
+      var p = active[i];
+      if (!pqHasNumber(p)) continue;
+      var pkey = 'n' + String(p.num).trim();
+      out.push({ type: 'number', key: 'number:' + pkey, pid: pkey, num: p.num, digits: String(p.num).trim(), name: p.name, role: p.role, photo: p.photo });
+    }
+    return out;
+  }
+
+  /* v38 — 지원님이 제공한 삼성 유니폼 자수 0~9 이미지(photos/digits/N.webp, 투명 배경 크롭) */
+  function pqDigitImg(ch) {
+    if (!/^[0-9]$/.test(ch)) return '';
+    return '<img class="pq-digit-img" src="photos/digits/' + ch + '.webp" alt="" draggable="false">';
+  }
+  function pqJerseyHtml(digits) {
+    var out = '';
+    for (var i = 0; i < digits.length; i++) out += pqDigitImg(digits.charAt(i));
+    return out;
+  }
+  function pqHideNumberReveal() {
+    if ($('pqJerseyReveal')) $('pqJerseyReveal').hidden = true;
+    if ($('pqJerseyPhoto')) { $('pqJerseyPhoto').removeAttribute('src'); $('pqJerseyPhoto').alt = ''; }
+    if ($('pqJerseyName')) $('pqJerseyName').textContent = '';
+    if ($('pqJerseyRole')) $('pqJerseyRole').textContent = '';
+  }
+  function pqShowNumberReveal(q) {
+    var box = $('pqJerseyReveal');
+    if (!box) return;
+    var ph = $('pqJerseyPhoto');
+    if (ph) {
+      if (q.photo) { ph.src = q.photo; ph.alt = q.name + ' 사진'; ph.hidden = false; }
+      else { ph.removeAttribute('src'); ph.alt = ''; ph.hidden = true; }
+    }
+    if ($('pqJerseyName')) $('pqJerseyName').textContent = q.name;
+    if ($('pqJerseyRole')) $('pqJerseyRole').textContent = q.role;
+    box.hidden = false;
   }
 
   function pqFaceQuestions(roster) {
@@ -16283,15 +16398,18 @@ if ('serviceWorker' in navigator) {
   }
 
   function pqRefreshPools() {
+    var active = pqActiveRoster();
     var roster = pqRoster();
     var face = pqFaceQuestions(roster);
     var song = pqSongQuestions(roster);
-    pqState.pools = { roster: roster, face: face, song: song, all: face.concat(song) };
+    var number = pqNumberQuestions(active);
+    pqState.pools = { roster: roster, active: active, face: face, song: song, number: number, all: face.concat(song, number) };
     return pqState.pools;
   }
   function pqPoolOf(pools, type) {
     if (type === 'face') return pools.face;
     if (type === 'song') return pools.song;
+    if (type === 'number') return pools.number;
     return pools.all;
   }
   function pqCountOf(pools, type) { return pqPoolOf(pools, type || 'all').length; }
@@ -16351,12 +16469,27 @@ if ('serviceWorker' in navigator) {
         if (j !== -1) { var t1 = arr[0]; arr[0] = arr[j]; arr[j] = t1; }
       }
     }
-    for (var k = 1; k < arr.length; k++) {
-      if (arr[k].pid === arr[k - 1].pid) {
-        for (var m = k + 1; m < arr.length; m++) {
-          if (arr[m].pid !== arr[k - 1].pid) { var t3 = arr[k]; arr[k] = arr[m]; arr[m] = t3; break; }
+    for (var pass = 0; pass < 3; pass++) {
+      var changed = false;
+      for (var k = 1; k < arr.length; k++) {
+        if (arr[k].pid !== arr[k - 1].pid) continue;
+        var cand = -1, m, j;
+        for (m = k + 1; m < arr.length; m++) {
+          if (arr[m].pid === arr[k - 1].pid) continue;
+          if (m + 1 < arr.length && arr[m + 1].pid === arr[k].pid) continue;
+          cand = m; break;
         }
+        if (cand === -1) {
+          for (j = 0; j < k - 1; j++) {
+            if (arr[j].pid === arr[k].pid) continue;
+            if (j > 0 && arr[j - 1].pid === arr[k].pid) continue;
+            if (arr[j + 1].pid === arr[k].pid) continue;
+            cand = j; break;
+          }
+        }
+        if (cand !== -1) { var t3 = arr[k]; arr[k] = arr[cand]; arr[cand] = t3; changed = true; }
       }
+      if (!changed) break;
     }
     return arr;
   }
@@ -16381,7 +16514,7 @@ if ('serviceWorker' in navigator) {
     var box = $('pqTypeChips');
     if (!box) return;
     box.textContent = '';
-    var counts = { all: pools.all.length, face: pools.face.length, song: pools.song.length };
+    var counts = { all: pools.all.length, face: pools.face.length, song: pools.song.length, number: pools.number.length };
     TYPES.forEach(function (id) {
       var on = pqState.type === id;
       var b = document.createElement('button');
@@ -16479,20 +16612,30 @@ if ('serviceWorker' in navigator) {
     if ($('pqProgressText')) $('pqProgressText').textContent = (pqState.idx + 1) + ' / ' + pqState.total;
     if ($('pqScoreText')) $('pqScoreText').textContent = '맞힘 ' + pqState.score + ' · 연속 ' + pqState.streak;
     if ($('pqPromptBadge')) $('pqPromptBadge').textContent = TYPE_PROMPT[q.type] || '';
-    var faceSlot = $('pqFaceSlot'), img = $('pqFaceImg'), lyr = $('pqLyrics');
+    var faceSlot = $('pqFaceSlot'), img = $('pqFaceImg'), lyr = $('pqLyrics'), jersey = $('pqJersey');
     if (q.type === 'face') {
       if (lyr) { lyr.hidden = true; lyr.textContent = ''; }
+      if (jersey) jersey.hidden = true;
       if (faceSlot) faceSlot.hidden = false;
       if (img) { img.src = q.photo; img.alt = '선수 사진'; }
+    } else if (q.type === 'number') {
+      if (faceSlot) faceSlot.hidden = true;
+      if (img) { img.removeAttribute('src'); img.alt = ''; }
+      if (lyr) { lyr.hidden = true; lyr.textContent = ''; }
+      if (jersey) jersey.hidden = false;
+      var jd = $('pqJerseyDigits');
+      if (jd) { jd.setAttribute('data-len', String(q.digits.length)); jd.setAttribute('role', 'img'); jd.setAttribute('aria-label', '등번호 ' + q.digits); jd.innerHTML = pqJerseyHtml(q.digits); }
+      pqHideNumberReveal();
     } else {
       if (faceSlot) faceSlot.hidden = true;
+      if (jersey) jersey.hidden = true;
       if (img) { img.removeAttribute('src'); img.alt = ''; }
       if (lyr) { lyr.hidden = false; lyr.textContent = q.masked; }
     }
     var box = $('pqChoices');
     box.textContent = '';
     box.className = 'quiz-choices';
-    var choices = pqChoices(q, pools.roster);
+    var choices = pqChoices(q, (q.type === 'number' && pools.active) ? pools.active : pools.roster);
     for (var i = 0; i < choices.length; i++) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -16541,6 +16684,7 @@ if ('serviceWorker' in navigator) {
     }
     if ($('pqAnswerTitle')) $('pqAnswerTitle').textContent = pqTitleLine(q);
     if ($('pqAnswerSummary')) $('pqAnswerSummary').textContent = q.type === 'song' ? (q.role + ' · ' + q.songTitle) : q.role;
+    if (q.type === 'number') pqShowNumberReveal(q);
     var det = $('pqAnswerDetail');
     if (det) {
       if (q.type === 'song') { det.hidden = false; det.textContent = '가사 원문\n' + q.lyrics; }
@@ -16565,7 +16709,7 @@ if ('serviceWorker' in navigator) {
     rev.textContent = '';
     rev.hidden = false;
     var q = a.q;
-    if (q.type === 'face') {
+    if (q.type === 'face' || q.type === 'number') {
       var thumb = document.createElement('div');
       thumb.className = 'pq-review-thumb';
       var img = document.createElement('img');
@@ -16573,6 +16717,12 @@ if ('serviceWorker' in navigator) {
       img.alt = q.name + ' 사진';
       thumb.appendChild(img);
       rev.appendChild(thumb);
+      if (q.type === 'number') {
+        var numRev = document.createElement('div');
+        numRev.className = 'pq-review-num';
+        numRev.innerHTML = pqJerseyHtml(q.digits);
+        rev.appendChild(numRev);
+      }
     } else {
       var ly = document.createElement('blockquote');
       ly.className = 'pq-lyrics';
@@ -16607,7 +16757,7 @@ if ('serviceWorker' in navigator) {
     if ($('pqResultScore')) $('pqResultScore').textContent = score + ' / ' + total;
     if ($('pqResultPct')) $('pqResultPct').textContent = '정답률 ' + pct + '%';
     var msg;
-    if (pct === 100) msg = type === 'face' ? '완벽해요! 선수 얼굴을 모두 알아봤어요.' : (type === 'song' ? '완벽해요! 응원가 가사까지 모두 맞혔어요.' : '완벽해요! 선수 얼굴과 응원가를 모두 맞혔어요.');
+    if (pct === 100) msg = type === 'face' ? '완벽해요! 선수 얼굴을 모두 알아봤어요.' : (type === 'song' ? '완벽해요! 응원가 가사까지 모두 맞혔어요.' : (type === 'number' ? '완벽해요! 유니폼 등번호까지 모두 맞혔어요.' : '완벽해요! 선수 얼굴과 응원가, 등번호를 모두 맞혔어요.'));
     else if (pct >= 80) msg = '훌륭해요! 틀린 문제는 아래에서 다시 확인해요.';
     else if (pct >= 50) msg = '감이 좋아요! 틀린 문제를 다시 보고 한 번 더 풀어 봐요.';
     else msg = '첫걸음이에요. 틀린 문제를 하나씩 다시 확인해 보세요.';
@@ -16645,7 +16795,7 @@ if ('serviceWorker' in navigator) {
         b.type = 'button';
         b.className = 'wrong-item';
         var left = document.createElement('span'); left.textContent = pqTitleLine(a.q); b.appendChild(left);
-        var right = document.createElement('span'); right.className = 'wrong-cat'; right.textContent = (a.q.type === 'face') ? '얼굴' : '응원가'; b.appendChild(right);
+        var right = document.createElement('span'); right.className = 'wrong-cat'; right.textContent = (a.q.type === 'face') ? '얼굴' : (a.q.type === 'number' ? '등번호' : '응원가'); b.appendChild(right);
         b.addEventListener('click', function () { pqShowReview(a); });
         list.appendChild(b);
       });
@@ -16670,7 +16820,7 @@ if ('serviceWorker' in navigator) {
   };
   window.hubPlayerQuizInfo = function () {
     var pools = pqRefreshPools();
-    return { roster: pools.roster.length, face: pools.face.length, song: pools.song.length, all: pools.all.length };
+    return { roster: pools.roster.length, active: pools.active.length, face: pools.face.length, song: pools.song.length, number: pools.number.length, all: pools.all.length };
   };
 
   /* ---------- 이벤트 ---------- */
