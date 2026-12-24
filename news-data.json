@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-24T23:23:34Z",
- "updated_kst": "12.25 08:23",
- "updated_at_kst": "2026-12-25 08:23 KST",
+ "updated_at": "2026-12-24T23:37:01Z",
+ "updated_kst": "12.25 08:37",
+ "updated_at_kst": "2026-12-25 08:37 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -11,13 +11,13 @@
  "stats": {
   "fetched": 204,
   "photo_excluded": 2,
-  "kept": 99,
+  "kept": 100,
   "latest": 100,
   "popular": 30,
   "by_date_days": 27,
-  "by_date_items": 105,
+  "by_date_items": 106,
   "by_date_counts": {
-   "2026-11-29": 1,
+   "2026-11-29": 2,
    "2026-11-30": 3,
    "2026-12-01": 1,
    "2026-12-02": 2,
@@ -47,9 +47,9 @@
   },
   "thumb_latest": 87,
   "thumb_popular": 26,
-  "thumb_unique_checked": 99,
-  "thumb_unique_found": 87,
-  "thumb_new_checked": 63
+  "thumb_unique_checked": 100,
+  "thumb_unique_found": 88,
+  "thumb_new_checked": 14
  },
  "by_date": {
   "2026-12-25": [
@@ -96,7 +96,7 @@
     "published_at": "2026-12-24T15:08:00Z",
     "published_kst": "12.25 00:08",
     "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026716_2057496_8914.jpg",
-    "pop_rank": 85
+    "pop_rank": 87
    }
   ],
   "2026-12-24": [
@@ -134,7 +134,7 @@
     "published_at": "2026-12-24T09:22:38Z",
     "published_kst": "12.24 18:22",
     "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026704_2057460_2431.jpg",
-    "pop_rank": 76
+    "pop_rank": 79
    },
    {
     "title": "치킨도 맥주도 팬미팅도 공짜…야구팬 2천 명 신청한 닭동가리 `치맥데이`",
@@ -186,7 +186,8 @@
     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1OQjBPYU5EQnZobmFjeGRvM09PeWNpcUhlN3AwQWRsRFc1bExxQmJ4NFkyN2N3VFVNNEx2R2g4WHBLazlkc3E3SmxHSktXZEJXM05Za1M0NjZRWTVnYkpsNTlwNjZTQTZ1cFHSAW9BVV95cUxPbUJ2aUZqVzgwc29yeDRNMXhHSDZTcEZBSmlRa2c4YUgyaG1KRlk4dUEyNzBheGVrZFIwbFV5STVXYmh5ZTNWN0VTV1hpUklBUWZqdnl1bGhRbC1kRS1IYkNHRFBMYUkwV0dsNDhMLWc?oc=5",
     "published_at": "2026-12-23T23:10:00Z",
     "published_kst": "12.24 08:10",
-    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=837,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612231920772716_1.jpg"
+    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=837,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612231920772716_1.jpg",
+    "pop_rank": 4
    },
    {
     "title": "“이재현-김영웅이 2할8푼 20홈런씩 해주면 진짜 끝장” 왕조를 경험한 최형우가 그리는 삼성의 미래",
@@ -203,7 +204,8 @@
     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9BWGdsWC1fUXJ1cFJOT1FCTDZHM2UzNjdaOE9WOUZNNXRKN2lHN1QzcmV1MkdaZTBGLVo3TmJ4NHpoQXNNWEhGSWJyTWYtT3lxQTk3TzdBMXpGNHR2TWJhbnZR?oc=5",
     "published_at": "2026-12-23T22:10:00Z",
     "published_kst": "12.24 07:10",
-    "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/24/b4214f0d-9cdb-4b07-b867-da2a5cf0f437.jpg"
+    "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/24/b4214f0d-9cdb-4b07-b867-da2a5cf0f437.jpg",
+    "pop_rank": 3
    },
    {
     "title": "‘2군 출발→데뷔 첫 KS 우승’ 삼성 안방마님 꿈꾸는 26살 포수, “내년은 너야” 강민호 한마디에 “내가 보여줘야”",
@@ -221,7 +223,7 @@
     "published_at": "2026-12-23T21:11:00Z",
     "published_kst": "12.24 06:11",
     "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/24/2026102621273255832_l.jpg",
-    "pop_rank": 4
+    "pop_rank": 6
    },
    {
     "title": "하루쯤 쉴 법도 한데…22일 호주서 귀국→23일 훈련 재개, 배찬승에게 휴식은 사치였다 \"쉴 틈이 없다\" [오!쎈 대구]",
@@ -259,7 +261,7 @@
     "published_at": "2026-12-23T05:05:00Z",
     "published_kst": "12.23 14:05",
     "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg",
-    "pop_rank": 6
+    "pop_rank": 5
    },
    {
     "title": "8년 308억, 4년 195억, 일본보다 더 비싼 KBO 선수 연봉",
@@ -277,7 +279,7 @@
     "published_at": "2026-12-22T23:21:00Z",
     "published_kst": "12.23 08:21",
     "thumb": "",
-    "pop_rank": 87
+    "pop_rank": 86
    },
    {
     "title": "데뷔 첫 타이틀 획득과 우승에도 \"100점 만점에 60~70점\" 혹평 왜? 58억 FA 마지막 시즌, 김재윤이 꿈꾸는 최고의 시나리오 [오!쎈 대구]",
@@ -286,7 +288,7 @@
     "published_at": "2026-12-22T22:41:00Z",
     "published_kst": "12.23 07:41",
     "thumb": "https://www.chosun.com/resizer/v2/GYZDEMJVGJSDCMJSMZSTOODDGA.jpg?auth=f5c82142273ad1bfbe23f65ce7d3c3cdcd2a4ddecca483a7d533d091ed1b9ecc&width=530&height=278&smart=true",
-    "pop_rank": 96
+    "pop_rank": 97
    },
    {
     "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…‘삼성 복덩이’ 디아즈, 팬들과 행복한 저녁 식사",
@@ -450,7 +452,7 @@
     "published_at": "2026-12-20T12:17:00Z",
     "published_kst": "12.20 21:17",
     "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg",
-    "pop_rank": 34
+    "pop_rank": 35
    },
    {
     "title": "[스포츠10대뉴스] ⑤구자욱, 전격 SSG 이적…200억 건너뛴 프로야구 FA 300억 시대",
@@ -544,7 +546,7 @@
     "published_at": "2026-12-18T06:14:54Z",
     "published_kst": "12.18 15:14",
     "thumb": "",
-    "pop_rank": 52
+    "pop_rank": 53
    },
    {
     "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
@@ -633,7 +635,7 @@
     "published_at": "2026-12-14T10:54:00Z",
     "published_kst": "12.14 19:54",
     "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/14/190_8738331.jpg",
-    "pop_rank": 53
+    "pop_rank": 52
    },
    {
     "title": "12년 만에 V9 이룬 삼성 라이온즈 박진만 감독 “원태인이 미래 삼성 감독”",
@@ -693,7 +695,7 @@
     "published_at": "2026-12-11T08:00:00Z",
     "published_kst": "12.11 17:00",
     "thumb": "https://img6.yna.co.kr/etc/inner/KR/2026/12/11/AKR20261211167700007_01_i_P4.jpg",
-    "pop_rank": 99
+    "pop_rank": 100
    }
   ],
   "2026-12-10": [
@@ -773,7 +775,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/07/135150842.4.jpg",
-    "pop_rank": 35
+    "pop_rank": 34
    },
    {
     "title": "내년 삼성 마운드엔 외국인 투수가 3명? '시즌 초 에이스급 활약' 오러클린, 아시아쿼터로 돌아온다",
@@ -836,7 +838,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "https://www.sportschosun.com/article/html/2026/12/07/2026120701000407400029391_w.jpg",
-    "pop_rank": 77
+    "pop_rank": 76
    },
    {
     "title": "\"외부 FA 없습니다\" 195억원 원태인 잡은 삼성, 이제 '우승 공신' 전병우에 총력전→보상선수 없는 C등급 지켜낼까",
@@ -970,7 +972,7 @@
     "published_at": "2026-12-03T08:00:00Z",
     "published_kst": "12.03 17:00",
     "thumb": "",
-    "pop_rank": 78
+    "pop_rank": 77
    }
   ],
   "2026-12-02": [
@@ -990,7 +992,7 @@
     "published_at": "2026-12-02T08:00:00Z",
     "published_kst": "12.02 17:00",
     "thumb": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/02/202612020951084987.jpg",
-    "pop_rank": 79
+    "pop_rank": 78
    }
   ],
   "2026-12-01": [
@@ -1001,7 +1003,7 @@
     "published_at": "2026-12-01T00:34:30Z",
     "published_kst": "12.01 09:34",
     "thumb": "https://www.yeongnam.com/mnt/file_m/202612/news-p.v1.20261201.5bf83575b6064959987f0aebb9d6a570_P1.jpg",
-    "pop_rank": 86
+    "pop_rank": 85
    }
   ],
   "2026-11-30": [
@@ -1030,7 +1032,7 @@
     "published_at": "2026-11-30T08:00:00Z",
     "published_kst": "11.30 17:00",
     "thumb": "https://img.kr.news.samsung.com/kr/wp-content/uploads/2026/11/30074800/Samsung_Lions_KV.jpg",
-    "pop_rank": 97
+    "pop_rank": 96
    }
   ],
   "2026-11-29": [
@@ -1042,6 +1044,15 @@
     "published_kst": "11.29 17:00",
     "thumb": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/11/29/.cache/512/20261129500583.jpg",
     "pop_rank": 67
+   },
+   {
+    "title": "9번째 우승에 9배 나눔…삼성라이온즈, 20억원 기부",
+    "source": "연합뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhME8wQVRacTJVQzlMVjd1T2lDNWZWWFdqS3pZVGEyMGFHT093UnZzRm1rUDZWOWdvZlNVN2YwSTJadlZDTF95TmZfQWtxa3c4QzBmdHRlZzVOUEXSAWBBVV95cUxOMGtNNFRtclZycnVnMy1EeldrZ1NuYURNVkdOR21WTlRMN0ZiRmtMZVRGN0FuZXBkREV2OFZuMjhObGN3am12dUlxaUMwX1VEWktwT19PRUcya015T3p2eTg?oc=5",
+    "published_at": "2026-11-29T08:00:00Z",
+    "published_kst": "11.29 17:00",
+    "thumb": "https://img3.yna.co.kr/etc/inner/KR/2026/11/29/AKR20261129024600003_01_i_P4.jpg",
+    "pop_rank": 99
    }
   ]
  },
@@ -1089,7 +1100,7 @@
    "published_at": "2026-12-24T15:08:00Z",
    "published_kst": "12.25 00:08",
    "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026716_2057496_8914.jpg",
-   "pop_rank": 85
+   "pop_rank": 87
   },
   {
    "title": "삼성 'KS 12회 세이브' 그 좌완, 호주리그 6G ERA 15.19 마무리→韓 귀국…'충격 12사사구' 고민이네",
@@ -1125,7 +1136,7 @@
    "published_at": "2026-12-24T09:22:38Z",
    "published_kst": "12.24 18:22",
    "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026704_2057460_2431.jpg",
-   "pop_rank": 76
+   "pop_rank": 79
   },
   {
    "title": "치킨도 맥주도 팬미팅도 공짜…야구팬 2천 명 신청한 닭동가리 `치맥데이`",
@@ -1177,7 +1188,8 @@
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1OQjBPYU5EQnZobmFjeGRvM09PeWNpcUhlN3AwQWRsRFc1bExxQmJ4NFkyN2N3VFVNNEx2R2g4WHBLazlkc3E3SmxHSktXZEJXM05Za1M0NjZRWTVnYkpsNTlwNjZTQTZ1cFHSAW9BVV95cUxPbUJ2aUZqVzgwc29yeDRNMXhHSDZTcEZBSmlRa2c4YUgyaG1KRlk4dUEyNzBheGVrZFIwbFV5STVXYmh5ZTNWN0VTV1hpUklBUWZqdnl1bGhRbC1kRS1IYkNHRFBMYUkwV0dsNDhMLWc?oc=5",
    "published_at": "2026-12-23T23:10:00Z",
    "published_kst": "12.24 08:10",
-   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=837,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612231920772716_1.jpg"
+   "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=837,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612231920772716_1.jpg",
+   "pop_rank": 4
   },
   {
    "title": "“이재현-김영웅이 2할8푼 20홈런씩 해주면 진짜 끝장” 왕조를 경험한 최형우가 그리는 삼성의 미래",
@@ -1194,7 +1206,8 @@
    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9BWGdsWC1fUXJ1cFJOT1FCTDZHM2UzNjdaOE9WOUZNNXRKN2lHN1QzcmV1MkdaZTBGLVo3TmJ4NHpoQXNNWEhGSWJyTWYtT3lxQTk3TzdBMXpGNHR2TWJhbnZR?oc=5",
    "published_at": "2026-12-23T22:10:00Z",
    "published_kst": "12.24 07:10",
-   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/24/b4214f0d-9cdb-4b07-b867-da2a5cf0f437.jpg"
+   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/24/b4214f0d-9cdb-4b07-b867-da2a5cf0f437.jpg",
+   "pop_rank": 3
   },
   {
    "title": "‘2군 출발→데뷔 첫 KS 우승’ 삼성 안방마님 꿈꾸는 26살 포수, “내년은 너야” 강민호 한마디에 “내가 보여줘야”",
@@ -1212,7 +1225,7 @@
    "published_at": "2026-12-23T21:11:00Z",
    "published_kst": "12.24 06:11",
    "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/24/2026102621273255832_l.jpg",
-   "pop_rank": 4
+   "pop_rank": 6
   },
   {
    "title": "하루쯤 쉴 법도 한데…22일 호주서 귀국→23일 훈련 재개, 배찬승에게 휴식은 사치였다 \"쉴 틈이 없다\" [오!쎈 대구]",
@@ -1248,7 +1261,7 @@
    "published_at": "2026-12-23T05:05:00Z",
    "published_kst": "12.23 14:05",
    "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg",
-   "pop_rank": 6
+   "pop_rank": 5
   },
   {
    "title": "8년 308억, 4년 195억, 일본보다 더 비싼 KBO 선수 연봉",
@@ -1266,7 +1279,7 @@
    "published_at": "2026-12-22T23:21:00Z",
    "published_kst": "12.23 08:21",
    "thumb": "",
-   "pop_rank": 87
+   "pop_rank": 86
   },
   {
    "title": "데뷔 첫 타이틀 획득과 우승에도 \"100점 만점에 60~70점\" 혹평 왜? 58억 FA 마지막 시즌, 김재윤이 꿈꾸는 최고의 시나리오 [오!쎈 대구]",
@@ -1275,7 +1288,7 @@
    "published_at": "2026-12-22T22:41:00Z",
    "published_kst": "12.23 07:41",
    "thumb": "https://www.chosun.com/resizer/v2/GYZDEMJVGJSDCMJSMZSTOODDGA.jpg?auth=f5c82142273ad1bfbe23f65ce7d3c3cdcd2a4ddecca483a7d533d091ed1b9ecc&width=530&height=278&smart=true",
-   "pop_rank": 96
+   "pop_rank": 97
   },
   {
    "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…‘삼성 복덩이’ 디아즈, 팬들과 행복한 저녁 식사",
@@ -1433,7 +1446,7 @@
    "published_at": "2026-12-20T12:17:00Z",
    "published_kst": "12.20 21:17",
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg",
-   "pop_rank": 34
+   "pop_rank": 35
   },
   {
    "title": "[스포츠10대뉴스] ⑤구자욱, 전격 SSG 이적…200억 건너뛴 프로야구 FA 300억 시대",
@@ -1523,7 +1536,7 @@
    "published_at": "2026-12-18T06:14:54Z",
    "published_kst": "12.18 15:14",
    "thumb": "",
-   "pop_rank": 52
+   "pop_rank": 53
   },
   {
    "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
@@ -1604,7 +1617,7 @@
    "published_at": "2026-12-14T10:54:00Z",
    "published_kst": "12.14 19:54",
    "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/14/190_8738331.jpg",
-   "pop_rank": 53
+   "pop_rank": 52
   },
   {
    "title": "12년 만에 V9 이룬 삼성 라이온즈 박진만 감독 “원태인이 미래 삼성 감독”",
@@ -1658,7 +1671,7 @@
    "published_at": "2026-12-11T08:00:00Z",
    "published_kst": "12.11 17:00",
    "thumb": "https://img6.yna.co.kr/etc/inner/KR/2026/12/11/AKR20261211167700007_01_i_P4.jpg",
-   "pop_rank": 99
+   "pop_rank": 100
   },
   {
    "title": "12년 만에 KS 우승한 삼성 라이온즈 안내서 ‘대충 봐도 머리에 남는 삼성 라이온즈 상식’ 출간",
@@ -1730,7 +1743,7 @@
    "published_at": "2026-12-07T08:00:00Z",
    "published_kst": "12.07 17:00",
    "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/07/135150842.4.jpg",
-   "pop_rank": 35
+   "pop_rank": 34
   },
   {
    "title": "내년 삼성 마운드엔 외국인 투수가 3명? '시즌 초 에이스급 활약' 오러클린, 아시아쿼터로 돌아온다",
@@ -1793,7 +1806,7 @@
    "published_at": "2026-12-07T08:00:00Z",
    "published_kst": "12.07 17:00",
    "thumb": "https://www.sportschosun.com/article/html/2026/12/07/2026120701000407400029391_w.jpg",
-   "pop_rank": 77
+   "pop_rank": 76
   },
   {
    "title": "\"외부 FA 없습니다\" 195억원 원태인 잡은 삼성, 이제 '우승 공신' 전병우에 총력전→보상선수 없는 C등급 지켜낼까",
@@ -1919,7 +1932,7 @@
    "published_at": "2026-12-03T08:00:00Z",
    "published_kst": "12.03 17:00",
    "thumb": "",
-   "pop_rank": 78
+   "pop_rank": 77
   },
   {
    "title": "어쩌면 FA보다 더 고민, 외국인 계약···삼성라이온즈 가용액 최대 460만 달러",
@@ -1937,7 +1950,7 @@
    "published_at": "2026-12-02T08:00:00Z",
    "published_kst": "12.02 17:00",
    "thumb": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/02/202612020951084987.jpg",
-   "pop_rank": 79
+   "pop_rank": 78
   }
  ],
  "popular": [
@@ -1961,30 +1974,21 @@
   },
   {
    "title": "‘2군 출발→데뷔 첫 KS 우승’ 삼성 안방마님 꿈꾸는 26살 포수, “내년은 너야” 강민호 한마디에 “내가 보여줘야”",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAwQl9yMkdpQ3dzdWVJLTlXVFc5eU5BbS1pcWRzcDZDY1p2VFY2bzBJQ3NhNEJ3aklkMzM2dDBCTjRrUWgzSnpvTTVEeWpKbm0wMV9XdlBIQjBQc3lzcnA0U0UwTXNMT1Yxb3fSAW9BVV95cUxQdkx3MzVVejMxQ21ZcjdoY0JjUG56elVvSVhqTzBjcEtOYUtYdnFBdWx1WHo3TVIzdFhsQVdYZ2RVdWgyR2xBcWpVNmxTZzlhRTZRMlhWSGxYNWdqblQxM2hpb0ZJd2FLOV8xMEdCdjQ?oc=5",
+   "source": "미주중앙일보",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9BWGdsWC1fUXJ1cFJOT1FCTDZHM2UzNjdaOE9WOUZNNXRKN2lHN1QzcmV1MkdaZTBGLVo3TmJ4NHpoQXNNWEhGSWJyTWYtT3lxQTk3TzdBMXpGNHR2TWJhbnZR?oc=5",
    "published_at": "2026-12-23T22:10:00Z",
    "published_kst": "12.24 07:10",
    "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/24/b4214f0d-9cdb-4b07-b867-da2a5cf0f437.jpg",
    "pop_rank": 3
   },
   {
-   "title": "김도영 400~500억원 초장기계약? ML 1억달러↑찜 했으니 즐거운 상상에 맡기는 걸로…韓은 좁아요",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE01MzA0RWp6djdsQ1RrZm1MdFh3RWJNNVA0RmlpUElfOWxMcW9wTXVhUVVfUW9YcEd1ekpqamJobHk0ck9PSUVjSWU1dHd1REcxZHd4Y3Jn?oc=5",
-   "published_at": "2026-12-23T21:11:00Z",
-   "published_kst": "12.24 06:11",
-   "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/24/2026102621273255832_l.jpg",
-   "pop_rank": 4
-  },
-  {
    "title": "“이재현-김영웅이 2할8푼 20홈런씩 해주면 진짜 끝장” 왕조를 경험한 최형우가 그리는 삼성의 미래",
-   "source": "미주중앙일보",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1VTGt1NVpBT1drUURacndTT0pQblZTajRpYTdHLVpGWWQza3ZjRDIxNWQweGd1b2pqbEU4VlluVldWeExJWk84TGNrV1ppMGN2a0dtT0dwdjhXMmJ2VnkwRlJ3?oc=5",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1OQjBPYU5EQnZobmFjeGRvM09PeWNpcUhlN3AwQWRsRFc1bExxQmJ4NFkyN2N3VFVNNEx2R2g4WHBLazlkc3E3SmxHSktXZEJXM05Za1M0NjZRWTVnYkpsNTlwNjZTQTZ1cFHSAW9BVV95cUxPbUJ2aUZqVzgwc29yeDRNMXhHSDZTcEZBSmlRa2c4YUgyaG1KRlk4dUEyNzBheGVrZFIwbFV5STVXYmh5ZTNWN0VTV1hpUklBUWZqdnl1bGhRbC1kRS1IYkNHRFBMYUkwV0dsNDhMLWc?oc=5",
    "published_at": "2026-12-23T23:10:00Z",
    "published_kst": "12.24 08:10",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=837,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/23/202612231920772716_1.jpg",
-   "pop_rank": 5
+   "pop_rank": 4
   },
   {
    "title": "프로야구 평균관중 1위, 삼성라이온즈파크엔 특별한 게 있다",
@@ -1993,6 +1997,15 @@
    "published_at": "2026-12-23T05:05:00Z",
    "published_kst": "12.23 14:05",
    "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg",
+   "pop_rank": 5
+  },
+  {
+   "title": "김도영 400~500억원 초장기계약? ML 1억달러↑찜 했으니 즐거운 상상에 맡기는 걸로…韓은 좁아요",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE01MzA0RWp6djdsQ1RrZm1MdFh3RWJNNVA0RmlpUElfOWxMcW9wTXVhUVVfUW9YcEd1ekpqamJobHk0ck9PSUVjSWU1dHd1REcxZHd4Y3Jn?oc=5",
+   "published_at": "2026-12-23T21:11:00Z",
+   "published_kst": "12.24 06:11",
+   "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/24/2026102621273255832_l.jpg",
    "pop_rank": 6
   },
   {
@@ -2182,7 +2195,7 @@
    "published_at": "2026-12-20T12:17:00Z",
    "published_kst": "12.20 21:17",
    "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg",
-   "pop_rank": 34
+   "pop_rank": 35
   },
   {
    "title": "iM금융그룹, ‘V9 달성’ 삼성라이온즈와 밀착 상생 실천",
