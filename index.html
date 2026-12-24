@@ -4686,6 +4686,81 @@ html.theme-transition body * {
 #ruleModal { touch-action: pan-y; will-change: transform; }
 #ruleModal.rule-swipe-dragging { user-select: none; -webkit-user-select: none; }
 
+/* ===== v37 — 선수단 퀴즈 (얼굴 맞추기 · 응원가 가사) ===== */
+#view-roster .seg-tabs .seg-tab { font-size: clamp(13px, 3.6vw, 15px); white-space: nowrap; }
+#rpanel-quiz { padding-top: 12px; }
+#rpanel-quiz .quiz-card + .quiz-card { margin-top: 12px; }
+#rpanel-quiz .quiz-cat-chips { margin: 12px 0 0; }
+.pq-face {
+  margin: 12px auto 0;
+  width: min(100%, 240px);
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.pq-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.pq-lyrics {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--answer-bg);
+  border: 1px solid var(--soft-border);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--text-strong);
+  white-space: pre-line;
+  word-break: keep-all;
+  text-align: center;
+}
+.pq-answer-actions { grid-template-columns: minmax(0, 1fr); }
+#pqAnswerDetail { white-space: pre-line; }
+.pq-review {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--ghost);
+  border: 1px solid var(--border);
+}
+.pq-review-thumb {
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.pq-review-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.pq-review .pq-lyrics { margin-top: 0; text-align: left; font-size: 14px; }
+.pq-review-title {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.pq-review-line {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--detail-ink);
+  white-space: pre-line;
+}
+
 </style>
 </head>
 <body>
@@ -4792,6 +4867,7 @@ html.theme-transition body * {
       <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rtab="players">선수단</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="entry">1군 엔트리</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="songs">응원가</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="quiz">퀴즈</button>
     </div>
 
     <div class="sub-viewport" id="rsubViewport">
@@ -5769,6 +5845,78 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
     </div>
   </section>
+    </div>
+
+    <div class="sub-panel" id="rpanel-quiz" data-subgroup="roster" data-subkey="quiz">
+      <!-- v37: 선수 퀴즈 시작 -->
+      <div class="quiz-card" id="pqStart">
+        <h2 class="quiz-card-title">선수 퀴즈</h2>
+        <div class="chips quiz-cat-chips" id="pqTypeChips" role="tablist" aria-label="퀴즈 유형"></div>
+        <div class="quiz-setup">
+          <div class="setup-row">
+            <div class="count-head">
+              <span class="setup-label">문제 수</span>
+              <span class="count-live"><strong id="pqCountValue">10문제</strong><span class="count-live-sub" id="pqCountPool">전체 0개 중</span></span>
+            </div>
+            <div class="quiz-range-wrap" id="pqCountWrap">
+              <div class="quiz-range-track" aria-hidden="true"></div>
+              <div class="quiz-range-fill" id="pqCountFill" aria-hidden="true"></div>
+              <input class="quiz-range" id="pqCountRange" type="range" min="1" max="1" step="1" value="1" aria-label="문제 수 선택">
+            </div>
+            <div class="count-scale"><span>1</span><span id="pqCountRangeMax">1</span></div>
+          </div>
+        </div>
+        <button class="primary-btn" id="pqStartBtn" type="button">퀴즈 시작</button>
+      </div>
+
+      <!-- v37: 선수 퀴즈 진행 -->
+      <div class="quiz-card" id="pqPlay" hidden>
+        <div class="quiz-topbar">
+          <span class="quiz-step" id="pqProgressText">1 / 10</span>
+          <span class="quiz-score" id="pqScoreText">맞힘 0 · 연속 0</span>
+          <button class="text-btn" id="pqQuitBtn" type="button">그만두기</button>
+        </div>
+        <div class="quiz-prompt">
+          <span class="quiz-prompt-badge" id="pqPromptBadge">얼굴 맞추기</span>
+          <div class="pq-face" id="pqFaceSlot" hidden><img id="pqFaceImg" alt=""></div>
+          <blockquote class="pq-lyrics" id="pqLyrics" hidden></blockquote>
+        </div>
+        <div class="quiz-choices" id="pqChoices"></div>
+        <div class="quiz-answer" id="pqAnswer" hidden>
+          <div class="answer-result" id="pqAnswerResult"></div>
+          <div class="answer-title" id="pqAnswerTitle"></div>
+          <p class="answer-summary" id="pqAnswerSummary"></p>
+          <p class="answer-detail" id="pqAnswerDetail"></p>
+          <div class="answer-actions pq-answer-actions">
+            <button class="primary-btn" id="pqNextBtn" type="button">다음 문제</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- v37: 선수 퀴즈 결과 -->
+      <div class="quiz-card" id="pqResult" hidden>
+        <div class="result-head">
+          <span class="result-kicker" id="pqResultKicker">선수 퀴즈 결과</span>
+          <div class="result-score" id="pqResultScore">0 / 0</div>
+          <div class="result-pct" id="pqResultPct">정답률 0%</div>
+          <p class="result-msg" id="pqResultMsg"></p>
+        </div>
+        <div class="quiz-stats pq-stats">
+          <div class="stat"><span class="stat-label">이번 최고 연속</span><span class="stat-value" id="pqResultStreak">0연속</span></div>
+          <div class="stat"><span class="stat-label">이 유형 최고 연속</span><span class="stat-value" id="pqResultBestStreak">0연속</span></div>
+          <div class="stat"><span class="stat-label">이 유형 최고</span><span class="stat-value" id="pqResultBest">-</span></div>
+        </div>
+        <div class="wrong-box" id="pqWrongBox" hidden>
+          <div class="wrong-head"><span>틀린 문제</span><span id="pqWrongCount"></span></div>
+          <div class="wrong-list" id="pqWrongList"></div>
+        </div>
+        <div class="pq-review" id="pqReview" hidden></div>
+        <div class="result-actions">
+          <button class="primary-btn" id="pqWrongRetryBtn" type="button" hidden>틀린 문제만 다시 풀기</button>
+          <button class="ghost-btn" id="pqRetryBtn" type="button">다시 풀기</button>
+          <button class="ghost-btn" id="pqHomeBtn" type="button">퀴즈 홈으로</button>
+        </div>
+      </div>
     </div>
     </div>
     </div>
@@ -12567,7 +12715,7 @@ if ('serviceWorker' in navigator) {
     if (TAB_ORDER.indexOf(tab) === -1) return null;
     var out = { tab: tab };
     if (tab === 'roster') {
-      out.rosterTab = (segs[1] === 'entry' || segs[1] === 'songs') ? segs[1] : 'players';
+      out.rosterTab = (segs[1] === 'entry' || segs[1] === 'songs' || segs[1] === 'quiz') ? segs[1] : 'players';
     } else if (tab === 'schedule') {
       var st = (segs[1] === 'upcoming' || segs[1] === 'recent' || segs[1] === 'rank') ? segs[1] : 'today';
       out.scheduleTab = st;
@@ -12677,7 +12825,7 @@ if ('serviceWorker' in navigator) {
 
   var SUBTABS = {
     roster: {
-      viewKey: 'roster', keys: ['players', 'entry', 'songs'], stateKey: 'rosterTab',
+      viewKey: 'roster', keys: ['players', 'entry', 'songs', 'quiz'], stateKey: 'rosterTab',
       btnSel: '[data-rtab]', btnData: 'rtab', viewportId: 'rsubViewport', trackId: 'rsubTrack',
       panel: function (k) { return $('rpanel-' + k); },
       set: function (k, o) { setRosterTab(k, o); }
@@ -12816,7 +12964,7 @@ if ('serviceWorker' in navigator) {
 
   /* 선수 모달의 '응원가 보기' / 구 홈페이지 setView() 가 부르는 진입점 */
   window.hubOpenRosterSub = function (sub) {
-    var target = (sub === 'songs') ? 'songs' : (sub === 'entry' ? 'entry' : 'players');
+    var target = (sub === 'songs') ? 'songs' : (sub === 'entry' ? 'entry' : (sub === 'quiz' ? 'quiz' : 'players'));
     if (state.tab !== 'roster') {
       setRosterTab(target, { animate: false });
       switchTab('roster');
@@ -12827,6 +12975,7 @@ if ('serviceWorker' in navigator) {
   window.hubRefreshSubHeight = function (group) { refreshSubHeight(group); };
   window.hubOpenRulesSub = function (key) { setRuleTab(key === 'quiz' ? 'quiz' : 'learn'); };
   window.hubInitialRuleTab = function () { return state.ruleTab; };
+  window.hubInitialRosterTab = function () { return state.rosterTab; };
 
   /* =========================================================
      좌우 스와이프 — 1:1 손가락 추적 (메인 5탭 + 하위 탭 실제 트랙)
@@ -12888,6 +13037,8 @@ if ('serviceWorker' in navigator) {
       if (target.closest('.modal-backdrop') || target.closest('.sheet')) return true;
       if (target.closest('.tabbar')) return true;
       if (target.closest('input, textarea, select')) return true;
+      /* v37: 선수 퀴즈 문제 수 슬라이더를 잡고 좌우로 움직일 때 탭 스와이프가 끼어들지 않는다 */
+      if (target.closest('.quiz-range')) return true;
     }
     return false;
   }
@@ -13266,6 +13417,7 @@ if ('serviceWorker' in navigator) {
   function setRosterTab(key, opts) {
     var animate = !opts || opts.animate !== false;
     state.rosterTab = key;
+    if (key === 'quiz' && typeof window.pqOnShow === 'function') window.pqOnShow();
     layoutSubGroup('roster', key, animate);
     /* 서브 탭 전환 뒤 높이가 바뀌었을 수 있어 한 번 더 맞춘다 */
     setSubViewportHeight(SUBTABS.roster, Math.max(0, SUBTABS.roster.keys.indexOf(key)), animate);
@@ -15965,6 +16117,578 @@ if ('serviceWorker' in navigator) {
   if (typeof window.hubInitialRuleTab === 'function' && window.hubInitialRuleTab() === 'quiz') {
     window.rulesHubOnTab('quiz');
   }
+})();
+
+(function () {
+  /* =========================================================
+     v37 — 선수단 퀴즈: 얼굴 맞추기 · 응원가 가사 맞추기
+     - 출제 대상: 지금 삼성 라이온즈 현역 선수만
+       (코치·감독·영구결번·숨김 제외, 사진이 있는 선수만 얼굴 출제)
+     - 응원가: 응원가 탭 타자 응원가 가사 25곡 중 현역 선수 곡만
+       (이름·성 뗀 이름·별명·띄어쓰기 변형을 ○○○ 로 가려 정답이 새지 않게)
+     - 기록: localStorage 'lions-player-quiz-best-v1' · 'lions-player-quiz-streak-v1' (유형별)
+     ========================================================= */
+  var $ = function (id) { return document.getElementById(id); };
+  var K_BEST = 'lions-player-quiz-best-v1';
+  var K_STREAK = 'lions-player-quiz-streak-v1';
+  var K_HISTORY = 'lions-player-quiz-history-v1';
+  var TYPES = ['all', 'face', 'song'];
+  var TYPE_LABEL = { all: '전체', face: '얼굴', song: '응원가' };
+  var TYPE_KICKER = { all: '선수 퀴즈 결과', face: '얼굴 맞추기 결과', song: '응원가 가사 결과' };
+  var TYPE_PROMPT = { face: '얼굴 맞추기', song: '응원가 가사' };
+
+  var LS = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  function readJson(k) {
+    var raw = LS.get(k);
+    if (!raw) return {};
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+  }
+  function writeJson(k, o) { LS.set(k, JSON.stringify(o)); }
+
+  /* 이름 가리기 규칙 — 곡 번호(player_num)별로 긴 변형부터 순서대로 바꿔 쓴다.
+     전체 이름 → 띄어쓴 변형 → 별명·성 뗀 이름 → 한 글자 성 구호 순. */
+  var MASK_RULES = {
+    0: [['디아즈', '○○○']],
+    2: [['김재성', '○○○'], ['재성', '○○']],
+    3: [['이해승', '○○○'], ['해승', '○○']],
+    7: [['이재현', '○○○'], ['재현', '○○']],
+    8: [['김재혁', '○○○'], ['재혁', '○○']],
+    9: [['박계범', '○○○'], ['범범범', '○○○'], ['계범', '○○']],
+    13: [['이성규', '○○○'], ['성규', '○○']],
+    14: [['김재상', '○○○'], ['재상', '○○']],
+    16: [['류! 지! 혁!', '○! ○! ○!'], ['류지혁', '○○○'], ['지혁', '○○'], ['류', '○']],
+    23: [['이병허니', '○○○○'], ['이병헌', '○○○'], ['병헌', '○○']],
+    24: [['김도환', '○○○'], ['화니화니', '○○○○'], ['도환', '○○']],
+    25: [['김태훈', '○○○'], ['태훈', '○○']],
+    30: [['김! 영! 웅!', '○! ○! ○!'], ['김영웅', '○○○'], ['영웅', '○○']],
+    31: [['윤정빈', '○○○'], ['정빈', '○○']],
+    32: [['김! 헌! 곤!', '○! ○! ○!'], ['김헌곤', '○○○'], ['헌곤', '○○']],
+    34: [['최형우', '○○○'], ['형우', '○○']],
+    39: [['김성윤', '○○○'], ['성윤', '○○']],
+    44: [['김현준', '○○○'], ['현준', '○○']],
+    47: [['강! 민! 호!', '○! ○! ○!'], ['민호민호', '○○○○'], ['강민호', '○○○'], ['민호', '○○']],
+    50: [['이~창용', '○~○○'], ['이창용', '○○○'], ['창용', '○○']],
+    52: [['박세혁', '○○○'], ['세혁', '○○']],
+    53: [['양우현', '○○○'], ['우현', '○○']],
+    58: [['김지찬', '○○○'], ['찬찬찬', '○○○'], ['지찬', '○○']],
+    61: [['전병우', '○○○'], ['병우', '○○']],
+    66: [['박승규', '○○○'], ['승규', '○○']]
+  };
+
+  function pqCircles(n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += '○';
+    return s;
+  }
+
+  /* 가사 정리: 줄 끝·줄 전체에 붙은 ‘(N회 반복)’ 표시는 빼고 깔끔한 가사 줄만 남긴다 */
+  function pqCleanLyrics(text) {
+    var rows = String(text == null ? '' : text).split('\n');
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var line = rows[i].replace(/\s*\(\d+회(\s*더)?\s*반복\)\s*$/, '').replace(/^\s+|\s+$/g, '');
+      if (!line) continue;
+      if (/^\(?\d+회(\s*더)?\s*반복\)?$/.test(line)) continue;
+      out.push(line);
+    }
+    if (out.length > 6) out = out.slice(0, 6);
+    return out.join('\n');
+  }
+
+  function pqMaskLyrics(text, num, name) {
+    var out = String(text == null ? '' : text);
+    var rules = MASK_RULES[num];
+    if (!rules) {
+      rules = name ? [[String(name), pqCircles(String(name).length)]] : [];
+    }
+    for (var i = 0; i < rules.length; i++) {
+      if (!rules[i][0]) continue;
+      out = out.split(rules[i][0]).join(rules[i][1]);
+    }
+    return out;
+  }
+
+  function pqPos(role) {
+    var r = String(role || '');
+    if (r.indexOf('투수') !== -1) return '투수';
+    if (r.indexOf('포수') !== -1) return '포수';
+    if (r.indexOf('내야수') !== -1) return '내야수';
+    if (r.indexOf('외야수') !== -1) return '외야수';
+    return '';
+  }
+
+  function pqNumLabel(num) { return (num == null) ? '등번호 미정' : ('No.' + num); }
+  function pqTitleLine(q) { return ((q.num != null) ? ('No.' + q.num + ' ') : '') + q.name; }
+
+  /* 지금 현역 삼성 선수만 (코치·감독·영구결번·숨김 제외, 사진이 있는 선수만) */
+  function pqRoster() {
+    var out = [];
+    if (typeof PLAYERS === 'undefined' || !PLAYERS) return out;
+    for (var i = 0; i < PLAYERS.length; i++) {
+      var p = PLAYERS[i];
+      if (!p || !p.name) continue;
+      if (typeof isCoach === 'function' && isCoach(p)) continue;
+      if (typeof isRetired === 'function' && isRetired(p)) continue;
+      var pid = (typeof playerId === 'function') ? playerId(p) : String(p.num);
+      if (typeof COACH_GROUPS !== 'undefined' && COACH_GROUPS && COACH_GROUPS[pid]) continue;
+      if (!p.photo) continue;
+      out.push(p);
+    }
+    return out;
+  }
+
+  function pqFaceQuestions(roster) {
+    var out = [];
+    for (var i = 0; i < roster.length; i++) {
+      var p = roster[i];
+      var pkey = (p.num != null) ? ('n' + p.num) : ('i' + ((typeof playerId === 'function') ? playerId(p) : p.name));
+      out.push({ type: 'face', key: 'face:' + pkey, pid: pkey, num: p.num, name: p.name, role: p.role, photo: p.photo });
+    }
+    return out;
+  }
+
+  function pqSongQuestions(roster) {
+    var byNum = {};
+    for (var r = 0; r < roster.length; r++) {
+      if (roster[r].num != null) byNum[Number(roster[r].num)] = roster[r];
+    }
+    var out = [], seen = {};
+    if (typeof DEFAULT_SONGS === 'undefined' || !DEFAULT_SONGS) return out;
+    for (var i = 0; i < DEFAULT_SONGS.length; i++) {
+      var e = DEFAULT_SONGS[i];
+      if (!e || e.category !== 'batter' || e.song_type !== 'cheer') continue;
+      if (e.player_num == null) continue;
+      if (e.el && e.el.hidden) continue;
+      var n = Number(e.player_num);
+      if (seen[n]) continue;
+      var p = byNum[n];
+      if (!p) continue;
+      var view = (typeof effectiveSongViewOfDefault === 'function') ? effectiveSongViewOfDefault(e) : e;
+      var orig = pqCleanLyrics(view && view.lyrics);
+      if (!orig) continue;
+      var masked = pqMaskLyrics(orig, n, p.name);
+      if (masked.indexOf('○') === -1) continue;
+      seen[n] = true;
+      out.push({
+        type: 'song', key: 'song:' + n, pid: 'n' + n, num: n, name: p.name, role: p.role, photo: p.photo,
+        songTitle: (view && view.title) || (p.name + ' 응원가'), lyrics: orig, masked: masked
+      });
+    }
+    return out;
+  }
+
+  function pqRefreshPools() {
+    var roster = pqRoster();
+    var face = pqFaceQuestions(roster);
+    var song = pqSongQuestions(roster);
+    pqState.pools = { roster: roster, face: face, song: song, all: face.concat(song) };
+    return pqState.pools;
+  }
+  function pqPoolOf(pools, type) {
+    if (type === 'face') return pools.face;
+    if (type === 'song') return pools.song;
+    return pools.all;
+  }
+  function pqCountOf(pools, type) { return pqPoolOf(pools, type || 'all').length; }
+
+  function pqShuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* 보기 4개: 같은 포지션 위주 오답 3개, 부족하면 전체 현역 풀에서 보충. 이름 중복 0 */
+  function pqChoices(q, roster) {
+    var used = {};
+    used[q.name] = true;
+    var same = [], other = [];
+    for (var i = 0; i < roster.length; i++) {
+      var p = roster[i];
+      if (!p.name || used[p.name]) continue;
+      if (q.num != null && p.num === q.num) continue;
+      if (pqPos(p.role) === pqPos(q.role)) same.push(p.name); else other.push(p.name);
+    }
+    same = pqShuffle(same); other = pqShuffle(other);
+    var picked = [q.name];
+    function fill(arr) {
+      for (var k = 0; k < arr.length && picked.length < 4; k++) {
+        if (used[arr[k]]) continue;
+        used[arr[k]] = true;
+        picked.push(arr[k]);
+      }
+    }
+    fill(same); fill(other);
+    return pqShuffle(picked);
+  }
+
+  /* 문제 순서: 직전 문제(이력)와 같은 선수·같은 유형이 첫 문제로 바로 반복되지 않게 가볍게 조정 */
+  function pqBuildSequence(pool, count) {
+    var arr = pqShuffle(pool).slice(0, count);
+    var hist = readJson(K_HISTORY);
+    if (arr.length > 1 && (hist.lastKey || hist.lastType)) {
+      var bad = (hist.lastKey && arr[0].key === hist.lastKey) || (hist.lastType && arr[0].type === hist.lastType);
+      if (bad) {
+        var j = -1, x;
+        for (x = 1; x < arr.length; x++) {
+          if (hist.lastKey && arr[x].key === hist.lastKey) continue;
+          if (hist.lastType && arr[x].type === hist.lastType) continue;
+          j = x; break;
+        }
+        if (j === -1 && hist.lastType) {
+          for (x = 1; x < arr.length; x++) {
+            if (hist.lastKey && arr[x].key === hist.lastKey) continue;
+            j = x; break;
+          }
+        }
+        if (j !== -1) { var t1 = arr[0]; arr[0] = arr[j]; arr[j] = t1; }
+      }
+    }
+    for (var k = 1; k < arr.length; k++) {
+      if (arr[k].pid === arr[k - 1].pid) {
+        for (var m = k + 1; m < arr.length; m++) {
+          if (arr[m].pid !== arr[k - 1].pid) { var t3 = arr[k]; arr[k] = arr[m]; arr[m] = t3; break; }
+        }
+      }
+    }
+    return arr;
+  }
+
+  /* 문제 수는 유형을 바꿔도 하나의 값으로 유지하고 풀 크기에 맞게 clamp 한다 */
+  var pqCount = 10;
+  var pqState = {
+    type: 'all', active: false, total: 0, idx: 0, score: 0, streak: 0, bestStreakSession: 0,
+    questions: [], answers: [], answered: false, pools: null
+  };
+
+  function refreshPqHeight() {
+    if (typeof window.hubRefreshSubHeight === 'function') window.hubRefreshSubHeight('roster');
+  }
+
+  function pqBestText(best) {
+    if (!best || !best.total) return '-';
+    return best.score + '/' + best.total + ' (' + Math.round(best.score / best.total * 100) + '%)';
+  }
+
+  function renderPqTypeChips(pools) {
+    var box = $('pqTypeChips');
+    if (!box) return;
+    box.textContent = '';
+    var counts = { all: pools.all.length, face: pools.face.length, song: pools.song.length };
+    TYPES.forEach(function (id) {
+      var on = pqState.type === id;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (on ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-pq-type', id);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (counts[id] === 0) { b.disabled = true; b.setAttribute('disabled', 'disabled'); }
+      var lab = document.createElement('span'); lab.className = 'chip-label'; lab.textContent = TYPE_LABEL[id]; b.appendChild(lab);
+      var num = document.createElement('span'); num.className = 'chip-n'; num.textContent = String(counts[id]); b.appendChild(num);
+      b.addEventListener('click', function () { if (counts[id] === 0) return; pqSetType(id); });
+      box.appendChild(b);
+    });
+  }
+
+  function updatePqStartInfo() {
+    var pools = pqRefreshPools();
+    renderPqTypeChips(pools);
+    var n = pqCountOf(pools, pqState.type);
+    var eff = n > 0 ? Math.max(1, Math.min(pqCount, n)) : 0;
+    if (n > 0) pqCount = eff;
+    var label = TYPE_LABEL[pqState.type];
+    if ($('pqCountValue')) $('pqCountValue').textContent = eff + '문제';
+    if ($('pqCountPool')) $('pqCountPool').textContent = label + ' ' + n + '개 중';
+    if ($('pqCountRangeMax')) $('pqCountRangeMax').textContent = String(n);
+    var range = $('pqCountRange');
+    if (range) {
+      range.setAttribute('min', '1');
+      range.setAttribute('max', String(Math.max(1, n)));
+      range.value = String(Math.max(1, eff));
+      if (n <= 1) { range.setAttribute('disabled', 'disabled'); } else { range.removeAttribute('disabled'); }
+      range.disabled = n <= 1;
+      range.classList.toggle('is-locked', n <= 1);
+    }
+    /* v35: --p = 0..1 (thumb 중심이 track 안에서 움직이는 비율). min===max면 thumb 이 왼쪽 끝이므로 0 */
+    var p = n > 1 ? Math.round(((eff - 1) / (n - 1)) * 10000) / 10000 : 0;
+    var wrap = $('pqCountWrap');
+    if (wrap) wrap.style.setProperty('--p', String(p));
+    var btn = $('pqStartBtn');
+    if (btn) {
+      btn.disabled = n === 0;
+      btn.textContent = n > 0 ? ('퀴즈 시작 (' + eff + '문제)') : '퀴즈 시작';
+    }
+  }
+
+  function pqSetType(id) {
+    if (TYPES.indexOf(id) === -1 || pqState.type === id) return;
+    pqState.type = id;
+    updatePqStartInfo();
+    refreshPqHeight();
+  }
+
+  function showPqStart() {
+    pqState.active = false;
+    if ($('pqPlay')) $('pqPlay').hidden = true;
+    if ($('pqResult')) $('pqResult').hidden = true;
+    if ($('pqStart')) $('pqStart').hidden = false;
+    updatePqStartInfo();
+    refreshPqHeight();
+  }
+
+  function pqBegin(seq, type) {
+    if (!seq || !seq.length) return;
+    pqState.active = true;
+    pqState.type = type;
+    pqState.questions = seq;
+    pqState.total = seq.length;
+    pqState.idx = 0;
+    pqState.score = 0;
+    pqState.streak = 0;
+    pqState.bestStreakSession = 0;
+    pqState.answers = [];
+    pqState.answered = false;
+    if ($('pqStart')) $('pqStart').hidden = true;
+    if ($('pqResult')) $('pqResult').hidden = true;
+    if ($('pqPlay')) $('pqPlay').hidden = false;
+    renderPqQuestion();
+    refreshPqHeight();
+  }
+
+  function pqStart() {
+    var pools = pqRefreshPools();
+    var n = pqCountOf(pools, pqState.type);
+    if (n === 0) return;
+    var eff = Math.max(1, Math.min(pqCount, n));
+    pqBegin(pqBuildSequence(pqPoolOf(pools, pqState.type), eff), pqState.type);
+  }
+
+  function renderPqQuestion() {
+    var q = pqState.questions[pqState.idx];
+    if (!q) return;
+    pqState.answered = false;
+    var pools = pqState.pools || pqRefreshPools();
+    if ($('pqProgressText')) $('pqProgressText').textContent = (pqState.idx + 1) + ' / ' + pqState.total;
+    if ($('pqScoreText')) $('pqScoreText').textContent = '맞힘 ' + pqState.score + ' · 연속 ' + pqState.streak;
+    if ($('pqPromptBadge')) $('pqPromptBadge').textContent = TYPE_PROMPT[q.type] || '';
+    var faceSlot = $('pqFaceSlot'), img = $('pqFaceImg'), lyr = $('pqLyrics');
+    if (q.type === 'face') {
+      if (lyr) { lyr.hidden = true; lyr.textContent = ''; }
+      if (faceSlot) faceSlot.hidden = false;
+      if (img) { img.src = q.photo; img.alt = '선수 사진'; }
+    } else {
+      if (faceSlot) faceSlot.hidden = true;
+      if (img) { img.removeAttribute('src'); img.alt = ''; }
+      if (lyr) { lyr.hidden = false; lyr.textContent = q.masked; }
+    }
+    var box = $('pqChoices');
+    box.textContent = '';
+    box.className = 'quiz-choices';
+    var choices = pqChoices(q, pools.roster);
+    for (var i = 0; i < choices.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      var num = document.createElement('span'); num.className = 'choice-num'; num.textContent = String(i + 1); b.appendChild(num);
+      var txt = document.createElement('span'); txt.className = 'choice-text'; txt.textContent = choices[i]; b.appendChild(txt);
+      (function (picked) { b.addEventListener('click', function () { pqAnswer(picked); }); })(choices[i]);
+      box.appendChild(b);
+    }
+    if ($('pqAnswer')) $('pqAnswer').hidden = true;
+    if ($('pqAnswerDetail')) { $('pqAnswerDetail').hidden = true; $('pqAnswerDetail').textContent = ''; }
+    if ($('pqNextBtn')) $('pqNextBtn').textContent = (pqState.idx + 1 >= pqState.total) ? '결과 보기' : '다음 문제';
+    var hist = readJson(K_HISTORY);
+    hist.lastKey = q.key;
+    hist.lastType = q.type;
+    writeJson(K_HISTORY, hist);
+  }
+
+  function pqAnswer(picked) {
+    if (pqState.answered) return;
+    pqState.answered = true;
+    var q = pqState.questions[pqState.idx];
+    var ok = picked === q.name;
+    if (ok) {
+      pqState.score += 1;
+      pqState.streak += 1;
+      if (pqState.streak > pqState.bestStreakSession) pqState.bestStreakSession = pqState.streak;
+    } else {
+      pqState.streak = 0;
+    }
+    var opts = $('pqChoices').querySelectorAll('.choice');
+    for (var i = 0; i < opts.length; i++) {
+      var b = opts[i];
+      var txtEl = b.querySelector('.choice-text');
+      var label = txtEl ? txtEl.textContent : '';
+      b.disabled = true;
+      if (label === q.name) b.classList.add('correct');
+      else if (label === picked) b.classList.add('wrong');
+      else b.classList.add('dim');
+    }
+    if ($('pqScoreText')) $('pqScoreText').textContent = '맞힘 ' + pqState.score + ' · 연속 ' + pqState.streak;
+    var res = $('pqAnswerResult');
+    if (res) {
+      res.textContent = ok ? '정답이에요!' : ('아쉬워요 — 정답은 ' + q.name);
+      res.className = 'answer-result ' + (ok ? 'ok' : 'no');
+    }
+    if ($('pqAnswerTitle')) $('pqAnswerTitle').textContent = pqTitleLine(q);
+    if ($('pqAnswerSummary')) $('pqAnswerSummary').textContent = q.type === 'song' ? (q.role + ' · ' + q.songTitle) : q.role;
+    var det = $('pqAnswerDetail');
+    if (det) {
+      if (q.type === 'song') { det.hidden = false; det.textContent = '가사 원문\n' + q.lyrics; }
+      else { det.hidden = true; det.textContent = ''; }
+    }
+    pqState.answers.push({ q: q, picked: picked, ok: ok });
+    if ($('pqAnswer')) $('pqAnswer').hidden = false;
+    refreshPqHeight();
+  }
+
+  function pqNext() {
+    if (!pqState.answered) return;
+    if (pqState.idx + 1 >= pqState.total) { pqFinish(); return; }
+    pqState.idx += 1;
+    renderPqQuestion();
+    refreshPqHeight();
+  }
+
+  function pqShowReview(a) {
+    var rev = $('pqReview');
+    if (!rev) return;
+    rev.textContent = '';
+    rev.hidden = false;
+    var q = a.q;
+    if (q.type === 'face') {
+      var thumb = document.createElement('div');
+      thumb.className = 'pq-review-thumb';
+      var img = document.createElement('img');
+      img.src = q.photo;
+      img.alt = q.name + ' 사진';
+      thumb.appendChild(img);
+      rev.appendChild(thumb);
+    } else {
+      var ly = document.createElement('blockquote');
+      ly.className = 'pq-lyrics';
+      ly.textContent = q.masked;
+      rev.appendChild(ly);
+    }
+    var title = document.createElement('p');
+    title.className = 'pq-review-title';
+    title.textContent = '정답 ' + pqTitleLine(q);
+    rev.appendChild(title);
+    var line = document.createElement('p');
+    line.className = 'pq-review-line';
+    line.textContent = q.role + (q.type === 'song' ? ' · ' + q.songTitle : '');
+    rev.appendChild(line);
+    if (q.type === 'song') {
+      var orig = document.createElement('p');
+      orig.className = 'pq-review-line';
+      orig.textContent = '가사 원문\n' + q.lyrics;
+      rev.appendChild(orig);
+    }
+    refreshPqHeight();
+  }
+
+  function pqFinish() {
+    pqState.active = false;
+    if ($('pqPlay')) $('pqPlay').hidden = true;
+    if ($('pqResult')) $('pqResult').hidden = false;
+    var total = pqState.total, score = pqState.score;
+    var pct = total ? Math.round(score / total * 100) : 0;
+    var type = pqState.type;
+    if ($('pqResultKicker')) $('pqResultKicker').textContent = TYPE_KICKER[type] || '선수 퀴즈 결과';
+    if ($('pqResultScore')) $('pqResultScore').textContent = score + ' / ' + total;
+    if ($('pqResultPct')) $('pqResultPct').textContent = '정답률 ' + pct + '%';
+    var msg;
+    if (pct === 100) msg = type === 'face' ? '완벽해요! 선수 얼굴을 모두 알아봤어요.' : (type === 'song' ? '완벽해요! 응원가 가사까지 모두 맞혔어요.' : '완벽해요! 선수 얼굴과 응원가를 모두 맞혔어요.');
+    else if (pct >= 80) msg = '훌륭해요! 틀린 문제는 아래에서 다시 확인해요.';
+    else if (pct >= 50) msg = '감이 좋아요! 틀린 문제를 다시 보고 한 번 더 풀어 봐요.';
+    else msg = '첫걸음이에요. 틀린 문제를 하나씩 다시 확인해 보세요.';
+    if ($('pqResultMsg')) $('pqResultMsg').textContent = msg;
+
+    var bests = readJson(K_BEST);
+    var old = bests[type];
+    var oldPct = (old && old.total) ? Math.round(old.score / old.total * 100) : -1;
+    var isNew = !old || pct > oldPct || (pct === oldPct && score > old.score);
+    var best = old;
+    if (isNew) {
+      best = { score: score, total: total, pct: pct, at: new Date().toISOString() };
+      bests[type] = best;
+      writeJson(K_BEST, bests);
+    }
+    var streaks = readJson(K_STREAK);
+    var bestStreak = Number(streaks[type]) || 0;
+    if (pqState.bestStreakSession > bestStreak) {
+      bestStreak = pqState.bestStreakSession;
+      streaks[type] = bestStreak;
+      writeJson(K_STREAK, streaks);
+    }
+    if ($('pqResultStreak')) $('pqResultStreak').textContent = pqState.bestStreakSession + '연속';
+    if ($('pqResultBestStreak')) $('pqResultBestStreak').textContent = bestStreak + '연속';
+    if ($('pqResultBest')) $('pqResultBest').textContent = pqBestText(best);
+
+    var wrong = pqState.answers.filter(function (a) { return !a.ok; });
+    if ($('pqWrongBox')) $('pqWrongBox').hidden = wrong.length === 0;
+    if ($('pqWrongCount')) $('pqWrongCount').textContent = wrong.length + '개';
+    var list = $('pqWrongList');
+    if (list) {
+      list.textContent = '';
+      wrong.forEach(function (a) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wrong-item';
+        var left = document.createElement('span'); left.textContent = pqTitleLine(a.q); b.appendChild(left);
+        var right = document.createElement('span'); right.className = 'wrong-cat'; right.textContent = (a.q.type === 'face') ? '얼굴' : '응원가'; b.appendChild(right);
+        b.addEventListener('click', function () { pqShowReview(a); });
+        list.appendChild(b);
+      });
+    }
+    if ($('pqReview')) { $('pqReview').hidden = true; $('pqReview').textContent = ''; }
+    if ($('pqWrongRetryBtn')) $('pqWrongRetryBtn').hidden = wrong.length === 0;
+    if ($('pqRetryBtn')) $('pqRetryBtn').textContent = '다시 풀기';
+    refreshPqHeight();
+  }
+
+  window.pqOnShow = function () {
+    if (pqState.active) { refreshPqHeight(); return; }
+    if ($('pqResult') && !$('pqResult').hidden) { refreshPqHeight(); return; }
+    updatePqStartInfo();
+    refreshPqHeight();
+  };
+  window.hubPlayerQuizInfo = function () {
+    var pools = pqRefreshPools();
+    return { roster: pools.roster.length, face: pools.face.length, song: pools.song.length, all: pools.all.length };
+  };
+
+  /* ---------- 이벤트 ---------- */
+  if ($('pqStartBtn')) $('pqStartBtn').addEventListener('click', function () { pqStart(); });
+  if ($('pqCountRange')) {
+    $('pqCountRange').addEventListener('input', function () {
+      var n = pqCountOf(pqState.pools || pqRefreshPools(), pqState.type);
+      if (n === 0) return;
+      var v = parseInt($('pqCountRange').value, 10) || 1;
+      pqCount = Math.max(1, Math.min(v, n));
+      updatePqStartInfo();
+      refreshPqHeight();
+    });
+  }
+  if ($('pqNextBtn')) $('pqNextBtn').addEventListener('click', function () { pqNext(); });
+  if ($('pqQuitBtn')) $('pqQuitBtn').addEventListener('click', function () { showPqStart(); });
+  if ($('pqRetryBtn')) $('pqRetryBtn').addEventListener('click', function () { pqStart(); });
+  if ($('pqWrongRetryBtn')) $('pqWrongRetryBtn').addEventListener('click', function () {
+    var wrongQs = pqState.answers.filter(function (a) { return !a.ok; }).map(function (a) { return a.q; });
+    if (wrongQs.length) pqBegin(wrongQs, pqState.type);
+  });
+  if ($('pqHomeBtn')) $('pqHomeBtn').addEventListener('click', function () { showPqStart(); });
+
+  /* ---------- 시작 ---------- */
+  updatePqStartInfo();
+  refreshPqHeight();
 })();
 </script>
 </body>
