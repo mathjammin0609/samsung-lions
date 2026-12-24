@@ -110,8 +110,13 @@
         '좌투좌타 투수', 마타 사진 photos/custom-id-4.jpg, 팀 응원가 16곡)을 정적 기본값(site-data.js·photos/)으로
         굽고 custom-id-4.jpg 를 프리캐시 · 74번 완전 삭제(PLAYERS·PLAYER_DETAILS·SONG_INDEX·응원가 카드/패널·
         photos/74.jpg·deleted 목록) · 관리자 '선수·코치 추가' 폼의 포지션·보직을 드롭다운 대신 직접 입력 텍스트칸
-        으로 교체(예시 등번호 99 · 이름 홍길동) · 기본 명단에 없는 번호는 deleted 에서 무시 */
-const CACHE_NAME = 'lions-web-v41';
+        으로 교체(예시 등번호 99 · 이름 홍길동) · 기본 명단에 없는 번호는 deleted 에서 무시
+   v42: 뉴스 날짜별 하루 기사 보기 — news-data.json 에 KST 날짜별 by_date(최근 30일 누적 보존)와
+        구글 뉴스 피드 노출·관련도 순위 pop_rank 추가(기존 latest·popular 필드 유지),
+        뉴스 탭 최신순·인기순 모두에서 가로 날짜 선택 바(12월 22일 … 12월 25일 · 오른쪽이 최신 · 자동 오른쪽 스크롤)로
+        선택한 날짜의 기사를 최신순(발행 시각) 또는 인기순(pop_rank 오름차순 · 순위 없으면 뒤에 최신순)으로 정렬,
+        상단 건수는 선택한 날짜의 N건, 오늘 기사가 아직 없으면 안내 + 어제 기사 보기 버튼 */
+const CACHE_NAME = 'lions-web-v42';
 const CORE_ASSETS = [
   './',
   './index.html',

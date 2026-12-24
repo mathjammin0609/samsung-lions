@@ -69,9 +69,10 @@ PLACEHOLDER_IMG_RE = re.compile(
     re.IGNORECASE,
 )
 
-MAX_LATEST = 40
+MAX_LATEST = 100          # 호환용 latest 상한 (v42: 40 → 100)
 MAX_POPULAR = 30
 POPULAR_WINDOW_DAYS = 7
+BY_DATE_KEEP_DAYS = 30    # 날짜별 by_date 는 최근 30일만 유지
 
 # 썸네일 확인은 기사당 최대 4개 요청(구글 페이지 → batchexecute → 원문 페이지 → 이미지 확인)이라
 # 요청당 타임아웃을 짧게 두고, 동시에 6개씩 처리합니다.
@@ -193,6 +194,7 @@ def parse_google(query):
             'published': parse_date(it.findtext('pubDate')),
             'thumb': rss_image(it),
             'desc': desc,
+            'feed': 'google',
             '_order': len(out),
         })
     return out
@@ -218,6 +220,7 @@ def parse_yonhap():
             'published': parse_date(it.findtext('pubDate')),
             'thumb': rss_image(it),
             'desc': desc,
+            'feed': 'yonhap',
             '_order': len(out),
         })
     return out
@@ -469,6 +472,116 @@ def resolve_thumbs(links, cached=None, timeout=THUMB_TIMEOUT):
     return thumbs
 
 
+def public_item(it, thumb):
+    dt_utc = it['published'].astimezone(timezone.utc)
+    dt_kst = dt_utc.astimezone(KST)
+    out = {
+        'title': it['title'],
+        'source': it['source'],
+        'link': it['link'],
+        'published_at': dt_utc.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'published_kst': dt_kst.strftime('%m.%d %H:%M'),
+        'thumb': thumb,
+    }
+    # 구글 뉴스 피드 노출·관련도 순위 (1이 가장 위). 연합뉴스 단독 기사 등 피드 순위가 없는 기사는 생략.
+    if it.get('pop_rank') is not None:
+        out['pop_rank'] = int(it['pop_rank'])
+    return out
+
+
+def public_dt(item):
+    """저장된 public 기사 dict 에서 발행 시각(UTC)을 복원한다."""
+    s = (item.get('published_at') or '').strip()
+    if s:
+        try:
+            return datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+        except Exception:
+            dt = parse_date(s)
+            if dt:
+                return dt
+    m = re.match(r'^(\d{1,2})\.(\d{1,2})\s+(\d{1,2}):(\d{2})$', (item.get('published_kst') or '').strip())
+    if m:
+        now_kst = datetime.now(timezone.utc).astimezone(KST)
+        year = now_kst.year
+        month = int(m.group(1))
+        if month - now_kst.month > 6:
+            year -= 1
+        try:
+            return datetime(year, month, int(m.group(2)), int(m.group(3)), int(m.group(4)),
+                            tzinfo=KST).astimezone(timezone.utc)
+        except Exception:
+            return None
+    return None
+
+
+def public_kst_date(item):
+    dt = public_dt(item)
+    return dt.astimezone(KST).strftime('%Y-%m-%d') if dt else ''
+
+
+def item_key(it):
+    link = (it.get('link') or '').strip()
+    if link:
+        return 'L:' + link
+    return 'T:' + norm_key(it.get('title') or '')
+
+
+def old_by_date(old_data):
+    """기존 news-data.json 에서 날짜별 기사 사본을 꺼낸다.
+
+    by_date 가 있으면 그대로, 없으면(v41 이전 데이터) latest/popular 를 KST 날짜별로 묶어 이관한다.
+    """
+    out = {}
+    if not isinstance(old_data, dict):
+        return out
+    bd = old_data.get('by_date')
+    if isinstance(bd, dict) and bd:
+        for d, arr in bd.items():
+            if not re.match(r'^\d{4}-\d{2}-\d{2}$', str(d)) or not isinstance(arr, list):
+                continue
+            items = [dict(x) for x in arr if isinstance(x, dict) and x.get('title') and x.get('link')]
+            if items:
+                out[d] = items
+        return out
+    for field in ('latest', 'popular'):
+        for it in old_data.get(field) or []:
+            if not isinstance(it, dict) or not it.get('title') or not it.get('link'):
+                continue
+            d = public_kst_date(it)
+            if not d:
+                continue
+            bucket = out.setdefault(d, [])
+            if any(item_key(x) == item_key(it) for x in bucket):
+                continue
+            # 예전 데이터에는 피드 노출 순위가 없으므로 pop_rank 는 넣지 않는다 (인기순에서는 뒤에 최신순으로 붙는다)
+            bucket.append(dict(it))
+    return out
+
+
+def merge_day(old_items, new_items):
+    """같은 날짜 기사 합치기 — 새 수집분이 우선, 썸네일·pop_rank 는 비어 있으면 예전 값 유지."""
+    by_key = {}
+    for it in old_items:
+        k = item_key(it)
+        if k and k not in by_key:
+            by_key[k] = dict(it)
+    for it in new_items:
+        k = item_key(it)
+        if not k:
+            continue
+        cur = dict(it)
+        prev = by_key.get(k)
+        if prev:
+            if not cur.get('thumb') and prev.get('thumb'):
+                cur['thumb'] = prev['thumb']
+            if cur.get('pop_rank') is None and prev.get('pop_rank') is not None:
+                cur['pop_rank'] = prev['pop_rank']
+        by_key[k] = cur
+    arr = list(by_key.values())
+    arr.sort(key=lambda x: x.get('published_at') or '', reverse=True)
+    return arr
+
+
 def build(old_data=None):
     raw = []
     errors = []
@@ -501,51 +614,93 @@ def build(old_data=None):
     if not items:
         raise RuntimeError('수집된 기사가 없습니다: ' + '; '.join(errors))
 
-    # 최신순: 발행 시각 내림차순
-    latest_sorted = sorted(items, key=lambda x: x['published'], reverse=True)
-    latest_items = latest_sorted[:MAX_LATEST]
+    # 인기순(노출·관련도) 순위: 실제 조회수 순위를 공개 RSS 로 얻을 수 없어,
+    # 구글 뉴스 피드에 노출된 순서를 그대로 pop_rank(1부터, 낮을수록 상위)로 기록한다.
+    # 연합뉴스 단독 기사처럼 구글 뉴스 피드에 없는 기사는 순위 없음(None).
+    pop_rank = 0
+    for it in items:
+        if it.get('feed') == 'google':
+            pop_rank += 1
+            it['pop_rank'] = pop_rank
+        else:
+            it['pop_rank'] = None
 
-    # 인기순: 실제 조회수 순위를 공개 RSS 로 얻을 수 없어, 구글 뉴스 피드 노출(관련도) 순서를 그대로 사용
+    # 최신순: 발행 시각 내림차순 (v42: 40건 제한 없이 하루 기사를 모두 보존)
+    latest_sorted = sorted(items, key=lambda x: x['published'], reverse=True)
+
+    # 인기순(호환용 popular 필드): 최근 7일 노출 순 30건
     cutoff = datetime.now(timezone.utc) - timedelta(days=POPULAR_WINDOW_DAYS)
     popular_pool = [it for it in items if it['published'] >= cutoff] or items
     popular_items = popular_pool[:MAX_POPULAR]
 
-    # 썸네일: 화면에 실제로 나가는 기사(최신 40 + 인기 30)의 링크만 찾는다.
-    # 이전 실행에서 같은 링크의 썸네일을 이미 찾았다면 재사용 (30분마다 반복 요청 줄이기).
-    cached = {}
+    # ---------- 썸네일 캐시: 기존 news-data.json 에서 확보된 thumb 재사용 (URL·제목 기준) ----------
+    cached_by_link = {}
+    cached_by_title = {}
+
+    def remember_thumb(x):
+        if not isinstance(x, dict) or not x.get('thumb'):
+            return
+        link = (x.get('link') or '').strip()
+        if link and link not in cached_by_link:
+            cached_by_link[link] = x['thumb']
+        nt = norm_key(x.get('title') or '')
+        if nt and nt not in cached_by_title:
+            cached_by_title[nt] = x['thumb']
+
     if isinstance(old_data, dict):
-        for key in ('latest', 'popular'):
-            for it in old_data.get(key) or []:
-                if isinstance(it, dict) and it.get('link') and it.get('thumb') and it['link'] not in cached:
-                    cached[it['link']] = it['thumb']
-    # RSS 자체에 썸네일이 들어 있는 기사(연합뉴스 등)는 그 값을 우선 사용
-    for it in latest_items + popular_items:
-        if it.get('thumb') and it['link'] not in cached:
-            cached[it['link']] = it['thumb']
-    need_links = []
-    for it in latest_items + popular_items:
-        if it['link'] not in need_links:
-            need_links.append(it['link'])
-    # 캐시에 이미 있는 링크는 resolve_thumbs 안에서 네트워크 없이 통과한다
-    thumbs = resolve_thumbs(need_links, cached=cached)
+        for field in ('latest', 'popular'):
+            for x in old_data.get(field) or []:
+                remember_thumb(x)
+        obd = old_data.get('by_date')
+        if isinstance(obd, dict):
+            for arr in obd.values():
+                for x in arr or []:
+                    remember_thumb(x)
+
+    def old_thumb_of(it):
+        link = (it.get('link') or '').strip()
+        return cached_by_link.get(link, '') or cached_by_title.get(norm_key(it.get('title') or ''), '')
+
+    # 새로 수집된 기사 전체가 대상 — 이전 실행에서 같은 링크/제목의 썸네일을 확보했으면 네트워크로 다시 확인하지 않고 재사용
+    cached = {}
+    fresh_links = []
+    for it in latest_sorted:
+        link = it['link']
+        if not link or link in cached:
+            continue
+        cached[link] = it.get('thumb') or old_thumb_of(it) or ''
+        fresh_links.append(link)
+    thumb_new_checked = sum(1 for l in fresh_links if not cached.get(l))
+    thumbs = resolve_thumbs(fresh_links, cached=cached)
 
     def thumb_of(it):
-        return it.get('thumb') or thumbs.get(it['link'], '') or ''
+        return it.get('thumb') or thumbs.get(it['link'], '') or old_thumb_of(it) or ''
 
-    def public(it):
-        dt_utc = it['published'].astimezone(timezone.utc)
-        dt_kst = dt_utc.astimezone(KST)
-        return {
-            'title': it['title'],
-            'source': it['source'],
-            'link': it['link'],
-            'published_at': dt_utc.strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'published_kst': dt_kst.strftime('%m.%d %H:%M'),
-            'thumb': thumb_of(it),
-        }
-
+    # ---------- 날짜별 by_date: 기존 by_date 와 병합해 지난 날짜 기사도 누적 보존 (최근 30일만) ----------
     now_utc = datetime.now(timezone.utc)
     now_kst = now_utc.astimezone(KST)
+    cutoff_date = (now_kst.date() - timedelta(days=BY_DATE_KEEP_DAYS - 1)).isoformat()
+
+    old_bd = old_by_date(old_data)
+    fresh_public = [public_item(it, thumb_of(it)) for it in latest_sorted]
+    fresh_by_date = {}
+    for p in fresh_public:
+        d = public_kst_date(p)
+        if not d or d < cutoff_date:
+            continue
+        fresh_by_date.setdefault(d, []).append(p)
+
+    by_date = {}
+    for d in sorted(set(old_bd) | set(fresh_by_date), reverse=True):
+        if d < cutoff_date:
+            continue
+        merged = merge_day(old_bd.get(d, []), fresh_by_date.get(d, []))
+        if merged:
+            by_date[d] = merged
+
+    by_date_items = [x for arr in by_date.values() for x in arr]
+    by_date_items.sort(key=lambda x: x.get('published_at') or '', reverse=True)
+    latest_items = by_date_items[:MAX_LATEST]
 
     data = {
         'updated_at': now_utc.strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -553,20 +708,25 @@ def build(old_data=None):
         'updated_at_kst': now_kst.strftime('%Y-%m-%d %H:%M KST'),
         'sources': ['Google 뉴스 RSS ("삼성 라이온즈" 검색)', '연합뉴스 스포츠 RSS'],
         'popular_label': '인기순 정렬 (노출 순)',
-        'popular_note': '인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.',
+        'popular_note': '인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서입니다.',
         'stats': {
             'fetched': len(raw),
             'photo_excluded': photo_out,
             'kept': len(items),
             'latest': len(latest_items),
             'popular': len(popular_items),
-            'thumb_latest': sum(1 for it in latest_items if thumb_of(it)),
-            'thumb_popular': sum(1 for it in popular_items if thumb_of(it)),
-            'thumb_unique_checked': len(need_links),
-            'thumb_unique_found': sum(1 for l in need_links if thumbs.get(l)),
+            'by_date_days': len(by_date),
+            'by_date_items': len(by_date_items),
+            'by_date_counts': {d: len(by_date[d]) for d in sorted(by_date)},
+            'thumb_latest': sum(1 for x in latest_items if x.get('thumb')),
+            'thumb_popular': sum(1 for x in popular_items if thumb_of(x)),
+            'thumb_unique_checked': len(fresh_links),
+            'thumb_unique_found': sum(1 for l in fresh_links if thumbs.get(l)),
+            'thumb_new_checked': thumb_new_checked,
         },
-        'latest': [public(it) for it in latest_items],
-        'popular': [public(it) for it in popular_items],
+        'by_date': {d: by_date[d] for d in sorted(by_date, reverse=True)},
+        'latest': latest_items,
+        'popular': [public_item(it, thumb_of(it)) for it in popular_items],
     }
     if errors:
         data['warnings'] = errors
@@ -575,7 +735,7 @@ def build(old_data=None):
 
 def content_key(data):
     return json.dumps(
-        {k: data.get(k) for k in ('popular_label', 'popular_note', 'latest', 'popular')},
+        {k: data.get(k) for k in ('popular_label', 'popular_note', 'by_date', 'latest', 'popular')},
         ensure_ascii=False, sort_keys=True,
     )
 
@@ -598,16 +758,16 @@ def main():
 
     # 기사 목록이 그대로면 updated_at 만 바뀌는 불필요한 커밋을 만들지 않는다
     if isinstance(old_data, dict) and content_key(old_data) == content_key(data):
-        print('fetch_news: no changes (%d latest, %d popular)' % (len(data['latest']), len(data['popular'])))
+        print('fetch_news: no changes (%d latest, %d popular, %d by_date days)' % (len(data['latest']), len(data['popular']), len(data['by_date'])))
         return
 
     new_text = json.dumps(data, ensure_ascii=False, indent=1) + '\n'
     with open(OUT_PATH, 'w', encoding='utf-8') as f:
         f.write(new_text)
     st = data['stats']
-    print('fetch_news: wrote %s — %d latest / %d popular (photo excluded %d, fetched %d, thumbs latest %d/%d, popular %d/%d)' % (
-        OUT_PATH, len(data['latest']), len(data['popular']),
-        st['photo_excluded'], st['fetched'], st['thumb_latest'], st['latest'], st['thumb_popular'], st['popular']))
+    print('fetch_news: wrote %s — %d latest / %d popular / by_date %d days %d items %s (photo excluded %d, fetched %d, thumbs latest %d/%d, popular %d/%d, new checks %d)' % (
+        OUT_PATH, len(data['latest']), len(data['popular']), st['by_date_days'], st['by_date_items'], st['by_date_counts'],
+        st['photo_excluded'], st['fetched'], st['thumb_latest'], st['latest'], st['thumb_popular'], st['popular'], st['thumb_new_checked']))
 
 
 if __name__ == '__main__':

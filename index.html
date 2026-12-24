@@ -2941,6 +2941,37 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .news-sort-btn.active { color: var(--text-strong); }
 .news-sort-btn.active .news-dot { background: var(--news-dot-active);
   box-shadow: 0 0 0 3px var(--news-dot-ring); }
+/* v42: 뉴스 날짜별 하루 기사 보기 — 최신순·인기순 모두에서 보이는 가로 날짜 선택 바 */
+.news-datebar { display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 -14px;
+  padding: 2px 8px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--hairline); }
+.news-datebar[hidden] { display: none; }
+.news-date-btn { flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-2);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.15s ease, background-color 0.15s ease; }
+.news-date-btn:active { background: var(--w08); }
+.news-date-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.news-date-btn.empty { color: var(--muted-2); font-weight: 600; }
+.news-date-btn.active { color: var(--link); font-weight: 800; }
 .news-list { margin-top: 4px; display: grid; gap: 0; }
 .news-row { display: flex;
   align-items: center;
@@ -6162,13 +6193,14 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     </div>
     <div class="news-bar">
       <div class="list-meta news-meta">
-        <span><strong id="newsCount">—</strong> 표시 · <span id="newsSortNote">최신순 정렬</span></span>
+        <span><strong id="newsCount">—</strong> · <span id="newsSortNote">최신순 정렬</span></span>
       </div>
       <div class="news-sort" role="tablist" aria-label="뉴스 정렬">
         <button class="news-sort-btn active" type="button" role="tab" aria-selected="true" data-nsort="latest"><span class="news-dot" aria-hidden="true"></span>최신순</button>
         <button class="news-sort-btn" type="button" role="tab" aria-selected="false" data-nsort="views"><span class="news-dot" aria-hidden="true"></span>인기순</button>
       </div>
     </div>
+    <div class="news-datebar" id="newsDateBar" role="tablist" aria-label="뉴스 날짜 선택" hidden></div>
     <div class="news-list" id="newsStack"></div>
     <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
   </section>
@@ -13175,6 +13207,8 @@ if ('serviceWorker' in navigator) {
     /* never scrollTo synchronously during the slide — soft scroll only after it settles */
     scheduleSoftScroll();
     persistState();
+    /* 뉴스 탭을 열면 날짜 선택 바가 오른쪽 최신 날짜(또는 선택한 날짜)를 보이도록 맞춘다 */
+    if (name === 'news') scrollNewsDateBar($('newsDateBar'), newsSelectedDate);
     /* 뉴스 탭·홈(최신 소식 2건)으로 오면 뉴스를 조용히 새로고침 (60초 간격 제한) */
     if (name === 'news' || name === 'home') loadNews({ silent: true });
   }
@@ -14629,6 +14663,142 @@ if ('serviceWorker' in navigator) {
   var newsLastKey = '';         /* 마지막으로 받은 news-data.json 내용 지문 — 같으면 다시 그리지 않음 */
   var NEWS_AUTO_MIN_INTERVAL_MS = 60000;   /* 자동(조용한) 새로고침은 최소 60초 간격 */
 
+  /* v42: 날짜별 하루 기사 보기 — 날짜 선택 바 + 날짜 안에서 최신순 발행 시각 / 인기순 구글 뉴스 노출·관련도 순 */
+  var newsSelectedDate = '';   /* 선택한 날짜 YYYY-MM-DD (KST) */
+
+  function newsKstToday() {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function newsDateKeyOf(n) {
+    if (!n) return '';
+    if (n.published_at) {
+      var t = Date.parse(n.published_at);
+      if (!isNaN(t)) return new Date(t + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+    var m = /^(\d{1,2})\.(\d{1,2})/.exec(String(n.published_kst || ''));
+    if (!m) return '';
+    var y = newsKstToday().slice(0, 4);
+    return y + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2);
+  }
+
+  function newsDateLabel(key) {
+    var p = String(key).split('-');
+    return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일';
+  }
+
+  function newsByDate() {
+    if (!newsData) return {};
+    var bd = newsData.by_date;
+    if (bd && typeof bd === 'object' && !Array.isArray(bd)) {
+      var out = {};
+      Object.keys(bd).forEach(function (k) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Array.isArray(bd[k]) && bd[k].length) out[k] = bd[k];
+      });
+      if (Object.keys(out).length) return out;
+    }
+    /* 하위 호환: by_date 가 없는 예전 news-data.json 이면 latest(+popular) 를 날짜별로 묶는다 */
+    var grouped = {}, seen = {};
+    (newsData.latest || []).concat(newsData.popular || []).forEach(function (n) {
+      var k = newsDateKeyOf(n);
+      if (!k) return;
+      var id = (n && (n.link || n.title)) || '';
+      if (id && seen[id]) return;
+      if (id) seen[id] = 1;
+      (grouped[k] = grouped[k] || []).push(n);
+    });
+    return grouped;
+  }
+
+  function newsDateKeys(bd) {
+    var keys = Object.keys(bd).sort();
+    var today = newsKstToday();
+    if (!keys.length) return [today];
+    /* 오늘(KST) 기사가 아직 없어도 맨 오른쪽에 오늘 날짜 칩은 둔다 — 누르면 '오늘 기사 없음' 안내 + 어제 기사 이동 버튼 */
+    if (keys.indexOf(today) === -1 && today > keys[keys.length - 1]) keys.push(today);
+    return keys;
+  }
+
+  function defaultNewsDate(keys, bd) {
+    var today = newsKstToday();
+    if (bd[today] && bd[today].length) return today;
+    for (var i = keys.length - 1; i >= 0; i--) {
+      if (bd[keys[i]] && bd[keys[i]].length) return keys[i];
+    }
+    return today;
+  }
+
+  function newsSortByDate(list, views) {
+    var rows = list.map(function (n, i) { return { n: n, i: i }; });
+    rows.sort(function (a, b) {
+      var x = a.n || {}, y = b.n || {};
+      if (views) {
+        /* 인기순: 구글 뉴스 피드 노출·관련도 순(pop_rank 낮을수록 상위), 순위 없는 기사는 뒤에 최신순 */
+        var ra = (typeof x.pop_rank === 'number') ? x.pop_rank : null;
+        var rb = (typeof y.pop_rank === 'number') ? y.pop_rank : null;
+        if (ra !== null && rb !== null && ra !== rb) return ra - rb;
+        if (ra !== null && rb === null) return -1;
+        if (ra === null && rb !== null) return 1;
+      }
+      var pa = String(x.published_at || ''), pb = String(y.published_at || '');
+      if (pa !== pb) return pa < pb ? 1 : -1;
+      return a.i - b.i;
+    });
+    return rows.map(function (r) { return r.n; });
+  }
+
+  function scrollNewsDateBar(bar, selected, snapEnd) {
+    if (!bar || !bar.querySelectorAll) return;
+    var btns = bar.querySelectorAll('[data-ndate]');
+    if (!btns.length) return;
+    var active = null;
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-ndate') === selected) active = btns[i];
+    }
+    /* 화면을 열 때·기본 선택(가장 최신 날짜)일 때는 오른쪽 끝까지 스크롤해 최신 날짜가 보이게 한다 */
+    if (snapEnd || !active || active === btns[btns.length - 1]) {
+      if (typeof bar.scrollTo === 'function') bar.scrollTo({ left: bar.scrollWidth, top: 0, behavior: 'auto' });
+      else bar.scrollLeft = bar.scrollWidth;
+      return;
+    }
+    if (typeof active.scrollIntoView === 'function') {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    }
+  }
+
+  function renderNewsDateBar(keys, bd, selected) {
+    var bar = $('newsDateBar');
+    if (!bar) return;
+    bar.hidden = false;
+    var sig = keys.join(',') + '|' + selected;
+    if (bar.getAttribute('data-sig') === sig) return;
+    var html = '';
+    keys.forEach(function (k) {
+      var on = k === selected;
+      var cnt = (bd[k] && bd[k].length) || 0;
+      html += '<button class="news-date-btn' + (on ? ' active' : '') + (cnt ? '' : ' empty') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ndate="' + k + '">' + esc(newsDateLabel(k)) + '</button>';
+    });
+    bar.innerHTML = html;
+    bar.setAttribute('data-sig', sig);
+    var btns = bar.querySelectorAll('[data-ndate]');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () { setNewsDate(b.getAttribute('data-ndate')); });
+      })(btns[i]);
+    }
+    var keysLast = keys[keys.length - 1];
+    var latestWithItems = defaultNewsDate(keys, bd);
+    scrollNewsDateBar(bar, selected, selected === keysLast || selected === latestWithItems);
+  }
+
+  function setNewsDate(key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return;
+    newsSelectedDate = key;
+    renderNews();
+    if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+  }
+
+
   document.querySelectorAll('[data-nsort]').forEach(function (b) {
     b.addEventListener('click', function () { setNewsSort(b.dataset.nsort); });
   });
@@ -14684,24 +14854,50 @@ if ('serviceWorker' in navigator) {
     var sortNoteEl = $('newsSortNote');
     var countEl = $('newsCount');
     var stack = $('newsStack');
+    var dateBar = $('newsDateBar');
     if (!stack) return;
 
     if (newsStatus !== 'ready' || !newsData) {
       if (countEl) countEl.textContent = newsStatus === 'error' ? '0건' : '—';
       if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬' : '최신순 정렬';
+      if (dateBar) { dateBar.hidden = true; dateBar.innerHTML = ''; dateBar.removeAttribute('data-sig'); }
       if (newsStatus === 'error') renderNewsEmpty('뉴스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', true);
       else renderNewsEmpty('뉴스를 불러오는 중…', false);
       return;
     }
 
-    var list = (views ? newsData.popular : newsData.latest) || [];
+    var bd = newsByDate();
+    var keys = newsDateKeys(bd);
+    if (!newsSelectedDate || keys.indexOf(newsSelectedDate) === -1) newsSelectedDate = defaultNewsDate(keys, bd);
+    /* 최신순·인기순 모두 선택한 날짜의 기사를 보여 준다 — 최신순: 발행 시각 최신순 / 인기순: pop_rank 노출 순 */
+    var list = newsSortByDate(bd[newsSelectedDate] || [], views);
+    renderNewsDateBar(keys, bd, newsSelectedDate);
+
     if (countEl) countEl.textContent = list.length + '건';
     if (sortNoteEl) sortNoteEl.textContent = views ? '인기순 정렬' : '최신순 정렬';
     var footEl = $('newsFoot');
     if (footEl && newsData.popular_note) {
       footEl.textContent = '구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. ' + newsData.popular_note;
     }
-    if (!list.length) { renderNewsEmpty('표시할 뉴스가 없어요.', false); return; }
+    if (!list.length) {
+      if (newsSelectedDate === newsKstToday()) {
+        /* 오늘 기사가 아직 0건: 짧은 안내 + 어제 즉 최신 날짜 기사로 이동 버튼 */
+        var prev = '';
+        for (var pi = keys.length - 1; pi >= 0; pi--) {
+          if (keys[pi] !== newsSelectedDate && (bd[keys[pi]] || []).length) { prev = keys[pi]; break; }
+        }
+        var yKey = new Date(Date.parse(newsSelectedDate + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+        var prevLabel = prev ? (prev === yKey ? '어제 기사 보기 · ' + newsDateLabel(prev) : newsDateLabel(prev) + ' 기사 보기') : '';
+        stack.innerHTML = '<div class="news-empty"><p class="news-empty-msg">오늘 올라온 기사가 아직 없어요.</p>' +
+          (prev ? '<button class="ghost-btn news-retry-btn news-date-move-btn" id="newsPrevDateBtn" type="button">' + esc(prevLabel) + '</button>' : '') +
+          '</div>';
+        var moveBtn = $('newsPrevDateBtn');
+        if (moveBtn) moveBtn.addEventListener('click', function () { setNewsDate(prev); });
+        return;
+      }
+      renderNewsEmpty('이 날 올라온 기사가 없어요.', false);
+      return;
+    }
 
     stack.innerHTML = '';
     list.forEach(function (n, i) {
@@ -14720,7 +14916,7 @@ if ('serviceWorker' in navigator) {
     try {
       return JSON.stringify([
         data.updated_at || '', data.updated_kst || '', data.popular_label || '', data.popular_note || '',
-        data.latest || [], data.popular || []
+        data.latest || [], data.popular || [], data.by_date || null
       ]);
     } catch (e) { return ''; }
   }
