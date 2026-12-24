@@ -7981,6 +7981,8 @@ function refreshRosterViews() {
     renderModalSongs(currentPlayer);
   }
   if (songBackdrop && songBackdrop.classList.contains('open')) { /* 패널 DOM 은 제자리에서 갱신됨 */ }
+  /* v37: Supabase 편집분(사진·선수)이 도착하면 선수 퀴즈 출제 풀(얼굴/응원가)과 시작 카드 개수·슬라이더도 갱신 */
+  if (typeof window.pqOnDataRefresh === 'function') window.pqOnDataRefresh();
 }
 
 /* ===== Supabase state 병합 · 저장 (정적 site-data.js 가 기본층, Supabase state 가 편집 레이어) ===== */
@@ -16657,6 +16659,12 @@ if ('serviceWorker' in navigator) {
   window.pqOnShow = function () {
     if (pqState.active) { refreshPqHeight(); return; }
     if ($('pqResult') && !$('pqResult').hidden) { refreshPqHeight(); return; }
+    updatePqStartInfo();
+    refreshPqHeight();
+  };
+  window.pqOnDataRefresh = function () {
+    if (pqState.active) return;
+    if ($('pqResult') && !$('pqResult').hidden) return;
     updatePqStartInfo();
     refreshPqHeight();
   };
