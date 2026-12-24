@@ -93,8 +93,13 @@
         현역 선수 중 등번호가 정해진 선수만 출제(0번 포함, 번호 미정 제외, 코치·감독·영구결번·숨김 제외)
         · 문제 화면에는 숫자만 표시(이름 스포일러 0) · 정답 뒤 유니폼 아래에 선수 사진·이름·포지션
         공개 · 얼굴 사진 카드 240px→200px 축소로 390×844에서 4번 보기까지 하단 탭 바 위에 노출
-        · 등번호 기록은 유형별(lions-player-quiz-best-v1·streak) */
-const CACHE_NAME = 'lions-web-v38';
+        · 등번호 기록은 유형별(lions-player-quiz-best-v1·streak)
+   v39: 등번호 카드 디자인을 지원님 원본 58 사진(1000078365 · 1080×739)과 똑같이 재현 —
+        점박이 메쉬 도트 패턴 제거 · 배경 실측 rgb(27,61,162)=#1B3DA2 매끈한 로열 블루(미세한 상하 명암만)
+        · 카드 비율 272×186(1080:739) · 흰 실 높이 77.8% · 위 16px·아래 7px·좌우 12.2% 여백 · 숫자 사이 gap 15.5px
+        · 0~9 자수 숫자를 1000078366 에서 다시 크롭(흰 실 마스크 거리 기반 알파로 바깥 진한 테두리·청록
+        지그재그 스티치까지 보존, 숫자 안쪽 구멍 투명) · 원본 58 비율에 맞춰 가로 0.86배 리샘플 · ?v=39 */
+const CACHE_NAME = 'lions-web-v39';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -109,16 +114,16 @@ const CORE_ASSETS = [
   './photos/logo.png',
   './photos/lions_emblem_1024.webp?v=29',
   './photos/v9_champions_emblem.webp?v=29',
-  './photos/digits/0.webp',
-  './photos/digits/1.webp',
-  './photos/digits/2.webp',
-  './photos/digits/3.webp',
-  './photos/digits/4.webp',
-  './photos/digits/5.webp',
-  './photos/digits/6.webp',
-  './photos/digits/7.webp',
-  './photos/digits/8.webp',
-  './photos/digits/9.webp',
+  './photos/digits/0.webp?v=39',
+  './photos/digits/1.webp?v=39',
+  './photos/digits/2.webp?v=39',
+  './photos/digits/3.webp?v=39',
+  './photos/digits/4.webp?v=39',
+  './photos/digits/5.webp?v=39',
+  './photos/digits/6.webp?v=39',
+  './photos/digits/7.webp?v=39',
+  './photos/digits/8.webp?v=39',
+  './photos/digits/9.webp?v=39',
   './photos/teams/kia.png',
   './photos/teams/kt.png',
   './photos/teams/lg.png',

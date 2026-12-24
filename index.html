@@ -4765,27 +4765,26 @@ html.theme-transition body * {
 #rpanel-quiz #pqTypeChips { gap: 5px; overflow-x: visible; }
 #rpanel-quiz #pqTypeChips .chip { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; gap: 4px; font-size: 12.5px; letter-spacing: -0.2px; }
 #rpanel-quiz #pqTypeChips .chip .chip-n { font-size: 11px; }
+/* v39 — 지원님 원본 58 사진(1000078365, 1080×739) 실측 재현:
+   매끈한 로열 블루 원단 rgb(27,61,162)=#1B3DA2 (점박이 메쉬 도트 제거 · 아주 미세한 상하 명암만)
+   카드 비율 1080:739 = 1.4614 → 272×186 · 흰 실 높이 575/739=77.8%(163px 이미지 = 흰 실 144.5px)
+   위 여백 99/739=13.4%(16px) · 아래 62/739=8.4%(7px) · 좌우 131.5/1080=12.2% · 숫자 사이 124/1080=11.5%(gap 15.5px) */
 .pq-jersey {
   margin: 12px auto 0;
   width: min(100%, 272px);
-  padding: 14px 12px 12px;
+  padding: 16px 0 7px;
   border-radius: 18px;
-  background-color: #074CA1;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.4px),
-    linear-gradient(180deg, #0D5BB8 0%, #074CA1 52%, #063F86 100%);
-  background-size: 4px 4px, 100% 100%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow);
+  background-color: #1B3DA2;
+  background-image: linear-gradient(180deg, #1C40A6 0%, #1B3DA2 52%, #193A9B 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 6px 16px rgba(3, 14, 40, 0.26);
   overflow: hidden;
 }
-.pq-jersey-digits { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 136px; }
-.pq-jersey-digits[data-len="1"] { min-height: 160px; }
-.pq-digit-img { display: block; height: 136px; width: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.pq-jersey-digits[data-len="1"] .pq-digit-img { height: 160px; }
+.pq-jersey-digits { display: flex; justify-content: center; align-items: center; gap: 15.5px; height: 163px; }
+.pq-jersey-digits[data-len="1"] { gap: 0; }
+.pq-digit-img { display: block; height: 163px; width: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .pq-jersey-reveal {
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.20);
   display: flex; align-items: center; justify-content: center; gap: 10px;
   text-align: left;
@@ -4804,14 +4803,14 @@ html.theme-transition body * {
 
 .pq-review-num {
   margin: 0 auto 10px;
-  padding: 10px 10px 8px;
+  padding: 10px 8px 8px;
   width: 132px;
   border-radius: 12px;
-  background-color: #074CA1;
-  background-image: linear-gradient(180deg, #0D5BB8 0%, #074CA1 52%, #063F86 100%);
-  display: flex; justify-content: center; align-items: center; gap: 2px;
+  background-color: #1B3DA2;
+  background-image: linear-gradient(180deg, #1C40A6 0%, #1B3DA2 52%, #193A9B 100%);
+  display: flex; justify-content: center; align-items: center; gap: 7px;
 }
-.pq-review-num .pq-digit-img { height: 68px; }
+.pq-review-num .pq-digit-img { height: 78px; }
 </style>
 </head>
 <body>
@@ -16328,10 +16327,10 @@ if ('serviceWorker' in navigator) {
     return out;
   }
 
-  /* v38 — 지원님이 제공한 삼성 유니폼 자수 0~9 이미지(photos/digits/N.webp, 투명 배경 크롭) */
+  /* v38 — 지원님이 제공한 삼성 유니폼 자수 0~9 이미지(photos/digits/N.webp, 투명 배경 크롭) · v39 재크롭(?v=39) */
   function pqDigitImg(ch) {
     if (!/^[0-9]$/.test(ch)) return '';
-    return '<img class="pq-digit-img" src="photos/digits/' + ch + '.webp" alt="" draggable="false">';
+    return '<img class="pq-digit-img" src="photos/digits/' + ch + '.webp?v=39" alt="" draggable="false">';
   }
   function pqJerseyHtml(digits) {
     var out = '';
