@@ -1,9 +1,10 @@
 /* 삼성라이온즈 정적 웹사이트 초기 데이터
-   Pickle 미니앱(29083409-14ff-48f3-9c76-81a2ef9a047a)의 사용자 편집 내용을 2026-12-20 기준으로 그대로 굽어 넣음.
-   - 추가 선수·코치: 백정현(1군 불펜코치), 오러클린(투수), 마타(투수 · 번호 미정)
-   - 숨김(결번): 74 사토시
-   - 커스텀 사진 5장: num:21, num:22, num:36, id:1, id:3 (photos/ 로컬 파일)
-   - 팀 응원가 수정 15곡 + 숨김 1곡(team:15 엘리제를 위하여) */
+   Pickle 미니앱(29083409-14ff-48f3-9c76-81a2ef9a047a)의 사용자 편집 내용을 2026-12-20 기준으로 굽어 넣고,
+   v41(2026-12-25)에서 Supabase app_state(updated_at 2026-12-23T10:57:23Z)의 편집분을 모두 기본값으로 다시 구움.
+   - 추가 선수·코치: 백정현(1군 불펜코치), 오러클린(좌투좌타 투수), 마타(우투우타 투수 · 번호 미정)
+   - 커스텀 사진 6장: num:21, num:22, num:36, id:1, id:3, id:4(마타) (photos/ 로컬 파일)
+   - 팀 응원가 수정 15곡 + 숨김 1곡(team:15 엘리제를 위하여)
+   - 74번은 기본 명단에서 완전 삭제 (deleted 목록에도 없음) */
 window.initialData = {
   "added": [
     {
@@ -25,7 +26,7 @@ window.initialData = {
       "id": 3,
       "num": null,
       "name": "오러클린",
-      "role": "투수",
+      "role": "좌투좌타 투수",
       "coach_group": "",
       "birth": "2000년 3월 14일",
       "entry": "2026년 삼성 라이온즈 부상 대체 외국인선수",
@@ -55,12 +56,11 @@ window.initialData = {
       "note": "190cm · 101kg 우완 강속구 투수. 2026년 NPB 요미우리 1군 7경기 2승 1패 ERA 2.65, 2군 16경기 6승 3패 ERA 2.59. 2026.12.18 삼성 라이온즈 영입."
     }
   ],
-  "deleted": [
-    74
-  ],
+  "deleted": [],
   "photos": {
     "id:1": "photos/custom-id-1.jpg",
     "id:3": "photos/custom-id-3.jpg",
+    "id:4": "photos/custom-id-4.jpg",
     "num:21": "photos/21.jpg",
     "num:22": "photos/22.jpg",
     "num:36": "photos/36.jpg"

@@ -105,8 +105,13 @@
         clip-path inset 으로 인디케이터가 덮은 구간만 --seg-active-ink 로 보여 4테마 모두 대비 4.5:1 이상 유지 ·
         클릭/스와이프 완료 시 본문 트랙과 같은 260ms cubic-bezier(0.22, 1, 0.36, 1) 안착 · 서브탭 sub-viewport 를
         좌우 -14px 전체 폭으로 넓히고 sub-panel 안쪽 padding 14px 로 옮겨 화면 가장자리에서 깔끔하게 자르고
-        인접 페이지 사이 28px 간격 유지 · 4테마 토큰 그대로 */
-const CACHE_NAME = 'lions-web-v40';
+        인접 페이지 사이 28px 간격 유지 · 4테마 토큰 그대로
+   v41: 현재 선수단을 기본값으로 고정 — Supabase app_state 편집분(추가 마타·오러클린·백정현, 오러클린
+        '좌투좌타 투수', 마타 사진 photos/custom-id-4.jpg, 팀 응원가 16곡)을 정적 기본값(site-data.js·photos/)으로
+        굽고 custom-id-4.jpg 를 프리캐시 · 74번 완전 삭제(PLAYERS·PLAYER_DETAILS·SONG_INDEX·응원가 카드/패널·
+        photos/74.jpg·deleted 목록) · 관리자 '선수·코치 추가' 폼의 포지션·보직을 드롭다운 대신 직접 입력 텍스트칸
+        으로 교체(예시 등번호 99 · 이름 홍길동) · 기본 명단에 없는 번호는 deleted 에서 무시 */
+const CACHE_NAME = 'lions-web-v41';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -131,6 +136,7 @@ const CORE_ASSETS = [
   './photos/digits/7.webp?v=39',
   './photos/digits/8.webp?v=39',
   './photos/digits/9.webp?v=39',
+  './photos/custom-id-4.jpg',
   './photos/teams/kia.png',
   './photos/teams/kt.png',
   './photos/teams/lg.png',
