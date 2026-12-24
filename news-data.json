@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-23T23:36:42Z",
- "updated_kst": "12.24 08:36",
- "updated_at_kst": "2026-12-24 08:36 KST",
+ "updated_at": "2026-12-24T00:55:11Z",
+ "updated_kst": "12.24 09:55",
+ "updated_at_kst": "2026-12-24 09:55 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,17 +9,25 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 200,
+  "fetched": 204,
   "photo_excluded": 4,
-  "kept": 96,
+  "kept": 99,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 38,
-  "thumb_popular": 28,
+  "thumb_latest": 36,
+  "thumb_popular": 26,
   "thumb_unique_checked": 48,
-  "thumb_unique_found": 45
+  "thumb_unique_found": 43
  },
  "latest": [
+  {
+   "title": "8억에서 310억, 27년 새 38.8배…프로야구 몸값 변천사 [머니볼]",
+   "source": "데일리안",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQXRxZFJick5Qc0t1TjBIVURmbFRLc2NEdDVzMm9pVmhuckpHZVRfREdkZEs2RWQ0T0RIbTRhMDBPT3kxSGttejNsQnlUWFNHaFRoZjlEVEEtQTlqajBtNF9vV004SUwwci1ZaUszR0diQTFSOHg2VmpzR3Q3Q2FsZm8yM1c3V2JTX0FtX1Vva01sVTZveW5lRHhVbUdYVWtjenhCX09WU1FfUC1ENVJCUkdzVlJPTWs1SkhFYXgycFhqWWM?oc=5",
+   "published_at": "2026-12-24T00:07:00Z",
+   "published_kst": "12.24 09:07",
+   "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1798034899067_1731284_m_1.jpg"
+  },
   {
    "title": "\"이재현-김영웅이 2할8푼 20홈런씩 해주면 진짜 끝장\" 왕조를 경험한 최형우가 그리는 삼성의 미래",
    "source": "조선일보",
@@ -51,6 +59,14 @@
    "published_at": "2026-12-23T21:10:00Z",
    "published_kst": "12.24 06:10",
    "thumb": "https://img.mydaily.co.kr/photos/2026/10/26/2026102621273255832_x.jpg"
+  },
+  {
+   "title": "\"이닝 소화만 문제, 폰세급 선수\" 삼성 이 선수 어떻게 데려왔나, ML 스카우트도 경악했다",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45aUNvVXJsZkJJYWVia3hFNmg0WVppZ050MUJyV0NDV1ZfbGw2amFkSkVoeG1YLVB2b21LeFU1aVlWN2ktalQ1Q2NtaEZPVlZKeHViMWxCb2sxYlA4emVpTw?oc=5",
+   "published_at": "2026-12-23T20:41:00Z",
+   "published_kst": "12.24 05:41",
+   "thumb": ""
   },
   {
    "title": "하루쯤 쉴 법도 한데…22일 호주서 귀국→23일 훈련 재개, 배찬승에게 휴식은 사치였다 “쉴 틈이 없다” [오!쎈 대구]",
@@ -91,14 +107,6 @@
    "published_at": "2026-12-23T05:54:48Z",
    "published_kst": "12.23 14:54",
    "thumb": "https://www.sportschosun.com/article/html/2026/12/23/2026122301001365500101911_w.jpg"
-  },
-  {
-   "title": "프로야구 FA 15명에 998억 사상 첫 ‘1천억’ 시대 열리나?",
-   "source": "동방일보",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4xd1liNE1oanFXVEVOdHQtbjdVNWx3eEZfR0RGWjVCQ0NOTHJVRF82SVJGdGRMR1E3QzRMbXU2eUVNX0pVTmFoQTd3RUwySHNwZkFSaU9yTENzSmxzdFE5bjhqX1ZlUkFjYXhoWC1vdzJpQU0?oc=5",
-   "published_at": "2026-12-23T05:11:12Z",
-   "published_kst": "12.23 14:11",
-   "thumb": "https://cdn.dongbangilbo.co.kr/news/thumbnail/202612/119312_140036_119_v150.jpg"
   },
   {
    "title": "프로야구 평균관중 1위, 삼성라이온즈파크엔 특별한 게 있다",
@@ -165,6 +173,14 @@
    "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
   },
   {
+   "title": "'도박 승부수?'...'매닝 악몽' 삼성, 리스크 없어야 하는 '12억 투자'→\"최저 연봉 수준, 메이저리그 복귀 가능\" 부활 기대감 전해졌다",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hYkNPSzR4VGN0dUhfZGNjMXQxNHh2c0hNcG9MTWVOa29hamZfRmZVbTFIWFhCaUtvbzBLVmllTnV2OWRnNHFMNzlQV09pUFhDdFJkdTllS3IwSHZYbERpVg?oc=5",
+   "published_at": "2026-12-22T12:32:00Z",
+   "published_kst": "12.22 21:32",
+   "thumb": ""
+  },
+  {
    "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
    "source": "네이트",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fNlFhTldRd2wzTnVRYVJKbFVaTEhFUHlLMTJkSkszZF9DWDN1LW1vUnBRTXJTRVpENkpGWmhxc2xGZG5TWVJQZUw3X1k3WklldUJURGVn?oc=5",
@@ -227,22 +243,6 @@
    "published_at": "2026-12-21T04:50:00Z",
    "published_kst": "12.21 13:50",
    "thumb": "https://newsimg.hankookilbo.com/2026/12/21/32d4fddb-32aa-466e-81cf-89080899fc16.jpg"
-  },
-  {
-   "title": "우승했다고 쉴 줄 알았더니…한겨울 라팍에서 마주친 삼성의 79세 베테랑 듀오 [오!쎈 대구]",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVU9BUzE3R0dySUZVSkxienpRQmRscklYREVvRzBXb1hGSXdiLUVoU0JsLU00c1p5LW5QemJ4NTFFb29tbGFGem1yNlJ6XzJRWExkdlU5Sk44LVRQMEJWT1ZkdFVwY0xQNGsxbDBVNm1iVnRCU2VyYmY0QzMwT1g1aFJNRQ?oc=5",
-   "published_at": "2026-12-21T04:12:00Z",
-   "published_kst": "12.21 13:12",
-   "thumb": "https://www.chosun.com/resizer/v2/MEZWCM3FMIYDQZRTME2DSZDDGE.jpg?auth=e9d9a2af3294db15bfa21bd3b12fb33293b2ed06b1eac6d4812170901a7fe4be&width=530&height=278&smart=true"
-  },
-  {
-   "title": "최형우-박찬호-김호령은 보내고, 홍창기에게는 100억 투자...KIA는 어떤 계산을 한 걸까",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNT3JxZldsR1RwYk9abXZhUEZuZDZMYTlDT1RSUi0yTVFORjV6N2JJZzV5ZV9oN3psYkJQbnNSekgzd3NlSWMyNTNoY3FVY3lDWHU1Q0tYV2E2a1U3Y01Qajd6bTlNYlF6V1d6UkVFVW1nYjVDd1puYjZPLWRBQnljak5lSQ?oc=5",
-   "published_at": "2026-12-21T02:54:00Z",
-   "published_kst": "12.21 11:54",
-   "thumb": "https://www.chosun.com/resizer/v2/GE4TOOJUMU4GGOLBGBSDIYZZMI.jpg?auth=62f07fe16692523edc385ebb04c931e95ddb45f291c1bcead607727448bd0a15&width=700&height=367&smart=true"
   },
   {
    "title": "삼성 164km 새 외인 SNS에 낯익은 이름이 한둘이 아니네…KBO 적응에 든든한 조력자 될까",
@@ -365,6 +365,22 @@
    "published_at": "2026-12-22T09:11:00Z",
    "published_kst": "12.22 18:11",
    "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612221428779009_6b2a0b1e1bd6d.jpg"
+  },
+  {
+   "title": "'도박 승부수?'...'매닝 악몽' 삼성, 리스크 없어야 하는 '12억 투자'→\"최저 연봉 수준, 메이저리그 복귀 가능\" 부활 기대감 전해졌다",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hYkNPSzR4VGN0dUhfZGNjMXQxNHh2c0hNcG9MTWVOa29hamZfRmZVbTFIWFhCaUtvbzBLVmllTnV2OWRnNHFMNzlQV09pUFhDdFJkdTllS3IwSHZYbERpVg?oc=5",
+   "published_at": "2026-12-22T12:32:00Z",
+   "published_kst": "12.22 21:32",
+   "thumb": ""
+  },
+  {
+   "title": "\"이닝 소화만 문제, 폰세급 선수\" 삼성 이 선수 어떻게 데려왔나, ML 스카우트도 경악했다",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45aUNvVXJsZkJJYWVia3hFNmg0WVppZ050MUJyV0NDV1ZfbGw2amFkSkVoeG1YLVB2b21LeFU1aVlWN2ktalQ1Q2NtaEZPVlZKeHViMWxCb2sxYlA4emVpTw?oc=5",
+   "published_at": "2026-12-23T20:41:00Z",
+   "published_kst": "12.24 05:41",
+   "thumb": ""
   },
   {
    "title": "프로야구 평균관중 1위, 삼성라이온즈파크엔 특별한 게 있다",
@@ -503,28 +519,12 @@
    "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
   },
   {
-   "title": "노시환 307억 원→구자욱 308억 원→김주원 310억 원…역대급 계약이 쏟아진다",
-   "source": "스포츠타임스",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zREJmMGNxZkFJUkRjQWdXWTBGaDVFRHpGOTJwR0xCN0k3TXdsTGlBSV8wdzJjVE1pQmRUTnZrd2E5RnVpYmlSUDFYRkNxd2FZN1ZXU3J4Z2ZYMVlRZlEybkZYcUFfeWh3SEw4ZE9vUUdUdFAzT2c?oc=5",
-   "published_at": "2026-12-23T22:23:57Z",
-   "published_kst": "12.24 07:23",
-   "thumb": "https://www.thesportstimes.co.kr/news/photo/202612/378625_43116_2354.jpg"
-  },
-  {
    "title": "[부고] 홍승원(프로야구 삼성 라이온즈 선수)씨 부친상",
    "source": "연합뉴스",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9sWjI1X1VzY2tDY1dFQ0xsNEVwRV9mdFRFOFBwYXl1djdwckNQaUtMUk5uTFh0cmNCcjZoOVlYaTBUbVNQS1dNT1pndkViUUlERzRzaExLMTdXd2vSAWBBVV95cUxOZXhPcVlQd1FNaHpfUFZYX2tFMi1YX24yelNyS3JySGYwWGlKT1ZKcG1tS2drYllnNk8zdjFMbzZSZVVHRWo0eWxEelhWNWtnY09OdjN6cUZUNlFaeUhyZUQ?oc=5",
    "published_at": "2026-12-18T06:14:54Z",
    "published_kst": "12.18 15:14",
    "thumb": ""
-  },
-  {
-   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
-   "published_at": "2026-12-17T12:59:00Z",
-   "published_kst": "12.17 21:59",
-   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
   },
   {
    "title": "삼성, 페덱 빈자리 채울 마타 영입",
@@ -543,12 +543,20 @@
    "thumb": "https://image.chosun.com/thumb_meta.png"
   },
   {
-   "title": "우승했다고 쉴 줄 알았더니…한겨울 라팍에서 마주친 삼성의 79세 베테랑 듀오 [오!쎈 대구]",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVU9BUzE3R0dySUZVSkxienpRQmRscklYREVvRzBXb1hGSXdiLUVoU0JsLU00c1p5LW5QemJ4NTFFb29tbGFGem1yNlJ6XzJRWExkdlU5Sk44LVRQMEJWT1ZkdFVwY0xQNGsxbDBVNm1iVnRCU2VyYmY0QzMwT1g1aFJNRQ?oc=5",
-   "published_at": "2026-12-21T04:12:00Z",
-   "published_kst": "12.21 13:12",
-   "thumb": "https://www.chosun.com/resizer/v2/MEZWCM3FMIYDQZRTME2DSZDDGE.jpg?auth=e9d9a2af3294db15bfa21bd3b12fb33293b2ed06b1eac6d4812170901a7fe4be&width=530&height=278&smart=true"
+   "title": "노시환 307억 원→구자욱 308억 원→김주원 310억 원…역대급 계약이 쏟아진다",
+   "source": "스포츠타임스",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zREJmMGNxZkFJUkRjQWdXWTBGaDVFRHpGOTJwR0xCN0k3TXdsTGlBSV8wdzJjVE1pQmRUTnZrd2E5RnVpYmlSUDFYRkNxd2FZN1ZXU3J4Z2ZYMVlRZlEybkZYcUFfeWh3SEw4ZE9vUUdUdFAzT2c?oc=5",
+   "published_at": "2026-12-23T22:23:57Z",
+   "published_kst": "12.24 07:23",
+   "thumb": "https://www.thesportstimes.co.kr/news/photo/202612/378625_43116_2354.jpg"
+  },
+  {
+   "title": "삼성 라이온즈, 후라도·디아즈와 재계약",
+   "source": "KBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14cWtFNkNtUVl6VEl6SFRsX3k5M3pXcnptejlXTGdSVGkxTkhtUnN0VFVCdmttX2lSc0VwNHZ1VGNUTTlNY1VXQ1NiNFBlbTFXWWUxTm90bXZDUUk?oc=5",
+   "published_at": "2026-12-17T12:59:00Z",
+   "published_kst": "12.17 21:59",
+   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg"
   },
   {
    "title": "김도영 400~500억원 초장기계약? ML 1억달러↑찜 했으니 즐거운 상상에 맡기는 걸로…韓은 좁아요",
@@ -559,14 +567,6 @@
    "thumb": "https://img.mydaily.co.kr/photos/2026/10/26/2026102621273255832_x.jpg"
   },
   {
-   "title": "FA 1천억원 앞둔 프로야구 \"쩐의 시대\"…역대 최대 계약도 봇물",
-   "source": "라디오코리아",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwNTdnMFJJR3RnN2lkNTFxZ3k0cTBqREhrZmlvbk4yQkRJb0JZaWdYa05xQ0FDQXRYQW02TVNxZEFDMXZiaEd4ck9RQ3lfdW1xQTVObk10YjUwT2pxby1J?oc=5",
-   "published_at": "2026-12-23T17:26:22Z",
-   "published_kst": "12.24 02:26",
-   "thumb": "https://rk-img-news.s3.us-west-2.amazonaws.com/2026/12/23/513632/1.jpg"
-  },
-  {
    "title": "\"페덱 떠난 자리는 160km 강속구 투수로\" 삼성라이온즈, 외국인 투수 브라이언 마타 영입",
    "source": "www.hidomin.com",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5MSWtUb2lmYWMwdk5KSlp4anR1eUVyelFRelNxX3dmY0VMQ1F4RGctMkV5RHBhVUNZcXpZMF9XQjJPWGQ2X3M3QThQNC1hYUJ6RnJ5YTNlbDNWRG5EMG1pZjhGdVR0RjRmX2c?oc=5",
@@ -575,12 +575,12 @@
    "thumb": "https://cdn.hidomin.com/news/photo/202612/734466_438348_413.jpg"
   },
   {
-   "title": "삼성 164km 새 외인 SNS에 낯익은 이름이 한둘이 아니네…KBO 적응에 든든한 조력자 될까",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdmE4alotaFlUQWpLLXIxTVhSYl81alphaG96THJkRTlnYkd4VjhkRTllbG92d0lKalNpeUsyVHJGbXQxY1NUUERxR3VkYm91WHN4UXdab3pWOW95bVZxbnBuMzlSM0h5YXZObjdaMWtOa0F3VlNfNVVGSnZsNjlGMEk0RQ?oc=5",
-   "published_at": "2026-12-20T23:41:00Z",
-   "published_kst": "12.21 08:41",
-   "thumb": "https://www.chosun.com/resizer/v2/G4ZWMYZYGA2WGYRUGBQTGMJZMY.jpg?auth=6c004009fca7fb5fdc642c29b7219aaa5e35d212f3e0c9c4c5046dc6ef0f5226&width=530&height=278&smart=true"
+   "title": "FA 1천억원 앞둔 프로야구 \"쩐의 시대\"…역대 최대 계약도 봇물",
+   "source": "라디오코리아",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwNTdnMFJJR3RnN2lkNTFxZ3k0cTBqREhrZmlvbk4yQkRJb0JZaWdYa05xQ0FDQXRYQW02TVNxZEFDMXZiaEd4ck9RQ3lfdW1xQTVObk10YjUwT2pxby1J?oc=5",
+   "published_at": "2026-12-23T17:26:22Z",
+   "published_kst": "12.24 02:26",
+   "thumb": "https://rk-img-news.s3.us-west-2.amazonaws.com/2026/12/23/513632/1.jpg"
   }
  ]
 }
