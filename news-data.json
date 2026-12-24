@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-24T21:35:15Z",
- "updated_kst": "12.25 06:35",
- "updated_at_kst": "2026-12-25 06:35 KST",
+ "updated_at": "2026-12-24T22:42:09Z",
+ "updated_kst": "12.25 07:42",
+ "updated_at_kst": "2026-12-25 07:42 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -9,17 +9,33 @@
  "popular_label": "인기순 정렬 (노출 순)",
  "popular_note": "인기순은 조회수 순위가 아니라 구글 뉴스 피드 노출 순서(관련도)입니다.",
  "stats": {
-  "fetched": 200,
+  "fetched": 204,
   "photo_excluded": 2,
   "kept": 99,
   "latest": 40,
   "popular": 30,
-  "thumb_latest": 34,
+  "thumb_latest": 36,
   "thumb_popular": 26,
-  "thumb_unique_checked": 42,
-  "thumb_unique_found": 35
+  "thumb_unique_checked": 46,
+  "thumb_unique_found": 40
  },
  "latest": [
+  {
+   "title": "'차명석 기다려라'…재계약한 우승 단장 이종열, 삼성 '장기 집권 체제' 본격 돌입",
+   "source": "m.maniareport.com",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ycldRNS1YRFBiYVFkdllaU0ZmYjNKMUdueFFWR1d0dWpzZXpqQ3lNclhETlJBUWtnREp1RFA0ajZ6c0MyVDVPbDVRZ0RLRnZGSko2Y0xCV0hFbWpxNXBvblVuS1BjU2dSdGtmLVY5T2pTOWIxa1RIbGc3SQ?oc=5",
+   "published_at": "2026-12-24T22:09:31Z",
+   "published_kst": "12.25 07:09",
+   "thumb": "https://cgeimage.commutil.kr/phpwas/restmb_allidxmake.php?pp=002&idx=999&simg=2026122308435605814091b55a0d5621122710579.jpg&nmt=19"
+  },
+  {
+   "title": "200승·200홀드·200안타…새해 프로야구 달굴 '200'의 도전",
+   "source": "뉴시스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8weXJOYVRLVG9BRnRIdk1OZlVxcEJmalh2UTZhLUppamtYMFFzd0dFYVVLRXY2V1pjZGNlY0hkeV93aURRd1dITG9BYVBlVmlUaGZCN3B3NWZ2MjFOdVFVT9IBeEFVX3lxTFBmWU9SVWF6emkzUGlTV0J0NXUtMkdMdE4yMWFka01kSlFDaUMybUhHMFBCQ0ZISTlSNS1DN2tpdnhDSVhaM1lzQjNOVGlrQlVaUTNGLXpnZWg4MmJSUjlDQTAwVGhZX2ZBckxVMjFSemNLQ25FMUlGVw?oc=5",
+   "published_at": "2026-12-24T22:00:00Z",
+   "published_kst": "12.25 07:00",
+   "thumb": "https://img1.newsis.com/2026/11/01/NISI20261101_0021513508_web.jpg"
+  },
   {
    "title": "\"디아즈가 안쓰럽다\" 한화 레전드, 왜 편들어 줬나…마타는 터지면 '폰세' 급이라는데",
    "source": "SPOTV NEWS",
@@ -189,6 +205,14 @@
    "thumb": "https://www.chosun.com/resizer/v2/5PI5Z3PQTJDNTOYIAHI52KUUSQ.jpg?auth=cc5ccc917e1f86475e156458edbfca4e10389c1149bc0906fac50a7888da515e&width=535&height=280&smart=true"
   },
   {
+   "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbzRueVFtT3BXV3ZqRXBBTE83cTN0ODNyZjdFMnJ6eGpYT1B3ZVJVSDBGQ0FBSWkya3p3dVJyTUtoQUtjR2gwZWJ2ZVhHYTV3a3JpcGFkelFSYnhPc2NTRXVfelVqaG02VVZ3R0RWYmpCbmFGUnBFVDRaaHd3dWlBZ3ZQdw?oc=5",
+   "published_at": "2026-12-22T20:21:20Z",
+   "published_kst": "12.23 05:21",
+   "thumb": "https://www.chosun.com/resizer/v2/KIRHWNY5NBHK5OCT6MM5GQIBXI.jpg?auth=ff3681895f79b221b1fe0355a93254c9fda5eed1d79784f500138c0b4c4493f8&width=700&height=367&smart=true"
+  },
+  {
    "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
    "source": "뉴스N연합",
    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1OWEJzMHludzhnSThDR0JYS1I2Z3g2MldVWFcwUGxpOU55VzNfWnQ4SzNjUnJvQ01TVTRwY2N3V3dIWHRxNTl6aGxB?oc=5",
@@ -197,20 +221,20 @@
    "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
   },
   {
-   "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
-   "source": "스포츠조선",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1WUkV5WlpJcEFUdk1NeXY2TlFVcGh2cjlUby1ZRHlDamRsTVNIeVZCMks4OEFXLWZoS1lobzdQUFVJeUVpQlFUQk5DMVJEV1dZYTJjTVh6bUFKOFpxdG1MbTZsZmdqNmdZQlhJellrOFNBVGhKUm1qQjlGX2dwdw?oc=5",
-   "published_at": "2026-12-22T15:09:04Z",
-   "published_kst": "12.23 00:09",
-   "thumb": "https://www.sportschosun.com/article/html/2026/12/22/2026122301001321500099011_w.jpg"
+   "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fNlFhTldRd2wzTnVRYVJKbFVaTEhFUHlLMTJkSkszZF9DWDN1LW1vUnBRTXJTRVpENkpGWmhxc2xGZG5TWVJQZUw3X1k3WklldUJURGVn?oc=5",
+   "published_at": "2026-12-22T09:11:00Z",
+   "published_kst": "12.22 18:11",
+   "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612221428779009_6b2a0b1e1bd6d.jpg"
   },
   {
-   "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMDA4dmhNSV83YmJKWC15Tk5wa3dSRVJVM1ZYNngxV3dkMS1BeV9Od0xuRzMtZVQyekZwcDhHT3VPdzExb2IyRVJLd1ZTeGYzbkVpcFdLMkVPNWFaaV9EbkhFT2dqM1E0eDZBb1NpajhVbEhnWFZhWjRXU0pCdFNuZlNvYw?oc=5",
-   "published_at": "2026-12-22T09:12:00Z",
-   "published_kst": "12.22 18:12",
-   "thumb": "https://www.chosun.com/resizer/v2/MVQWGY3BGY4GKYRQMNQTONJRMU.jpg?auth=aaa65b2aab0736dad8c598330d86a9dbc3b3d7ee73f0f7680512a6fb2be5f9aa&width=650&height=341&smart=true"
+   "title": "‘161㎞ 파이어볼러’ 삼성 新외인, 변수는 ‘건강’…안 아파야 ‘막강 선발진’ 구축 가능 [SS시선집중]",
+   "source": "스포츠서울",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZVzhkSEEwd2JnMFhiN3dUd3BCNnpESVBQV1lzcExHNzQwaFpJbVBfQm1DUTBmZmJGZEJ3VkZPYlpSN1hPOTI3dmNkYngwdU81ZzVDZmZmMm0?oc=5",
+   "published_at": "2026-12-22T06:07:14Z",
+   "published_kst": "12.22 15:07",
+   "thumb": "https://file.sportsseoul.com/news/cms/2026/12/22/news-p.v1.20261218.020c881fca61457280d6eec7eacde9bb_T1.jpg"
   },
   {
    "title": "2위는 삼성 라이온즈 우승…올해 스포츠 톱뉴스 압도적 '1위'는 이것",
@@ -219,14 +243,6 @@
    "published_at": "2026-12-22T00:58:00Z",
    "published_kst": "12.22 09:58",
    "thumb": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/22/202612220956164309.jpg"
-  },
-  {
-   "title": "삼성 라이온즈 후라도 잡고 왕좌 지킨다…12년 만에 정상 탈환",
-   "source": "재경일보",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE81ZDVfMm1ETzd5bHpRT3ZJZ1BjclhUZVdINm1iNDJXanR4SWRQV050QXJQXzRFRTFubkdsaUd4UFlMbEpuR24zQUVOcw?oc=5",
-   "published_at": "2026-12-22T00:51:02Z",
-   "published_kst": "12.22 09:51",
-   "thumb": ""
   },
   {
    "title": "우승 그다음을 준비하는 삼성…임창용 옛 동료 영입해 투수 유망주에 일본 야구 DNA 심는다",
@@ -277,6 +293,30 @@
    "thumb": "https://www.chosun.com/resizer/v2/GVSDOYZTMVSTOY3GMMZDINLDMQ.jpg?auth=ceff634ec944212ae00916c583fa645c86483263429312efb70b9bebd25ca4d6&width=700&height=367&smart=true"
   },
   {
+   "title": "삼성 164km 새 외인 SNS에 낯익은 이름이 한둘이 아니네…KBO 적응에 든든한 조력자 될까",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdmE4alotaFlUQWpLLXIxTVhSYl81alphaG96THJkRTlnYkd4VjhkRTllbG92d0lKalNpeUsyVHJGbXQxY1NUUERxR3VkYm91WHN4UXdab3pWOW95bVZxbnBuMzlSM0h5YXZObjdaMWtOa0F3VlNfNVVGSnZsNjlGMEk0RQ?oc=5",
+   "published_at": "2026-12-20T23:41:00Z",
+   "published_kst": "12.21 08:41",
+   "thumb": "https://www.chosun.com/resizer/v2/G4ZWMYZYGA2WGYRUGBQTGMJZMY.jpg?auth=6c004009fca7fb5fdc642c29b7219aaa5e35d212f3e0c9c4c5046dc6ef0f5226&width=530&height=278&smart=true"
+  },
+  {
+   "title": "“이 도시에 우승 반지 선사하고 싶다” 페덱의 첫 인터뷰가 떠올랐다…'164km' 새 외인도 첫 인사부터 'KS 2연패' 말하다",
+   "source": "미주중앙일보",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBBUktwTm9pUnJLWEdPekFfLXhXTjdsWVZ6TzdJS19DWFZpZW5IYlRYZUd6Vk1wN2RTb2lranFSSHN5SVBrVkZRbUtaRTh5MERQTlEySXVUOVdXMXB6SXY0WjRR?oc=5",
+   "published_at": "2026-12-20T16:53:00Z",
+   "published_kst": "12.21 01:53",
+   "thumb": "https://www.koreadaily.com/data/photo/thumbnail/2026/12/21/eda4f2cd-8526-4845-ae50-c97d9def710d.jpg"
+  },
+  {
+   "title": "삼성, 페덱 빈자리 채울 마타 영입",
+   "source": "대구신문",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc0VqX2hDNjNiMDdJSWRmM1pqM2tscEw1dmdyQzdNVlNKTUdNVzFXQWFTbWppaW95YnpDcXpxMUJXYzdyaVRHVGdrZEdGdnFsTlVGamxkZEs4SzNZcHUxR2xRcVp1QVByVzNN?oc=5",
+   "published_at": "2026-12-20T12:17:00Z",
+   "published_kst": "12.20 21:17",
+   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
+  },
+  {
    "title": "[스포츠10대뉴스] ⑤구자욱, 전격 SSG 이적…200억 건너뛴 프로야구 FA 300억 시대",
    "source": "연합뉴스",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yS3k3MjJheTRueEFxTTFCNExuNXRkOGw1Wkl4NUtDUVR6U29IYkhHT1hNWXFyZXhoRC1KblpHVmIxZjJfRjEyMkxOWDVWRXl3UTlDbTFZMEY1OXPSAWBBVV95cUxQc1FFS3lnYy1GTkMwakNUQTBPMzFFbC1DQlY3M0ExMWNPZG12TFdRY3JBNTFZczRmN2ZjSkhLVkxocnN2R0t1eVRuNGFVMmM2UTVGUGxkN0wtYkpCbzllUHY?oc=5",
@@ -293,55 +333,23 @@
    "thumb": "https://www.yeongnam.com/mnt/file/202612/news-p.v1.20261219.18b583192eb34a9fae18a241b67537f8_R.jpg"
   },
   {
-   "title": "최형우 소신 발언 \"30대 중반 넘으면 미래 가치 인정 안 해줘→나도 안 되면 미련 없이 그만둔다\"",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UNEl1UWpscTdrTm1XdmtOUXVUZ2VyTUM2b2pBVWNqSFRHcV9RcS1NOWdpdFZjbl9KbUtvRDNGRWp1bktoS3MwSEFlMWtIV0NmbUlfUTUyd3pKVmJVdzJPZVVUcnBkQkZIcGfSAW9BVV95cUxOX05zWUEzbGFIUms4ZFA1cjRzRGNHQU9ka2llN1Q3ak5HSFhTenB3NmNDQlc5NERDVWctd05TaTlFaUdCN0V6TjllYVJGbHllSkhvZGRUUjBma1Y2dTB6TVNweldVcGc0aENkU0Q5c1U?oc=5",
-   "published_at": "2026-12-19T16:11:00Z",
-   "published_kst": "12.20 01:11",
-   "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/12/2026121921365153135_1.jpg"
-  },
-  {
-   "title": "2027 KBO리그 3월 20일 개막, 삼성라이온즈 NC 상대 개막전",
+   "title": "420만 달러 외인 구성 완료 삼성라이온즈…커지는 기대감, 경계할 대목은?",
    "source": "대구MBC",
-   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qMVVqT1FRZlJocTJfSTQ4TXJBRzRaTEloUWg4Q3F5VHRTVUkxdmFMbXo1eWttMmRiOTV3UXAtOE1CTFhTb1NLUXNfa3Y?oc=5",
-   "published_at": "2026-12-19T05:00:00Z",
-   "published_kst": "12.19 14:00",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
+   "published_at": "2026-12-20T03:05:13Z",
+   "published_kst": "12.20 12:05",
    "thumb": ""
-  },
-  {
-   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
-   "source": "Tbc.co.kr",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
-   "published_at": "2026-12-18T11:55:15Z",
-   "published_kst": "12.18 20:55",
-   "thumb": ""
-  },
-  {
-   "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qR1dieDhXa0Nna083cFktUXZaOGRBQWtHVHozQTNBVGdhQWg0V1FrQkJETHgyY0YyWExaTm1YSS1nX0I4R3cyS3d5N1l3Y3JFWkFyX1ZCUUNEV1QwU2o0cFdJUExjdw?oc=5",
-   "published_at": "2026-12-18T10:40:00Z",
-   "published_kst": "12.18 19:40",
-   "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg"
-  },
-  {
-   "title": "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간…'삼린이' 우승 여운, 책장으로",
-   "source": "한국일보",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBdjVUbkJORnZNTUFuTjY1T2FuekpsMzdhN2dpVjZIVHBwU0k2b1JZcTJyVVpSbDRHdzRJNGN2VzhURnF0aVVSMjlzdHloWkNqT1hRR0VfWDM0WmI5TGtodDl6MTBSSXBFWWR1TlZ30gFzQVVfeXFMTzNBd3JSUHNOemRGdUt3d2x6X0tLRVBYelVDdEFwR2FXbnVyN2ZwYlpycUtRb2FURnBKVU05eWdvV2ZsX2dUa195TjZzZVFzS092N3VtaEhfaDBNTmM4akY3NllodC1TamlTUnVnWEZWSElsYw?oc=5",
-   "published_at": "2026-12-18T10:11:00Z",
-   "published_kst": "12.18 19:11",
-   "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
-  },
-  {
-   "title": "삼성라이온즈, 외국인 선수 구성 완료…오른팔 투수 마타 영입",
-   "source": "글로벌이코노믹",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPemF1X3c1TnpMS0VxX3BNd1BaNzU1dXRMbUQxZ2FPNDB6WW1XdE53V2RNeHJsYXlDdHFiM1NOeC13d1QwVFdpWm1ITWNMaEFvNjdoc1FSV2VaeDNUMXpWS2FwTDF3cVdyN1Ata1M4dU5MemRpVVp1SHpRbTJqbjZ3TnpiVQ?oc=5",
-   "published_at": "2026-12-18T09:53:42Z",
-   "published_kst": "12.18 18:53",
-   "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
   }
  ],
  "popular": [
+  {
+   "title": "200승·200홀드·200안타…새해 프로야구 달굴 '200'의 도전",
+   "source": "뉴시스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8weXJOYVRLVG9BRnRIdk1OZlVxcEJmalh2UTZhLUppamtYMFFzd0dFYVVLRXY2V1pjZGNlY0hkeV93aURRd1dITG9BYVBlVmlUaGZCN3B3NWZ2MjFOdVFVT9IBeEFVX3lxTFBmWU9SVWF6emkzUGlTV0J0NXUtMkdMdE4yMWFka01kSlFDaUMybUhHMFBCQ0ZISTlSNS1DN2tpdnhDSVhaM1lzQjNOVGlrQlVaUTNGLXpnZWg4MmJSUjlDQTAwVGhZX2ZBckxVMjFSemNLQ25FMUlGVw?oc=5",
+   "published_at": "2026-12-24T22:00:00Z",
+   "published_kst": "12.25 07:00",
+   "thumb": "https://img1.newsis.com/2026/11/01/NISI20261101_0021513508_web.jpg"
+  },
   {
    "title": "\"디아즈가 안쓰럽다\" 한화 레전드, 왜 편들어 줬나…마타는 터지면 '폰세' 급이라는데",
    "source": "SPOTV NEWS",
@@ -351,20 +359,20 @@
    "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1026718_2057503_8874.jpg"
   },
   {
-   "title": "김도영 400~500억원 초장기계약? ML 1억달러↑찜 했으니 즐거운 상상에 맡기는 걸로…韓은 좁아요",
-   "source": "네이트",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE01MzA0RWp6djdsQ1RrZm1MdFh3RWJNNVA0RmlpUElfOWxMcW9wTXVhUVVfUW9YcEd1ekpqamJobHk0ck9PSUVjSWU1dHd1REcxZHd4Y3Jn?oc=5",
-   "published_at": "2026-12-23T21:11:00Z",
-   "published_kst": "12.24 06:11",
-   "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/24/2026102621273255832_l.jpg"
-  },
-  {
    "title": "‘2군 출발→데뷔 첫 KS 우승’ 삼성 안방마님 꿈꾸는 26살 포수, “내년은 너야” 강민호 한마디에 “내가 보여줘야”",
    "source": "머니투데이",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAwQl9yMkdpQ3dzdWVJLTlXVFc5eU5BbS1pcWRzcDZDY1p2VFY2bzBJQ3NhNEJ3aklkMzM2dDBCTjRrUWgzSnpvTTVEeWpKbm0wMV9XdlBIQjBQc3lzcnA0U0UwTXNMT1Yxb3fSAW9BVV95cUxQdkx3MzVVejMxQ21ZcjdoY0JjUG56elVvSVhqTzBjcEtOYUtYdnFBdWx1WHo3TVIzdFhsQVdYZ2RVdWgyR2xBcWpVNmxTZzlhRTZRMlhWSGxYNWdqblQxM2hpb0ZJd2FLOV8xMEdCdjQ?oc=5",
    "published_at": "2026-12-23T22:10:00Z",
    "published_kst": "12.24 07:10",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1599,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/24/202612240509770975_1.jpg"
+  },
+  {
+   "title": "김도영 400~500억원 초장기계약? ML 1억달러↑찜 했으니 즐거운 상상에 맡기는 걸로…韓은 좁아요",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE01MzA0RWp6djdsQ1RrZm1MdFh3RWJNNVA0RmlpUElfOWxMcW9wTXVhUVVfUW9YcEd1ekpqamJobHk0ck9PSUVjSWU1dHd1REcxZHd4Y3Jn?oc=5",
+   "published_at": "2026-12-23T21:11:00Z",
+   "published_kst": "12.24 06:11",
+   "thumb": "https://news.nateimg.co.kr/orgImg/my/2026/12/24/2026102621273255832_l.jpg"
   },
   {
    "title": "“이재현-김영웅이 2할8푼 20홈런씩 해주면 진짜 끝장” 왕조를 경험한 최형우가 그리는 삼성의 미래",
@@ -399,6 +407,22 @@
    "thumb": "https://img.mydaily.co.kr/photos/2026/12/18/2026121816295079773_x.jpg"
   },
   {
+   "title": "삼성 새 외인이 얼마나 대단하길래…美 매체 벌써 빅리그 복귀 가능성 주목, \"한때 보스턴 최고 유망주 중 한 명\"",
+   "source": "네이트",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fNlFhTldRd2wzTnVRYVJKbFVaTEhFUHlLMTJkSkszZF9DWDN1LW1vUnBRTXJTRVpENkpGWmhxc2xGZG5TWVJQZUw3X1k3WklldUJURGVn?oc=5",
+   "published_at": "2026-12-22T09:11:00Z",
+   "published_kst": "12.22 18:11",
+   "thumb": "https://news.nateimg.co.kr/orgImg/pt/2026/12/22/202612221428779009_6b2a0b1e1bd6d.jpg"
+  },
+  {
+   "title": "‘161㎞ 파이어볼러’ 삼성 新외인, 변수는 ‘건강’…안 아파야 ‘막강 선발진’ 구축 가능 [SS시선집중]",
+   "source": "스포츠서울",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZVzhkSEEwd2JnMFhiN3dUd3BCNnpESVBQV1lzcExHNzQwaFpJbVBfQm1DUTBmZmJGZEJ3VkZPYlpSN1hPOTI3dmNkYngwdU81ZzVDZmZmMm0?oc=5",
+   "published_at": "2026-12-22T06:07:14Z",
+   "published_kst": "12.22 15:07",
+   "thumb": "https://file.sportsseoul.com/news/cms/2026/12/22/news-p.v1.20261218.020c881fca61457280d6eec7eacde9bb_T1.jpg"
+  },
+  {
    "title": "삼성의 미래 에이스 배찬승, 귀국 하루 만에 훈련 돌입",
    "source": "파이트타임즈",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9rdmU4MXZaWXdRLTlobkV0SkxfaTFqdnR3cENjRUloYkRibkhGNVBQaEFnaDNXZ0lqUml1VnJSWmM5aEQ1S3I0NFBqOEVsM2FzSHQ5dDVweTdlWFZ1NDhSWU9vQzJRUQ?oc=5",
@@ -408,11 +432,11 @@
   },
   {
    "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
-   "source": "스포츠조선",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1WUkV5WlpJcEFUdk1NeXY2TlFVcGh2cjlUby1ZRHlDamRsTVNIeVZCMks4OEFXLWZoS1lobzdQUFVJeUVpQlFUQk5DMVJEV1dZYTJjTVh6bUFKOFpxdG1MbTZsZmdqNmdZQlhJellrOFNBVGhKUm1qQjlGX2dwdw?oc=5",
-   "published_at": "2026-12-22T15:09:04Z",
-   "published_kst": "12.23 00:09",
-   "thumb": "https://www.sportschosun.com/article/html/2026/12/22/2026122301001321500099011_w.jpg"
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbzRueVFtT3BXV3ZqRXBBTE83cTN0ODNyZjdFMnJ6eGpYT1B3ZVJVSDBGQ0FBSWkya3p3dVJyTUtoQUtjR2gwZWJ2ZVhHYTV3a3JpcGFkelFSYnhPc2NTRXVfelVqaG02VVZ3R0RWYmpCbmFGUnBFVDRaaHd3dWlBZ3ZQdw?oc=5",
+   "published_at": "2026-12-22T20:21:20Z",
+   "published_kst": "12.23 05:21",
+   "thumb": "https://www.chosun.com/resizer/v2/KIRHWNY5NBHK5OCT6MM5GQIBXI.jpg?auth=ff3681895f79b221b1fe0355a93254c9fda5eed1d79784f500138c0b4c4493f8&width=700&height=367&smart=true"
   },
   {
    "title": "삼성라이온즈 든든한 센터 자원 '김지찬'···2027시즌 'FA로이드' 효과까지 보나?",
@@ -455,12 +479,20 @@
    "thumb": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/22/202612220956164309.jpg"
   },
   {
-   "title": "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간…'삼린이' 우승 여운, 책장으로",
-   "source": "한국일보",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBdjVUbkJORnZNTUFuTjY1T2FuekpsMzdhN2dpVjZIVHBwU0k2b1JZcTJyVVpSbDRHdzRJNGN2VzhURnF0aVVSMjlzdHloWkNqT1hRR0VfWDM0WmI5TGtodDl6MTBSSXBFWWR1TlZ30gFzQVVfeXFMTzNBd3JSUHNOemRGdUt3d2x6X0tLRVBYelVDdEFwR2FXbnVyN2ZwYlpycUtRb2FURnBKVU05eWdvV2ZsX2dUa195TjZzZVFzS092N3VtaEhfaDBNTmM4akY3NllodC1TamlTUnVnWEZWSElsYw?oc=5",
-   "published_at": "2026-12-18T10:11:00Z",
-   "published_kst": "12.18 19:11",
-   "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
+   "title": "'차명석 기다려라'…재계약한 우승 단장 이종열, 삼성 '장기 집권 체제' 본격 돌입",
+   "source": "m.maniareport.com",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ycldRNS1YRFBiYVFkdllaU0ZmYjNKMUdueFFWR1d0dWpzZXpqQ3lNclhETlJBUWtnREp1RFA0ajZ6c0MyVDVPbDVRZ0RLRnZGSko2Y0xCV0hFbWpxNXBvblVuS1BjU2dSdGtmLVY5T2pTOWIxa1RIbGc3SQ?oc=5",
+   "published_at": "2026-12-24T22:09:31Z",
+   "published_kst": "12.25 07:09",
+   "thumb": "https://cgeimage.commutil.kr/phpwas/restmb_allidxmake.php?pp=002&idx=999&simg=2026122308435605814091b55a0d5621122710579.jpg&nmt=19"
+  },
+  {
+   "title": "420만 달러 외인 구성 완료 삼성라이온즈…커지는 기대감, 경계할 대목은?",
+   "source": "대구MBC",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9PeHZER3dpTGJQVi11OGhCZjZEQ3RYd2txTURUd05sNjRYeVBMd2dGN3hoOXZ4Y3RpUjlFNHlDQzkxeU1PSGJnbXJTbUw?oc=5",
+   "published_at": "2026-12-20T03:05:13Z",
+   "published_kst": "12.20 12:05",
+   "thumb": ""
   },
   {
    "title": "삼성 라이온즈, 내년 3월 20일 홈에서 2027 정규시즌 개막전",
@@ -479,6 +511,14 @@
    "thumb": "https://www.imaeil.com/photos/2026/12/24/2026122411031281640_l.jpg"
   },
   {
+   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
+   "source": "Tbc.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
+   "published_at": "2026-12-18T11:55:15Z",
+   "published_kst": "12.18 20:55",
+   "thumb": ""
+  },
+  {
    "title": "2027 KBO리그 3월 20일 개막, 삼성라이온즈 NC 상대 개막전",
    "source": "대구MBC",
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5qMVVqT1FRZlJocTJfSTQ4TXJBRzRaTEloUWg4Q3F5VHRTVUkxdmFMbXo1eWttMmRiOTV3UXAtOE1CTFhTb1NLUXNfa3Y?oc=5",
@@ -487,12 +527,28 @@
    "thumb": ""
   },
   {
+   "title": "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간…'삼린이' 우승 여운, 책장으로",
+   "source": "한국일보",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBdjVUbkJORnZNTUFuTjY1T2FuekpsMzdhN2dpVjZIVHBwU0k2b1JZcTJyVVpSbDRHdzRJNGN2VzhURnF0aVVSMjlzdHloWkNqT1hRR0VfWDM0WmI5TGtodDl6MTBSSXBFWWR1TlZ30gFzQVVfeXFMTzNBd3JSUHNOemRGdUt3d2x6X0tLRVBYelVDdEFwR2FXbnVyN2ZwYlpycUtRb2FURnBKVU05eWdvV2ZsX2dUa195TjZzZVFzS092N3VtaEhfaDBNTmM4akY3NllodC1TamlTUnVnWEZWSElsYw?oc=5",
+   "published_at": "2026-12-18T10:11:00Z",
+   "published_kst": "12.18 19:11",
+   "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg"
+  },
+  {
    "title": "박진만 vs 마쓰이 맞대결이라니…‘KBO 챔피언’ 삼성, 日 명문 요미우리와 격돌",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVWp5SEtQaTUtdGlRX3lxZnBJTjJReElHbWlfTVFrVGtELXlUcGpUc0xGRHNITWtkRlR0LXdtMHBXSVZFUHpLcXBSZDIzVC1ZMU9hR1BleHZHT2pWbkF5YnRtbU5pM1d3YTBQUV9sSEt0Z3ZLMEZpbS0yOVRFY3E2SEVmOA?oc=5",
    "published_at": "2026-12-23T08:09:42Z",
    "published_kst": "12.23 17:09",
    "thumb": "https://www.chosun.com/resizer/v2/HEZGCNBVHBSGEZJQMFSTSNBTMU.jpg?auth=b11c0dce5a3bf955f75a87411597cb39d17b42ddd1ae3143fe83669e3db3d4d4&width=530&height=278&focal=276,151"
+  },
+  {
+   "title": "삼성, 페덱 빈자리 채울 마타 영입",
+   "source": "대구신문",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5yc0VqX2hDNjNiMDdJSWRmM1pqM2tscEw1dmdyQzdNVlNKTUdNVzFXQWFTbWppaW95YnpDcXpxMUJXYzdyaVRHVGdrZEdGdnFsTlVGamxkZEs4SzNZcHUxR2xRcVp1QVByVzNN?oc=5",
+   "published_at": "2026-12-20T12:17:00Z",
+   "published_kst": "12.20 21:17",
+   "thumb": "https://cdn.idaegu.co.kr/news/photo/202612/2026122101000645300037581.jpg"
   },
   {
    "title": "140km도 안되는 직구로 12승을 쓸어 담았다… 200승 넘어 송진우 210승까지 정조준, 양현종은 왜 여전히 위대한가",
@@ -511,22 +567,6 @@
    "thumb": "https://cdn.m-i.kr/news/photo/202612/2032809_2034030_59.jpg"
   },
   {
-   "title": "삼성 라이온즈, NPB 출신 외국인 투수 브라이언 마타 영입",
-   "source": "Tbc.co.kr",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaTVQbFY1dDV4dWxSZEU2Z2I3SFo5bXkyTXNNN0ZfZ1V0X3NhcDl4Q1p5eW5hbXNCNWRMT3psY0VRM3ZXajFjcEFselJycGZ5R2x2cEk3WkNmQ1N6enJXamdwLUo2TlZsdDZlTWJ2cTJRUHdKX0FEZU1xek1VQ3NmZHN4ZktPdw?oc=5",
-   "published_at": "2026-12-18T11:55:15Z",
-   "published_kst": "12.18 20:55",
-   "thumb": ""
-  },
-  {
-   "title": "삼성라이온즈, 외국인 선수 구성 완료…오른팔 투수 마타 영입",
-   "source": "글로벌이코노믹",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPemF1X3c1TnpMS0VxX3BNd1BaNzU1dXRMbUQxZ2FPNDB6WW1XdE53V2RNeHJsYXlDdHFiM1NOeC13d1QwVFdpWm1ITWNMaEFvNjdoc1FSV2VaeDNUMXpWS2FwTDF3cVdyN1Ata1M4dU5MemRpVVp1SHpRbTJqbjZ3TnpiVQ?oc=5",
-   "published_at": "2026-12-18T09:53:42Z",
-   "published_kst": "12.18 18:53",
-   "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
-  },
-  {
    "title": "술잔 받는 손 좀 보소! 완전히 한국 사람 다 됐네…‘삼성 복덩이’ 디아즈, 팬들과 행복한 저녁 식사",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORjJBaVV3QlNIRUVLWkt2aW5aRVZtaUhvQXVIWElfeVhHMThFQzZ1cWdxcWxDV3N1LW0zZFpiTWhIeWdOZFQxczhCcW5qUE5XNGZxVFpjY0ljOTBMSmlhSndNWm9uMjdBcHI5OHV1dlBlMmJRTFdROF9Ga1BvYnpmZWd2SQ?oc=5",
@@ -535,52 +575,12 @@
    "thumb": "https://www.chosun.com/resizer/v2/5PI5Z3PQTJDNTOYIAHI52KUUSQ.jpg?auth=cc5ccc917e1f86475e156458edbfca4e10389c1149bc0906fac50a7888da515e&width=535&height=280&smart=true"
   },
   {
-   "title": "[스포츠10대뉴스] ②프로야구 삼성, 12년 만에 한국시리즈 정상 탈환",
-   "source": "미주한국일보",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsXzNsMUhJVW5NUElRU1Vxbm5kbTlFUkpWUTV5NEFNQU9oUFRYeW9PSEV2bE1iTmJiR3duN0gtNHFYS1dkX1pkdDhOUUlQaTJSeFRHV1dn?oc=5",
-   "published_at": "2026-12-21T11:59:56Z",
-   "published_kst": "12.21 20:59",
-   "thumb": "https://wimg.koreatimes.com/news/cms/2026/12/21/news-a.v1.20261221.adc650dde67e4ef9bc4c980e35de06b2_T1.png"
-  },
-  {
-   "title": "[부고] 홍승원(프로야구 삼성 라이온즈 선수)씨 부친상",
-   "source": "연합뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9sWjI1X1VzY2tDY1dFQ0xsNEVwRV9mdFRFOFBwYXl1djdwckNQaUtMUk5uTFh0cmNCcjZoOVlYaTBUbVNQS1dNT1pndkViUUlERzRzaExLMTdXd2vSAWBBVV95cUxOZXhPcVlQd1FNaHpfUFZYX2tFMi1YX24yelNyS3JySGYwWGlKT1ZKcG1tS2drYllnNk8zdjFMbzZSZVVHRWo0eWxEelhWNWtnY09OdjN6cUZUNlFaeUhyZUQ?oc=5",
-   "published_at": "2026-12-18T06:14:54Z",
-   "published_kst": "12.18 15:14",
-   "thumb": ""
-  },
-  {
-   "title": "치킨도 맥주도 팬미팅도 공짜…야구팬 2천 명 신청한 닭동가리 `치맥데이`",
-   "source": "매일신문",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KbFlPdFBGaF96YW00RWV5U1VPMTBlakthZHdic09vbW54ZVhsY2NwR1R3Y1dXaTdkSjdvZlNRdGZkdlhVMHJtaTNabF9iWDMyeHd3bndMaVRqWkh0dVREQUN3?oc=5",
-   "published_at": "2026-12-24T07:41:29Z",
-   "published_kst": "12.24 16:41",
-   "thumb": "https://www.imaeil.com/photos/2026/12/24/2026122416370918467_l.jpg"
-  },
-  {
-   "title": "하루쯤 쉴 법도 한데…22일 호주서 귀국→23일 훈련 재개, 배찬승에게 휴식은 사치였다 \"쉴 틈이 없다\" [오!쎈 대구]",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOd25aeHhDMUEtMXRodDVpRV90N210ZElRazJXSTQ0SXVlQ1NCcV9kRVhla0MzWktfektENnctMlVGdTQ4cmlOT0JHenNzbVRlUkcyOWxYWUN2OEFVUUltZjNLb2xDd2R1YjkzeGxCWm56dDlCTDFGTmNZUTdDVGcwRGZ0QQ?oc=5",
-   "published_at": "2026-12-23T20:42:00Z",
-   "published_kst": "12.24 05:42",
-   "thumb": "https://www.chosun.com/resizer/v2/G44WEMLEMEZDGNDEGM3GGNDEMY.jpg?auth=8025fee4aeff8cc70d1748ba0dc80a92f636a060ef660ca81b10fd13a97af3be&width=530&height=278&smart=true"
-  },
-  {
-   "title": "우승 그다음을 준비하는 삼성…임창용 옛 동료 영입해 투수 유망주에 일본 야구 DNA 심는다",
-   "source": "조선일보",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTGZDd2VPVTZtSENOUUpzV2dEeWh4c0QtYjhKNk94S3BiaE5WQkE2ZFdfcDhveVdxd1NHMHF1NXNWcUNNTjZfM0ZnMVM5SFhoS0dPSkxnUC11bzl6bDBGUTFxVmVQNTJQODYzbnlCREp0eGlHU0FrNDc2aHlQaEdFcnZCOA?oc=5",
-   "published_at": "2026-12-22T00:12:00Z",
-   "published_kst": "12.22 09:12",
-   "thumb": "https://www.chosun.com/resizer/v2/G44DKMRQHFQTIOJSGE3TQMBZGI.jpg?auth=2585822093225af3d0d061e899a206ccbad03a9bf6d05a525aee8b2cac6b0497&width=470&height=246&smart=true"
-  },
-  {
-   "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
-   "source": "뉴스N연합",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1OWEJzMHludzhnSThDR0JYS1I2Z3g2MldVWFcwUGxpOU55VzNfWnQ4SzNjUnJvQ01TVTRwY2N3V3dIWHRxNTl6aGxB?oc=5",
-   "published_at": "2026-12-22T15:21:35Z",
-   "published_kst": "12.23 00:21",
-   "thumb": "https://img.ehom.kr/news/2026/12/16/f18b9bb4d45c355502f30bab039b65e1212747_thumb.png"
+   "title": "삼성라이온즈, 외국인 선수 구성 완료…오른팔 투수 마타 영입",
+   "source": "글로벌이코노믹",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPemF1X3c1TnpMS0VxX3BNd1BaNzU1dXRMbUQxZ2FPNDB6WW1XdE53V2RNeHJsYXlDdHFiM1NOeC13d1QwVFdpWm1ITWNMaEFvNjdoc1FSV2VaeDNUMXpWS2FwTDF3cVdyN1Ata1M4dU5MemRpVVp1SHpRbTJqbjZ3TnpiVQ?oc=5",
+   "published_at": "2026-12-18T09:53:42Z",
+   "published_kst": "12.18 18:53",
+   "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg"
   }
  ]
 }
