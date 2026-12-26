@@ -4907,6 +4907,407 @@ html.theme-transition body * {
   clip-path: inset(0 var(--seg-clip-r, 100%) 0 var(--seg-clip-l, 0px));
 }
 .seg-tabs.seg-slide.seg-dragging > .seg-indicator { transition: none; }
+
+/* ===== v43 — 오늘 탭: 2026 한국시리즈 최종전 3단(요약 카드 · 풀폭 그라운드 수비 배치 · 1~9번 타순표) ===== */
+.td-date {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.today-card .game-teams { padding: 12px 12px; }
+.today-card .team-name { font-size: 17px; }
+.today-card .team-note { font-size: 11.5px; }
+.today-card .game-vs { font-size: 16px; }
+.today-card .game-meta { font-size: 12px; }
+
+.lu-card {
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.lu-field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 200 / 205;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #337A3E;
+  isolation: isolate;
+}
+.lu-field svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.lu-p {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.lu-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(30px * var(--lu-s, 1));
+  height: calc(30px * var(--lu-s, 1));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  border: calc(1.5px * max(0.8, var(--lu-s, 1))) solid #FFFFFF;
+  background: #0B3E6B;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+  box-sizing: border-box;
+}
+.lu-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lu-p.pitcher .lu-face {
+  width: calc(34px * var(--lu-s, 1));
+  height: calc(34px * var(--lu-s, 1));
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.lu-tag {
+  position: absolute;
+  left: 0;
+  top: calc(12.5px * var(--lu-s, 1));
+  transform: translateX(-50%);
+  padding: calc(2.1px * var(--lu-s, 1)) calc(4.8px * var(--lu-s, 1));
+  border-radius: 999px;
+  background: rgba(4, 22, 11, 0.66);
+  color: #FFFFFF;
+  font-size: calc(7.6px * var(--lu-s, 1));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.lu-p.pitcher .lu-tag { top: calc(14px * var(--lu-s, 1)); }
+.lu-dh {
+  position: absolute;
+  left: 20%;
+  top: 81.5%;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.lu-dh-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(30px * var(--lu-s, 1));
+  height: calc(30px * var(--lu-s, 1));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  border: calc(1.5px * max(0.8, var(--lu-s, 1))) solid #FFFFFF;
+  background: #0B3E6B;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+  box-sizing: border-box;
+}
+.lu-dh-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lu-dh-pos {
+  position: absolute;
+  left: 0;
+  top: calc(-18px * var(--lu-s, 1));
+  transform: translate(-50%, -100%);
+  padding: calc(1.8px * var(--lu-s, 1)) calc(4.2px * var(--lu-s, 1));
+  border-radius: 999px;
+  background: rgba(4, 22, 11, 0.6);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: calc(5.9px * var(--lu-s, 1));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.lu-dh-tag {
+  position: absolute;
+  left: 0;
+  top: calc(12.5px * var(--lu-s, 1));
+  transform: translateX(-50%);
+  padding: calc(2.1px * var(--lu-s, 1)) calc(4.8px * var(--lu-s, 1));
+  border-radius: 999px;
+  background: rgba(4, 22, 11, 0.66);
+  color: #FFFFFF;
+  font-size: calc(7.6px * var(--lu-s, 1));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bat-card {
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bat-title {
+  padding: 13px 16px 11px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-2);
+}
+.bat-title + .bat-row.head { border-top: 1px solid var(--w07); }
+.bat-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 52px;
+  align-items: center;
+  column-gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.bat-row + .bat-row { border-top: 1px solid var(--w07); }
+.bat-row.head {
+  min-height: 36px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  background: var(--inset);
+  border-top: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.bat-no {
+  font-family: "Barlow Condensed", Pretendard, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.bat-card { --bat-face: 36px; --bat-gap: 10px; }
+.bat-name {
+  display: flex;
+  align-items: center;
+  gap: var(--bat-gap);
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+}
+.bat-face {
+  flex: 0 0 auto;
+  width: var(--bat-face);
+  height: var(--bat-face);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--w22);
+  background: #0B3E6B;
+  box-shadow: 0 1px 3px rgba(2, 12, 28, 0.30);
+  box-sizing: border-box;
+}
+.bat-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bat-name-txt {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bat-row.head span:nth-child(2) { padding-left: calc(var(--bat-face) + var(--bat-gap)); }
+.bat-pos {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-4);
+  white-space: nowrap;
+  text-align: right;
+}
+.bat-avg {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.bat-row.head .bat-pos,
+.bat-row.head .bat-avg {
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+@media (max-width: 380px) {
+  .lu-card { padding: 7px; }
+  .bat-title { padding: 12px 13px 10px; }
+  .bat-row { grid-template-columns: 38px minmax(0, 1fr) auto 48px; column-gap: 8px; padding: 0 13px; }
+  .bat-card { --bat-face: 33px; --bat-gap: 8px; }
+}
+@media (min-width: 600px) {
+  .td-date { font-size: 13px; }
+  .today-card .team-name { font-size: 20px; }
+  .today-card .team-note { font-size: 13px; }
+  .today-card .game-vs { font-size: 18px; }
+  .today-card .game-meta { font-size: 13.5px; }
+  .bat-row { grid-template-columns: 56px minmax(0, 1fr) auto 62px; padding: 0 20px; min-height: 56px; }
+  .bat-title { padding: 15px 20px 12px; font-size: 15px; }
+  .bat-row.head { font-size: 13px; }
+  .bat-no { font-size: 23px; }
+  .bat-name { font-size: 17px; }
+  .bat-pos { font-size: 14.5px; }
+  .bat-avg { font-size: 15.5px; }
+}
+html[data-theme="light"] .lu-card,
+html[data-theme="light"] .bat-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.10); }
+
+/* ===== v43 — 1군 엔트리: 2026 한국시리즈 엔트리(30명, 투수·포수·내야수·외야수) ===== */
+.entry-head {
+  margin-top: 12px;
+  padding: 0 2px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-2);
+}
+.entry-group { margin-top: 14px; }
+.entry-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 7px;
+}
+.entry-group-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-4);
+}
+.entry-group-count {
+  font-family: "Barlow Condensed", Pretendard, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted-2);
+}
+.entry-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.entry-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 9px 8px 8px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.entry-card:active { transform: scale(0.97); }
+.entry-card:hover { border-color: var(--hover-border-3); }
+.entry-card.is-static { cursor: default; }
+.entry-card.is-static:active { transform: none; }
+.entry-thumb {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--w22);
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+.entry-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.entry-thumb-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--photo-fallback-bg);
+  color: var(--text-2);
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+}
+.entry-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.entry-top {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+.entry-num {
+  flex: 0 0 auto;
+  font-family: "Barlow Condensed", Pretendard, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.entry-name {
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.entry-role {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 600px) {
+  .entry-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .entry-thumb { width: 48px; height: 48px; }
+  .entry-head { font-size: 15px; }
+  .entry-name { font-size: 15.5px; }
+  .entry-role { font-size: 11.5px; }
+}
+@media (min-width: 820px) {
+  .entry-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.10); }
 </style>
 </head>
 <body>
@@ -5052,61 +5453,57 @@ html.theme-transition body * {
     </div>
 
     <div class="sub-panel" id="rpanel-entry" data-subgroup="roster" data-subkey="entry">
-      <div class="rank-bar">
-        <div class="rank-bar-main">
-          <span class="rank-bar-title">1군 엔트리 요약</span>
-          <span class="rank-bar-sub">포지션별 인원 자리</span>
+      <div class="entry-head" id="ksEntryHead">2026 한국시리즈 엔트리 · 30명</div>
+      <section class="entry-group" data-group="pitcher" aria-label="투수 13명">
+        <div class="entry-group-head"><span class="entry-group-title">투수</span><span class="entry-group-count">13명</span></div>
+        <div class="entry-list">
+          <button class="entry-card" type="button" data-num="17"><span class="entry-thumb"><img src="photos/17.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">17</span><span class="entry-name">이재희</span></span><span class="entry-role">우투좌타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="18"><span class="entry-thumb"><img src="photos/18.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">18</span><span class="entry-name">원태인</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="20"><span class="entry-thumb"><img src="photos/20.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">20</span><span class="entry-name">최원태</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="26"><span class="entry-thumb"><img src="photos/26.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">26</span><span class="entry-name">이승현</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="27"><span class="entry-thumb"><img src="photos/27.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">27</span><span class="entry-name">김태훈</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="28"><span class="entry-thumb"><img src="photos/28.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">28</span><span class="entry-name">이승민</span></span><span class="entry-role">좌투좌타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="38"><span class="entry-thumb"><img src="photos/38.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">38</span><span class="entry-name">임기영</span></span><span class="entry-role">우언우타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="42"><span class="entry-thumb"><img src="photos/42.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">42</span><span class="entry-name">양창섭</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
+          <button class="entry-card" type="button" data-num="55"><span class="entry-thumb"><img src="photos/55.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">55</span><span class="entry-name">배찬승</span></span><span class="entry-role">좌투좌타 · 투수</span></span></button>
+          <div class="entry-card is-static" data-num="59"><span class="entry-thumb entry-thumb-badge" aria-hidden="true">페</span><span class="entry-text"><span class="entry-top"><span class="entry-num">59</span><span class="entry-name">페덱</span></span><span class="entry-role">우투우타 · 투수</span></span></div>
+          <button class="entry-card" type="button" data-num="60"><span class="entry-thumb"><img src="photos/60.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">60</span><span class="entry-name">장찬희</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
+          <div class="entry-card is-static" data-num="74"><span class="entry-thumb entry-thumb-badge" aria-hidden="true">사</span><span class="entry-text"><span class="entry-top"><span class="entry-num">74</span><span class="entry-name">사토시</span></span><span class="entry-role">우투우타 · 투수</span></span></div>
+          <button class="entry-card" type="button" data-num="75"><span class="entry-thumb"><img src="photos/75.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">75</span><span class="entry-name">후라도</span></span><span class="entry-role">우투우타 · 투수</span></span></button>
         </div>
-        <span class="pill-proto">시즌 준비 중 · 비실시간</span>
-      </div>
-      <div class="entry-grid" aria-label="포지션별 1군 엔트리 인원 자리">
-        <div class="entry-cell"><span class="entry-k">투수</span><span class="entry-count"><span class="entry-v">—</span><span class="entry-u">명</span></span></div>
-        <div class="entry-cell"><span class="entry-k">포수</span><span class="entry-count"><span class="entry-v">—</span><span class="entry-u">명</span></span></div>
-        <div class="entry-cell"><span class="entry-k">내야</span><span class="entry-count"><span class="entry-v">—</span><span class="entry-u">명</span></span></div>
-        <div class="entry-cell"><span class="entry-k">외야</span><span class="entry-count"><span class="entry-v">—</span><span class="entry-u">명</span></span></div>
-      </div>
-      <div class="rank-bar">
-        <div class="rank-bar-main">
-          <span class="rank-bar-title">최근 등록 / 말소 변동</span>
-          <span class="rank-bar-sub">등록 · 말소 이력 자리</span>
+      </section>
+      <section class="entry-group" data-group="catcher" aria-label="포수 3명">
+        <div class="entry-group-head"><span class="entry-group-title">포수</span><span class="entry-group-count">3명</span></div>
+        <div class="entry-list">
+          <button class="entry-card" type="button" data-num="24"><span class="entry-thumb"><img src="photos/24.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">24</span><span class="entry-name">김도환</span></span><span class="entry-role">우투우타 · 포수</span></span></button>
+          <button class="entry-card" type="button" data-num="46"><span class="entry-thumb"><img src="photos/46.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">46</span><span class="entry-name">장승현</span></span><span class="entry-role">우투우타 · 포수</span></span></button>
+          <button class="entry-card" type="button" data-num="47"><span class="entry-thumb"><img src="photos/47.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">47</span><span class="entry-name">강민호</span></span><span class="entry-role">우투우타 · 포수</span></span></button>
         </div>
-        <span class="pill-proto">시즌 준비 중 · 비실시간</span>
-      </div>
-      <div class="rank-list" aria-label="최근 등록·말소 변동 구조">
-        <div class="move-item">
-          <span class="move-badge">등록 / 말소</span>
-          <span class="move-main">
-            <span class="rank-item-label">선수명 · 포지션 자리</span>
-            <span class="skel w70" aria-hidden="true"></span>
-          </span>
-          <span class="move-date">—</span>
+      </section>
+      <section class="entry-group" data-group="infield" aria-label="내야수 7명">
+        <div class="entry-group-head"><span class="entry-group-title">내야수</span><span class="entry-group-count">7명</span></div>
+        <div class="entry-list">
+          <button class="entry-card" type="button" data-num="0"><span class="entry-thumb"><img src="photos/00.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">0</span><span class="entry-name">디아즈</span></span><span class="entry-role">좌투좌타 · 1루수</span></span></button>
+          <button class="entry-card" type="button" data-num="7"><span class="entry-thumb"><img src="photos/07.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">7</span><span class="entry-name">이재현</span></span><span class="entry-role">우투우타 · 유격수</span></span></button>
+          <button class="entry-card" type="button" data-num="9"><span class="entry-thumb"><img src="photos/09.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">9</span><span class="entry-name">박계범</span></span><span class="entry-role">우투우타 · 내야수</span></span></button>
+          <button class="entry-card" type="button" data-num="16"><span class="entry-thumb"><img src="photos/16.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">16</span><span class="entry-name">류지혁</span></span><span class="entry-role">우투좌타 · 2루수</span></span></button>
+          <button class="entry-card" type="button" data-num="30"><span class="entry-thumb"><img src="photos/30.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">30</span><span class="entry-name">김영웅</span></span><span class="entry-role">우투좌타 · 3루수</span></span></button>
+          <button class="entry-card" type="button" data-num="56"><span class="entry-thumb"><img src="photos/56.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">56</span><span class="entry-name">김상준</span></span><span class="entry-role">우투좌타 · 내야수</span></span></button>
+          <button class="entry-card" type="button" data-num="61"><span class="entry-thumb"><img src="photos/61.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">61</span><span class="entry-name">전병우</span></span><span class="entry-role">우투우타 · 내야수</span></span></button>
         </div>
-        <div class="move-item">
-          <span class="move-badge">등록 / 말소</span>
-          <span class="move-main">
-            <span class="rank-item-label">선수명 · 포지션 자리</span>
-            <span class="skel w60" aria-hidden="true"></span>
-          </span>
-          <span class="move-date">—</span>
+      </section>
+      <section class="entry-group" data-group="outfield" aria-label="외야수 7명">
+        <div class="entry-group-head"><span class="entry-group-title">외야수</span><span class="entry-group-count">7명</span></div>
+        <div class="entry-list">
+          <div class="entry-card is-static" data-num="5"><span class="entry-thumb"><img src="photos/05_koo.webp" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">5</span><span class="entry-name">구자욱</span></span><span class="entry-role">우투좌타 · 외야수</span></span></div>
+          <button class="entry-card" type="button" data-num="32"><span class="entry-thumb"><img src="photos/32.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">32</span><span class="entry-name">김헌곤</span></span><span class="entry-role">우투우타 · 외야수</span></span></button>
+          <button class="entry-card" type="button" data-num="34"><span class="entry-thumb"><img src="photos/34.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">34</span><span class="entry-name">최형우</span></span><span class="entry-role">우투좌타 · 좌익수</span></span></button>
+          <button class="entry-card" type="button" data-num="39"><span class="entry-thumb"><img src="photos/39.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">39</span><span class="entry-name">김성윤</span></span><span class="entry-role">좌투좌타 · 외야수</span></span></button>
+          <button class="entry-card" type="button" data-num="44"><span class="entry-thumb"><img src="photos/44.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">44</span><span class="entry-name">김현준</span></span><span class="entry-role">좌투좌타 · 외야수</span></span></button>
+          <button class="entry-card" type="button" data-num="58"><span class="entry-thumb"><img src="photos/58.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">58</span><span class="entry-name">김지찬</span></span><span class="entry-role">우투좌타 · 중견수</span></span></button>
+          <button class="entry-card" type="button" data-num="66"><span class="entry-thumb"><img src="photos/66.jpg" alt="" loading="lazy" decoding="async"></span><span class="entry-text"><span class="entry-top"><span class="entry-num">66</span><span class="entry-name">박승규</span></span><span class="entry-role">우투우타 · 우익수</span></span></button>
         </div>
-        <div class="move-item">
-          <span class="move-badge">등록 / 말소</span>
-          <span class="move-main">
-            <span class="rank-item-label">선수명 · 포지션 자리</span>
-            <span class="skel w65" aria-hidden="true"></span>
-          </span>
-          <span class="move-date">—</span>
-        </div>
-        <div class="move-item">
-          <span class="move-badge">등록 / 말소</span>
-          <span class="move-main">
-            <span class="rank-item-label">선수명 · 포지션 자리</span>
-            <span class="skel w55" aria-hidden="true"></span>
-          </span>
-          <span class="move-date">—</span>
-        </div>
-      </div>
-      <p class="rank-foot">시즌 중 등록 · 말소가 있을 때 이 자리에 표시됩니다. 포지션별 인원과 선수명 · 포지션 · 날짜는 실제 엔트리 연동 후 채워집니다.</p>
+      </section>
     </div>
 
     <div class="sub-panel" id="rpanel-songs" data-subgroup="roster" data-subkey="songs">
@@ -6087,29 +6484,101 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     <div class="sub-viewport" id="ssubViewport">
     <div class="sub-track" id="ssubTrack">
     <div class="sub-panel" id="spanel-today" data-subgroup="schedule" data-subkey="today">
-      <div class="today-card">
+<section class="today-card" id="todayMatch" aria-label="2026 한국시리즈 최종전 경기 정보">
         <div class="card-head-row">
           <span class="card-head-label">오늘의 경기 &amp; 선발 라인업</span>
-          <span class="pill-proto">시즌 준비 중 · 비실시간</span>
+          <span class="td-date">2026 KS 최종전 · 대구 · 11.08</span>
         </div>
         <div class="game-teams">
-          <div class="team"><span class="team-name">삼성</span><span class="team-note">선발투수 매치업 자리</span></div>
+          <div class="team"><span class="team-name">삼성</span><span class="team-note">선발 원태인</span></div>
           <span class="game-vs">VS</span>
-          <div class="team"><span class="team-name">상대</span><span class="team-note">선발투수 매치업 자리</span></div>
+          <div class="team"><span class="team-name">KT 위즈</span><span class="team-note">선발 대니엘</span></div>
         </div>
-        <div class="game-meta"><span>경기장 자리</span><span>시작 시각 자리</span></div>
-      </div>
-      <div class="rank-bar">
-        <div class="rank-bar-main">
-          <span class="rank-bar-title">1~9번 타순 라인업</span>
-          <span class="rank-bar-sub">선발 라인업 9명 자리</span>
+        <div class="game-meta"><span>대구 삼성라이온즈파크</span><span>12 : 1 · 우승 확정</span></div>
+      </section>
+      <section class="lu-card" id="todayLineup" aria-label="2026 한국시리즈 최종전 수비 배치">
+        <div class="lu-field" role="group" aria-label="수비 배치: 중견수 김지찬, 좌익수 최형우, 우익수 박승규, 3루수 김영웅, 2루수 류지혁, 유격수 이재현, 1루수 디아즈, 투수 원태인, 포수 강민호 · 지명타자 구자욱">
+      <svg viewBox="0 0 200 205" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="luGrass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#38884A"/>
+            <stop offset="1" stop-color="#2E733D"/>
+          </linearGradient>
+          <radialGradient id="luDirt" cx="0.5" cy="0.95" r="0.9">
+            <stop offset="0" stop-color="#BAA685"/>
+            <stop offset="1" stop-color="#AE9878"/>
+          </radialGradient>
+        </defs>
+        <rect width="200" height="205" fill="url(#luGrass)"/>
+        <path d="M100 167 L21 88 A112 112 0 0 1 179 88 Z" fill="url(#luDirt)" stroke="#D9CCB2" stroke-width="1.4"/>
+        <path d="M100 167 L145 122 L100 77 L55 122 Z" fill="#337B41" stroke="#B5A080" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="100" cy="122" r="11" fill="#B5A080"/>
+        <path d="M100 167 L0 67 M100 167 L200 67" stroke="#EADFC8" stroke-width="1.2" stroke-opacity="0.6" fill="none"/>
+        <rect x="96" y="73" width="8" height="8" transform="rotate(45 100 77)" fill="#FFFFFF"/>
+        <rect x="141" y="118" width="8" height="8" transform="rotate(45 145 122)" fill="#FFFFFF"/>
+        <rect x="51" y="118" width="8" height="8" transform="rotate(45 55 122)" fill="#FFFFFF"/>
+      </svg>
+        <div class="lu-p" style="left:50%;top:9.3%" aria-label="김지찬">
+          <span class="lu-face"><img src="data:image/webp;base64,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" alt=""></span>
+          <span class="lu-tag">김지찬</span>
         </div>
-        <span class="pill-proto">시즌 준비 중 · 비실시간</span>
-      </div>
-      <div class="lineup-wrap">
-        <div class="lineup-table" id="lineupTable" role="table" aria-label="1~9번 타순 라인업 구조"></div>
-      </div>
-      <p class="rank-foot">오늘 경기가 있는 날에만 채워지는 자리입니다. 상대 팀 · 선발투수 매치업 · 경기장 · 시작 시각과 1~9번 타순 · 선수 · 포지션 · 시즌 타율은 시즌 중 연동 후 표시됩니다.</p>
+        <div class="lu-p" style="left:18%;top:15.6%" aria-label="최형우">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRoIFAABXRUJQVlA4IHYFAACQGgCdASpgAGAAPmEmkEUkIiGYCc4AQAYEoAz9R8DDGKuvozL2wd7cBzTpaOzXzWVb0IVPmMfG0P+1iC/fT2rB+04yiNOfugM243U9xVkxLhf39hQDHNEhWI5assuTuOxTHll2fJ02uJGdIejrzEt8t2Utlq82/OhITOTp7071V0zRA64+j+ctrs1lVMXU/K+ye8grO3SUyhED7/lTMCs95NoAgqvtXFvvMVKQ83ATfZ0EgOkBbSerzAaow78pMx+6ka+r1+VXVNhHytjc8A+ylhfCVkm4RWzpAiMKAAD+/XaCzQX6r5vq3ukS+RtIInaIgIEbl0bb2PZt0a1x+u/Zk7A0vhAEDte5xLxX4TbL1eaW2Je3KasHx2cnzXFgPPdE1l8aFWeytn7KZ/GuKOS1WYR1phv+HH67LybflZ5+OWZpY3dBvfDWkyNkeEKYnWU0sp7vSGGlAmZbSe573t7otwK5gIyhWGxlf4jW3OgH3IJ35F4tprj5oG363gVZVS0jePQOLfmvrWrxXjrV/w4WkJ5uA4jJIpEnUPDOVTDzP6/vHA4nlg2BgNA9J/5qaMZBPP643cfeQLrirV+ASRFUX+5PR4DfMyd6PQqi2Iv0U0WnpGCdSgBFhchENJTSZlot3KFAg15ntTRG/vbZPlMZBrmYrGKRR+JKSNOzxGw1h5kqHgt7LDMitKgN5XnvqBoUPJ2vfxreo3J/mE6/vLDhdoh2VHlewXm/r6qE462kua0R/eGO0RBPF9chYLlsjx2l+IdkZi37wz4kXVo63/Xha4i7OBp6phcvxVLzG2Mmc34d3i8jJyF08v9VKxKOTOW43BNl5OWwBm2E9KOB/Ldzq/M5Pvp6s6JBT9qgCnxJ+2UaSsOdxZSHMQSeJsEbLoC7nNcLa0zoxNgGCxNL1atcyaMyljan0no38guuirr4uGoUOVg+u5lA5HaMsaK0y6RhcxPVATKSpTOfP4EUwdbst+r0XfG7X7P8ZRfoe+ObB4R7XPfLw0QfZPsaBJv2aUuIAFYFWdHq2mK0rihVh4FgoYcjS4UuPKLcFYi6+7cSPXbg6AL7GSi4NxQKBar00xBRMDNgG1ggMR59MbZCjInh6uoXLeyfMpF9LIExa9qe/d7EjxcUwi4nMBvYDz0LZ5Evx5jjejblxFgcvqzAiLWsoPPIsCYnBMC179JxYIaJzW8etAhr35wvg8IYiLfz6hCbxrXZehxWfjoQinIlPdx8ciawNsKA5legZxdP+r2i7D9jThDfCTjUQ6MnT2UPUXD4ZObfqlkT5y/8m8ihZO26WLPUtrEU/3KaAOTMo3FIUxNOBc68FjZO2DGcc/blwyaWZP2rPVcJdpal/7oZ0peu6/mMXvfVA4V7FZdpN6No6wyy0C2RfG+GIhHyoV5Ecgbs7UpCV/zYE4P2vMViLj3m0tqc1GS/O9zdFfLH6Giio0MgAkX78T/uPj/7cY4FCbwRUR05a1uXVA89HMd9ifwWpFnLdob+t9+C7sYbhPAyTKwrXrDOrE8rn37ewEKImdyRZFX/fWYCaR2btLVnGf6Q+4sMM5AZH65XZYhhSVADOq8Y8UAKeAam26uy0ZorB18js93QBQWF3jqlkaw9LfA41hN3/fTvXi6IXhSeaX0G1j9lWyLqSjLyMWDJ4hdICzLzxsNw0yma251Yr49im5OCP3l723CxH7PbpJ2Wo6tUTDcgm6vtvu7yP2bVQO/X5wf8LgQtP1IguSqzjzkJiqyCyiLoAgrXF1yPg2/PmUuo6smW7vUBj05P8XN9zFZCL0gWnWLEyfkHsKst365//KrJA/NDf3316LCpbX+r9weIrxzpRECAuLkhCGWTHv34chLfqlNQ4AA=" alt=""></span>
+          <span class="lu-tag">최형우</span>
+        </div>
+        <div class="lu-p" style="left:82%;top:15.6%" aria-label="박승규">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRlwFAABXRUJQVlA4IFAFAABQGwCdASpgAGAAPmEokEWkIqGYCOYAQAYEsQBm+gwo1L0ck49O5TpnzNRuvMA58HmS80/owOqy3oivYf0Xh3YeDucbBu49cQ8O6EvR4Mvcv7RefdHUXDIN5xvnAsXIyyDsiknyzOVr5/3stT9mhcTEuttafOxgCvJPVBoVgFYPAwgg32GQkz2zUD0ksqkcWEJk3haf7VRzdm9N9qphmgFXQD3ciiPfCNUPLppLTeLmaajXfHuZyVetSG932++87qHrsvx6K5Q4xXmrB5SbKhoQ0dFLCYF7aP8Q/uSsKAySMtgkAAD+/XZyKhhF0Onw/lcNf+u62xufObTIm3gADEubmEdHqxkQUB133QGcz4kDER8iLSuUqth/Ffbu/dvH5tXfLLvGzqF1VeN6H5jYhfeSPKCPLIfwaSfWTLibrdRN8UD1V3syYP1NTZYk8wiHnTJEHKTD8zkVH7xAI/odDdAdHmkBTxOkLPXXQubBwag3f7nOdXv8/XFpQaPQ+XGR1kjbZ8TYCuoT0wl6ryjajr++Vbu3b6fcd4shuPy9mEaPr2zN2oIJGeiqMSkwF+UPtvL+vTWqnfmLLquwx3jbdyjxWU90sgjEpYoF3WUB3odebcZ+/waUloo9uzT8dfZcBPmkNOT1RSStCA2AQx36KajlZoXFkdgfetk2wZcNXPXb0CQQxe2TOH9gmc7Wscaf0FIw/u1OFnBxhXDSJ6pBKlkGmNFttJJ2+J0O2bghuuvXK8zFh3LgZSJbfhVQonKAtzQ9Iim43bY8CzUbNucbpwe/W2tj/a0emGdYBA5b0uvfklI+/yzprbDtfs1k18O/8FEJ1VQIHhkJOUyWFIX0Rx/GnIzYhRhrt7qTMPG9OWN8/p+F7k4pfPB6hB+I8JP5H/SwDcuV5pO59A0eKYa1inR83hBUelRjWQ/TI3Kr1VPoYrajLx3NemuV20/Z33pVmVqBYmE83IfmhHWKJ7ZhvvB3AADIBGkOKHoQoqcBApJEDhFEAnfrHAiQu3pundPVw/lr4Osl8pLjaWPLpTGbYALCfHfT0h/KL76mBUyk4OhehMGxezmuoywWvrr3vAuN9X8d92iiFFhg/K5ZkFZy8NsAG2EWSn9ZE/K6xb3ezA28Nl9FQU4PvlUw7EtE+eWWOPlfHQ9YZCtHaLuimKpBW7GF/kQ7yxIr1fl5HbrlAVddiNBq9n1lhiW9ZPVPl/0ItDjg51qRbpEs5wITBlvSHg1EqFjE2H2Yt+MtSmCdMcuvAEcVOWSLNSGkyB+uuCVujN9yH+wBap0lYnNGowiVUB8dXGS44/t8rn26n+QcgT8lGhh0jwzmrrm2aGYiNToLvYWfyMkgfzb5oQLfgyDL1n6zPEB2s+zvENsqNcIWRMDljcptlYFRo/repErHEw84MCIF66DYD3ezCbdRAcYse/qdP10GyZD5wPIIGYgL6MLeihxLiGsfw0crS58uIrJsEAC8dEOBJhyGOkPkxs8XKnrFBqE0Pj4rRG+Q8G2EVXXwKrAH1xau4JNICCcSFiHkhtW0qhigvF//Q/UYRmhLWCWANAx+uS74rpPXENgyYMbxhviVa+zlQae1UtnT8LZRbV1gO9HsqkiFRqjebe0HDYZ/sClSeTpycolBqebMA4bvc2MDjo6KC0RXWZjRaQWszk5el9guMZT4VcnuenjPbEEW/1AEQUPZIeQ6WeASPrsviLY2xMiDD///FfEqTDYX2vqx7Ia85v/sS8Y1QoW9SwQdFlS8xwsoA5fS+r6C+qnMzjRAxyKVl7m811IppiQ4HiNN6obxbJrMk/i9IgoI8AAA" alt=""></span>
+          <span class="lu-tag">박승규</span>
+        </div>
+        <div class="lu-p" style="left:12.5%;top:51.7%" aria-label="김영웅">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRtAFAABXRUJQVlA4IMQFAABwGwCdASpgAGAAPmEmkEWkIiGXGgaYQAYEoA0EyTxrk6+AYeL3EdHb1XdVG6PCfyshv0C32fFvNiiJ8d3Ld+sfYKRcOGlWXNt26M2FluNZiYugME5nL/SP/AlLv/D/KRiy4xN/Yw1pnQ5K7akbm3vtUS8YvuLSA2iiCL8GvuWOqpXNTLi6vWd31QbuepqRp7znIs+Wmh2Dl+bFyyccJcJsV5F2wXLWyCRbUHr+Lh0egGU+78IN9baxsBRGZbPePf269kxcUP3Rf6K1lVmoXu5nZWdg9hHb/fSDnbmJIpNpgMPA/8AA/v12hhLD7cpRKP6mMV7upw2YiwlF6cgOOJfy0Ja33itzEZ773fkRGYe9mULFQfluGaCWEQdoVsEuM42VQtXLck0royUH7P8J1H/zm0Y7EW4WlQfvaU0me+DVH283EWz8F4X9G7gnB6JC7vJIq90OhoOACQN9Iqon8Y18ICXqSUYQTvuYGK8ejU/cVgH9YrgBG+XLnEV6Ha+/w3A0MflsfLLxm2fvuB2NgKChkH7M5ZLaSo4P0fXUhvYRjcKBInz+qTbVsrcXLB0mOs/ynZbP0MEu6rUo9Dh0RPRsSqXeo5c0hg41S+NGqKvs2F43bo9rEROgu88uxxri8+nb/BWBShClsWE6SDcId7R52KOGdyy4mnp45pipi863/y+4jg5V2Xj/Xik+J6i1yShLkgV/KQhDqg9tmjd1hOa7UHisc2xwZqLa+PV/PQpDeh9F9yYj6yP2KI4dajyQxvyHEBCmzfGZRIufa8vi9rx1GzAtzU2UXqO9AAgTIjQJQEPhXNypnxAkCSb5v+pUEW0M5NkukGx3L8ZvThX/biF59zEZkH8cq5LERWEiE8ISnlfpwNpr2MVUSmjnhV5mqNatsPrDok2BgPko0JHlasFjl/GBPOsaV0HlwBBREGufcz/b/S5sGK6fNmnAVDuDvxv1LWetTpxN4LARycmCfwU4+tFSG600MHawebiBDEEqu26WKY6ikajMMZ6z0wl19F3fe3daWciiO6zWn/6VdGrMU/a5l1D6RaOosxEpuPSlq1kfjrQZE9hdf9PsC+CcgXN3uQe20P2pfvBLz/1xpzZgOfprZrt07qaFgXfJtLR0vtxJQhWwc9oB33BZMtYmEO7APyGXaAOFx6RzktbBy+B92qNU76ThRMCABvx48qW4oRBQGCDz3KSXmpd9TArl3SLHLO8FXi3PSbe2MhXgS0D+Uz16skXhnkJEQslejq8SZQ8YKipC/Layso293PJ+a/CsDTagvvL5nHy2yxrmTkGNakKltAbzJm4aQvTmoDdxx6Sb/z26/Nv2PbBN62j2CsKycK9Qtcog4RyGKTcEWU5d5ICXvPDHu/VPYS7apdW4A/Tn1bkaJ4G5FlbSas3hJ4XBqJ5IPjwW7p2a6Me9mjcmX/9gfd8eu1PMIvod7t29PflgSiXX8erIYeqS7VNMElJYbnJuvpkqKzI/Lw9jIm1aKtXMXLH1gVPzEkgmAHPKo62/hUlIJQNS6YS+QuNMzmyNnLNgRp5ixNfH1OwNOb2lRqGYeeZGxxpKeYvbpaV9UXdtMxMX9aDChmXMUJtRQDgsRTrepmmmGcVgKB1uRTaim+PjzO3uhsmb8MsMh4QsqB2cGdk955J7su78iwmP349Cvr2TFFEy+Xu7NzDPcnn3hkjPwECzSPSg0/F4wXLM84JL7BjhUYa/Wpe61UYNSc6R1CWnsr2a+IGf57EoO5U+Em+GvIZoxneiGYzZZB4Rd6GrBFnTUwe5xFDKh9BQ9ZjDGalyeT8EC61S11uJP8U5xa64nFXDgF3x4zi5p5bg/o7X9qarmRFh4NP7mDic0+ZA0L733twVCr8pNef+FNAVdr7z62wRZvaLf2spGTrvZYj/DYgefol3RcfzVWa51V/CahHrq3rTiTDe7h4v8NYUxl8kF31IonCAgKpGbankVxKkAAA=" alt=""></span>
+          <span class="lu-tag">김영웅</span>
+        </div>
+        <div class="lu-p" style="left:68%;top:38.0%" aria-label="류지혁">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRrQFAABXRUJQVlA4IKgFAABwHACdASpgAGAAPl0mj0UjoiEYCj8YOAXEoAzXxMjwlZO35CD48cvcATTxWjfDnzP/BpghM3CiasO/WudGSNE71B7Bqa/0WoxWNf2LlsRcXheeimhukXKnPq3eB4aU3wvjXIp+x7BPVhvT8wOCuQQTIoKKAU/tbNPIK55MqXjwHAMVhqlpcvFm2a9WUiPvZJK/lu2inx5kbUaMa8uLPO6NUF3HAWG9r851ElB4xq/rNVedBnMlm/7nM5OAEN4GbxM7FtEJMblU+W628QD9cc3dHxpvclfOn6k83N7kjb6/6zP1cHb7Xov+0cVgAAD+/cCYAcp3MvJE/3Gt6cQO6RngfAPGdGv3VtktUOmsvW96mhTPASABSFEr7mcMk3fO4s9BgvIe3PGAi9H/gvvNfFIM5dB46XAsuoR4h+yj29k3vcbGosVfmJg11rJifTtoGn28pPpKcp91XngC1TGXWFRGtjNmuHYsbup9vo5NDf9eR9dvlB/u+oCF4heMiGEWvq7Ktst3d7CrwRfypiv8/tUQ64/86g1XItsvvQWRprA9vb9CHQkByp8rGPjhAH7kFy+oZSPkQnCBDGSIxMi2P2Zm3X0B2odDi+rNyeQHPIu+vJBYmGUPCudPZRHlyCkJhKGViXmey/HqJF0cvUl+Q2+bORbAp1anjvwjs2WfqC3P1PxsQ5bLSkacNFC8d7PYobLkxgu69Ktr9J8hiZzpO+1vNbXmgclQNk+g34ASotmwiaLrtRCfaZtCin19Fszkavom0G9DV/M60tFdTqmrqRt6uZswmqecu7gbXy1nHVYWEVK5fxHjEMCzsLv4+44pzJAuB+/9XFh7A5pRC5nlW77miJsH5hhOztq01MjBpRhLDGWZ0L9O51602zyvft8jvBrfyxraNSJiH2g6hRL7ZOmswKbw/i4pJ6NgM+cfklhnNpEgKdhM1Omd4sP7b/XHozrMMLBIeTssc9QeFoJTn2cgzJvr2P3pTqkZn45l5bAzouAmHEcRiq7HYcS6VTH/SKMlfegL8Z2f0tm81SP//HskqX7ncFxMLUjJ1C/gYaNNpNIzDxtzjp+X8xNEcLRdOolocD93WPnZhRv8AtUs9V9aRbsMt/Sel1XiTaZRG01TTMVuW/G11Hssc7lXvk5UMeDmpgs2mNPPpsjedKlIdoUzLlaRmPbDbcQUZfukOAxlcVWrsvTESmrfWurEDYZ573OMLgf7LcraSweMgAl1NMPO5xwe0wtGFFayvPO2KtHDbsQV0Vng+ExjzQgTksentC2UJMfpLrsQu+BA5yRaRMNe/bQP5YCMuHK9KfoPm/ttVPZUPPPa7s0bKSn56R8F0PCwK/Ts3zNcrHL5znzrad6kq/hAmH/l4ANg1+RLec+EJ2pAlxwNgS7SGNRhgtP27hcy2jLdMOiTDoV1R2gGE45L2TUuE1EUjLxlhIEtqZG993Xo/mafMGxOkwCu9C+qCFApHRviIw5LNVb4oQAzZNAV8M7+WhEN5C3bqVOH4N3/unU24uuO8zP4XbXEmMnlwbtfsJfoLONsYGUMsHsf4rZQsFJnC+fWejEoxiaPrOmzbaMgkNbGV06lTwH7kEKGvwyDT4a1o5tN1b81SPalLYNgHtPuipqS5OL42dX+QkwoVsArG/vKqC8imMeXWz07AkRPmy79fRNkEeowhFYEhWjKGeHQEuhzmMkpwL2uMABLV9ZQ9Yzj5N9R3NH1G3alCw6aP3DhxWSh3rYhwtUCqtNmZPlO1d42UlmVRNshGWfSaba53XEBVJ90rckLuKjJuDPZC/ygczyc8kSsOfETFdDtsYH++oy0i8Eus+tsflbntJggjIFwsLo2LWikQJqJeFUrizrH23r4ZChOF5tI96krgc5HdnXfvaJoXIB7yHfFWSTPHOYA5xL6tmQ/bvt/ATm/6PEDjXYAAA==" alt=""></span>
+          <span class="lu-tag">류지혁</span>
+        </div>
+        <div class="lu-p" style="left:32%;top:38.0%" aria-label="이재현">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRqwFAABXRUJQVlA4IKAFAACQGwCdASpgAGAAPmEqkEUkIqGXGoYwQAYEoAzQS1D7SfLs3ZwysNfcGreV0ZikUz8Fe2Dwc3Ku5zMC8O3/D9W/RJqH/rghcf0+zCYBdg7CjZNDeexcAUBLxBR9F7C4J8Up64NbdSp3+eKxLilOdKBVtQ6fYi8I8fnY3TaUMQxExm9wUF6U0/p/KcsRYAS8u2Lxi6Yeovcfe8x6tRIh+NkODXxMARwce1kUFs0v3MEZOP2BYpdppGRkFU3l8yn20N95JexISLnp0gDxRu6T2URcNy26wB+dQNeD2FH9VT9Plh33AEIAAP79dnvg5SMGiiApiOv/+taySNZYKxI0giMNCZ2ckV7lOlosP8qeIl1ShiTd/6xH8jPqE66Zv4L1yV/G8vKPApiUAMfZrX2+efQLSf801z9LhxwVad38u+xVbNBliURRi/HfpY2P9umhXPdII2vOUuGo6DK0NGS2tjz+oj9a4Bmu1J93F+b1C9QCnLjx0nzEcVqgImSV59dy9AMRjYrYZkSTxRXzUD12UDa7Y3m0fxYdTtMtixdO1+7YwoUNICvFujnPripSM/ZiTuNr3vt+QogzA/AEUkCMA5CcGTcIl1djvrQF+UnjvM07o4HlTysBNzpJ4neo9UbeGpBBDdB1FlOpYE4SV70/hm5DRLQQ72kta0xUYW1yHk9JHrR5S5NSxIHMnV7PiQHOUisn5NSPSUnhxPJBwwVvkltpGNF9y8hifym7sHcRdJGZrSDE9KOtxbE/fx1NHz/Q5XQmNWxSyxYW11Mg4NWioJxjbhvHojNg4lYy0FBsi+FPvzsY8uSJJ18wYR1RCAXo5jLgr/ZtFHt8FST+7iC/oEncALyxaavvWuoEQS/aSGk5zNU/B3onXekaISzAChFh96XRlM3Dn+wclwoCF8/26y62VfWKAstsRLf4mRnd14KshYOPtdtxePe4Nfh12zP5WBTg79qxI/ISLsja0sR1F/MHmB391TyRsFW0CwgPKqOkTbYesODo/dkB0MhntLlHxrgM/7eJnPI3kbtu44ZpUzIZxLvrq6+WfVGRDKIpjwy/jop8IeC76voPdndpKgGGGdTM3thDWz8mJiFAALHi14Lg6wyBe1DGyWgchSHB0bAq2cMov0v5ozwIIMtUFSNolGW86Vks18hhpe/UHLGyBzdcnoCNLOYf/2lMUsjwbw9pd9EP56jBawdIjlIBsm6k5iV5wDsS0881gucAu+/K4u3FB8edVQ/0KcIxAQq5E6gP9HDXqSvC+gQFVbuu1Q/zUr/2DcQJDV4yHm2n4yHdYtlkIWYYk8/Wl0VbPP+CAOgzccic7MZKy/v/JQxX74Fr6dMmXZQf/+hEGy2UsKW3t21z5228i3Ywsi05v36XjMuanVheRJ6J+af4OLGNJQ7GLwQSHUTOtajFh4uqHE0xWD64+UVM2QAYd6A67sSwpTPseBSMVy/8ViH7Y2GBqGC2CFACBfKaUUkqUlZZfgeNYA4hLzH2ik1yRY942oX09N+im4mGgS37Q2746hm7DYsyo1u4lgGS8h29zvE9TnJVlqbRVE8rDjsDBXZf6W6FPfjx3eWabB71Ju8dg2uB0pxJaPW5/cU5heo1P+EpUfUOOxKDUPH+CZQ2wuT0vJuZCyMx4YPdrYmJHryeyNEqODJ0jh0LjCL714Kv+FB81d/zlqjnsJ9OiJ4uP1ZaRMO18sVxyJv8VfDMO/iPHTEBpAVKXHXds3aTpNbCfgSqNPLnTuw6D8FDMb+4fJdh7plM3w1R8Hq3e+dG+L42CECERXFba6I5eXvu3NjXOQcgTsCLL5Bf5hfTcghjhsjrLU7cFFSSPSaIusZZWY6G2qpE9CHmQJQ21R/k1BS3B4UXbIycqZP0TcXQRYQJOBy8NLMVDnk3/vBpMduZ4Oh1PJyjeoZgAAA=" alt=""></span>
+          <span class="lu-tag">이재현</span>
+        </div>
+        <div class="lu-p" style="left:87.5%;top:51.7%" aria-label="디아즈">
+          <span class="lu-face"><img src="data:image/webp;base64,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" alt=""></span>
+          <span class="lu-tag">디아즈</span>
+        </div>
+        <div class="lu-p pitcher" style="left:50%;top:56.6%" aria-label="원태인">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRl4FAABXRUJQVlA4IFIFAABwGgCdASpgAGAAPmEokEUkIqGYC43EQAYEoAzBRDFLDZvvB90s5arS+7x3uDgvmQxNM63/o+W/ULQ52qDeVPur/9YS2TI5rMyFJT6bLnkzD7mE5lwe1Ow3uE4CsjNmYfycKo6WscIgb1ZzKQ7TlRyvsfAYwEb6g7LQ4m+qrcY81t58rWFAaJk20KpTFe7Y659fm/NtuAPHngErgLAeKzKPAj0DAnPc6Tuzl/mtM7l6IXj2r8hA+gXYUFowwHGmFuzZp9HCgvKcYc1nBHdREag6Mlq46NxEwpmMAZgAAP765LP/JQZ7P+J8qvC+M9aD5Hqwk61Q3Y30Okm0412eN5f/8Grc6LpQQboSYkPZ2Zd2uoXTFGDP8EOsOmyHgVq38DoWIvBfNLBvAWnSDWx91922Q8OZfUSy3cwe/XfYb3s5f+yg2s9WU69zV2aAV+58pfEK5gUektijT55pT171Hb7EkrfBx/plRoXbAqUEKdQKb4kVfDY/U53/FSEK5gG8x7tzpP96UT6YeZ8rcyNQinKqSD+yLoXUNbIrfWh88DRrfjxTMWGrSIV7QRg8YAf5to2V8Ak92ogQYMamyZreRYnTRFejr7RZnVORKIHE3k1NfiUx7uufzaVDQB1z+ExV6I0apP4dqaxfR58zxrTD4tpdwGmzAjfWj6uXHjGKiYpA5iPunLnAGgzOeVqNWeIh8ObeunwStV4reg+HwRlJ9hDbCqi2vkxgRcoMCXYsmFPvX4oNbU6tyYMg7mhJggCmUFbenUwV32L8l+9wnMxVHxy1mNGYyvgAN+AGbvd+Pq89obn7R+r6R8tAEU7PWN0zvEll187uBWzJJAKohR+EkiSWGHj3kBaEcqw11opJL9TzkJMQqP9Q6Yn+xD54jupyrUheyNCaCyNk0HxVJMjJPk8EYwHy6SL4J8u8y8lTIJeWcdrlnsJnSjp6bExp23HjdIlFN0Qb3enLpVyNli2oW+HjV2rVUQdGrZTZfna2dHiL5GSFD1fKXXHr26iIhK+DJzQTNY4fQy3tp0RseMGUQqtsTecNVt8iZGl3pD7pQx6JJoa8MwKg7/8oXTv9nyCs1rDb5pLpz7spUhE8pkP8Cg3etbxvBSUJDPFAdgVswQN4gjtj6TJZVl3nnMJ6km1j8NAYgrLcBTJjym+c5VrF6UG0WalNH+436AF2080KL2VR8TZaMIv1SekmM9skyr4LQIicQ/YsT+Dp1uUrTTWzINjqdibbRgIPmkM3wx4I6sixOHZfY+LAygcj7+oeQYG+u/WaH/1ZC737rTGhiX/xowrRLOQpBe1P1yqHBD9u+cXI8N0BODuKXVZ5XsUBEpcm8Z50bYh3YX9MTVQC3+3ZXGymZjXDqtrSETlqESn3uuNmP9OsdAFnx8hbNAtCXTNePPcGiGi4zyJgvx1Zmddk+InYXUo/2aAGF47BHpKh/P5Z0x2Yb0yxabo0rigQeu120wtfM3/LOwP2Wo/u7MsHafpbLNWnHJVSBzE6spknAdGSakYa3L7fLt+c/V7mCNSBSPFpvCFkHAjbJ1hxOxpHHIQKJekQyZxXw/QMZU7JDBUqBN8cWL7doy8z2IH3KNd2HZvizXvseQXf5FKBzLd1UNJaz6yb2SElydYpqm8fxHALyffICPIGasrG30xq0ebwMwOlfWiKsV0B+yxG49wgLode64fjMtQ7n93KMzHBqm/r50QYg8CjBFSmgEpInWJcB6J+bfKYiFpHgiBg8Nrs9t1Gu8aLEHUuE2f9kUdwshzdG6+xMNlcK7JvpUWCsrQ3wFj9bPL+6Kpee8DPxOTek2wAAAA=" alt=""></span>
+          <span class="lu-tag">원태인</span>
+        </div>
+        <div class="lu-p" style="left:50%;top:81.0%" aria-label="강민호">
+          <span class="lu-face"><img src="data:image/webp;base64,UklGRmIFAABXRUJQVlA4IFYFAABQGgCdASpgAGAAPmEokUWkIqGVynZsQAYEoAz5g5jtFLezZWL8scfcELet0li100cGne8+TdDTo9+qztl+pBh/GcR8bCUWZ4k7V0SgIVDI6H/sz5Lm/9HvZg3GY7uKwvZbx/wQin1Yj9+Llh+pqThu31xrRIHsQK03KSehv/CTABp5Jus9ROmD9vvTKjQHDXizWjVCOPbKCxkDFwM9N9gBMT6ST0N3JlSSW42XIzndNfg4h6Osv/xl+VH0rlrqMLA/cP7WqicWtaZYkcCIAfbnAZkx8XeME8gubAAA/v056BbRx3i33ZeDBt59ZCAYlHxaWy0rh5Dn1ceieFKBE+OafDCPm7+CEWIT3Db/+PUYbF8Oae0V+Fl/p75JrRhzW/vfrfPKtr8d2+STE3PA+Mrav39M6krpLrbP09ThhXhXGC5PZg7EFsaOXVybmHWmVE2TbsmX4sWhNSPK/mp/cToLIK5DI49wouw8U5oOB/DjFetCafGNpOEVk7xqRP9w1/6d2/Ubj9sl71wJmozc7f/sulHItTusgSZ6rBX/IvZ9nT14V8PqRDdHtqFYFYODpm8HPowcORQy0cxAooMl+RmwY+w7yv9X799bKiSL/SlOSo8e2J2MtBvevzvIul/fbLdi4RtlfO2ZuyXvDFm/FbiSfx1DLzxHp6cn4tw0eiDO/8oDt8/noqj/NF3Bg3PL/ebaMLdecwBBVI6OIB3P6mZDOvfupJ5UrbbfJiwe7IKjyoGtHRnxg7B2JNn39R+lyIg50veW/F76QtL41s8NXnLjb8myfcPv/9ZGoOQlsK96qWqRawFR8PWyiA8Ewksx2ot6Wnq3PnRO5bn9EjoxDKgiYneh7107y1STVOCWqvGiCSaDKT+/kkjYWOlyVtlNuR98ESyKZm2VrvP21EmX1ktFngHEsp/MH5161+oLidU2ZYZZQyslOd6FatLPcehSuJb2DM58LCKJT/1ea/Du8dsGzJyOy/QwdYGSDDxj+OjvjIB+VrfOd/RVU36HykVf8IJ1SZVea5hOa44aGK5hYAzqIRnhKgfPEhNimni7r4Id4EBMmls41fPiO5/bQuyEeUlYVOl/nxuu0gfpp30ALD2Ych+zSbw8iyu9fWkg+7RNa8hFM+Qo4ZuppnhJ8fv7y15L0Y6AKwXnWgbdIP+Mq4EQjz+AzAeK00EdRSDYPBgb+efWS2gC5XMb1viAP/uXMnSci93F8/DvAv90gp2occCKULepxbVJ36ZOMHJfTdpCKboWlGXV007MZij4GifVx7+XVHUNH87Am8/dNBS+FUdFs+qAw/DSa3WC9PxPl7KT1fGNkjDAug/6UETVq31kurpLYzQPyykjHxq3aN7CiQTPjeh/ldKt8dDlGZ40UWx7jP2IhZBPLvgpnPnYcWc5S2HI9zr+kn0nzYe2Gmpr6qNwAFsUgdzjtdFY/JFgua+C9RVhyPHuFc+6685SVI2OccUwcluqrHyW3zbBQcporI+7Tb92cULbfSwJtfyNkQj6uYWj5oGASkp0G34IzSlQXZIvEgE3Ix5gI/GJMvGvVAwHD47chvkDsHJqAPsjPcvrhrlqmHw4zq0cHLolJWiOVjoJ45etYI8lyo7BIgRCW4P4KDfPeJ/S6oWsVD4LJLKIp4kifJK4GhEBoJu3IJOnO6qxu2loG9vEtaRcQraQi/2It0KRTyovgdUahwSlwAAcD2iyvxAX305Zp7xo4c1n+T4duHhFtV7yPy6eyQ3MYpIojdyQXTWWtINVX1XcxGZge7hs12VNI6WF4tFaMC9IpJrSm8a3jpJXpsYi8tpBE19VS4AAAAAA" alt=""></span>
+          <span class="lu-tag">강민호</span>
+        </div>
+        <div class="lu-dh" role="note" aria-label="지명타자 구자욱">
+          <span class="lu-dh-face"><img src="photos/05_koo.webp" alt=""></span>
+          <span class="lu-dh-pos">지명타자</span>
+          <span class="lu-dh-tag">구자욱</span>
+        </div>
+        </div>
+      </section>
+      <section class="bat-card" id="todayBatting" aria-label="2026 한국시리즈 최종전 1~9번 선발 타순 및 KS 타율" role="table">
+        <div class="bat-title">1~9번 타순 라인업</div>
+        <div class="bat-row head" role="row">
+          <span role="columnheader">타순</span>
+          <span role="columnheader">선수</span>
+          <span class="bat-pos" role="columnheader">포지션</span>
+          <span class="bat-avg" role="columnheader">KS 타율</span>
+        </div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">1</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" decoding="async"></span><span class="bat-name-txt">김지찬</span></span><span class="bat-pos" role="cell">중견수</span><span class="bat-avg" role="cell">.278</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">2</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,UklGRlwFAABXRUJQVlA4IFAFAABQGwCdASpgAGAAPmEokEWkIqGYCOYAQAYEsQBm+gwo1L0ck49O5TpnzNRuvMA58HmS80/owOqy3oivYf0Xh3YeDucbBu49cQ8O6EvR4Mvcv7RefdHUXDIN5xvnAsXIyyDsiknyzOVr5/3stT9mhcTEuttafOxgCvJPVBoVgFYPAwgg32GQkz2zUD0ksqkcWEJk3haf7VRzdm9N9qphmgFXQD3ciiPfCNUPLppLTeLmaajXfHuZyVetSG932++87qHrsvx6K5Q4xXmrB5SbKhoQ0dFLCYF7aP8Q/uSsKAySMtgkAAD+/XZyKhhF0Onw/lcNf+u62xufObTIm3gADEubmEdHqxkQUB133QGcz4kDER8iLSuUqth/Ffbu/dvH5tXfLLvGzqF1VeN6H5jYhfeSPKCPLIfwaSfWTLibrdRN8UD1V3syYP1NTZYk8wiHnTJEHKTD8zkVH7xAI/odDdAdHmkBTxOkLPXXQubBwag3f7nOdXv8/XFpQaPQ+XGR1kjbZ8TYCuoT0wl6ryjajr++Vbu3b6fcd4shuPy9mEaPr2zN2oIJGeiqMSkwF+UPtvL+vTWqnfmLLquwx3jbdyjxWU90sgjEpYoF3WUB3odebcZ+/waUloo9uzT8dfZcBPmkNOT1RSStCA2AQx36KajlZoXFkdgfetk2wZcNXPXb0CQQxe2TOH9gmc7Wscaf0FIw/u1OFnBxhXDSJ6pBKlkGmNFttJJ2+J0O2bghuuvXK8zFh3LgZSJbfhVQonKAtzQ9Iim43bY8CzUbNucbpwe/W2tj/a0emGdYBA5b0uvfklI+/yzprbDtfs1k18O/8FEJ1VQIHhkJOUyWFIX0Rx/GnIzYhRhrt7qTMPG9OWN8/p+F7k4pfPB6hB+I8JP5H/SwDcuV5pO59A0eKYa1inR83hBUelRjWQ/TI3Kr1VPoYrajLx3NemuV20/Z33pVmVqBYmE83IfmhHWKJ7ZhvvB3AADIBGkOKHoQoqcBApJEDhFEAnfrHAiQu3pundPVw/lr4Osl8pLjaWPLpTGbYALCfHfT0h/KL76mBUyk4OhehMGxezmuoywWvrr3vAuN9X8d92iiFFhg/K5ZkFZy8NsAG2EWSn9ZE/K6xb3ezA28Nl9FQU4PvlUw7EtE+eWWOPlfHQ9YZCtHaLuimKpBW7GF/kQ7yxIr1fl5HbrlAVddiNBq9n1lhiW9ZPVPl/0ItDjg51qRbpEs5wITBlvSHg1EqFjE2H2Yt+MtSmCdMcuvAEcVOWSLNSGkyB+uuCVujN9yH+wBap0lYnNGowiVUB8dXGS44/t8rn26n+QcgT8lGhh0jwzmrrm2aGYiNToLvYWfyMkgfzb5oQLfgyDL1n6zPEB2s+zvENsqNcIWRMDljcptlYFRo/repErHEw84MCIF66DYD3ezCbdRAcYse/qdP10GyZD5wPIIGYgL6MLeihxLiGsfw0crS58uIrJsEAC8dEOBJhyGOkPkxs8XKnrFBqE0Pj4rRG+Q8G2EVXXwKrAH1xau4JNICCcSFiHkhtW0qhigvF//Q/UYRmhLWCWANAx+uS74rpPXENgyYMbxhviVa+zlQae1UtnT8LZRbV1gO9HsqkiFRqjebe0HDYZ/sClSeTpycolBqebMA4bvc2MDjo6KC0RXWZjRaQWszk5el9guMZT4VcnuenjPbEEW/1AEQUPZIeQ6WeASPrsviLY2xMiDD///FfEqTDYX2vqx7Ia85v/sS8Y1QoW9SwQdFlS8xwsoA5fS+r6C+qnMzjRAxyKVl7m811IppiQ4HiNN6obxbJrMk/i9IgoI8AAA" alt="" decoding="async"></span><span class="bat-name-txt">박승규</span></span><span class="bat-pos" role="cell">우익수</span><span class="bat-avg" role="cell">.500</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">3</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/05_koo.webp" alt="" decoding="async"></span><span class="bat-name-txt">구자욱</span></span><span class="bat-pos" role="cell">지명타자</span><span class="bat-avg" role="cell">.500</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">4</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" decoding="async"></span><span class="bat-name-txt">디아즈</span></span><span class="bat-pos" role="cell">1루수</span><span class="bat-avg" role="cell">.318</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">5</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,UklGRoIFAABXRUJQVlA4IHYFAACQGgCdASpgAGAAPmEmkEUkIiGYCc4AQAYEoAz9R8DDGKuvozL2wd7cBzTpaOzXzWVb0IVPmMfG0P+1iC/fT2rB+04yiNOfugM243U9xVkxLhf39hQDHNEhWI5assuTuOxTHll2fJ02uJGdIejrzEt8t2Utlq82/OhITOTp7071V0zRA64+j+ctrs1lVMXU/K+ye8grO3SUyhED7/lTMCs95NoAgqvtXFvvMVKQ83ATfZ0EgOkBbSerzAaow78pMx+6ka+r1+VXVNhHytjc8A+ylhfCVkm4RWzpAiMKAAD+/XaCzQX6r5vq3ukS+RtIInaIgIEbl0bb2PZt0a1x+u/Zk7A0vhAEDte5xLxX4TbL1eaW2Je3KasHx2cnzXFgPPdE1l8aFWeytn7KZ/GuKOS1WYR1phv+HH67LybflZ5+OWZpY3dBvfDWkyNkeEKYnWU0sp7vSGGlAmZbSe573t7otwK5gIyhWGxlf4jW3OgH3IJ35F4tprj5oG363gVZVS0jePQOLfmvrWrxXjrV/w4WkJ5uA4jJIpEnUPDOVTDzP6/vHA4nlg2BgNA9J/5qaMZBPP643cfeQLrirV+ASRFUX+5PR4DfMyd6PQqi2Iv0U0WnpGCdSgBFhchENJTSZlot3KFAg15ntTRG/vbZPlMZBrmYrGKRR+JKSNOzxGw1h5kqHgt7LDMitKgN5XnvqBoUPJ2vfxreo3J/mE6/vLDhdoh2VHlewXm/r6qE462kua0R/eGO0RBPF9chYLlsjx2l+IdkZi37wz4kXVo63/Xha4i7OBp6phcvxVLzG2Mmc34d3i8jJyF08v9VKxKOTOW43BNl5OWwBm2E9KOB/Ldzq/M5Pvp6s6JBT9qgCnxJ+2UaSsOdxZSHMQSeJsEbLoC7nNcLa0zoxNgGCxNL1atcyaMyljan0no38guuirr4uGoUOVg+u5lA5HaMsaK0y6RhcxPVATKSpTOfP4EUwdbst+r0XfG7X7P8ZRfoe+ObB4R7XPfLw0QfZPsaBJv2aUuIAFYFWdHq2mK0rihVh4FgoYcjS4UuPKLcFYi6+7cSPXbg6AL7GSi4NxQKBar00xBRMDNgG1ggMR59MbZCjInh6uoXLeyfMpF9LIExa9qe/d7EjxcUwi4nMBvYDz0LZ5Evx5jjejblxFgcvqzAiLWsoPPIsCYnBMC179JxYIaJzW8etAhr35wvg8IYiLfz6hCbxrXZehxWfjoQinIlPdx8ciawNsKA5legZxdP+r2i7D9jThDfCTjUQ6MnT2UPUXD4ZObfqlkT5y/8m8ihZO26WLPUtrEU/3KaAOTMo3FIUxNOBc68FjZO2DGcc/blwyaWZP2rPVcJdpal/7oZ0peu6/mMXvfVA4V7FZdpN6No6wyy0C2RfG+GIhHyoV5Ecgbs7UpCV/zYE4P2vMViLj3m0tqc1GS/O9zdFfLH6Giio0MgAkX78T/uPj/7cY4FCbwRUR05a1uXVA89HMd9ifwWpFnLdob+t9+C7sYbhPAyTKwrXrDOrE8rn37ewEKImdyRZFX/fWYCaR2btLVnGf6Q+4sMM5AZH65XZYhhSVADOq8Y8UAKeAam26uy0ZorB18js93QBQWF3jqlkaw9LfA41hN3/fTvXi6IXhSeaX0G1j9lWyLqSjLyMWDJ4hdICzLzxsNw0yma251Yr49im5OCP3l723CxH7PbpJ2Wo6tUTDcgm6vtvu7yP2bVQO/X5wf8LgQtP1IguSqzjzkJiqyCyiLoAgrXF1yPg2/PmUuo6smW7vUBj05P8XN9zFZCL0gWnWLEyfkHsKst365//KrJA/NDf3316LCpbX+r9weIrxzpRECAuLkhCGWTHv34chLfqlNQ4AA=" alt="" decoding="async"></span><span class="bat-name-txt">최형우</span></span><span class="bat-pos" role="cell">좌익수</span><span class="bat-avg" role="cell">.357</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">6</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,UklGRtAFAABXRUJQVlA4IMQFAABwGwCdASpgAGAAPmEmkEWkIiGXGgaYQAYEoA0EyTxrk6+AYeL3EdHb1XdVG6PCfyshv0C32fFvNiiJ8d3Ld+sfYKRcOGlWXNt26M2FluNZiYugME5nL/SP/AlLv/D/KRiy4xN/Yw1pnQ5K7akbm3vtUS8YvuLSA2iiCL8GvuWOqpXNTLi6vWd31QbuepqRp7znIs+Wmh2Dl+bFyyccJcJsV5F2wXLWyCRbUHr+Lh0egGU+78IN9baxsBRGZbPePf269kxcUP3Rf6K1lVmoXu5nZWdg9hHb/fSDnbmJIpNpgMPA/8AA/v12hhLD7cpRKP6mMV7upw2YiwlF6cgOOJfy0Ja33itzEZ773fkRGYe9mULFQfluGaCWEQdoVsEuM42VQtXLck0royUH7P8J1H/zm0Y7EW4WlQfvaU0me+DVH283EWz8F4X9G7gnB6JC7vJIq90OhoOACQN9Iqon8Y18ICXqSUYQTvuYGK8ejU/cVgH9YrgBG+XLnEV6Ha+/w3A0MflsfLLxm2fvuB2NgKChkH7M5ZLaSo4P0fXUhvYRjcKBInz+qTbVsrcXLB0mOs/ynZbP0MEu6rUo9Dh0RPRsSqXeo5c0hg41S+NGqKvs2F43bo9rEROgu88uxxri8+nb/BWBShClsWE6SDcId7R52KOGdyy4mnp45pipi863/y+4jg5V2Xj/Xik+J6i1yShLkgV/KQhDqg9tmjd1hOa7UHisc2xwZqLa+PV/PQpDeh9F9yYj6yP2KI4dajyQxvyHEBCmzfGZRIufa8vi9rx1GzAtzU2UXqO9AAgTIjQJQEPhXNypnxAkCSb5v+pUEW0M5NkukGx3L8ZvThX/biF59zEZkH8cq5LERWEiE8ISnlfpwNpr2MVUSmjnhV5mqNatsPrDok2BgPko0JHlasFjl/GBPOsaV0HlwBBREGufcz/b/S5sGK6fNmnAVDuDvxv1LWetTpxN4LARycmCfwU4+tFSG600MHawebiBDEEqu26WKY6ikajMMZ6z0wl19F3fe3daWciiO6zWn/6VdGrMU/a5l1D6RaOosxEpuPSlq1kfjrQZE9hdf9PsC+CcgXN3uQe20P2pfvBLz/1xpzZgOfprZrt07qaFgXfJtLR0vtxJQhWwc9oB33BZMtYmEO7APyGXaAOFx6RzktbBy+B92qNU76ThRMCABvx48qW4oRBQGCDz3KSXmpd9TArl3SLHLO8FXi3PSbe2MhXgS0D+Uz16skXhnkJEQslejq8SZQ8YKipC/Layso293PJ+a/CsDTagvvL5nHy2yxrmTkGNakKltAbzJm4aQvTmoDdxx6Sb/z26/Nv2PbBN62j2CsKycK9Qtcog4RyGKTcEWU5d5ICXvPDHu/VPYS7apdW4A/Tn1bkaJ4G5FlbSas3hJ4XBqJ5IPjwW7p2a6Me9mjcmX/9gfd8eu1PMIvod7t29PflgSiXX8erIYeqS7VNMElJYbnJuvpkqKzI/Lw9jIm1aKtXMXLH1gVPzEkgmAHPKo62/hUlIJQNS6YS+QuNMzmyNnLNgRp5ixNfH1OwNOb2lRqGYeeZGxxpKeYvbpaV9UXdtMxMX9aDChmXMUJtRQDgsRTrepmmmGcVgKB1uRTaim+PjzO3uhsmb8MsMh4QsqB2cGdk955J7su78iwmP349Cvr2TFFEy+Xu7NzDPcnn3hkjPwECzSPSg0/F4wXLM84JL7BjhUYa/Wpe61UYNSc6R1CWnsr2a+IGf57EoO5U+Em+GvIZoxneiGYzZZB4Rd6GrBFnTUwe5xFDKh9BQ9ZjDGalyeT8EC61S11uJP8U5xa64nFXDgF3x4zi5p5bg/o7X9qarmRFh4NP7mDic0+ZA0L733twVCr8pNef+FNAVdr7z62wRZvaLf2spGTrvZYj/DYgefol3RcfzVWa51V/CahHrq3rTiTDe7h4v8NYUxl8kF31IonCAgKpGbankVxKkAAA=" alt="" decoding="async"></span><span class="bat-name-txt">김영웅</span></span><span class="bat-pos" role="cell">3루수</span><span class="bat-avg" role="cell">.412</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">7</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,UklGRqwFAABXRUJQVlA4IKAFAACQGwCdASpgAGAAPmEqkEUkIqGXGoYwQAYEoAzQS1D7SfLs3ZwysNfcGreV0ZikUz8Fe2Dwc3Ku5zMC8O3/D9W/RJqH/rghcf0+zCYBdg7CjZNDeexcAUBLxBR9F7C4J8Up64NbdSp3+eKxLilOdKBVtQ6fYi8I8fnY3TaUMQxExm9wUF6U0/p/KcsRYAS8u2Lxi6Yeovcfe8x6tRIh+NkODXxMARwce1kUFs0v3MEZOP2BYpdppGRkFU3l8yn20N95JexISLnp0gDxRu6T2URcNy26wB+dQNeD2FH9VT9Plh33AEIAAP79dnvg5SMGiiApiOv/+taySNZYKxI0giMNCZ2ckV7lOlosP8qeIl1ShiTd/6xH8jPqE66Zv4L1yV/G8vKPApiUAMfZrX2+efQLSf801z9LhxwVad38u+xVbNBliURRi/HfpY2P9umhXPdII2vOUuGo6DK0NGS2tjz+oj9a4Bmu1J93F+b1C9QCnLjx0nzEcVqgImSV59dy9AMRjYrYZkSTxRXzUD12UDa7Y3m0fxYdTtMtixdO1+7YwoUNICvFujnPripSM/ZiTuNr3vt+QogzA/AEUkCMA5CcGTcIl1djvrQF+UnjvM07o4HlTysBNzpJ4neo9UbeGpBBDdB1FlOpYE4SV70/hm5DRLQQ72kta0xUYW1yHk9JHrR5S5NSxIHMnV7PiQHOUisn5NSPSUnhxPJBwwVvkltpGNF9y8hifym7sHcRdJGZrSDE9KOtxbE/fx1NHz/Q5XQmNWxSyxYW11Mg4NWioJxjbhvHojNg4lYy0FBsi+FPvzsY8uSJJ18wYR1RCAXo5jLgr/ZtFHt8FST+7iC/oEncALyxaavvWuoEQS/aSGk5zNU/B3onXekaISzAChFh96XRlM3Dn+wclwoCF8/26y62VfWKAstsRLf4mRnd14KshYOPtdtxePe4Nfh12zP5WBTg79qxI/ISLsja0sR1F/MHmB391TyRsFW0CwgPKqOkTbYesODo/dkB0MhntLlHxrgM/7eJnPI3kbtu44ZpUzIZxLvrq6+WfVGRDKIpjwy/jop8IeC76voPdndpKgGGGdTM3thDWz8mJiFAALHi14Lg6wyBe1DGyWgchSHB0bAq2cMov0v5ozwIIMtUFSNolGW86Vks18hhpe/UHLGyBzdcnoCNLOYf/2lMUsjwbw9pd9EP56jBawdIjlIBsm6k5iV5wDsS0881gucAu+/K4u3FB8edVQ/0KcIxAQq5E6gP9HDXqSvC+gQFVbuu1Q/zUr/2DcQJDV4yHm2n4yHdYtlkIWYYk8/Wl0VbPP+CAOgzccic7MZKy/v/JQxX74Fr6dMmXZQf/+hEGy2UsKW3t21z5228i3Ywsi05v36XjMuanVheRJ6J+af4OLGNJQ7GLwQSHUTOtajFh4uqHE0xWD64+UVM2QAYd6A67sSwpTPseBSMVy/8ViH7Y2GBqGC2CFACBfKaUUkqUlZZfgeNYA4hLzH2ik1yRY942oX09N+im4mGgS37Q2746hm7DYsyo1u4lgGS8h29zvE9TnJVlqbRVE8rDjsDBXZf6W6FPfjx3eWabB71Ju8dg2uB0pxJaPW5/cU5heo1P+EpUfUOOxKDUPH+CZQ2wuT0vJuZCyMx4YPdrYmJHryeyNEqODJ0jh0LjCL714Kv+FB81d/zlqjnsJ9OiJ4uP1ZaRMO18sVxyJv8VfDMO/iPHTEBpAVKXHXds3aTpNbCfgSqNPLnTuw6D8FDMb+4fJdh7plM3w1R8Hq3e+dG+L42CECERXFba6I5eXvu3NjXOQcgTsCLL5Bf5hfTcghjhsjrLU7cFFSSPSaIusZZWY6G2qpE9CHmQJQ21R/k1BS3B4UXbIycqZP0TcXQRYQJOBy8NLMVDnk3/vBpMduZ4Oh1PJyjeoZgAAA=" alt="" decoding="async"></span><span class="bat-name-txt">이재현</span></span><span class="bat-pos" role="cell">유격수</span><span class="bat-avg" role="cell">.176</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">8</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,UklGRrQFAABXRUJQVlA4IKgFAABwHACdASpgAGAAPl0mj0UjoiEYCj8YOAXEoAzXxMjwlZO35CD48cvcATTxWjfDnzP/BpghM3CiasO/WudGSNE71B7Bqa/0WoxWNf2LlsRcXheeimhukXKnPq3eB4aU3wvjXIp+x7BPVhvT8wOCuQQTIoKKAU/tbNPIK55MqXjwHAMVhqlpcvFm2a9WUiPvZJK/lu2inx5kbUaMa8uLPO6NUF3HAWG9r851ElB4xq/rNVedBnMlm/7nM5OAEN4GbxM7FtEJMblU+W628QD9cc3dHxpvclfOn6k83N7kjb6/6zP1cHb7Xov+0cVgAAD+/cCYAcp3MvJE/3Gt6cQO6RngfAPGdGv3VtktUOmsvW96mhTPASABSFEr7mcMk3fO4s9BgvIe3PGAi9H/gvvNfFIM5dB46XAsuoR4h+yj29k3vcbGosVfmJg11rJifTtoGn28pPpKcp91XngC1TGXWFRGtjNmuHYsbup9vo5NDf9eR9dvlB/u+oCF4heMiGEWvq7Ktst3d7CrwRfypiv8/tUQ64/86g1XItsvvQWRprA9vb9CHQkByp8rGPjhAH7kFy+oZSPkQnCBDGSIxMi2P2Zm3X0B2odDi+rNyeQHPIu+vJBYmGUPCudPZRHlyCkJhKGViXmey/HqJF0cvUl+Q2+bORbAp1anjvwjs2WfqC3P1PxsQ5bLSkacNFC8d7PYobLkxgu69Ktr9J8hiZzpO+1vNbXmgclQNk+g34ASotmwiaLrtRCfaZtCin19Fszkavom0G9DV/M60tFdTqmrqRt6uZswmqecu7gbXy1nHVYWEVK5fxHjEMCzsLv4+44pzJAuB+/9XFh7A5pRC5nlW77miJsH5hhOztq01MjBpRhLDGWZ0L9O51602zyvft8jvBrfyxraNSJiH2g6hRL7ZOmswKbw/i4pJ6NgM+cfklhnNpEgKdhM1Omd4sP7b/XHozrMMLBIeTssc9QeFoJTn2cgzJvr2P3pTqkZn45l5bAzouAmHEcRiq7HYcS6VTH/SKMlfegL8Z2f0tm81SP//HskqX7ncFxMLUjJ1C/gYaNNpNIzDxtzjp+X8xNEcLRdOolocD93WPnZhRv8AtUs9V9aRbsMt/Sel1XiTaZRG01TTMVuW/G11Hssc7lXvk5UMeDmpgs2mNPPpsjedKlIdoUzLlaRmPbDbcQUZfukOAxlcVWrsvTESmrfWurEDYZ573OMLgf7LcraSweMgAl1NMPO5xwe0wtGFFayvPO2KtHDbsQV0Vng+ExjzQgTksentC2UJMfpLrsQu+BA5yRaRMNe/bQP5YCMuHK9KfoPm/ttVPZUPPPa7s0bKSn56R8F0PCwK/Ts3zNcrHL5znzrad6kq/hAmH/l4ANg1+RLec+EJ2pAlxwNgS7SGNRhgtP27hcy2jLdMOiTDoV1R2gGE45L2TUuE1EUjLxlhIEtqZG993Xo/mafMGxOkwCu9C+qCFApHRviIw5LNVb4oQAzZNAV8M7+WhEN5C3bqVOH4N3/unU24uuO8zP4XbXEmMnlwbtfsJfoLONsYGUMsHsf4rZQsFJnC+fWejEoxiaPrOmzbaMgkNbGV06lTwH7kEKGvwyDT4a1o5tN1b81SPalLYNgHtPuipqS5OL42dX+QkwoVsArG/vKqC8imMeXWz07AkRPmy79fRNkEeowhFYEhWjKGeHQEuhzmMkpwL2uMABLV9ZQ9Yzj5N9R3NH1G3alCw6aP3DhxWSh3rYhwtUCqtNmZPlO1d42UlmVRNshGWfSaba53XEBVJ90rckLuKjJuDPZC/ygczyc8kSsOfETFdDtsYH++oy0i8Eus+tsflbntJggjIFwsLo2LWikQJqJeFUrizrH23r4ZChOF5tI96krgc5HdnXfvaJoXIB7yHfFWSTPHOYA5xL6tmQ/bvt/ATm/6PEDjXYAAA==" alt="" decoding="async"></span><span class="bat-name-txt">류지혁</span></span><span class="bat-pos" role="cell">2루수</span><span class="bat-avg" role="cell">.067</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">9</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="data:image/webp;base64,UklGRmIFAABXRUJQVlA4IFYFAABQGgCdASpgAGAAPmEokUWkIqGVynZsQAYEoAz5g5jtFLezZWL8scfcELet0li100cGne8+TdDTo9+qztl+pBh/GcR8bCUWZ4k7V0SgIVDI6H/sz5Lm/9HvZg3GY7uKwvZbx/wQin1Yj9+Llh+pqThu31xrRIHsQK03KSehv/CTABp5Jus9ROmD9vvTKjQHDXizWjVCOPbKCxkDFwM9N9gBMT6ST0N3JlSSW42XIzndNfg4h6Osv/xl+VH0rlrqMLA/cP7WqicWtaZYkcCIAfbnAZkx8XeME8gubAAA/v056BbRx3i33ZeDBt59ZCAYlHxaWy0rh5Dn1ceieFKBE+OafDCPm7+CEWIT3Db/+PUYbF8Oae0V+Fl/p75JrRhzW/vfrfPKtr8d2+STE3PA+Mrav39M6krpLrbP09ThhXhXGC5PZg7EFsaOXVybmHWmVE2TbsmX4sWhNSPK/mp/cToLIK5DI49wouw8U5oOB/DjFetCafGNpOEVk7xqRP9w1/6d2/Ubj9sl71wJmozc7f/sulHItTusgSZ6rBX/IvZ9nT14V8PqRDdHtqFYFYODpm8HPowcORQy0cxAooMl+RmwY+w7yv9X799bKiSL/SlOSo8e2J2MtBvevzvIul/fbLdi4RtlfO2ZuyXvDFm/FbiSfx1DLzxHp6cn4tw0eiDO/8oDt8/noqj/NF3Bg3PL/ebaMLdecwBBVI6OIB3P6mZDOvfupJ5UrbbfJiwe7IKjyoGtHRnxg7B2JNn39R+lyIg50veW/F76QtL41s8NXnLjb8myfcPv/9ZGoOQlsK96qWqRawFR8PWyiA8Ewksx2ot6Wnq3PnRO5bn9EjoxDKgiYneh7107y1STVOCWqvGiCSaDKT+/kkjYWOlyVtlNuR98ESyKZm2VrvP21EmX1ktFngHEsp/MH5161+oLidU2ZYZZQyslOd6FatLPcehSuJb2DM58LCKJT/1ea/Du8dsGzJyOy/QwdYGSDDxj+OjvjIB+VrfOd/RVU36HykVf8IJ1SZVea5hOa44aGK5hYAzqIRnhKgfPEhNimni7r4Id4EBMmls41fPiO5/bQuyEeUlYVOl/nxuu0gfpp30ALD2Ych+zSbw8iyu9fWkg+7RNa8hFM+Qo4ZuppnhJ8fv7y15L0Y6AKwXnWgbdIP+Mq4EQjz+AzAeK00EdRSDYPBgb+efWS2gC5XMb1viAP/uXMnSci93F8/DvAv90gp2occCKULepxbVJ36ZOMHJfTdpCKboWlGXV007MZij4GifVx7+XVHUNH87Am8/dNBS+FUdFs+qAw/DSa3WC9PxPl7KT1fGNkjDAug/6UETVq31kurpLYzQPyykjHxq3aN7CiQTPjeh/ldKt8dDlGZ40UWx7jP2IhZBPLvgpnPnYcWc5S2HI9zr+kn0nzYe2Gmpr6qNwAFsUgdzjtdFY/JFgua+C9RVhyPHuFc+6685SVI2OccUwcluqrHyW3zbBQcporI+7Tb92cULbfSwJtfyNkQj6uYWj5oGASkp0G34IzSlQXZIvEgE3Ix5gI/GJMvGvVAwHD47chvkDsHJqAPsjPcvrhrlqmHw4zq0cHLolJWiOVjoJ45etYI8lyo7BIgRCW4P4KDfPeJ/S6oWsVD4LJLKIp4kifJK4GhEBoJu3IJOnO6qxu2loG9vEtaRcQraQi/2It0KRTyovgdUahwSlwAAcD2iyvxAX305Zp7xo4c1n+T4duHhFtV7yPy6eyQ3MYpIojdyQXTWWtINVX1XcxGZge7hs12VNI6WF4tFaMC9IpJrSm8a3jpJXpsYi8tpBE19VS4AAAAAA" alt="" decoding="async"></span><span class="bat-name-txt">강민호</span></span><span class="bat-pos" role="cell">포수</span><span class="bat-avg" role="cell">.083</span></div>
+      </section>
     </div>
 
     <div class="sub-panel" id="spanel-upcoming" data-subgroup="schedule" data-subkey="upcoming">
@@ -13511,12 +13980,14 @@ if ('serviceWorker' in navigator) {
       layoutSubGroup(g, state[conf.stateKey], false);
     });
     setMainViewportHeight(Math.max(0, TAB_ORDER.indexOf(state.tab)), false);
+    fitLineupField();
   });
 
   function initSubHeightObservers() {
     if (typeof ResizeObserver !== 'function') return;
     var ro = new ResizeObserver(function () {
       if (swipe) return;
+      fitLineupField();
       Object.keys(SUBTABS).forEach(function (g) {
         var conf = SUBTABS[g];
         var idx = Math.max(0, conf.keys.indexOf(state[conf.stateKey]));
@@ -13680,6 +14151,24 @@ if ('serviceWorker' in navigator) {
   document.querySelectorAll('[data-rtab]').forEach(function (b) {
     b.addEventListener('click', function () { setRosterTab(b.dataset.rtab); });
   });
+  /* v43: 1군 엔트리(2026 한국시리즈 30명) 카드 — 현재 선수단(PLAYERS)에 있는 선수는 선수 상세 모달로 이어지고,
+     명단에 없는 선수(구자욱·페덱·사토시)는 표시 전용(.is-static)이라 반응하지 않는다 */
+  var ksEntryPanel = $('rpanel-entry');
+  if (ksEntryPanel && ksEntryPanel.addEventListener) {
+    ksEntryPanel.addEventListener('click', function (e) {
+      var card = (e.target && e.target.closest) ? e.target.closest('.entry-card[data-num]') : null;
+      if (!card || card.classList.contains('is-static')) return;
+      var num = Number(card.getAttribute('data-num'));
+      if (!isFinite(num)) return;
+      var found = null;
+      for (var i = 0; i < PLAYERS.length; i++) {
+        var p = PLAYERS[i];
+        if (p && p.num === num && p.name) { found = p; break; }
+      }
+      if (found && typeof openModal === 'function') openModal(found);
+    });
+  }
+
   function setRosterTab(key, opts) {
     var animate = !opts || opts.animate !== false;
     state.rosterTab = key;
@@ -13763,25 +14252,17 @@ if ('serviceWorker' in navigator) {
     persistState();
   }
 
+  /* v43: 오늘 탭 — 2026 한국시리즈 최종전 3단(요약 카드 · 풀폭 그라운드 수비 배치 · 1~9번 타순표)은
+     HTML에 직접 담겨 있다. 마커(얼굴·이름 캡슐)와 글자는 그라운드 폭에 비례해 축소·확대한다:
+     설계 기준 폭 206px = 1.0 (390px 화면에서 이름 캡슐 약 12.7px). */
+  function fitLineupField() {
+    var f = document.querySelector('#todayLineup .lu-field');
+    if (!f) return;
+    var w = f.clientWidth;
+    if (w > 0) f.style.setProperty('--lu-s', Math.max(0.8, Math.min(4.2, w / 206)).toFixed(3));
+  }
   function renderToday() {
-    var rows =
-      '<div class="lineup-row head" role="row">' +
-        '<span role="columnheader">타순</span>' +
-        '<span class="c-name" role="columnheader">선수</span>' +
-        '<span role="columnheader">포지션</span>' +
-        '<span role="columnheader">시즌 타율</span>' +
-      '</div>';
-    for (var n = 1; n <= 9; n++) {
-      rows +=
-        '<div class="lineup-row" role="row" aria-label="' + n + '번 타순 선수 자리">' +
-          '<span class="c-bat" role="cell">' + n + '</span>' +
-          '<span class="c-name" role="cell"><span class="skel" aria-hidden="true"></span></span>' +
-          '<span class="c-pos" role="cell">—</span>' +
-          '<span class="c-val" role="cell">—</span>' +
-        '</div>';
-    }
-    var table = $('lineupTable');
-    if (table) table.innerHTML = rows;
+    fitLineupField();
   }
 
   function stepMonth(delta) {
@@ -15077,8 +15558,10 @@ if ('serviceWorker' in navigator) {
     });
   }
   window.addEventListener('load', refreshSegIndicators);
+  window.addEventListener('load', fitLineupField);
   if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
     document.fonts.ready.then(refreshSegIndicators, function () {});
+    document.fonts.ready.then(fitLineupField, function () {});
   }
   initSubHeightObservers();
 })();
