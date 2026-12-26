@@ -129,8 +129,11 @@
         내야수 7 · 외야수 7)으로 채움 — '2026 한국시리즈 엔트리 · 30명' 한 줄 헤더, 포지션별 그룹,
         선수 카드(원형 얼굴 사진 photos/NN.jpg · 사진 없는 페덱(59)·사토시(74)는 이니셜 배지 · 등번호 ·
         이름 · 투타 · 세부 포지션), 현재 선수단에 있는 27명은 탭하면 선수 상세 모달, 구자욱·페덱·사토시는
-        표시 전용(비실시간·준비 중 배지 제거) */
-const CACHE_NAME = 'lions-web-v43';
+        표시 전용(비실시간·준비 중 배지 제거)
+   v44: 1군 엔트리 전원 사진 — 공개 시트 '2026 삼성라이온즈 등번호'에서 추출한 구자욱·페덱·사토시 실제 얼굴 반영
+        (photos/05_koo.webp 시트 사진으로 교체 · photos/59_entry.webp 페덱 · photos/74_entry.webp 사토시 프리캐시 추가 ·
+        1군 엔트리 30/30 전원 사진 · 이니셜 배지 0개 · 오늘 탭 구자욱 얼굴도 같은 05_koo.webp) */
+const CACHE_NAME = 'lions-web-v44';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -157,6 +160,8 @@ const CORE_ASSETS = [
   './photos/digits/9.webp?v=39',
   './photos/custom-id-4.jpg',
   './photos/05_koo.webp',
+  './photos/59_entry.webp',
+  './photos/74_entry.webp',
   './photos/teams/kia.png',
   './photos/teams/kt.png',
   './photos/teams/lg.png',
