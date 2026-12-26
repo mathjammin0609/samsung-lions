@@ -132,8 +132,12 @@
         표시 전용(비실시간·준비 중 배지 제거)
    v44: 1군 엔트리 전원 사진 — 공개 시트 '2026 삼성라이온즈 등번호'에서 추출한 구자욱·페덱·사토시 실제 얼굴 반영
         (photos/05_koo.webp 시트 사진으로 교체 · photos/59_entry.webp 페덱 · photos/74_entry.webp 사토시 프리캐시 추가 ·
-        1군 엔트리 30/30 전원 사진 · 이니셜 배지 0개 · 오늘 탭 구자욱 얼굴도 같은 05_koo.webp) */
-const CACHE_NAME = 'lions-web-v44';
+        1군 엔트리 30/30 전원 사진 · 이니셜 배지 0개 · 오늘 탭 구자욱 얼굴도 같은 05_koo.webp)
+   v45: 시트 PDF '2026 삼성라이온즈 등번호'에서 고화질 선수 사진 38장(400×600 JPEG · 김백산만 320×480) 교체
+        — 구자욱 photos/05_koo.webp는 모자·얼굴·목·파란 유니폼 어깨가 보이는 400×600 세로 크롭으로 다시 저장
+        오늘 탭 17개 96×96 data URI 얼굴 → photos/NN.jpg 실제 파일 참조(.lu-face/.lu-dh-face/.bat-face object-position top center + scale 1.18)
+        1군 엔트리에서 연 선수 상세 모달은 엔트리 27명(투수→포수→내야수→외야수) 안에서만 이전/다음(modalNavList) */
+const CACHE_NAME = 'lions-web-v45';
 const CORE_ASSETS = [
   './',
   './index.html',
