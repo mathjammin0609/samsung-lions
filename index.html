@@ -2110,6 +2110,35 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 }
 .settings-confirm-del { background: #DC2626; color: #FFFFFF; }
 .settings-confirm-cancel { background: var(--btn-ghost-bg); color: var(--text-strong); }
+/* v5.5: 등번호 맞바꾸기 확인 안내 */
+.settings-swap-confirm {
+  margin: 2px 0 10px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border-55);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.settings-swap-text { color: var(--text-strong); font-size: 13px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.settings-swap-sub { color: var(--muted); font-size: 11.5px; font-weight: 500; line-height: 1.4; }
+.settings-swap-actions { display: flex; gap: 7px; margin-top: 2px; }
+.settings-swap-actions .settings-confirm-cancel,
+.settings-swap-go {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 0;
+  font-family: Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.settings-swap-go { background: var(--seg-active-bg); color: var(--seg-active-ink); }
+.settings-swap-go:active { transform: scale(0.98); }
+.settings-swap-go:disabled { opacity: 0.55; }
 .restore-list-item { align-items: center; flex-direction: row; }
 .settings-empty { padding: 12px; color: var(--muted); font-size: 12.5px; text-align: center; border: 1px dashed var(--w18); border-radius: 10px; }
 
@@ -8248,6 +8277,78 @@ function playerIdentity(p) {
   return 'id:' + String(p.id || '');
 }
 
+/* v5.5: 등번호 변경·맞바꾸기에서도 선수 본인에게 성적·기본 응원가·기본 사진이 따라가도록
+   등번호가 아니라 '원본 번호(orig)' 를 기준으로 찾는다. */
+const RETIRED_NUMBERS = { 10: true, 21: true, 22: true, 36: true };
+
+function isRetiredNumber(num) {
+  if (num == null || num === '') return false;
+  const n = Number(num);
+  if (!Number.isInteger(n)) return false;
+  if (RETIRED_NUMBERS[n]) return true;
+  const b = (typeof BASE_BY_NUM !== 'undefined') ? BASE_BY_NUM[n] : null;
+  if (b && b.name && String(b.role || '').indexOf('영구결번') !== -1) return true;
+  return false;
+}
+
+/* 기본 선수(override 포함)의 원본 등번호. 추가 선수는 null */
+function origNumOf(p) {
+  if (!p) return null;
+  if (p.addedId != null) return null;
+  if (p.overrideOrig != null) return Number(p.overrideOrig);
+  if (p.num != null) return Number(p.num);
+  return null;
+}
+
+/* 원본 번호 기준으로 지금 선수단에서 그 선수 찾기 (현재 등번호·override 반영) */
+function rosterPlayerByOrigNum(origNum) {
+  if (origNum == null) return null;
+  const n = Number(origNum);
+  if (!Number.isInteger(n)) return null;
+  for (let i = 0; i < PLAYERS.length; i++) {
+    const p = PLAYERS[i];
+    if (p && p.name && p.overrideOrig != null && Number(p.overrideOrig) === n) return p;
+  }
+  const b = BASE_BY_NUM[n];
+  if (b && b.name) {
+    for (let i = 0; i < PLAYERS.length; i++) {
+      const p = PLAYERS[i];
+      if (p && p.name && p.addedId == null && p.overrideOrig == null && p.num != null && Number(p.num) === n) return p;
+    }
+  }
+  return null;
+}
+
+/* 지금 그 등번호를 쓰고 있는 선수 찾기 (기본·override·추가 모두) */
+function rosterPlayerByCurrentNum(num) {
+  if (num == null) return null;
+  const n = Number(num);
+  if (!Number.isInteger(n)) return null;
+  for (let i = 0; i < PLAYERS.length; i++) {
+    const p = PLAYERS[i];
+    if (p && p.name && p.num != null && Number(p.num) === n) return p;
+  }
+  return null;
+}
+
+/* v5.5: 1군 엔트리(2026 한국시리즈 · 당시 등번호로 고정 표시) 카드의 번호 → 그 당시 선수 본인.
+   등번호를 바꿨거나 맞바꿨으면 origNum 매칭으로 원래 선수를 찾는다. 숨김 처리된 선수는 null. */
+function rosterPlayerForEntryNum(entryNum) {
+  const n = Number(entryNum);
+  if (!Number.isInteger(n)) return null;
+  const bp = (typeof BASE_BY_NUM !== 'undefined') ? BASE_BY_NUM[n] : null;
+  if (bp && bp.name) return rosterPlayerByOrigNum(n);
+  return rosterPlayerByCurrentNum(n);
+}
+
+/* 응원가 탭 카드에 표시할 지금 등번호 (기본 응원가 카드는 원본 번호 기준이라 현재 번호로 바꿔 보여 준다) */
+function songDisplayNumOf(sp) {
+  if (!sp) return null;
+  if (sp.dynamic) return sp.num;
+  const rp = rosterPlayerByOrigNum(sp.num);
+  return rp ? rp.num : sp.num;
+}
+
 /* ===== 관리자 비밀번호 세션(잠금 해제 중에만 메모리·sessionStorage 에 보관) ===== */
 let adminPwMemory = '';
 function adminPassword() {
@@ -8460,7 +8561,10 @@ function applyRosterData(data) {
     delete COACH_GROUPS[String(m)];
   });
 
-  /* 3) 관리자(owner)가 수정한 기본 선수·코치(override) 병합 */
+  /* 3) 관리자(owner)가 수정한 기본 선수·코치(override) 병합
+        v5.5: 등번호 맞바꾸기(스왑)에서도 처리 순서에 상관없이 정확히 반영되도록
+        ① 유효한 override 를 먼저 모으고 ② 원래 자리를 전부 비운 뒤 ③ 새 자리에 배치한다. */
+  const validOverrides = [];
   overrides.forEach(function (ov) {
     if (!ov || typeof ov !== 'object') return;
     const origNum = Number(ov.orig_num);
@@ -8470,19 +8574,31 @@ function applyRosterData(data) {
     if (deletedSet[origNum]) return; /* 숨김 처리된 기본 번호의 override 는 무시 */
     const name = (typeof ov.name === 'string') ? ov.name.trim() : '';
     if (!name) return;
-    const role = (typeof ov.role === 'string') ? ov.role : '';
     const rawNum = ov.num;
     const n = (rawNum === null || rawNum === undefined || rawNum === '') ? null : Number(rawNum);
     const num = (Number.isInteger(n) && n >= 0 && n <= 99) ? n : null;
+    validOverrides.push({ ov: ov, origNum: origNum, num: num, name: name, base: base });
+  });
+
+  /* ③-① 원래 자리 비우기 — 먼저 전부 비워야 18↔20 맞바꾸기에서 뒤에 처리된 선수가 앞 선수를 지우지 않는다 */
+  validOverrides.forEach(function (it) {
+    next[it.origNum] = { num: it.origNum, name: '', role: '', photo: '' };
+    delete PLAYER_DETAILS[String(it.origNum)];
+    delete COACH_GROUPS[String(it.origNum)];
+  });
+
+  /* ③-② 새 자리(또는 번호 미정)에 배치 */
+  validOverrides.forEach(function (it) {
+    const ov = it.ov;
+    const origNum = it.origNum;
+    const num = it.num;
+    const name = it.name;
+    const base = it.base;
+    const role = (typeof ov.role === 'string') ? ov.role : '';
     const coachGroupValue = (typeof ov.coach_group === 'string') ? ov.coach_group : '';
     const note = (typeof ov.note === 'string') ? ov.note : '';
 
-    /* 원래 자리 비우기 (등번호를 옮겼을 수 있으므로) */
-    next[origNum] = { num: origNum, name: '', role: '', photo: '' };
-    delete PLAYER_DETAILS[String(origNum)];
-    delete COACH_GROUPS[String(origNum)];
-
-    /* 기본 정적 사진은 선수를 따라가고, 관리자 커스텀 사진은 아래 5)에서 키로 덮어쓴다 */
+    /* 기본 정적 사진은 선수를 따라가고, 관리자 커스텀 사진은 아래 5)에서 현재 번호 키로 덮어쓴다 */
     const basePhoto = (typeof base.photo === 'string') ? base.photo : '';
     let key;
     let entry;
@@ -9009,12 +9125,18 @@ function render() {
   grid.appendChild(frag);
 }
 
-/* 시즌 성적: 등번호("num:N") 또는 번호 없는 추가 선수("id:N") 키로 STATS_BY_KEY 를 찾는다 */
+/* 시즌 성적: 등번호("num:<원본 번호>") 또는 추가 선수("id:<addedId>") 키로 STATS_BY_KEY 를 찾는다.
+   v5.5: 등번호를 바꾸거나 맞바꿔도 원래 선수의 성적이 그대로 따라가도록
+   현재 등번호가 아니라 원본 번호(overrideOrig)를 기준으로 찾는다. */
 function seasonStatsOf(p) {
   if (!p || !p.name) return null;
   let key = '';
-  if (p.num != null) key = 'num:' + p.num;
-  else if (p.addedId != null) key = 'id:' + p.addedId;
+  if (p.overrideOrig != null) key = 'num:' + p.overrideOrig;
+  else if (p.addedId != null) {
+    key = 'id:' + p.addedId;
+    if (!Object.prototype.hasOwnProperty.call(STATS_BY_KEY, key)) return null;
+    return STATS_BY_KEY[key];
+  } else if (p.num != null) key = 'num:' + p.num;
   else if (typeof p.id === 'string' && p.id.indexOf('added-') === 0) key = 'id:' + p.id.slice(6);
   if (!key || !Object.prototype.hasOwnProperty.call(STATS_BY_KEY, key)) return null;
   return STATS_BY_KEY[key];
@@ -9941,8 +10063,16 @@ function openSongModalByKey(panelKey) {
   if (currentSongPanel) restoreSongPanel();
   songKindLabel.textContent = (p && p.kind === 'pitcher') ? '투수' : '타자';
   if (p) {
-    songModalName.textContent = (p.num != null ? ('No.' + p.num + ' ') : '') + (p.name || '');
-    songModalRole.textContent = p.role || '';
+    let dispNum = p.num;
+    let dispName = p.name || '';
+    let dispRole = p.role || '';
+    if (p && !p.dynamic && typeof songDisplayNumOf === 'function') {
+      dispNum = songDisplayNumOf(p);
+      const rp = rosterPlayerByOrigNum(p.num);
+      if (rp) { dispName = playerName(rp); dispRole = rp.role || dispRole; }
+    }
+    songModalName.textContent = (dispNum != null ? ('No.' + dispNum + ' ') : '') + dispName;
+    songModalRole.textContent = dispRole;
   } else {
     songModalName.textContent = '';
     songModalRole.textContent = '';
@@ -10631,7 +10761,8 @@ function submitAddPlayer() {
     if (num !== null) {
       st.deleted = (Array.isArray(st.deleted) ? st.deleted : []).map(Number)
         .filter(function (n) { return Number.isInteger(n) && n !== num; });
-      if (st.overrides && st.overrides[String(num)]) delete st.overrides[String(num)];
+      /* v5.5: 번호 N 은 원래 번호 N 선수의 자리와 다를 수 있다(등번호 이동·맞바꾸기).
+         그 선수의 override 는 지우지 않고 그대로 둔다. */
     }
     if (photoData) {
       const photoKey = (num !== null) ? ('num:' + num) : ('id:' + nextId);
@@ -10775,6 +10906,104 @@ function buildSettingsItem(p) {
   return item;
 }
 
+/* ===== v5.5: 등번호 변경·맞바꾸기 state 헬퍼 =====
+   - change: 선수 한 명의 등번호를 옮긴 뒤의 커스텀 사진 키
+   - movePhotoKeysInState: photos / photo_data 키를 옮기거나 서로 맞바꾼다 (순환 안전)
+   - migrateCustomSongsForNumberChanges: 관리자 추가 응원가의 player_num 도 선수를 따라 옮긴다 */
+function photoKeyAfterNumber(p, newNum) {
+  if (newNum !== null && newNum !== undefined && newNum !== '') return 'num:' + Number(newNum);
+  if (p.addedId != null) return 'id:' + p.addedId;
+  const orig = (p.overrideOrig != null) ? p.overrideOrig : (p.num != null ? p.num : null);
+  if (orig != null) return 'id:ov-' + orig;
+  return photoKeyOf(p);
+}
+
+function movePhotoKeysInState(st, moves) {
+  const valid = (moves || []).filter(function (m) { return m && m.oldKey && m.newKey && m.oldKey !== m.newKey; });
+  if (!valid.length) return;
+  if (!st.photos || typeof st.photos !== 'object') st.photos = {};
+  if (!st.photo_data || typeof st.photo_data !== 'object') st.photo_data = {};
+  const photos = st.photos;
+  const photoData = st.photo_data;
+  const hasP = {}, hasD = {}, valsP = {}, valsD = {};
+  valid.forEach(function (m) {
+    hasP[m.oldKey] = Object.prototype.hasOwnProperty.call(photos, m.oldKey);
+    hasD[m.oldKey] = Object.prototype.hasOwnProperty.call(photoData, m.oldKey);
+    valsP[m.oldKey] = photos[m.oldKey];
+    valsD[m.oldKey] = photoData[m.oldKey];
+  });
+  /* ① 새 키에 옮겨 적기 (원본 값 스냅샷을 사용하므로 18↔20 맞바꾸기도 안전) */
+  valid.forEach(function (m) {
+    if (hasP[m.oldKey] && valsP[m.oldKey] != null && valsP[m.oldKey] !== '') {
+      photos[m.newKey] = valsP[m.oldKey];
+    } else {
+      photos[m.newKey] = null;
+    }
+    if (hasD[m.oldKey] && valsD[m.oldKey]) {
+      photoData[m.newKey] = valsD[m.oldKey];
+    } else {
+      delete photoData[m.newKey];
+    }
+  });
+  /* ② 새 키로 다시 쓰이지 않는 예전 키는 정리 */
+  const newKeys = {};
+  valid.forEach(function (m) { newKeys[m.newKey] = true; });
+  valid.forEach(function (m) {
+    if (newKeys[m.oldKey]) return;
+    if (hasP[m.oldKey]) photos[m.oldKey] = null;
+    if (hasD[m.oldKey]) delete photoData[m.oldKey];
+  });
+}
+
+function migrateCustomSongsForNumberChanges(st, changes) {
+  const list = Array.isArray(st.songs_custom) ? st.songs_custom : null;
+  if (!list || !changes || !changes.length) return;
+  const byOld = {};
+  changes.forEach(function (c) {
+    if (c.oldNum !== null && c.oldNum !== undefined) byOld[Number(c.oldNum)] = c;
+  });
+  list.forEach(function (s) {
+    if (!s || typeof s !== 'object') return;
+    const pn = (s.player_num === null || s.player_num === undefined || s.player_num === '') ? null : Number(s.player_num);
+    const sn = String(s.player_name || '').trim();
+    let ch = null;
+    if (pn !== null) {
+      const cand = byOld[pn];
+      if (cand && (!sn || sn === String(cand.name || '').trim())) ch = cand;
+    } else if (sn) {
+      for (let i = 0; i < changes.length; i++) {
+        if (String(changes[i].name || '').trim() === sn) { ch = changes[i]; break; }
+      }
+    }
+    if (!ch) return;
+    if (ch.newNum === null || ch.newNum === undefined) {
+      if (pn !== null) s.player_num = null;
+    } else {
+      s.player_num = Number(ch.newNum);
+    }
+  });
+}
+
+/* 맞바꾸기에서 상대 선수(기본 선수·코치)의 현재 정보를 그대로 override payload 로 만든다 */
+function overridePayloadFromPlayer(p, newNum) {
+  const d = playerDetail(p) || {};
+  const isAdded = (p.addedId != null);
+  const origNum = isAdded ? null : (p.overrideOrig != null ? Number(p.overrideOrig) : Number(p.num));
+  const cg = isAdded ? (p.coach_group || '') : (COACH_GROUPS[playerId(p)] || '');
+  return {
+    orig_num: origNum,
+    num: newNum,
+    name: playerName(p),
+    role: p.role || '',
+    coach_group: cg,
+    birth: d.birth || '',
+    entry: d.entry || '',
+    join: d.join || '',
+    teams: Array.isArray(d.teams) ? d.teams.slice() : [],
+    note: d.note || p.note || ''
+  };
+}
+
 /* ===== 선수·코치 정보 수정 편집 폼 (기본 선수 → PUT api/overrides, 추가 선수 → PATCH api/players/id) ===== */
 function closeActiveEdit() {
   if (!activeEdit) return;
@@ -10858,10 +11087,18 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
       editRow.hidden = true;
       editRow.textContent = '';
       row.hidden = false;
+      if (swapBox) swapBox.hidden = true;
+      swapPendingOcc = null;
       if (activeEdit === closer) activeEdit = null;
     }
   };
   activeEdit = closer;
+  /* v5.5: 다른 선수·코치와 등번호 맞바꾸기 확인 UI 상태 */
+  let swapBox = null;
+  let swapTextEl = null;
+  let swapSubEl = null;
+  let swapGoBtn = null;
+  let swapPendingOcc = null;
 
   const isAdded = (p.addedId != null);
   const isOverride = (p.overrideOrig != null);
@@ -11008,43 +11245,40 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
 
   cancelBtn.addEventListener('click', closeActiveEdit);
 
-  saveBtn.addEventListener('click', function () {
-    if (!isOwner) return;
-    showEditError('');
+  let swapActionsEl = null;
+  function hideSwapConfirm() {
+    if (swapBox) swapBox.hidden = true;
+    swapPendingOcc = null;
+    saveBtn.disabled = false;
+    if (swapGoBtn) swapGoBtn.disabled = false;
+  }
+
+  function buildEditPayload() {
     const rawNum = numInput.value.trim();
     let num = null;
     if (rawNum !== '') {
       if (!/^\d+$/.test(rawNum) || Number(rawNum) < 0 || Number(rawNum) > 99) {
         showEditError('등번호는 0~99 사이 숫자로 입력해 주세요. 비워두면 번호 미정으로 저장돼요.');
         numInput.focus();
-        return;
+        return null;
       }
       num = Number(rawNum);
     }
     const name = nameInput.value.trim();
-    if (!name) { showEditError('이름을 입력해 주세요.'); nameInput.focus(); return; }
-    if (name.length > 40) { showEditError('이름이 너무 길어요. (40자 이하)'); nameInput.focus(); return; }
+    if (!name) { showEditError('이름을 입력해 주세요.'); nameInput.focus(); return null; }
+    if (name.length > 40) { showEditError('이름이 너무 길어요. (40자 이하)'); nameInput.focus(); return null; }
     const type = roleType.value;
     const role = buildRoleFromParts(type, coachGroupSel.value, coachDetail.value, roleCustom.value);
     if (!role) {
       showEditError(type === 'custom' ? '보직을 직접 입력해 주세요.' : '포지션 또는 보직을 선택해 주세요.');
       if (type === 'custom') roleCustom.focus();
-      return;
+      return null;
     }
-    if (role.length > 60) { showEditError('보직이 너무 길어요. (60자 이하)'); return; }
+    if (role.length > 60) { showEditError('보직이 너무 길어요. (60자 이하)'); return null; }
     const coachGroupValue = (type === '코치' || type === '감독') ? coachGroupSel.value : '';
     const teams = teamsInput.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return Boolean(s); });
-    if (teams.length > 20) { showEditError('소속팀·경력은 20줄 이하로 입력해 주세요.'); return; }
-    /* 기본 선수: 다른 선수·코치가 쓰는 등번호로는 바꿀 수 없어요 */
-    if (!isAdded && num !== null && num !== origNum) {
-      const occ = occupiedPlayerAt(num, p);
-      if (occ) {
-        showEditError('No.' + num + '은(는) 이미 ' + playerName(occ) + ' 선수·코치가 쓰고 있어요. 다른 번호를 입력해 주세요.');
-        numInput.focus();
-        return;
-      }
-    }
-    const payload = {
+    if (teams.length > 20) { showEditError('소속팀·경력은 20줄 이하로 입력해 주세요.'); return null; }
+    return {
       num: num,
       name: name,
       role: role,
@@ -11055,8 +11289,84 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
       teams: teams,
       note: noteInput.value.trim()
     };
+  }
+
+  function showSwapConfirm(occ) {
+    const curNum = (p.num === undefined) ? null : p.num;
+    let aNum = curNum, aName = playerName(p);
+    let bNum = occ.num, bName = playerName(occ);
+    /* 안내는 작은 번호 → 큰 번호 순 (예: 18번 원태인 ↔ 20번 최원태) */
+    if (aNum != null && bNum != null && Number(bNum) < Number(aNum)) {
+      const tn = aNum; aNum = bNum; bNum = tn;
+      const tnm = aName; aName = bName; bName = tnm;
+    }
+    if (!swapBox) {
+      swapBox = document.createElement('div');
+      swapBox.className = 'settings-swap-confirm';
+      swapBox.setAttribute('role', 'alertdialog');
+      swapBox.hidden = true;
+      swapTextEl = document.createElement('p');
+      swapTextEl.className = 'settings-swap-text';
+      swapSubEl = document.createElement('p');
+      swapSubEl.className = 'settings-swap-sub';
+      swapSubEl.textContent = '성적 · 응원가 · 사진도 각 선수를 그대로 따라가요.';
+      swapActionsEl = document.createElement('div');
+      swapActionsEl.className = 'settings-swap-actions';
+      const swapCancelBtn = document.createElement('button');
+      swapCancelBtn.type = 'button';
+      swapCancelBtn.className = 'settings-confirm-cancel settings-swap-cancel';
+      swapCancelBtn.textContent = '취소';
+      swapGoBtn = document.createElement('button');
+      swapGoBtn.type = 'button';
+      swapGoBtn.className = 'settings-swap-go';
+      swapGoBtn.textContent = '맞바꾸기';
+      swapActionsEl.appendChild(swapCancelBtn);
+      swapActionsEl.appendChild(swapGoBtn);
+      swapBox.appendChild(swapTextEl);
+      swapBox.appendChild(swapSubEl);
+      swapBox.appendChild(swapActionsEl);
+      form.insertBefore(swapBox, actions);
+      swapCancelBtn.addEventListener('click', function () {
+        hideSwapConfirm();
+        try { numInput.focus(); } catch (e) {}
+      });
+      swapGoBtn.addEventListener('click', function () {
+        if (!isOwner) return;
+        const payloadNow = buildEditPayload();
+        if (!payloadNow) { hideSwapConfirm(); return; }
+        const occNow = (payloadNow.num !== null && payloadNow.num !== p.num) ? occupiedPlayerAt(payloadNow.num, p) : null;
+        if (occNow && isRetired(occNow)) {
+          hideSwapConfirm();
+          showEditError('No.' + payloadNow.num + ' ' + playerName(occNow) + ' 선수는 영구결번이라 등번호를 맞바꿀 수 없어요.');
+          return;
+        }
+        if (occNow) doEditSave(payloadNow, occNow);
+        else { hideSwapConfirm(); doEditSave(payloadNow, null); }
+      });
+    }
+    swapTextEl.textContent = (aNum != null ? (aNum + '번 ') : '') + aName + ' ↔ ' + (bNum != null ? (bNum + '번 ') : '') + bName + ' 등번호를 서로 맞바꿀까요?';
+    swapBox.hidden = false;
+    swapPendingOcc = occ;
     saveBtn.disabled = true;
+    try { if (swapBox.scrollIntoView) swapBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+
+  function doEditSave(payload, occ) {
+    if (!isOwner) return;
+    const isSwap = Boolean(occ && occ !== p);
+    const oldNumA = (p.num === undefined) ? null : p.num;
+    const newNumA = payload.num;
+    const oldNumB = isSwap ? ((occ.num === undefined) ? null : occ.num) : null;
+    const newNumB = isSwap ? oldNumA : null;
+    const nameA = payload.name;
+    const nameB = isSwap ? playerName(occ) : '';
+    const msgSwap = isSwap
+      ? ('✅ ' + (oldNumA != null ? (oldNumA + '번 ') : '') + nameA + ' ↔ ' + (oldNumB != null ? (oldNumB + '번 ') : '') + nameB + ' 등번호를 맞바꿨어요.')
+      : '';
+    saveBtn.disabled = true;
+    if (swapGoBtn) swapGoBtn.disabled = true;
     saveSiteState(function (st) {
+      /* 1) 편집한 선수 정보 저장 */
       if (isAdded) {
         const list = Array.isArray(st.added) ? st.added : [];
         let item = null;
@@ -11067,7 +11377,6 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
           item = { id: p.addedId };
           list.push(item);
         }
-        const oldKey = photoKeyOf(p);
         item.num = payload.num;
         item.name = payload.name;
         item.role = payload.role;
@@ -11078,38 +11387,49 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
         item.teams = payload.teams;
         item.note = payload.note;
         st.added = list;
-        /* 등번호가 바뀌면 사진 키도 이동: num:<옛 번호> ↔ num:<새 번호> / id:<addedId> */
-        const newPhotoKey = (payload.num !== null) ? ('num:' + payload.num) : ('id:' + p.addedId);
-        if (oldKey && oldKey !== newPhotoKey) {
-          if (st.photos && Object.prototype.hasOwnProperty.call(st.photos, oldKey) && st.photos[oldKey] !== null) {
-            st.photos[newPhotoKey] = st.photos[oldKey];
-            st.photos[oldKey] = null;
-          }
-          if (st.photo_data && st.photo_data[oldKey]) {
-            st.photo_data[newPhotoKey] = st.photo_data[oldKey];
-            delete st.photo_data[oldKey];
-          }
-        }
-        if (payload.num !== null) {
-          st.deleted = (Array.isArray(st.deleted) ? st.deleted : []).map(Number)
-            .filter(function (n) { return Number.isInteger(n) && n !== payload.num; });
-          if (st.overrides && st.overrides[String(payload.num)]) delete st.overrides[String(payload.num)];
-        }
       } else {
         if (!st.overrides || typeof st.overrides !== 'object' || Array.isArray(st.overrides)) st.overrides = {};
         st.overrides[String(origNum)] = Object.assign({ orig_num: origNum }, payload);
-        /* 기본 선수·코치의 등번호를 옮기면 커스텀 사진 키도 따라 이동 */
-        if (origNum !== null && payload.num !== null && payload.num !== origNum) {
-          const oldKey = 'num:' + origNum;
-          const newPhotoKey = 'num:' + payload.num;
-          if (st.photos && Object.prototype.hasOwnProperty.call(st.photos, oldKey) && st.photos[oldKey] !== null) {
-            st.photos[newPhotoKey] = st.photos[oldKey];
-            st.photos[oldKey] = null;
+      }
+      /* 2) 맞바꾸기 상대 선수 — 등번호만 옮긴다 (나머지 정보는 그대로) */
+      if (isSwap) {
+        if (occ.addedId != null) {
+          const list2 = Array.isArray(st.added) ? st.added : [];
+          let item2 = null;
+          for (let j = 0; j < list2.length; j++) {
+            if (list2[j] && String(list2[j].id) === String(occ.addedId)) { item2 = list2[j]; break; }
           }
+          if (!item2) {
+            item2 = { id: occ.addedId, name: playerName(occ), role: occ.role || '' };
+            list2.push(item2);
+          }
+          item2.num = newNumB;
+          st.added = list2;
+        } else {
+          if (!st.overrides || typeof st.overrides !== 'object' || Array.isArray(st.overrides)) st.overrides = {};
+          const origB = (occ.overrideOrig != null) ? Number(occ.overrideOrig) : Number(occ.num);
+          st.overrides[String(origB)] = overridePayloadFromPlayer(occ, newNumB);
         }
+      }
+      /* 3) 커스텀 사진 키 이동 (맞바꾸기는 서로 교차하므로 한 번에 순환 처리) */
+      const moves = [];
+      if (oldNumA !== newNumA) moves.push({ oldKey: photoKeyOf(p), newKey: photoKeyAfterNumber(p, newNumA) });
+      if (isSwap) moves.push({ oldKey: photoKeyOf(occ), newKey: photoKeyAfterNumber(occ, newNumB) });
+      movePhotoKeysInState(st, moves);
+      /* 4) 관리자 추가 응원가(player_num)도 선수를 따라 이동 */
+      const changes = [{ oldNum: oldNumA, newNum: newNumA, name: nameA }];
+      if (isSwap) changes.push({ oldNum: oldNumB, newNum: newNumB, name: nameB });
+      migrateCustomSongsForNumberChanges(st, changes);
+      /* 5) 새로 쓰게 된 번호가 숨김(deleted)에 있었으면 해제 */
+      const assigned = [];
+      if (newNumA !== null) assigned.push(Number(newNumA));
+      if (isSwap && newNumB !== null) assigned.push(Number(newNumB));
+      if (assigned.length && Array.isArray(st.deleted)) {
+        st.deleted = st.deleted.map(Number).filter(function (n) { return Number.isInteger(n) && assigned.indexOf(n) === -1; });
       }
     }).then(function (r) {
       saveBtn.disabled = false;
+      if (swapGoBtn) swapGoBtn.disabled = false;
       if (!r.ok) {
         if (r.locked) { closeActiveEdit(); return; }
         showEditError(r.error || '수정 내용을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
@@ -11117,9 +11437,52 @@ function openSettingsEdit(p, row, confirmRow, editRow, editBtn) {
       }
       const newKey = isAdded ? ('added:' + p.addedId) : ('orig:' + origNum);
       closeActiveEdit();
-      showSettingsStatus('✅ ' + name + ' 정보를 수정했어요.', false);
-      showItemDone(newKey, '✅ 수정 내용을 저장했어요.');
+      if (isSwap) {
+        showSettingsStatus(msgSwap, false);
+        showItemDone(newKey, '✅ 등번호를 맞바꿨어요.');
+      } else {
+        showSettingsStatus('✅ ' + nameA + ' 정보를 수정했어요.', false);
+        showItemDone(newKey, '✅ 수정 내용을 저장했어요.');
+      }
     });
+  }
+
+  saveBtn.addEventListener('click', function () {
+    if (!isOwner) return;
+    showEditError('');
+    hideSwapConfirm();
+    const payload = buildEditPayload();
+    if (!payload) return;
+    const curNum = (p.num === undefined) ? null : p.num;
+    const targetNum = payload.num;
+    /* 영구결번 보호: 영구결번 선수 본인과 영구결번 번호(10·21·22·36)는 바꾸거나 맞바꿀 수 없다 */
+    if (isRetired(p) && targetNum !== curNum) {
+      showEditError('영구결번 선수의 등번호는 바꿀 수 없어요.');
+      numInput.focus();
+      return;
+    }
+    if (targetNum !== null && targetNum !== curNum && isRetiredNumber(targetNum)) {
+      showEditError('No.' + targetNum + '은(는) 영구결번 번호라 바꾸거나 맞바꿀 수 없어요. 다른 번호를 입력해 주세요.');
+      numInput.focus();
+      return;
+    }
+    /* 다른 선수·코치가 이미 쓰는 번호 → 맞바꾸기 확인 안내 */
+    if (targetNum !== null && targetNum !== curNum) {
+      const occ = occupiedPlayerAt(targetNum, p);
+      if (occ) {
+        if (isRetired(occ)) {
+          showEditError('No.' + targetNum + ' ' + playerName(occ) + ' 선수는 영구결번이라 등번호를 맞바꿀 수 없어요.');
+          numInput.focus();
+          return;
+        }
+        showSwapConfirm(occ);
+        return;
+      }
+    }
+    doEditSave(payload, null);
+  });
+  numInput.addEventListener('input', function () {
+    if (swapBox && !swapBox.hidden) hideSwapConfirm();
   });
 
   if (resetBtn) {
@@ -11794,15 +12157,42 @@ function findSongPlayerByPanelKey(panelKey) {
 
 function findSongPlayerForRosterPlayer(p) {
   if (!p) return null;
-  const sp = ((p.num != null) ? findSongPlayer(p.num) : null);
-  if (sp) return sp;
-  const nm = playerName(p);
-  if (!nm) return null;
   const all = SONG_PLAYERS.hitters.concat(SONG_PLAYERS.pitchers);
-  for (let i = 0; i < all.length; i++) {
-    if (all[i].num == null && all[i].name === nm) return all[i];
+  const nm = playerName(p);
+  /* v5.5: 기본 응원가 카드는 원본 번호(orig) 기준이라 등번호를 바꿔도 원래 선수의 카드를 찾는다.
+     추가 선수는 관리자 추가 응원가로 만든 동적 카드에서 찾는다. */
+  if (p.addedId != null) {
+    for (let i = 0; i < all.length; i++) {
+      if (all[i].dynamic && nm && all[i].name === nm) return all[i];
+    }
+    if (p.num != null) {
+      for (let j = 0; j < all.length; j++) {
+        if (all[j].dynamic && all[j].num != null && Number(all[j].num) === Number(p.num)) return all[j];
+      }
+    }
+    return null;
+  }
+  const orig = (p.overrideOrig != null) ? Number(p.overrideOrig) : (p.num != null ? Number(p.num) : null);
+  if (orig != null) {
+    for (let k = 0; k < all.length; k++) {
+      if (!all[k].dynamic && all[k].num != null && Number(all[k].num) === orig) return all[k];
+    }
+  }
+  if (nm) {
+    for (let m = 0; m < all.length; m++) {
+      if (all[m].dynamic && all[m].num == null && all[m].name === nm) return all[m];
+    }
   }
   return null;
+}
+
+/* 응원가 카드/패널 매칭에 쓸 현재 번호·이름 (기본 카드는 원본 번호 → 선수단의 현재 번호로 변환) */
+function songPlayerMatchInfo(sp) {
+  if (!sp) return { num: null, name: '' };
+  if (sp.dynamic) return { num: sp.num, name: sp.name || '' };
+  const rp = rosterPlayerByOrigNum(sp.num);
+  if (rp) return { num: rp.num, name: playerName(rp) || sp.name || '' };
+  return { num: sp.num, name: sp.name || '' };
 }
 
 function normalizeSongsCustom(raw) {
@@ -11964,12 +12354,32 @@ function ensureSongPanelFor(category, playerNumRaw, playerNameRaw) {
   const kind = category === 'batter' ? 'hitters' : 'pitchers';
   const categoryKind = category === 'batter' ? 'hitter' : 'pitcher';
   const num = (playerNumRaw === null || playerNumRaw === undefined || playerNumRaw === '') ? null : Number(playerNumRaw);
-  const playerName = String(playerNameRaw == null ? '' : playerNameRaw).trim();
+  const pname = String(playerNameRaw == null ? '' : playerNameRaw).trim();
   const tabId = kind === 'hitters' ? 'songTabHitters' : 'songTabPitchers';
   const numVal = (num !== null && !isNaN(num)) ? num : null;
-  const panelKey = (numVal !== null)
-    ? (kind + '-' + numVal)
-    : (kind + '-name-' + encodeURIComponent(playerName));
+
+  /* v5.5: 기본 응원가 패널은 원본 번호(orig) 기준이므로, 추가 응원가의 현재 번호가 다른 선수의
+     원본 번호와 겹쳐도(등번호 맞바꾸기 뒤) 올바른 선수의 패널에 붙이도록 선수단에서 먼저 찾는다. */
+  let rp = (numVal !== null) ? rosterPlayerByCurrentNum(numVal) : null;
+  if (!rp && pname) {
+    for (let i = 0; i < PLAYERS.length; i++) {
+      if (PLAYERS[i] && PLAYERS[i].name && playerName(PLAYERS[i]) === pname) { rp = PLAYERS[i]; break; }
+    }
+  }
+  let panelKey;
+  let displayNum = numVal;
+  if (rp && rp.addedId == null) {
+    const orig = (rp.overrideOrig != null) ? Number(rp.overrideOrig) : Number(rp.num);
+    panelKey = kind + '-' + orig;      /* 기본 패널 키(원본 번호) */
+    displayNum = rp.num;               /* 화면에는 현재 번호 */
+  } else if (rp) {
+    panelKey = kind + '-a' + String(rp.addedId);  /* 추가 선수 전용 키 (기본 패널과 충돌 방지) */
+    displayNum = rp.num;
+  } else if (numVal !== null) {
+    panelKey = kind + '-' + numVal;
+  } else {
+    panelKey = kind + '-name-' + encodeURIComponent(pname || '선수');
+  }
   const existing = findPanelByKey(panelKey);
   if (existing) return existing;
 
@@ -11978,18 +12388,21 @@ function ensureSongPanelFor(category, playerNumRaw, playerNameRaw) {
   const home = tab ? descendantByClass(tab, 'song-panel-home') : null;
   if (!grid || !home) return null;
 
-  let name = playerName;
+  let name = pname;
   let role = (category === 'batter' ? '타자' : '투수');
-  if (numVal !== null) {
+  if (rp) {
+    if (!name) name = playerName(rp);
+    if (rp.role) role = rp.role;
+  } else if (numVal !== null) {
     const sp = findSongPlayer(numVal);
     if (sp) { if (!name) name = sp.name; if (sp.role) role = sp.role; }
-    const rp = PLAYERS[numVal];
-    if (rp && rp.name) {
-      if (!name) name = rp.name;
-      if (rp.role) role = rp.role;
+    const bp = PLAYERS[numVal];
+    if (bp && bp.name) {
+      if (!name) name = bp.name;
+      if (bp.role) role = bp.role;
     }
   }
-  if (!name) name = (numVal !== null ? ('No.' + numVal) : '선수');
+  if (!name) name = (displayNum !== null ? ('No.' + displayNum) : '선수');
 
   const panel = document.createElement('div');
   panel.className = 'song-panel';
@@ -12000,8 +12413,8 @@ function ensureSongPanelFor(category, playerNumRaw, playerNameRaw) {
   card.type = 'button';
   card.className = 'song-player-card song-player-card-custom';
   card.dataset.songPanel = panelKey;
-  if (numVal !== null) card.dataset.num = String(numVal);
-  card.appendChild(makeEl('span', 'sp-num', numVal !== null ? ('No.' + numVal) : '번호 미정'));
+  if (displayNum !== null) card.dataset.num = String(displayNum);
+  card.appendChild(makeEl('span', 'sp-num', displayNum !== null ? ('No.' + displayNum) : '번호 미정'));
   card.appendChild(makeEl('span', 'sp-name', name));
   card.appendChild(makeEl('span', 'sp-role', role));
   card.appendChild(makeEl('span', 'sp-badges', ''));
@@ -12010,7 +12423,7 @@ function ensureSongPanelFor(category, playerNumRaw, playerNameRaw) {
   home.appendChild(panel);
 
   const entry = {
-    num: numVal, name: name, role: role, kind: categoryKind,
+    num: displayNum, name: name, role: role, kind: categoryKind,
     panelKey: panelKey, category: category, card: card, dynamic: true
   };
   SONG_PLAYERS[kind].push(entry);
@@ -12111,10 +12524,34 @@ function applySongsData(songsCustomRaw, songOverridesRaw) {
     }
   });
   renumberVisibleTeamSongs();
+  syncSongPlayerNumbers(); /* v5.5: 등번호 변경·맞바꾸기 뒤에도 응원가 카드에 현재 등번호·이름·보직 표시 */
   applyDeletedFilterToSongs(); /* 선수단에서 숨김(deleted_nums) 선수의 응원가 카드·패널은 화면에만 숨김 */
   updateSongBadges();
   updateSongIntroCounts();
   refreshYoutubeEnhancements(document.getElementById('songsView'));
+}
+
+/* v5.5: 기본 응원가 카드(원본 번호 기준)의 표시 등번호를 선수단의 현재 등번호로 맞춘다.
+   맞바꾸기 뒤에도 원래 선수의 카드가 새 등번호를 보여 주고, 카드를 누르면 원래 선수의 응원가가 열린다. */
+function syncSongPlayerNumbers() {
+  SONG_PLAYERS.hitters.concat(SONG_PLAYERS.pitchers).forEach(function (sp) {
+    const card = sp.card || (EXTRA_SONG_PANELS[sp.panelKey] && EXTRA_SONG_PANELS[sp.panelKey].card);
+    if (!card) return;
+    const numEl = descendantByClass(card, 'sp-num');
+    if (sp.dynamic) {
+      if (numEl) numEl.textContent = (sp.num != null ? ('No.' + sp.num) : '번호 미정');
+      return;
+    }
+    const rp = rosterPlayerByOrigNum(sp.num);
+    const dispNum = rp ? rp.num : sp.num;
+    if (numEl) numEl.textContent = (dispNum != null ? ('No.' + dispNum) : '번호 미정');
+    if (rp) {
+      const nameEl = descendantByClass(card, 'sp-name');
+      const roleEl = descendantByClass(card, 'sp-role');
+      if (nameEl) nameEl.textContent = playerName(rp) || sp.name || '';
+      if (roleEl) roleEl.textContent = rp.role || sp.role || '';
+    }
+  });
 }
 
 function updateSongBadges() {
@@ -12126,15 +12563,17 @@ function updateSongBadges() {
     wrap.textContent = '';
     let hasCheer = false;
     let hasWalkup = false;
-    if (sp.num != null) {
+    /* 기본 응원가 배지: 기본 카드(원본 번호 기준)만. 동적 카드(추가 선수)는 기본 곡과 무관하다 */
+    if (!sp.dynamic && sp.num != null) {
       DEFAULT_SONGS.forEach(function (e) {
         if (e.category !== sp.category || e.player_num !== sp.num) return;
         if (e.el.hidden) return;
         if (e.song_type === 'walkup') hasWalkup = true; else hasCheer = true;
       });
     }
+    const info = (typeof songPlayerMatchInfo === 'function') ? songPlayerMatchInfo(sp) : { num: sp.num, name: sp.name };
     lastSongsCustom.forEach(function (s) {
-      if (!customSongMatches(s, sp.category, sp.num, sp.name)) return;
+      if (!customSongMatches(s, sp.category, info.num, info.name)) return;
       if (s.song_type === 'walkup') hasWalkup = true; else hasCheer = true;
     });
     if (hasCheer) wrap.appendChild(makeEl('span', 'badge cheer', '응원가'));
@@ -12164,8 +12603,10 @@ function deletedPlayerFilter() {
 
 function isDeletedSongPlayer(sp, filter) {
   if (!sp || !filter) return false;
-  if (sp.num != null && sp.num !== '') return Boolean(filter.nums[Number(sp.num)]);
   const nm = String(sp.name || '').trim().toLowerCase();
+  /* v5.5: 동적 카드(추가 선수)의 번호는 현재 번호라 기본 명단 숨김 번호와 무관 — 이름으로만 판단 */
+  if (sp.dynamic) return Boolean(nm && filter.names[nm]);
+  if (sp.num != null && sp.num !== '') return Boolean(filter.nums[Number(sp.num)]);
   return Boolean(nm && filter.names[nm]);
 }
 
@@ -12257,16 +12698,19 @@ function songsForRosterPlayer(p) {
   if (!p) return out;
   const name = playerName(p);
   const num = p.num;
-  const sp = (num != null) ? findSongPlayer(num) : null;
+  const sp = findSongPlayerForRosterPlayer(p);
   const category = sp ? sp.category : ((String(p.role || '').indexOf('투수') !== -1) ? 'pitcher' : 'batter');
-  if (num != null) {
+  /* v5.5: 기본 응원가는 원본 번호(orig) 기준 — 등번호를 바꿔도 원래 선수 곡이 따라온다 */
+  const orig = (p.addedId != null) ? null : ((p.overrideOrig != null) ? Number(p.overrideOrig) : (num != null ? Number(num) : null));
+  if (orig != null) {
     DEFAULT_SONGS.forEach(function (e) {
-      if (e.category !== category || e.player_num !== num) return;
+      if (e.category !== category || e.player_num !== orig) return;
       if (e.el.hidden) return;
       const view = effectiveSongViewOfDefault(e);
       out.push({ song_type: view.song_type, title: view.title, subtitle: view.subtitle, yt_url: view.yt_url });
     });
   }
+  /* 추가 응원가는 현재 번호(또는 이름) 기준 — 등번호 변경 시 player_num 도 같이 옮겨진다 */
   lastSongsCustom.forEach(function (s) {
     if (!customSongMatches(s, category, num, name)) return;
     out.push({
@@ -12465,22 +12909,33 @@ function submitAddSong() {
 
 /* ---------- 응원가 목록 · 수정 · 삭제 · 복원 ---------- */
 
-function songPlayerName(category, playerNum, playerName) {
-  let nm = String(playerName || '').trim();
+function songPlayerName(category, playerNum, playerNameRaw, isDefault) {
+  let nm = String(playerNameRaw || '').trim();
   if (!nm && playerNum != null && playerNum !== '') {
     const n = Number(playerNum);
-    const sp = findSongPlayer(n);
-    if (sp && sp.name) nm = sp.name;
-    else if (PLAYERS[n] && PLAYERS[n].name) nm = PLAYERS[n].name;
+    let rp = null;
+    if (isDefault) rp = rosterPlayerByOrigNum(n);
+    else rp = rosterPlayerByCurrentNum(n);
+    if (rp) nm = playerName(rp);
+    if (!nm) {
+      const sp = findSongPlayer(n);
+      if (sp && sp.name) nm = sp.name;
+    }
+    if (!nm && PLAYERS[n] && PLAYERS[n].name) nm = playerName(PLAYERS[n]);
   }
   return nm;
 }
 
-function songAdminRowMeta(category, songType, playerNum, playerName) {
+function songAdminRowMeta(category, songType, playerNum, playerNameRaw, isDefault) {
   const typeLabel = SONG_TYPE_LABEL[songType] || '';
   if (category === 'team') return '팀 응원가';
-  const numLabel = (playerNum != null && playerNum !== '') ? ('No.' + playerNum) : '번호 미정';
-  const nm = songPlayerName(category, playerNum, playerName);
+  let dispNum = playerNum;
+  if (isDefault && playerNum != null && playerNum !== '') {
+    const rp = rosterPlayerByOrigNum(playerNum);
+    if (rp) dispNum = rp.num;
+  }
+  const numLabel = (dispNum != null && dispNum !== '') ? ('No.' + dispNum) : '번호 미정';
+  const nm = songPlayerName(category, playerNum, playerNameRaw, isDefault);
   return (category === 'batter' ? '타자' : '투수') + ' · ' + numLabel + (nm ? (' ' + nm) : '') + (typeLabel ? (' · ' + typeLabel) : '');
 }
 
@@ -12647,7 +13102,7 @@ function buildSongAdminRow(meta) {
     category: category,
     song_type: songType,
     player_num: playerNum,
-    player_name: isDefault ? songPlayerName(category, playerNum, '') : playerName,
+    player_name: isDefault ? songPlayerName(category, playerNum, '', true) : playerName,
     title: view.title, subtitle: view.subtitle, note: view.note, lyrics: view.lyrics,
     yt_url: view.yt_url, yt_label: view.yt_label,
     edited: isDefault && Boolean(ov)
@@ -12667,7 +13122,7 @@ function buildSongAdminRow(meta) {
   nameEl.textContent = (data.title || '(제목 없음)') + (isDefault ? (data.edited ? ' (수정됨)' : '') : ' (추가됨)');
   const metaEl = document.createElement('div');
   metaEl.className = 'settings-item-meta';
-  metaEl.textContent = songAdminRowMeta(category, songType, playerNum, data.player_name);
+  metaEl.textContent = songAdminRowMeta(category, songType, playerNum, data.player_name, isDefault);
   info.appendChild(nameEl);
   info.appendChild(metaEl);
   row.appendChild(info);
@@ -13050,7 +13505,7 @@ function renderSongAdminRestoreList() {
     nameEl.textContent = entry.title + ' (숨김)';
     const metaEl = document.createElement('div');
     metaEl.className = 'settings-item-meta';
-    metaEl.textContent = songAdminRowMeta(entry.category, entry.song_type, entry.player_num, entry.player_name);
+    metaEl.textContent = songAdminRowMeta(entry.category, entry.song_type, entry.player_num, entry.player_name, true);
     info.appendChild(nameEl);
     info.appendChild(metaEl);
     const btn = document.createElement('button');
@@ -14179,11 +14634,9 @@ if ('serviceWorker' in navigator) {
       if (!card || card.classList.contains('is-static')) return;
       var num = Number(card.getAttribute('data-num'));
       if (!isFinite(num)) return;
-      var found = null;
-      for (var i = 0; i < PLAYERS.length; i++) {
-        var p = PLAYERS[i];
-        if (p && p.num === num && p.name) { found = p; break; }
-      }
+      /* v5.5: 1군 엔트리 표시(등번호·이름)는 2026 한국시리즈 당시 그대로 고정. 탭했을 때만 origNum 매칭으로
+         원래 선수(등번호를 바꿨으면 현재 번호의 본인)를 찾아 올바른 상세 모달을 연다. */
+      var found = (typeof rosterPlayerForEntryNum === 'function') ? rosterPlayerForEntryNum(num) : null;
       if (!found) return;
       /* v45: 1군 엔트리에서 연 모달은 엔트리 안에서 모달이 열리는 27명(투수→포수→내야수→외야수) 순서로만 넘긴다.
          엔트리에 없는 선수는 다음/이전으로 절대 나오지 않는다. */
@@ -14192,10 +14645,8 @@ if ('serviceWorker' in navigator) {
       for (var c = 0; c < entryCards.length; c++) {
         if (entryCards[c].classList && entryCards[c].classList.contains('is-static')) continue;
         var cnum = Number(entryCards[c].getAttribute('data-num'));
-        for (var k = 0; k < PLAYERS.length; k++) {
-          var cp = PLAYERS[k];
-          if (cp && cp.num === cnum && cp.name) { entryNavList.push(cp); break; }
-        }
+        var cp = (typeof rosterPlayerForEntryNum === 'function') ? rosterPlayerForEntryNum(cnum) : null;
+        if (cp) entryNavList.push(cp);
       }
       if (typeof openModal === 'function') openModal(found, 0, entryNavList);
     });
@@ -17266,9 +17717,15 @@ if ('serviceWorker' in navigator) {
   }
 
   function pqSongQuestions(roster) {
-    var byNum = {};
+    /* v5.5: 기본 응원가는 원본 번호(orig) 기준 — 등번호를 바꿔도 원래 선수의 응원가가 출제되고,
+       정답·보기에는 현재 등번호를 보여 준다. */
+    var byOrig = {};
     for (var r = 0; r < roster.length; r++) {
-      if (roster[r].num != null) byNum[Number(roster[r].num)] = roster[r];
+      var rp = roster[r];
+      if (rp.num == null) continue;
+      if (rp.addedId != null) continue;
+      var on = (rp.overrideOrig != null) ? Number(rp.overrideOrig) : Number(rp.num);
+      byOrig[on] = rp;
     }
     var out = [], seen = {};
     if (typeof DEFAULT_SONGS === 'undefined' || !DEFAULT_SONGS) return out;
@@ -17279,7 +17736,7 @@ if ('serviceWorker' in navigator) {
       if (e.el && e.el.hidden) continue;
       var n = Number(e.player_num);
       if (seen[n]) continue;
-      var p = byNum[n];
+      var p = byOrig[n];
       if (!p) continue;
       var view = (typeof effectiveSongViewOfDefault === 'function') ? effectiveSongViewOfDefault(e) : e;
       var orig = pqCleanLyrics(view && view.lyrics);
@@ -17287,8 +17744,10 @@ if ('serviceWorker' in navigator) {
       var masked = pqMaskLyrics(orig, n, p.name);
       if (masked.indexOf('○') === -1) continue;
       seen[n] = true;
+      var pnum = (p.num != null) ? p.num : null;
+      var pid = (typeof playerIdentity === 'function') ? playerIdentity(p) : ('n' + pnum);
       out.push({
-        type: 'song', key: 'song:' + n, pid: 'n' + n, num: n, name: p.name, role: p.role, photo: p.photo,
+        type: 'song', key: 'song:' + (pnum != null ? pnum : pid), pid: pid, num: pnum, name: p.name, role: p.role, photo: p.photo,
         songTitle: (view && view.title) || (p.name + ' 응원가'), lyrics: orig, masked: masked
       });
     }
