@@ -5348,7 +5348,7 @@ html[data-theme="light"] .bat-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.1
 }
 html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.10); }
 
-/* ===== v47 — 선수단 필터 '선수' · 정렬 바(등번호순·이름순·나이순) · 홈 화면 구성 고르기 ===== */
+/* ===== v47 — 선수단 필터 '선수' · 정렬 바(등번호순·이름순) · 홈 화면 구성 고르기 ===== */
 .count-bar { gap: 6px; min-width: 0; }
 .count-bar > #resultCount { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .roster-sort {
@@ -5391,8 +5391,6 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
 }
 .roster-sort-btn.active { color: var(--text-strong); }
 .roster-sort-btn.active .roster-sort-dot { background: var(--news-dot-active); box-shadow: 0 0 0 3px var(--news-dot-ring); }
-.roster-sort-arrow { font-size: 11px; line-height: 1; color: var(--muted); }
-.roster-sort-btn.active .roster-sort-arrow { color: var(--accent-ink); }
 @media (max-width: 370px) {
   .roster-sort-btn { padding: 0 5px; font-size: 12px; gap: 3px; }
   .count-bar { font-size: 12px; }
@@ -5619,7 +5617,6 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
     <div class="roster-sort" id="rosterSort" role="tablist" aria-label="선수단 정렬">
       <button class="roster-sort-btn active" type="button" role="tab" aria-selected="true" data-rsort="num"><span class="roster-sort-dot" aria-hidden="true"></span>등번호순</button>
       <button class="roster-sort-btn" type="button" role="tab" aria-selected="false" data-rsort="name"><span class="roster-sort-dot" aria-hidden="true"></span>이름순</button>
-      <button class="roster-sort-btn" type="button" role="tab" aria-selected="false" data-rsort="age" data-age-dir="many" aria-label="나이순 많은순"><span class="roster-sort-dot" aria-hidden="true"></span>나이순<span class="roster-sort-arrow" id="rosterAgeArrow" aria-hidden="true">↓</span></button>
     </div>
   </div>
 
@@ -8291,10 +8288,8 @@ const modalSongsList = document.getElementById('modalSongsList');
 
 let activeFilter = 'all';
 let boardMode = false;
-/* v47: 선수단 정렬 — num(등번호순) · name(이름순) · age(나이순)
-   ageDir: many(많은순 = 연장자 먼저) | few(어린순) — 처음 나이순을 고르면 많은순 */
+/* v47: 선수단 정렬 — num(등번호순) · name(이름순) (v48: 나이순 제거) */
 let rosterSort = 'num';
-let rosterAgeDir = 'many';
 let currentNum = null;
 let currentPlayer = null;
 let lastVisiblePlayers = [];
@@ -9118,42 +9113,24 @@ function matchesFilter(p) {
   return p.role.includes(activeFilter);
 }
 
-/* ================= v47: 선수단 정렬 (등번호순 · 이름순 · 나이순) ================= */
+/* ================= v47: 선수단 정렬 (등번호순 · 이름순) =================
+   v48: 나이순 정렬 제거 — 저장된 값이 'age'면 '등번호순'으로 자연스럽게 되돌아간다. */
 const ROSTER_SORT_KEY = 'lions-web-roster-sort';
-const ROSTER_AGE_DIR_KEY = 'lions-web-roster-age-dir';
-const ROSTER_SORTS = ['num', 'name', 'age'];
+const ROSTER_SORTS = ['num', 'name'];
 
 function readSavedRosterSort() {
   try {
     const v = localStorage.getItem(ROSTER_SORT_KEY);
     rosterSort = ROSTER_SORTS.indexOf(v) >= 0 ? v : 'num';
-    rosterAgeDir = (localStorage.getItem(ROSTER_AGE_DIR_KEY) === 'few') ? 'few' : 'many';
   } catch (err) {
     rosterSort = 'num';
-    rosterAgeDir = 'many';
   }
 }
 
 function saveRosterSort() {
   try {
     localStorage.setItem(ROSTER_SORT_KEY, rosterSort);
-    localStorage.setItem(ROSTER_AGE_DIR_KEY, rosterAgeDir);
   } catch (err) {}
-}
-
-/* 생년월일 문자열 → 타임스탬프(ms). 'YYYY년 M월 D일' 과 'YYYY.MM.DD' 둘 다 읽는다. */
-function birthTimeOf(p) {
-  const d = playerDetail(p);
-  const raw = (d && d.birth) ? String(d.birth) : (p && p.birth ? String(p.birth) : '');
-  if (!raw) return null;
-  let m = raw.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
-  if (!m) m = raw.match(/(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
-  if (!m) return null;
-  const y = Number(m[1]);
-  const mo = Number(m[2]);
-  const da = Number(m[3]);
-  if (!(y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && da >= 1 && da <= 31)) return null;
-  return Date.UTC(y, mo - 1, da);
 }
 
 function rosterNumValue(p) {
@@ -9172,19 +9149,6 @@ function sortRosterList(list) {
       if (ae && be) return rosterNumValue(a) - rosterNumValue(b);
       const c = an.localeCompare(bn, 'ko');
       if (c !== 0) return c;
-      return rosterNumValue(a) - rosterNumValue(b);
-    });
-    return arr;
-  }
-  if (rosterSort === 'age') {
-    const dir = rosterAgeDir === 'few' ? -1 : 1; /* many: 태어난 날이 이른(연장자) 순 */
-    arr.sort(function (a, b) {
-      const at = birthTimeOf(a);
-      const bt = birthTimeOf(b);
-      if (at === null && bt === null) return rosterNumValue(a) - rosterNumValue(b);
-      if (at === null) return 1; /* 생년월일 없음 → 맨 끝 */
-      if (bt === null) return -1;
-      if (at !== bt) return (at - bt) * dir;
       return rosterNumValue(a) - rosterNumValue(b);
     });
     return arr;
@@ -9209,13 +9173,6 @@ function updateRosterSortUI() {
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  const ageBtn = rosterSortBar.querySelector('.roster-sort-btn[data-rsort="age"]');
-  if (ageBtn) {
-    ageBtn.setAttribute('data-age-dir', rosterAgeDir);
-    ageBtn.setAttribute('aria-label', rosterAgeDir === 'few' ? '나이순 어린순' : '나이순 많은순');
-    const arrow = ageBtn.querySelector('.roster-sort-arrow');
-    if (arrow) arrow.textContent = rosterAgeDir === 'few' ? '↑' : '↓';
-  }
 }
 
 if (rosterSortBar) {
@@ -9224,9 +9181,6 @@ if (rosterSortBar) {
     if (!btn || boardMode) return;
     const picked = btn.getAttribute('data-rsort');
     if (ROSTER_SORTS.indexOf(picked) < 0) return;
-    if (picked === 'age' && rosterSort === 'age') {
-      rosterAgeDir = rosterAgeDir === 'many' ? 'few' : 'many';
-    }
     rosterSort = picked;
     saveRosterSort();
     render();
