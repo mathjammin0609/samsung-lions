@@ -5347,6 +5347,133 @@ html[data-theme="light"] .bat-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.1
   .entry-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.10); }
+
+/* ===== v47 — 선수단 필터 '선수' · 정렬 바(등번호순·이름순·나이순) · 홈 화면 구성 고르기 ===== */
+.count-bar { gap: 6px; min-width: 0; }
+.count-bar > #resultCount { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.roster-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  margin: 0 -7px 0 0;
+  white-space: nowrap;
+}
+.roster-sort[hidden] { display: none !important; }
+.roster-sort-btn {
+  min-height: 44px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted-2);
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.roster-sort-btn:active { background: var(--w08); }
+.roster-sort-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.roster-sort-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--news-dot);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.roster-sort-btn.active { color: var(--text-strong); }
+.roster-sort-btn.active .roster-sort-dot { background: var(--news-dot-active); box-shadow: 0 0 0 3px var(--news-dot-ring); }
+.roster-sort-arrow { font-size: 11px; line-height: 1; color: var(--muted); }
+.roster-sort-btn.active .roster-sort-arrow { color: var(--accent-ink); }
+@media (max-width: 370px) {
+  .roster-sort-btn { padding: 0 5px; font-size: 12px; gap: 3px; }
+  .count-bar { font-size: 12px; }
+}
+
+#view-home [hidden],
+#view-home .home-card-hidden { display: none !important; }
+#homeTeaserGrid.is-single { grid-template-columns: minmax(0, 1fr); }
+.home-empty {
+  margin-top: 18px;
+  padding: 22px 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--slot-border);
+  background: var(--slot-bg);
+  text-align: center;
+}
+.home-empty-text { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.home-empty-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.home-empty-btn:active { background: var(--w08); }
+.home-empty-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.home-layout-panel { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.home-layout-title { margin: 0 2px 6px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--text-strong); }
+.home-layout-list { display: flex; flex-direction: column; gap: 2px; }
+.home-layout-switch {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px 0 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.home-layout-switch:active { background: var(--w08); }
+.home-layout-switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.home-layout-switch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-layout-switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--w12);
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.home-layout-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.home-layout-switch.is-on .home-layout-switch-track { background: var(--seg-active-bg); border-color: var(--seg-active-border); }
+.home-layout-switch.is-on .home-layout-switch-knob { transform: translateX(18px); background: var(--seg-active-ink); }
 </style>
 </head>
 <body>
@@ -5366,7 +5493,7 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
       </div>
       <h1 class="hero-title">삼성라이온즈</h1>
     </header>
-    <div class="quick-grid" aria-label="빠른 이동">
+    <div class="quick-grid" id="homeQuickGrid" data-home-card="quick" aria-label="빠른 이동">
       <button class="quick-card" type="button" data-jump="roster" data-sub="players">
         <span class="quick-head">
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/></svg></span>
@@ -5401,12 +5528,12 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
       </button>
     </div>
 
-    <section class="section">
-      <div class="section-head">
+    <section class="section" id="homeBriefSection">
+      <div class="section-head" id="homeBriefHead">
         <h2 class="section-title">오늘의 브리핑</h2>
       </div>
-      <div class="teaser-grid" aria-label="오늘 한눈에 보기">
-        <button class="teaser-card home-fact" type="button" id="homeLineupSlot" aria-label="오늘의 라인업 — 경기·순위 탭의 오늘 화면으로 이동">
+      <div class="teaser-grid" id="homeTeaserGrid" aria-label="오늘 한눈에 보기">
+        <button class="teaser-card home-fact" type="button" id="homeLineupSlot" data-home-card="lineup" aria-label="오늘의 라인업 — 경기·순위 탭의 오늘 화면으로 이동">
           <span class="teaser-head">
             <span class="teaser-title">오늘의 라인업</span>
             <span class="fact-badge" id="homeLineupBadge">비시즌</span>
@@ -5415,7 +5542,7 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
           <span class="teaser-desc" id="homeLineupDesc">NC vs 삼성 · 대구(홈)</span>
           <span class="teaser-go">오늘 경기 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="teaser-card home-fact" type="button" id="homeRankSlot" aria-label="현재 순위 — 경기·순위 탭의 순위 화면으로 이동">
+        <button class="teaser-card home-fact" type="button" id="homeRankSlot" data-home-card="rank" aria-label="현재 순위 — 경기·순위 탭의 순위 화면으로 이동">
           <span class="teaser-head">
             <span class="teaser-title">현재 순위</span>
             <span class="fact-badge gold" id="homeRankBadge">2026 최종 · 한국시리즈 우승</span>
@@ -5425,15 +5552,15 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
           <span class="teaser-go">순위 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
       </div>
-      <div class="slot-list">
-        <button class="slot-card slot-btn home-next" type="button" id="homeNextSlot" aria-label="다음 경기 — 경기·순위 탭의 일정 화면으로 이동">
+      <div class="slot-list" id="homeSlotList">
+        <button class="slot-card slot-btn home-next" type="button" id="homeNextSlot" data-home-card="next" aria-label="다음 경기 — 경기·순위 탭의 일정 화면으로 이동">
           <span class="slot-head">
             <span class="slot-label">다음 경기</span>
             <span class="slot-more" aria-hidden="true">일정 전체 보기 ›</span>
           </span>
           <span class="next-game-row" id="homeNextBody"><span class="next-state">다음 경기를 불러오는 중…</span></span>
         </button>
-        <article class="slot-card home-news-card" id="homeNewsCard">
+        <article class="slot-card home-news-card" id="homeNewsCard" data-home-card="news">
           <div class="slot-head">
             <span class="slot-label">최신 소식</span>
             <button class="slot-more slot-more-btn" type="button" id="homeNewsMore">전체 보기 ›</button>
@@ -5442,6 +5569,10 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
         </article>
       </div>
     </section>
+    <div class="home-empty" id="homeEmptyState" hidden>
+      <p class="home-empty-text">모든 홈 카드를 숨겼어요.</p>
+      <button class="home-empty-btn" id="homeEmptySettingsBtn" type="button">⚙️ 설정에서 다시 켜기</button>
+    </div>
   </section>
 
   <!-- ================= 2. 선수단 ================= -->
@@ -5472,6 +5603,7 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
 
     <div class="chips" id="filterChips">
       <button class="chip active" data-filter="all" type="button">전체</button>
+      <button class="chip" data-filter="선수" type="button">선수</button>
       <button class="chip" data-filter="투수" type="button">투수</button>
       <button class="chip" data-filter="포수" type="button">포수</button>
       <button class="chip" data-filter="내야수" type="button">내야수</button>
@@ -5482,9 +5614,13 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
     </div>
   </section>
 
-  <div class="count-bar">
+  <div class="count-bar" id="rosterCountBar">
     <span id="resultCount"></span>
-    <span>카드를 누르면 메모를 남길 수 있어요</span>
+    <div class="roster-sort" id="rosterSort" role="tablist" aria-label="선수단 정렬">
+      <button class="roster-sort-btn active" type="button" role="tab" aria-selected="true" data-rsort="num"><span class="roster-sort-dot" aria-hidden="true"></span>등번호순</button>
+      <button class="roster-sort-btn" type="button" role="tab" aria-selected="false" data-rsort="name"><span class="roster-sort-dot" aria-hidden="true"></span>이름순</button>
+      <button class="roster-sort-btn" type="button" role="tab" aria-selected="false" data-rsort="age" data-age-dir="many" aria-label="나이순 많은순"><span class="roster-sort-dot" aria-hidden="true"></span>나이순<span class="roster-sort-arrow" id="rosterAgeArrow" aria-hidden="true">↓</span></button>
+    </div>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -7197,6 +7333,16 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
           <span class="theme-radio" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         </button>
       </div>
+      <div class="home-layout-panel" id="homeLayoutPanel">
+        <h3 class="home-layout-title">홈 화면 구성 고르기</h3>
+        <div class="home-layout-list" id="homeLayoutList" role="group" aria-label="홈 화면 구성 고르기">
+          <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="quick"><span class="home-layout-switch-name">빠른 이동</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
+          <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="lineup"><span class="home-layout-switch-name">오늘의 라인업</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
+          <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="rank"><span class="home-layout-switch-name">현재 순위</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
+          <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="next"><span class="home-layout-switch-name">다음 경기</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
+          <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="news"><span class="home-layout-switch-name">최신 소식</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -8025,6 +8171,7 @@ const searchClear = document.getElementById('searchClear');
 const boardToggle = document.getElementById('boardToggle');
 const filterChips = document.getElementById('filterChips');
 const resultCount = document.getElementById('resultCount');
+const rosterSortBar = document.getElementById('rosterSort');
 const boardView = document.getElementById('boardView');
 const songsView = document.getElementById('songsView');
 const mainTabs = document.querySelectorAll('.main-tab');
@@ -8144,6 +8291,10 @@ const modalSongsList = document.getElementById('modalSongsList');
 
 let activeFilter = 'all';
 let boardMode = false;
+/* v47: 선수단 정렬 — num(등번호순) · name(이름순) · age(나이순)
+   ageDir: many(많은순 = 연장자 먼저) | few(어린순) — 처음 나이순을 고르면 많은순 */
+let rosterSort = 'num';
+let rosterAgeDir = 'many';
 let currentNum = null;
 let currentPlayer = null;
 let lastVisiblePlayers = [];
@@ -8959,10 +9110,127 @@ function matchesFilter(p) {
   if (activeFilter === 'all') return boardMode ? true : Boolean(p.name);
   if (activeFilter === '빈번호') return !p.name;
   if (!p.name) return false;
+  /* v47: 선수 = 현역 선수만 (감독·코치·영구결번·결번 제외) */
+  if (activeFilter === '선수') return !isRetired(p) && !isCoach(p);
   if (activeFilter === '영구결번') return isRetired(p);
   if (activeFilter === '코치') return isCoach(p);
   if (isRetired(p) || isCoach(p)) return false;
   return p.role.includes(activeFilter);
+}
+
+/* ================= v47: 선수단 정렬 (등번호순 · 이름순 · 나이순) ================= */
+const ROSTER_SORT_KEY = 'lions-web-roster-sort';
+const ROSTER_AGE_DIR_KEY = 'lions-web-roster-age-dir';
+const ROSTER_SORTS = ['num', 'name', 'age'];
+
+function readSavedRosterSort() {
+  try {
+    const v = localStorage.getItem(ROSTER_SORT_KEY);
+    rosterSort = ROSTER_SORTS.indexOf(v) >= 0 ? v : 'num';
+    rosterAgeDir = (localStorage.getItem(ROSTER_AGE_DIR_KEY) === 'few') ? 'few' : 'many';
+  } catch (err) {
+    rosterSort = 'num';
+    rosterAgeDir = 'many';
+  }
+}
+
+function saveRosterSort() {
+  try {
+    localStorage.setItem(ROSTER_SORT_KEY, rosterSort);
+    localStorage.setItem(ROSTER_AGE_DIR_KEY, rosterAgeDir);
+  } catch (err) {}
+}
+
+/* 생년월일 문자열 → 타임스탬프(ms). 'YYYY년 M월 D일' 과 'YYYY.MM.DD' 둘 다 읽는다. */
+function birthTimeOf(p) {
+  const d = playerDetail(p);
+  const raw = (d && d.birth) ? String(d.birth) : (p && p.birth ? String(p.birth) : '');
+  if (!raw) return null;
+  let m = raw.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if (!m) m = raw.match(/(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const da = Number(m[3]);
+  if (!(y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && da >= 1 && da <= 31)) return null;
+  return Date.UTC(y, mo - 1, da);
+}
+
+function rosterNumValue(p) {
+  return (p.num == null || isNaN(Number(p.num))) ? Infinity : Number(p.num);
+}
+
+function sortRosterList(list) {
+  const arr = list.slice();
+  if (rosterSort === 'name') {
+    arr.sort(function (a, b) {
+      const an = playerName(a) || '';
+      const bn = playerName(b) || '';
+      const ae = an === '';
+      const be = bn === '';
+      if (ae !== be) return ae ? 1 : -1; /* 결번(이름 없음)은 맨 끝 */
+      if (ae && be) return rosterNumValue(a) - rosterNumValue(b);
+      const c = an.localeCompare(bn, 'ko');
+      if (c !== 0) return c;
+      return rosterNumValue(a) - rosterNumValue(b);
+    });
+    return arr;
+  }
+  if (rosterSort === 'age') {
+    const dir = rosterAgeDir === 'few' ? -1 : 1; /* many: 태어난 날이 이른(연장자) 순 */
+    arr.sort(function (a, b) {
+      const at = birthTimeOf(a);
+      const bt = birthTimeOf(b);
+      if (at === null && bt === null) return rosterNumValue(a) - rosterNumValue(b);
+      if (at === null) return 1; /* 생년월일 없음 → 맨 끝 */
+      if (bt === null) return -1;
+      if (at !== bt) return (at - bt) * dir;
+      return rosterNumValue(a) - rosterNumValue(b);
+    });
+    return arr;
+  }
+  /* 등번호순: 숫자 오름차순, 번호 미정(null)은 맨 끝 */
+  arr.sort(function (a, b) {
+    const an = rosterNumValue(a);
+    const bn = rosterNumValue(b);
+    if (an !== bn) return an - bn;
+    return 0;
+  });
+  return arr;
+}
+
+function updateRosterSortUI() {
+  if (!rosterSortBar) return;
+  const hide = !!boardMode;
+  rosterSortBar.hidden = hide;
+  rosterSortBar.classList.toggle('roster-sort-hidden', hide);
+  rosterSortBar.querySelectorAll('.roster-sort-btn').forEach(function (b) {
+    const on = b.getAttribute('data-rsort') === rosterSort;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const ageBtn = rosterSortBar.querySelector('.roster-sort-btn[data-rsort="age"]');
+  if (ageBtn) {
+    ageBtn.setAttribute('data-age-dir', rosterAgeDir);
+    ageBtn.setAttribute('aria-label', rosterAgeDir === 'few' ? '나이순 어린순' : '나이순 많은순');
+    const arrow = ageBtn.querySelector('.roster-sort-arrow');
+    if (arrow) arrow.textContent = rosterAgeDir === 'few' ? '↑' : '↓';
+  }
+}
+
+if (rosterSortBar) {
+  rosterSortBar.addEventListener('click', function (e) {
+    const btn = (e.target && e.target.closest) ? e.target.closest('.roster-sort-btn') : null;
+    if (!btn || boardMode) return;
+    const picked = btn.getAttribute('data-rsort');
+    if (ROSTER_SORTS.indexOf(picked) < 0) return;
+    if (picked === 'age' && rosterSort === 'age') {
+      rosterAgeDir = rosterAgeDir === 'many' ? 'few' : 'many';
+    }
+    rosterSort = picked;
+    saveRosterSort();
+    render();
+  });
 }
 
 function matchesQuery(p, q) {
@@ -9094,10 +9362,13 @@ function render() {
   const q = searchInput.value.trim().toLowerCase();
   searchClear.classList.toggle('visible', q.length > 0);
   grid.classList.toggle('board-mode', boardMode);
+  updateRosterSortUI();
 
   let list = PLAYERS.filter(p => matchesFilter(p) && matchesQuery(p, q));
-  /* 0~99 전체판 격자에는 번호 없는 코치(번호 미정)를 넣지 않아요 */
+  /* 0~99 전체판 격자에는 번호 없는 코치(번호 미정)를 넣지 않아요.
+     v47: 전체판은 0~99 등번호 순서 그대로 고정하고 정렬 바는 숨긴다. */
   if (boardMode) list = list.filter(p => p.num != null);
+  else list = sortRosterList(list);
   resultCount.textContent = '표시 중: ' + list.length + '개';
 
   const coachSectionView = activeFilter === '코치' && list.length > 0;
@@ -13564,6 +13835,7 @@ initSongRuntime();
 updateSongAddFields();
 applySettingsTabVisibility();
 applyRosterData(baseSiteData());
+readSavedRosterSort();
 render();
 setSongTab(activeSongTab);
 initOwner();
@@ -13661,6 +13933,103 @@ if (heroLogoBtn) {
 }
 
 applyTheme(readSavedTheme(), { animate: false });
+
+/* =========================================================
+   v47 — ⚙️ 설정 모달 안 '홈 화면 구성 고르기'
+   - 홈 탭(#view-home)의 실제 카드/섹션 5가지만 보이기/숨기기: 빠른 이동 · 오늘의 라인업 · 현재 순위 · 다음 경기 · 최신 소식
+   - 히어로 헤더(#siteHeader)와 ⚙️ 설정 버튼은 절대 숨길 수 없다 (잠금 방지)
+   - 숨긴 카드 목록을 localStorage 'lions-web-home-layout' 에 저장, 바꾸면 즉시 반영·새로고침 시 유지
+   ========================================================= */
+const HOME_LAYOUT_KEY = 'lions-web-home-layout';
+const HOME_LAYOUT_ITEMS = ['quick', 'lineup', 'rank', 'next', 'news'];
+let homeHiddenCards = {};
+function readSavedHomeLayout() {
+  homeHiddenCards = {};
+  try {
+    const raw = localStorage.getItem(HOME_LAYOUT_KEY);
+    if (!raw) return;
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr)) {
+      arr.forEach(function (k) {
+        if (HOME_LAYOUT_ITEMS.indexOf(k) >= 0) homeHiddenCards[k] = true;
+      });
+    }
+  } catch (err) { homeHiddenCards = {}; }
+}
+function saveHomeLayout() {
+  try {
+    const arr = HOME_LAYOUT_ITEMS.filter(function (k) { return !!homeHiddenCards[k]; });
+    localStorage.setItem(HOME_LAYOUT_KEY, JSON.stringify(arr));
+  } catch (err) {}
+}
+function applyHomeLayout() {
+  const hidden = homeHiddenCards;
+  HOME_LAYOUT_ITEMS.forEach(function (key) {
+    const on = !hidden[key];
+    const el = document.querySelector('#view-home [data-home-card="' + key + '"]');
+    if (el) {
+      el.hidden = !on;
+      el.classList.toggle('home-card-hidden', !on);
+    }
+    const sw = document.querySelector('#homeLayoutList [data-home-toggle="' + key + '"]');
+    if (sw) {
+      sw.classList.toggle('is-on', on);
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  });
+  const teaser = document.getElementById('homeTeaserGrid');
+  const slotList = document.getElementById('homeSlotList');
+  const briefHead = document.getElementById('homeBriefHead');
+  const briefSection = document.getElementById('homeBriefSection');
+  const empty = document.getElementById('homeEmptyState');
+  const lineupOn = !hidden.lineup;
+  const rankOn = !hidden.rank;
+  const teaserOn = lineupOn || rankOn;
+  const slotOn = !hidden.next || !hidden.news;
+  const briefOn = teaserOn || slotOn;
+  if (teaser) {
+    teaser.hidden = !teaserOn;
+    teaser.classList.toggle('home-card-hidden', !teaserOn);
+    teaser.classList.toggle('is-single', (lineupOn ? 1 : 0) + (rankOn ? 1 : 0) === 1);
+  }
+  if (slotList) {
+    slotList.hidden = !slotOn;
+    slotList.classList.toggle('home-card-hidden', !slotOn);
+  }
+  if (briefHead) {
+    briefHead.hidden = !briefOn;
+    briefHead.classList.toggle('home-card-hidden', !briefOn);
+  }
+  if (briefSection) {
+    briefSection.hidden = !briefOn;
+    briefSection.classList.toggle('home-card-hidden', !briefOn);
+  }
+  const anyVisible = !hidden.quick || briefOn;
+  if (empty) {
+    empty.hidden = anyVisible;
+    empty.classList.toggle('is-visible', !anyVisible);
+  }
+  if (typeof window.hubRefreshHomeHeight === 'function') window.hubRefreshHomeHeight();
+}
+const homeLayoutList = document.getElementById('homeLayoutList');
+if (homeLayoutList) {
+  homeLayoutList.addEventListener('click', function (e) {
+    const btn = (e.target && e.target.closest) ? e.target.closest('[data-home-toggle]') : null;
+    if (!btn) return;
+    const key = btn.getAttribute('data-home-toggle');
+    if (HOME_LAYOUT_ITEMS.indexOf(key) < 0) return;
+    if (homeHiddenCards[key]) delete homeHiddenCards[key];
+    else homeHiddenCards[key] = true;
+    saveHomeLayout();
+    applyHomeLayout();
+  });
+}
+const homeEmptySettingsBtn = document.getElementById('homeEmptySettingsBtn');
+if (homeEmptySettingsBtn) {
+  homeEmptySettingsBtn.addEventListener('click', function () { openThemeSettings(); });
+}
+readSavedHomeLayout();
+applyHomeLayout();
 
 /* PWA: 서비스 워커 등록 (상대 경로 → GitHub Pages 프로젝트 경로에서 동작) */
 if ('serviceWorker' in navigator) {
@@ -14618,6 +14987,8 @@ if ('serviceWorker' in navigator) {
     renderHome();
   };
   window.hubHomeGetNextGame = function () { return homeNextGame; };
+  /* v47: 홈 화면 구성 고르기 — 카드를 숨기거나 다시 보이게 할 때 홈 높이를 다시 맞춘다 */
+  window.hubRefreshHomeHeight = function () { setMainViewportHeight(0, false); };
 
   /* =========================================================
      2) 선수단 · 1군 엔트리 · 응원가
