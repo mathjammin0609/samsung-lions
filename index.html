@@ -4520,6 +4520,47 @@ html[data-theme="light"] .hero-emblem-lions img { filter: drop-shadow(0 8px 16px
 html[data-theme="royal"] .hero-emblem-lions img { filter: drop-shadow(0 10px 18px rgba(1, 14, 40, 0.50)) drop-shadow(0 0 16px rgba(170, 215, 255, 0.36)); }
 .hero-title { text-align: center; }
 
+/* ---------- v49 — 홈 히어로 2027 개막 D-Day 배지 (KST 달력 날짜 기준 · 2027-03-20) ---------- */
+.hero-dday-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.hero-dday-row[hidden] { display: none; }
+.hero-dday {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(150, 205, 255, 0.55);
+  background: rgba(4, 24, 52, 0.38);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .hero-dday {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(2, 14, 32, 0.42);
+  color: #EAF3FF;
+}
+html[data-theme="light"] .hero-dday {
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(4, 24, 52, 0.26);
+  color: #FFFFFF;
+}
+html[data-theme="champion"] .hero-dday {
+  border-color: rgba(244, 197, 66, 0.72);
+  background: rgba(4, 24, 52, 0.40);
+  color: #FFE9A8;
+  box-shadow: inset 0 1px 0 rgba(255, 233, 168, 0.16);
+}
+.hero.hero-has-dday { padding-bottom: 18px; }
+
 /* ---------- 테마 설정 모달 (제목 · × · 2×2 테마 미리보기 카드 4개만) ---------- */
 .theme-modal { max-width: 440px; }
 .theme-modal .modal-body { padding: 14px 16px 16px; }
@@ -5490,6 +5531,9 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
         <div class="hero-emblem hero-emblem-champion"><img src="photos/v9_champions_emblem.webp?v=29" width="300" height="277" alt="삼성 라이온즈 2026 한국시리즈 V9 우승 엠블럼" decoding="async"></div>
       </div>
       <h1 class="hero-title">삼성라이온즈</h1>
+      <div class="hero-dday-row" id="heroDdayRow" hidden>
+        <span class="hero-dday" id="heroDday"></span>
+      </div>
     </header>
     <div class="quick-grid" id="homeQuickGrid" data-home-card="quick" aria-label="빠른 이동">
       <button class="quick-card" type="button" data-jump="roster" data-sub="players">
@@ -13778,8 +13822,39 @@ function initOwner() {
   closeSettings();
 }
 
+/* =========================================================
+   v49 — 홈 히어로 2027 개막 D-Day 배지 (KST 달력 날짜 기준 · 2027-03-20)
+   - 오늘(KST)과 2027-03-20(KST)의 달력 날짜 차이로 계산 (KST는 서머타임 없는 UTC+9 고정)
+   - diff > 0: '2027 개막 D-N' · diff === 0: '2027 개막 D-DAY' · diff < 0: 숨김
+   ========================================================= */
+const OPENING_DAY_KST_UTC = Date.UTC(2027, 2, 20); // 2027-03-20 KST 달력 날짜
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+function openingDDayDiff(now) {
+  const t = (now instanceof Date ? now : new Date()).getTime();
+  const kst = new Date(t + KST_OFFSET_MS);
+  const todayKst = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+  return Math.round((OPENING_DAY_KST_UTC - todayKst) / DAY_MS);
+}
+function openingDDayText(now) {
+  const diff = openingDDayDiff(now);
+  if (diff < 0) return '';
+  return '2027 개막 ' + (diff === 0 ? 'D-DAY' : 'D-' + diff);
+}
+function renderOpeningDDay(now) {
+  const row = document.getElementById('heroDdayRow');
+  const badge = document.getElementById('heroDday');
+  if (!row || !badge) return;
+  const text = openingDDayText(now);
+  badge.textContent = text;
+  row.hidden = !text;
+  const hero = document.getElementById('siteHeader');
+  if (hero) hero.classList.toggle('hero-has-dday', !!text);
+}
+
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState !== 'visible') return;
+  renderOpeningDDay();
   refreshStateFromSupabase().catch(function () {}).then(function () { refreshRosterViews(); });
   /* 앱으로 돌아오면 뉴스도 조용히 최신본으로 받아 둔다 (60초 간격 제한·실패 시 무시) */
   if (typeof window.hubLoadNews === 'function') window.hubLoadNews({ silent: true });
@@ -13791,6 +13866,7 @@ applySettingsTabVisibility();
 applyRosterData(baseSiteData());
 readSavedRosterSort();
 render();
+renderOpeningDDay();
 setSongTab(activeSongTab);
 initOwner();
 initSupplementCopyButtons();
