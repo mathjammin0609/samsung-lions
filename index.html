@@ -2703,7 +2703,7 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px; }
 @media (min-width: 720px) {
-  .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
 .quick-card { position: relative;
   display: flex;
@@ -3653,10 +3653,12 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
   .sheet, .modal-backdrop, .quick-card, .card, .chip, .tab, .seg-tab, .teaser-card, .news-row { transition: none !important; }
 }
 
-/* 홈 빠른 이동 카드 4개 (선수단 · 경기·순위 · 뉴스 · 야구 룰) — 하단 4개 메인 탭과 맞춘 2×2 고정 */
+/* v50: 홈 빠른 이동 2×3 6카드 (선수단 · 응원가 · 경기·순위 · 퀴즈 · 뉴스 · 야구 룰 학습) — 좁은 화면 2열 고정, 넓으면 3열 */
 @media (min-width: 720px) {
-  .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 }
+#homeQuickGrid .quick-title { font-size: clamp(13px, 3.7vw, 15px); white-space: nowrap; }
+#homeQuickGrid .quick-meta { font-size: clamp(11px, 3.05vw, 12px); line-height: 1.35; }
 
 /* 칩 공통 (선수단 필터 · 룰 카테고리 · 퀴즈 설정) — 터치 44px */
 .chips { -webkit-overflow-scrolling: touch; padding: 2px 2px 4px; gap: 7px; }
@@ -3725,9 +3727,9 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 .news-retry-btn { min-height: 44px; }
 
 /* 야구 룰 탭: 학습/퀴즈 패널 첫 여백 · 룰 카드 */
-#qpanel-learn, #qpanel-quiz { padding-top: 12px; }
-#qpanel-learn .controls { margin-top: 12px; }
-#qpanel-learn .rule-grid { margin-top: 10px; }
+#ruleLearnPanel, #qzpanel-rules { padding-top: 12px; }
+#ruleLearnPanel .controls { margin-top: 12px; }
+#ruleLearnPanel .rule-grid { margin-top: 10px; }
 .quiz-card-title {
   margin: 0;
   font-family: "Do Hyeon", "Pretendard", sans-serif;
@@ -3738,8 +3740,8 @@ select.form-input { appearance: none; -webkit-appearance: none; background-image
 }
 .quiz-card-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .quiz-clip-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
-#qpanel-quiz .quiz-card { margin-top: 0; }
-#qpanel-quiz .quiz-card + .quiz-card { margin-top: 12px; }
+#qzpanel-rules .quiz-card { margin-top: 0; }
+#qzpanel-rules .quiz-card + .quiz-card { margin-top: 12px; }
 
 /* 규칙 모달 (허브 공통 모달 스타일 + 룰 전용 내용) */
 #ruleModal { max-width: 560px; max-height: 90vh; }
@@ -4178,11 +4180,11 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 
 /* =========================================================
    v17 — 응원가 탭: '팀 응원가 | 타자 | 투수' 칩 줄 위·아래 여백
-   (위 seg-tabs와 18px, 아래 응원가 카드와 18px로 위아래 대칭.
-    .songs-view·.sub-tabs 공통 규칙은 다른 화면과 공유하므로 #rpanel-songs 범위로 한정)
+   (v50: 응원가가 독립 탭(#view-songs)으로 분리되어도 같은 여백 유지.
+    .songs-view·.sub-tabs 공통 규칙은 다른 화면과 공유하므로 #view-songs 범위로 한정)
    ========================================================= */
-#rpanel-songs > #songsView { margin-top: 16px; }
-#rpanel-songs .song-tab-panel { margin-top: 14px; }
+#view-songs > #songsView { margin-top: 16px; }
+#view-songs .song-tab-panel { margin-top: 14px; }
 
 /* =========================================================
    v18 — 경기·순위 '결과' 탭: 2026 포스트시즌 실제 결과 카드
@@ -4791,10 +4793,10 @@ html.theme-transition body * {
 #ruleModal.rule-swipe-dragging { user-select: none; -webkit-user-select: none; }
 
 /* ===== v37 — 선수단 퀴즈 (얼굴 맞추기 · 응원가 가사) ===== */
-#view-roster .seg-tabs .seg-tab { font-size: clamp(13px, 3.6vw, 15px); white-space: nowrap; }
-#rpanel-quiz { padding-top: 12px; }
-#rpanel-quiz .quiz-card + .quiz-card { margin-top: 12px; }
-#rpanel-quiz .quiz-cat-chips { margin: 12px 0 0; }
+#view-roster .seg-tabs .seg-tab, #view-quiz .seg-tabs .seg-tab { font-size: clamp(13px, 3.6vw, 15px); white-space: nowrap; }
+#qzpanel-player { padding-top: 12px; }
+#qzpanel-player .quiz-card + .quiz-card { margin-top: 12px; }
+#qzpanel-player .quiz-cat-chips { margin: 12px 0 0; }
 .pq-face {
   margin: 12px auto 0;
   width: min(100%, 200px); /* v38: 240px → 200px (390×844에서 4번 보기까지 하단 탭 바 위에) */
@@ -4866,9 +4868,9 @@ html.theme-transition body * {
 }
 
 /* ===== v38 — 등번호 퀴즈 (삼성 유니폼 자수 스타일 숫자) ===== */
-#rpanel-quiz #pqTypeChips { gap: 5px; overflow-x: visible; }
-#rpanel-quiz #pqTypeChips .chip { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; gap: 4px; font-size: 12.5px; letter-spacing: -0.2px; }
-#rpanel-quiz #pqTypeChips .chip .chip-n { font-size: 11px; }
+#qzpanel-player #pqTypeChips { gap: 5px; overflow-x: visible; }
+#qzpanel-player #pqTypeChips .chip { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 8px; gap: 4px; font-size: 12.5px; letter-spacing: -0.2px; }
+#qzpanel-player #pqTypeChips .chip .chip-n { font-size: 11px; }
 /* v39 — 지원님 원본 58 사진(1000078365, 1080×739) 실측 재현:
    매끈한 로열 블루 원단 rgb(27,61,162)=#1B3DA2 (점박이 메쉬 도트 제거 · 아주 미세한 상하 명암만)
    카드 비율 1080:739 = 1.4614 → 272×186 · 흰 실 높이 575/739=77.8%(163px 이미지 = 흰 실 144.5px)
@@ -5513,6 +5515,463 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
 }
 .home-layout-switch.is-on .home-layout-switch-track { background: var(--seg-active-bg); border-color: var(--seg-active-border); }
 .home-layout-switch.is-on .home-layout-switch-knob { transform: translateX(18px); background: var(--seg-active-ink); }
+
+/* =========================================================
+   v50 (v5.7) — 네이버식 플로팅 프로스트 글래스 캡슐 하단 바 ·
+   하단 바 메뉴 선택(최대 4개) · 뒤로 버튼 · 학습↔퀴즈 링크
+   - 홈(고정) + 사용자가 고른 1~4개 목적지 = 2~5칸 균등 분배
+   - 4테마(기본 royal · 밝은 light · 어두운 dark · 우승 champion) 모두 같은 캡슐/알약 팔레트
+   ========================================================= */
+:root {
+  --tabbar-h: 68px;
+  --fab-gap: 12px;
+  --fab-inset: 14px;
+  --fab-bg: rgba(8, 30, 64, 0.76);
+  --fab-sheen: rgba(255, 255, 255, 0.10);
+  --fab-border: rgba(150, 200, 255, 0.34);
+  --fab-hi-line: rgba(255, 255, 255, 0.24);
+  --fab-shadow: 0 16px 36px rgba(2, 10, 28, 0.52), 0 3px 10px rgba(2, 10, 28, 0.34);
+  --fab-ink: #D5E4FA;
+  --fab-icon: #8EC5FF;
+  --fab-press: rgba(255, 255, 255, 0.08);
+  --fab-active-bg: rgba(77, 163, 255, 0.32);
+  --fab-active-border: rgba(160, 210, 255, 0.58);
+  --fab-active-ink: #FFFFFF;
+  --fab-active-icon: #FFFFFF;
+  --fab-active-fill: rgba(255, 255, 255, 0.20);
+  --fab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(2, 10, 28, 0.30);
+  --fab-text-shadow: 0 1px 2px rgba(2, 10, 28, 0.30);
+}
+html[data-theme="royal"] {
+  --fab-bg: rgba(8, 30, 64, 0.76);
+  --fab-sheen: rgba(255, 255, 255, 0.10);
+  --fab-border: rgba(150, 200, 255, 0.34);
+  --fab-hi-line: rgba(255, 255, 255, 0.24);
+  --fab-shadow: 0 16px 36px rgba(2, 10, 28, 0.52), 0 3px 10px rgba(2, 10, 28, 0.34);
+  --fab-ink: #D5E4FA;
+  --fab-icon: #8EC5FF;
+  --fab-press: rgba(255, 255, 255, 0.08);
+  --fab-active-bg: rgba(77, 163, 255, 0.32);
+  --fab-active-border: rgba(160, 210, 255, 0.58);
+  --fab-active-ink: #FFFFFF;
+  --fab-active-icon: #FFFFFF;
+  --fab-active-fill: rgba(255, 255, 255, 0.20);
+  --fab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(2, 10, 28, 0.30);
+  --fab-text-shadow: 0 1px 2px rgba(2, 10, 28, 0.30);
+}
+html[data-theme="dark"] {
+  --fab-bg: rgba(4, 16, 36, 0.74);
+  --fab-sheen: rgba(255, 255, 255, 0.08);
+  --fab-border: rgba(255, 255, 255, 0.20);
+  --fab-hi-line: rgba(255, 255, 255, 0.16);
+  --fab-shadow: 0 18px 38px rgba(0, 0, 0, 0.60), 0 3px 10px rgba(0, 0, 0, 0.40);
+  --fab-ink: #CBD7EA;
+  --fab-icon: #8CC4FF;
+  --fab-press: rgba(255, 255, 255, 0.08);
+  --fab-active-bg: rgba(255, 255, 255, 0.16);
+  --fab-active-border: rgba(255, 255, 255, 0.30);
+  --fab-active-ink: #FFFFFF;
+  --fab-active-icon: #FFFFFF;
+  --fab-active-fill: rgba(255, 255, 255, 0.20);
+  --fab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --fab-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="light"] {
+  --fab-bg: rgba(247, 251, 255, 0.79);
+  --fab-sheen: rgba(255, 255, 255, 0.55);
+  --fab-border: rgba(7, 76, 161, 0.16);
+  --fab-hi-line: rgba(255, 255, 255, 0.90);
+  --fab-shadow: 0 14px 30px rgba(7, 46, 104, 0.22), 0 2px 8px rgba(7, 46, 104, 0.12);
+  --fab-ink: #2B4C78;
+  --fab-icon: #1B5FBE;
+  --fab-press: rgba(7, 76, 161, 0.08);
+  --fab-active-bg: rgba(7, 76, 161, 0.12);
+  --fab-active-border: rgba(7, 76, 161, 0.24);
+  --fab-active-ink: #053E8F;
+  --fab-active-icon: #06479C;
+  --fab-active-fill: rgba(7, 76, 161, 0.20);
+  --fab-active-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 10px rgba(7, 46, 104, 0.14);
+  --fab-text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+html[data-theme="champion"] {
+  --fab-bg: rgba(6, 28, 60, 0.77);
+  --fab-sheen: rgba(255, 233, 168, 0.10);
+  --fab-border: rgba(244, 197, 66, 0.46);
+  --fab-hi-line: rgba(255, 233, 168, 0.24);
+  --fab-shadow: 0 16px 36px rgba(1, 8, 22, 0.58), 0 3px 10px rgba(1, 8, 22, 0.38);
+  --fab-ink: #EADDB8;
+  --fab-icon: #F4C542;
+  --fab-press: rgba(244, 197, 66, 0.10);
+  --fab-active-bg: rgba(244, 197, 66, 0.20);
+  --fab-active-border: rgba(244, 197, 66, 0.62);
+  --fab-active-ink: #FFF3C4;
+  --fab-active-icon: #FFE38A;
+  --fab-active-fill: rgba(244, 197, 66, 0.30);
+  --fab-active-shadow: inset 0 1px 0 rgba(255, 233, 168, 0.30), 0 4px 12px rgba(1, 8, 22, 0.35);
+  --fab-text-shadow: 0 1px 2px rgba(1, 8, 22, 0.40);
+}
+.tabbar {
+  left: var(--fab-inset);
+  right: var(--fab-inset);
+  bottom: calc(var(--fab-gap) + env(safe-area-inset-bottom));
+  width: auto;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6px;
+  border: 1px solid var(--fab-border);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, var(--fab-sheen) 0%, rgba(255, 255, 255, 0) 46%),
+    var(--fab-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--fab-shadow), inset 0 1px 0 var(--fab-hi-line);
+}
+.tabbar-inner {
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(var(--nav-count, 5), minmax(0, 1fr));
+  gap: 2px;
+  align-items: stretch;
+}
+.tab {
+  min-height: 54px;
+  padding: 5px 2px 4px;
+  gap: 2px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fab-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: var(--fab-text-shadow);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tab:active { background: var(--fab-press); }
+.tab-icon {
+  width: 22px;
+  height: 22px;
+  stroke: var(--fab-icon);
+  stroke-width: 1.9;
+  fill: none;
+  transition: stroke 0.15s ease, fill 0.15s ease;
+}
+.tab.active {
+  color: var(--fab-active-ink);
+  background: var(--fab-active-bg);
+  border-color: var(--fab-active-border);
+  box-shadow: var(--fab-active-shadow);
+}
+.tab.active .tab-icon { stroke: var(--fab-active-icon); fill: var(--fab-active-fill); }
+html[data-theme="champion"] .tab.active {
+  background: var(--fab-active-bg);
+  border-color: var(--fab-active-border);
+  box-shadow: var(--fab-active-shadow);
+}
+
+/* 플로팅 캡슐 아래로 내용이 가리지 않도록 충분한 하단 여백 (캡슐 높이 68 + 뜬 간격 12 + 여유 40) */
+.app { padding-bottom: calc(var(--tabbar-h) + 52px + env(safe-area-inset-bottom)); }
+
+/* 넓은 화면(태블릿·PC 뷰)에서는 캡슐을 화면 가운데 720px로 */
+@media (min-width: 760px) {
+  .tabbar { --fab-inset: max(14px, calc((100vw - 720px) / 2)); }
+}
+
+/* ---------- page-head: ← 뒤로 버튼 + 제목 ---------- */
+.page-head-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.back-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 44px;
+  padding: 0 11px 0 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.back-btn[hidden] { display: none !important; }
+.back-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.back-btn:active { transform: scale(0.97); }
+.back-btn:hover { border-color: var(--hover-border); }
+.back-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+html[data-theme="light"] .back-btn { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.10); }
+
+/* ---------- 학습 ↔ 퀴즈 링크 버튼 ---------- */
+.learn-link-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 13px 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--ghost);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.learn-link-btn:active { transform: scale(0.98); }
+.learn-link-btn:hover { border-color: var(--hover-border); }
+.learn-link-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.learn-link-btn .learn-link-count { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.learn-link-btn svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  stroke: var(--link);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- ⚙️ 설정 모달: 섹션 라벨 · 하단 바 메뉴 선택 (최대 4개, 최소 1개) ---------- */
+.settings-section-label {
+  max-width: 440px;
+  margin: 0 auto 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+.settings-divider {
+  height: 1px;
+  max-width: 440px;
+  margin: 16px auto 14px;
+  background: var(--border);
+}
+.settings-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto 10px;
+}
+.settings-section-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+.nav-count {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-bg);
+  color: var(--gold-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nav-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.nav-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.nav-pick:active { transform: scale(0.975); }
+.nav-pick:hover { border-color: var(--hover-border); }
+.nav-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.nav-pick-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 21px;
+  height: 21px;
+}
+.nav-pick-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: var(--link);
+  stroke-width: 1.9;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.15s ease;
+}
+.nav-pick-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-pick-check {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.6px solid var(--border);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nav-pick-check svg {
+  width: 12px;
+  height: 12px;
+  stroke: #FFFFFF;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.15s ease, transform 0.15s ease, stroke 0.15s ease;
+}
+.nav-pick.is-on {
+  border-color: var(--royal-bright);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  box-shadow: 0 0 0 1.5px var(--royal-bright), 0 6px 14px var(--shadow-sm);
+}
+.nav-pick.is-on .nav-pick-icon svg { stroke: var(--royal-bright); }
+.nav-pick.is-on .nav-pick-check { background: var(--royal-bright); border-color: var(--royal-bright); }
+.nav-pick.is-on .nav-pick-check svg { opacity: 1; transform: scale(1); }
+html[data-theme="royal"] .nav-pick.is-on {
+  border-color: #6FB8FF;
+  background: #0C4082;
+  box-shadow: 0 0 0 1.5px #6FB8FF, 0 6px 14px var(--shadow-sm);
+}
+html[data-theme="royal"] .nav-pick.is-on .nav-pick-icon svg { stroke: #9CCBFF; }
+html[data-theme="royal"] .nav-pick.is-on .nav-pick-check { background: #7CC0FF; border-color: #7CC0FF; }
+html[data-theme="royal"] .nav-pick.is-on .nav-pick-check svg { stroke: #06244A; }
+html[data-theme="light"] .nav-pick.is-on {
+  border-color: var(--royal-bright);
+  background: #DDEBFF;
+  box-shadow: 0 0 0 1.5px var(--royal-bright), 0 6px 14px var(--shadow-sm);
+}
+html[data-theme="light"] .nav-pick.is-on .nav-pick-icon svg { stroke: var(--royal-bright); }
+html[data-theme="light"] .nav-pick.is-on .nav-pick-check { background: var(--royal-bright); border-color: var(--royal-bright); }
+html[data-theme="light"] .nav-pick.is-on .nav-pick-check svg { stroke: #FFFFFF; }
+html[data-theme="dark"] .nav-pick.is-on {
+  border-color: #4DA3FF;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1.5px #4DA3FF, 0 6px 14px var(--shadow-sm);
+}
+html[data-theme="dark"] .nav-pick.is-on .nav-pick-icon svg { stroke: #8CC4FF; }
+html[data-theme="dark"] .nav-pick.is-on .nav-pick-check { background: #4DA3FF; border-color: #4DA3FF; }
+html[data-theme="dark"] .nav-pick.is-on .nav-pick-check svg { stroke: #041630; }
+html[data-theme="champion"] .nav-pick.is-on {
+  border-color: var(--gold);
+  background: #0C4082;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 6px 14px var(--shadow-sm);
+}
+html[data-theme="champion"] .nav-pick.is-on .nav-pick-icon svg { stroke: var(--gold); }
+html[data-theme="champion"] .nav-pick.is-on .nav-pick-check { background: var(--gold); border-color: var(--gold); }
+html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--ink-on-gold); }
+@keyframes navPickShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.nav-pick.shake { animation: navPickShake 380ms ease; }
+.nav-pick-hint {
+  max-width: 440px;
+  min-height: 18px;
+  margin: 8px auto 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.nav-pick-hint.is-warn { color: var(--gold-text); }
+.nav-pick-hint.is-ok { color: var(--link); }
+.nav-pick-foot {
+  max-width: 440px;
+  margin: 8px auto 0;
+  display: flex;
+  justify-content: center;
+}
+.nav-reset-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--ghost);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.nav-reset-btn:active { transform: scale(0.97); }
+.nav-reset-btn:hover { border-color: var(--hover-border); }
+.nav-reset-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-pick.shake { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -5524,7 +5983,7 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
   <section class="view active" id="view-home" aria-label="홈">
     <header class="hero" id="siteHeader">
       <div class="hero-top">
-        <button class="settings-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-label="테마 설정">⚙️ 설정</button>
+        <button class="settings-btn" id="settingsBtn" type="button" aria-haspopup="dialog" aria-label="설정">⚙️ 설정</button>
       </div>
       <div class="hero-logo-btn" id="heroLogoBtn" role="button" tabindex="0" aria-label="관리자 설정">
         <div class="hero-emblem hero-emblem-lions"><img src="photos/lions_emblem_1024.webp?v=29" width="1024" height="771" alt="삼성 라이온즈 엠블럼" decoding="async"></div>
@@ -5541,20 +6000,36 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/></svg></span>
           <span class="quick-title">선수단</span>
         </span>
-        <span class="quick-meta">선수단 · 1군 엔트리 · 응원가</span>
+        <span class="quick-meta">선수단 · 1군 엔트리</span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="quick-card" type="button" data-jump="songs">
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5.6l10-2.2V16" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.8" r="2.5"/></svg></span>
+          <span class="quick-title">응원가</span>
+        </span>
+        <span class="quick-meta">타자 · 투수 · 팀 응원가</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="schedule" data-sub="today">
         <span class="quick-head">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none"/></svg></span>
           <span class="quick-title">경기·순위</span>
         </span>
         <span class="quick-meta">오늘 · 일정 · 결과 · 순위</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
+      <button class="quick-card" type="button" data-jump="quiz">
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.1" fill="none"/><path d="M12 17.2v.01" fill="none"/></svg></span>
+          <span class="quick-title">퀴즈</span>
+        </span>
+        <span class="quick-meta">선수 퀴즈 · 룰 퀴즈</span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
       <button class="quick-card" type="button" data-jump="news">
         <span class="quick-head">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6.5A2.5 2.5 0 0 1 4 16.5Z"/><path d="M17 9h2.5a1.5 1.5 0 0 1 1.5 1.5v6A2.5 2.5 0 0 1 18.5 19H17"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></svg></span>
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5" fill="none"/></svg></span>
           <span class="quick-title">뉴스</span>
         </span>
         <span class="quick-meta">최신순 · 인기순 삼성 소식</span>
@@ -5562,10 +6037,10 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
       </button>
       <button class="quick-card" type="button" data-jump="rules" data-sub="learn">
         <span class="quick-head">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M9 7.5h6"/></svg></span>
-          <span class="quick-title">야구 룰</span>
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none"/><path d="M9 8h6M9 11.5h4" fill="none"/></svg></span>
+          <span class="quick-title">야구 룰 학습</span>
         </span>
-        <span class="quick-meta">93개 룰 · 학습 / 퀴즈</span>
+        <span class="quick-meta">93개 룰 · 설명·영상</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -5620,14 +6095,18 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
   <!-- ================= 2. 선수단 ================= -->
   <section class="view" id="view-roster" aria-label="선수단">
     <div class="page-head">
-      <h1 class="page-title">선수단 · 응원가</h1>
+      <div class="page-head-main">
+        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <h1 class="page-title">선수단</h1>
+      </div>
     </div>
     <div class="seg-tabs seg-slide" role="tablist" aria-label="선수단 구분">
       <span class="seg-indicator" aria-hidden="true"></span>
       <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rtab="players">선수단</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="entry">1군 엔트리</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="songs">응원가</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="quiz">퀴즈</button>
     </div>
 
     <div class="sub-viewport" id="rsubViewport">
@@ -5721,8 +6200,21 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
         </div>
       </section>
     </div>
+    </div>
+    </div>
+  </section>
 
-    <div class="sub-panel" id="rpanel-songs" data-subgroup="roster" data-subkey="songs">
+  <!-- ================= 2b. 응원가 (독립 탭) ================= -->
+  <section class="view" id="view-songs" aria-label="응원가">
+    <div class="page-head">
+      <div class="page-head-main">
+        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <h1 class="page-title">응원가</h1>
+      </div>
+    </div>
 <section class="songs-view" id="songsView" aria-label="응원가">
     <div class="sub-tabs" id="songTabs" role="tablist">
       <button class="sub-tab active" type="button" data-song-tab="team">팀 응원가</button>
@@ -6600,9 +7092,28 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
     </div>
   </section>
+  </section>
+
+  <!-- ================= 2c. 퀴즈 (선수 퀴즈 + 야구 룰 퀴즈) ================= -->
+  <section class="view" id="view-quiz" aria-label="퀴즈">
+    <div class="page-head">
+      <div class="page-head-main">
+        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <h1 class="page-title">퀴즈</h1>
+      </div>
+    </div>
+    <div class="seg-tabs seg-slide" role="tablist" aria-label="퀴즈 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-qztab="player">선수 퀴즈</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-qztab="rules">야구 룰 퀴즈</button>
     </div>
 
-    <div class="sub-panel" id="rpanel-quiz" data-subgroup="roster" data-subkey="quiz">
+    <div class="sub-viewport" id="qzsubViewport">
+    <div class="sub-track" id="qzsubTrack">
+    <div class="sub-panel" id="qzpanel-player" data-subgroup="quiz" data-subkey="player">
       <!-- v37: 선수 퀴즈 시작 -->
       <div class="quiz-card" id="pqStart">
         <h2 class="quiz-card-title">선수 퀴즈</h2>
@@ -6680,6 +7191,108 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         </div>
       </div>
     </div>
+
+    <div class="sub-panel" id="qzpanel-rules" data-subgroup="quiz" data-subkey="rules">
+      <!-- 퀴즈 시작 -->
+      <div class="quiz-card" id="quizStart">
+        <div class="seg-tabs quiz-mode-seg" id="quizModeTabs" role="tablist" aria-label="퀴즈 종류">
+          <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-quiz-mode="learned">익힘 검증</button>
+          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-quiz-mode="all">실력 테스트</button>
+        </div>
+        <h2 class="quiz-card-title" id="quizStartTitle">익힘 검증 퀴즈</h2>
+        <p class="quiz-card-desc" id="quizStartDesc">익힘 표시한 룰에서만 문제가 나와요. 맞히면 익힘이 유지되고, 틀리면 그 룰의 익힘이 바로 풀려요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 확인해요.</p>
+        <!-- v36: 실력 테스트 전용 분야 선택 칩 (익힘 검증에서는 숨김) -->
+        <div class="chips quiz-cat-chips" id="quizCatChips" role="tablist" aria-label="실력 테스트 분야" hidden></div>
+        <div class="quiz-stats">
+          <div class="stat"><span class="stat-label" id="statPoolLabel">익힘 룰</span><span class="stat-value" id="statLearned">0개</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="statBestStreak">0</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고</span><span class="stat-value" id="statBest">-</span></div>
+        </div>
+        <div class="quiz-empty" id="quizEmpty" hidden>
+          <p class="quiz-empty-msg">아직 익힘 표시한 룰이 없어요.<br>학습 탭에서 룰을 보고 <strong>익힘</strong>을 눌러야 퀴즈에 출제돼요.</p>
+          <button class="primary-btn" id="quizEmptyLearnBtn" type="button">학습 탭에서 익힘 표시하기</button>
+        </div>
+        <div class="quiz-setup" id="quizSetup">
+          <div class="setup-row">
+            <div class="count-head">
+              <span class="setup-label">문제 수</span>
+              <span class="count-live"><strong id="quizCountValue">10문제</strong><span class="count-live-sub" id="quizCountPool">익힘 0개 중</span></span>
+            </div>
+            <div class="quiz-range-wrap" id="quizCountWrap">
+              <div class="quiz-range-track" aria-hidden="true"></div>
+              <div class="quiz-range-fill" id="quizCountFill" aria-hidden="true"></div>
+              <input class="quiz-range" id="quizCountRange" type="range" min="1" max="1" step="1" value="1" aria-label="문제 수 선택">
+            </div>
+            <div class="count-scale"><span>1</span><span id="quizCountRangeMax">1</span></div>
+            <div class="chips count-quick" id="quizCountChips" role="tablist" aria-label="퀴즈 문제 수 전체 선택"></div>
+          </div>
+        </div>
+        <p class="pool-info" id="quizPoolInfo"></p>
+        <button class="primary-btn" id="quizStartBtn" type="button">퀴즈 시작</button>
+      </div>
+
+      <!-- 퀴즈 진행 -->
+      <div class="quiz-card" id="quizPlay" hidden>
+        <div class="quiz-topbar">
+          <span class="quiz-step" id="quizProgressText">1 / 10</span>
+          <span class="quiz-score" id="quizScoreText">맞힘 0 · 연속 0</span>
+          <button class="text-btn" id="quizQuitBtn" type="button">그만두기</button>
+        </div>
+        <div class="quiz-prompt">
+          <span class="quiz-prompt-badge" id="quizPromptBadge">이 설명은 어떤 룰일까요?</span>
+          <h3 class="quiz-prompt-title" id="quizPromptTitle" hidden></h3>
+          <p class="quiz-hint" id="quizHint"></p>
+        </div>
+        <div class="quiz-clip-slot" id="quizClipSlot" hidden></div>
+        <p class="quiz-clip-note" id="quizClipNote" hidden>영상은 여기에서 바로 재생돼요. 장면을 본 뒤 아래에서 답을 고르세요.</p>
+        <div class="quiz-choices" id="quizChoices"></div>
+        <div class="quiz-answer" id="quizAnswer" hidden>
+          <div class="answer-result" id="answerResult"></div>
+          <div class="answer-title" id="answerTitle"></div>
+          <p class="answer-summary" id="answerSummary"></p>
+          <p class="answer-detail" id="answerDetail"></p>
+          <p class="answer-tip" id="answerTip"></p>
+          <div class="answer-actions">
+            <button class="ghost-btn" id="answerRuleBtn" type="button">룰 카드 보기</button>
+            <button class="primary-btn" id="answerNextBtn" type="button">다음 문제</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 퀴즈 결과 -->
+      <div class="quiz-card" id="quizResult" hidden>
+        <div class="result-head">
+          <span class="result-kicker" id="resultKicker">익힘 검증 결과</span>
+          <span class="result-scope" id="resultScope" hidden></span>
+          <div class="result-score" id="resultScore">0 / 0</div>
+          <div class="result-pct" id="resultPct">0%</div>
+          <p class="result-msg" id="resultMsg"></p>
+        </div>
+        <div class="quiz-stats">
+          <div class="stat"><span class="stat-label">이번 최고 연속</span><span class="stat-value" id="resultStreak">0</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="resultBestStreak">0</span></div>
+          <div class="stat"><span class="stat-label">이 모드 최고</span><span class="stat-value" id="resultBest">-</span></div>
+        </div>
+        <div class="result-breakdown" id="resultBreakdown" hidden>
+          <div class="breakdown-head"><span>카테고리별 정답</span></div>
+          <div class="breakdown-list" id="resultBreakdownList"></div>
+        </div>
+        <div class="result-unchecked" id="resultUnchecked" hidden>
+          <div class="wrong-head"><span id="resultListTitle">익힘이 풀린 룰</span><span id="resultUncheckedCount"></span></div>
+          <div class="wrong-list" id="resultUncheckedList"></div>
+        </div>
+        <div class="result-actions">
+          <button class="primary-btn" id="resultRetryBtn" type="button">다시 검증하기</button>
+          <button class="ghost-btn" id="resultUnlearnedBtn" type="button">모름 목록 보기</button>
+          <button class="ghost-btn" id="resultLearnBtn" type="button">학습으로 돌아가기</button>
+        </div>
+      </div>
+      <button class="learn-link-btn" type="button" id="quizToLearnBtn">
+        <span>야구 룰 학습</span>
+        <span class="learn-link-count">93개 룰</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
     </div>
     </div>
   </section>
@@ -6687,7 +7300,13 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
   <!-- ================= 3. 경기·순위 ================= -->
   <section class="view" id="view-schedule" aria-label="경기·순위">
     <div class="page-head">
-      <h1 class="page-title">경기 · 순위</h1>
+      <div class="page-head-main">
+        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <h1 class="page-title">경기 · 순위</h1>
+      </div>
     </div>
     <div class="seg-tabs compact seg-slide" role="tablist" aria-label="경기·순위 구분">
       <span class="seg-indicator" aria-hidden="true"></span>
@@ -6874,7 +7493,13 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
   <!-- ================= 4. 뉴스 ================= -->
   <section class="view" id="view-news" aria-label="뉴스">
     <div class="page-head">
-      <h1 class="page-title">뉴스</h1>
+      <div class="page-head-main">
+        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <h1 class="page-title">뉴스</h1>
+      </div>
     </div>
     <div class="news-bar">
       <div class="list-meta news-meta">
@@ -6893,17 +7518,15 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
   <!-- ================= 5. 야구 룰 ================= -->
   <section class="view" id="view-rules" aria-label="야구 룰">
     <div class="page-head">
-      <h1 class="page-title">야구 룰</h1>
+      <div class="page-head-main">
+        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          <span>뒤로</span>
+        </button>
+        <h1 class="page-title">야구 룰</h1>
+      </div>
     </div>
-    <div class="seg-tabs seg-slide" role="tablist" aria-label="학습·퀴즈 구분">
-      <span class="seg-indicator" aria-hidden="true"></span>
-      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-qtab="learn">학습</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-qtab="quiz">퀴즈</button>
-    </div>
-
-    <div class="sub-viewport" id="qsubViewport">
-    <div class="sub-track" id="qsubTrack">
-    <div class="sub-panel" id="qpanel-learn" data-subgroup="rules" data-subkey="learn">
+    <div class="rules-learn" id="ruleLearnPanel">
       <div class="progress-card">
         <div class="progress-head">
           <span class="progress-title">학습 진도</span>
@@ -6929,134 +7552,19 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       <p class="empty-msg" id="ruleEmptyMsg" hidden>조건에 맞는 룰이 없어요. 검색어나 필터를 바꿔 보세요.</p>
       <p class="foot-note">KBO 리그 규정·공식야구규칙(2025~2026 개정 반영)을 바탕으로 정리했어요.<br>모든 예시 영상은 유튜브에서 실제로 확인한 공개 영상입니다.<br>기록·용어처럼 글로 배우는 룰은 예시 영상 없이 설명만 담았어요.</p>
     </div>
-
-    <div class="sub-panel" id="qpanel-quiz" data-subgroup="rules" data-subkey="quiz">
-      <!-- 퀴즈 시작 -->
-      <div class="quiz-card" id="quizStart">
-        <div class="seg-tabs quiz-mode-seg" id="quizModeTabs" role="tablist" aria-label="퀴즈 종류">
-          <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-quiz-mode="learned">익힘 검증</button>
-          <button class="seg-tab" type="button" role="tab" aria-selected="false" data-quiz-mode="all">실력 테스트</button>
-        </div>
-        <h2 class="quiz-card-title" id="quizStartTitle">익힘 검증 퀴즈</h2>
-        <p class="quiz-card-desc" id="quizStartDesc">익힘 표시한 룰에서만 문제가 나와요. 맞히면 익힘이 유지되고, 틀리면 그 룰의 익힘이 바로 풀려요. 영상·설명·O/X·한 줄 요약까지 다양한 유형으로 확인해요.</p>
-        <!-- v36: 실력 테스트 전용 분야 선택 칩 (익힘 검증에서는 숨김) -->
-        <div class="chips quiz-cat-chips" id="quizCatChips" role="tablist" aria-label="실력 테스트 분야" hidden></div>
-        <div class="quiz-stats">
-          <div class="stat"><span class="stat-label" id="statPoolLabel">익힘 룰</span><span class="stat-value" id="statLearned">0개</span></div>
-          <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="statBestStreak">0</span></div>
-          <div class="stat"><span class="stat-label">이 모드 최고</span><span class="stat-value" id="statBest">-</span></div>
-        </div>
-        <div class="quiz-empty" id="quizEmpty" hidden>
-          <p class="quiz-empty-msg">아직 익힘 표시한 룰이 없어요.<br>학습 탭에서 룰을 보고 <strong>익힘</strong>을 눌러야 퀴즈에 출제돼요.</p>
-          <button class="primary-btn" id="quizEmptyLearnBtn" type="button">학습 탭에서 익힘 표시하기</button>
-        </div>
-        <div class="quiz-setup" id="quizSetup">
-          <div class="setup-row">
-            <div class="count-head">
-              <span class="setup-label">문제 수</span>
-              <span class="count-live"><strong id="quizCountValue">10문제</strong><span class="count-live-sub" id="quizCountPool">익힘 0개 중</span></span>
-            </div>
-            <div class="quiz-range-wrap" id="quizCountWrap">
-              <div class="quiz-range-track" aria-hidden="true"></div>
-              <div class="quiz-range-fill" id="quizCountFill" aria-hidden="true"></div>
-              <input class="quiz-range" id="quizCountRange" type="range" min="1" max="1" step="1" value="1" aria-label="문제 수 선택">
-            </div>
-            <div class="count-scale"><span>1</span><span id="quizCountRangeMax">1</span></div>
-            <div class="chips count-quick" id="quizCountChips" role="tablist" aria-label="퀴즈 문제 수 전체 선택"></div>
-          </div>
-        </div>
-        <p class="pool-info" id="quizPoolInfo"></p>
-        <button class="primary-btn" id="quizStartBtn" type="button">퀴즈 시작</button>
-      </div>
-
-      <!-- 퀴즈 진행 -->
-      <div class="quiz-card" id="quizPlay" hidden>
-        <div class="quiz-topbar">
-          <span class="quiz-step" id="quizProgressText">1 / 10</span>
-          <span class="quiz-score" id="quizScoreText">맞힘 0 · 연속 0</span>
-          <button class="text-btn" id="quizQuitBtn" type="button">그만두기</button>
-        </div>
-        <div class="quiz-prompt">
-          <span class="quiz-prompt-badge" id="quizPromptBadge">이 설명은 어떤 룰일까요?</span>
-          <h3 class="quiz-prompt-title" id="quizPromptTitle" hidden></h3>
-          <p class="quiz-hint" id="quizHint"></p>
-        </div>
-        <div class="quiz-clip-slot" id="quizClipSlot" hidden></div>
-        <p class="quiz-clip-note" id="quizClipNote" hidden>영상은 여기에서 바로 재생돼요. 장면을 본 뒤 아래에서 답을 고르세요.</p>
-        <div class="quiz-choices" id="quizChoices"></div>
-        <div class="quiz-answer" id="quizAnswer" hidden>
-          <div class="answer-result" id="answerResult"></div>
-          <div class="answer-title" id="answerTitle"></div>
-          <p class="answer-summary" id="answerSummary"></p>
-          <p class="answer-detail" id="answerDetail"></p>
-          <p class="answer-tip" id="answerTip"></p>
-          <div class="answer-actions">
-            <button class="ghost-btn" id="answerRuleBtn" type="button">룰 카드 보기</button>
-            <button class="primary-btn" id="answerNextBtn" type="button">다음 문제</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 퀴즈 결과 -->
-      <div class="quiz-card" id="quizResult" hidden>
-        <div class="result-head">
-          <span class="result-kicker" id="resultKicker">익힘 검증 결과</span>
-          <span class="result-scope" id="resultScope" hidden></span>
-          <div class="result-score" id="resultScore">0 / 0</div>
-          <div class="result-pct" id="resultPct">0%</div>
-          <p class="result-msg" id="resultMsg"></p>
-        </div>
-        <div class="quiz-stats">
-          <div class="stat"><span class="stat-label">이번 최고 연속</span><span class="stat-value" id="resultStreak">0</span></div>
-          <div class="stat"><span class="stat-label">이 모드 최고 연속</span><span class="stat-value" id="resultBestStreak">0</span></div>
-          <div class="stat"><span class="stat-label">이 모드 최고</span><span class="stat-value" id="resultBest">-</span></div>
-        </div>
-        <div class="result-breakdown" id="resultBreakdown" hidden>
-          <div class="breakdown-head"><span>카테고리별 정답</span></div>
-          <div class="breakdown-list" id="resultBreakdownList"></div>
-        </div>
-        <div class="result-unchecked" id="resultUnchecked" hidden>
-          <div class="wrong-head"><span id="resultListTitle">익힘이 풀린 룰</span><span id="resultUncheckedCount"></span></div>
-          <div class="wrong-list" id="resultUncheckedList"></div>
-        </div>
-        <div class="result-actions">
-          <button class="primary-btn" id="resultRetryBtn" type="button">다시 검증하기</button>
-          <button class="ghost-btn" id="resultUnlearnedBtn" type="button">모름 목록 보기</button>
-          <button class="ghost-btn" id="resultLearnBtn" type="button">학습으로 돌아가기</button>
-        </div>
-      </div>
-    </div>
-    </div>
-    </div>
+    <button class="learn-link-btn" type="button" id="rulesToQuizBtn">
+      <span>야구 룰 퀴즈 풀러 가기</span>
+      <span class="learn-link-count">익힘 검증 · 실력 테스트</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
   </section>
 </div>
 </div>
 </div>
 
-<!-- ================= Bottom 5-tab navigation ================= -->
+<!-- ================= Bottom floating glass pill navigation (홈 + 선택한 최대 4개) ================= -->
 <nav class="tabbar" aria-label="주요 메뉴">
-  <div class="tabbar-inner">
-    <button class="tab active" type="button" data-tab="home" aria-current="page" aria-label="홈">
-      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-      <span>홈</span>
-    </button>
-    <button class="tab" type="button" data-tab="roster" aria-label="선수단">
-      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/></svg>
-      <span>선수단</span>
-    </button>
-    <button class="tab" type="button" data-tab="schedule" aria-label="경기·순위">
-      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-      <span>경기·순위</span>
-    </button>
-    <button class="tab" type="button" data-tab="news" aria-label="뉴스">
-      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6.5A2.5 2.5 0 0 1 4 16.5Z"/><path d="M17 9h2.5a1.5 1.5 0 0 1 1.5 1.5v6A2.5 2.5 0 0 1 18.5 19H17"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></svg>
-      <span>뉴스</span>
-    </button>
-    <button class="tab" type="button" data-tab="rules" aria-label="야구 룰">
-      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M9 7.5h6"/></svg>
-      <span>야구 룰</span>
-    </button>
-  </div>
+  <div class="tabbar-inner" id="tabbarInner"></div>
 </nav>
 
 
@@ -7348,10 +7856,11 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
 <div class="modal-backdrop" id="themeBackdrop" aria-hidden="true">
   <div class="modal theme-modal" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
     <div class="settings-head theme-head">
-      <h2 class="modal-name" id="themeTitle">테마 설정</h2>
+      <h2 class="modal-name" id="themeTitle">설정</h2>
       <button class="icon-close" id="themeClose" type="button" aria-label="닫기">×</button>
     </div>
     <div class="modal-body">
+      <p class="settings-section-label">테마</p>
       <div class="settings-options" role="radiogroup" aria-label="테마 선택">
         <button class="theme-option is-active" type="button" role="radio" aria-checked="true" data-theme-pick="royal" aria-label="기본">
           <span class="theme-swatch theme-swatch-royal" aria-hidden="true"></span>
@@ -7383,6 +7892,16 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
           <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="next"><span class="home-layout-switch-name">다음 경기</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
           <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="news"><span class="home-layout-switch-name">최신 소식</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
         </div>
+      </div>
+      <div class="settings-divider" role="separator" aria-hidden="true"></div>
+      <div class="settings-section-head">
+        <h3 class="settings-section-title">하단 바 메뉴 (최대 4개)</h3>
+        <span class="nav-count" id="navCount" aria-live="polite">4/4 선택됨</span>
+      </div>
+      <div class="nav-pick-grid" id="navPickGrid" role="group" aria-label="하단 바 메뉴 선택"></div>
+      <p class="nav-pick-hint" id="navPickHint" aria-live="polite"></p>
+      <div class="nav-pick-foot">
+        <button class="nav-reset-btn" type="button" id="navResetBtn">기본값으로</button>
       </div>
     </div>
   </div>
@@ -13929,6 +14448,7 @@ function openThemeSettings() {
   themeBackdrop.classList.add('open');
   themeBackdrop.setAttribute('aria-hidden', 'false');
   syncModalOpenLock();
+  if (typeof window.hubOnSettingsOpen === 'function') window.hubOnSettingsOpen();
   const active = themeBackdrop.querySelector('.theme-option.is-active');
   const target = active || themeClose;
   if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
@@ -14080,9 +14600,60 @@ if ('serviceWorker' in navigator) {
      ========================================================= */
   var $ = function (id) { return document.getElementById(id); };
 
-  var TAB_ORDER = ['home', 'roster', 'schedule', 'news', 'rules'];
   var SLIDE_MS = 260;
   var HERO_SCROLL_PX = 120;
+
+  /* =========================================================
+     v50 — 하단 플로팅 캡슐 바: 홈(고정) + 6개 목적지 중 1~4개 선택
+     - localStorage 'lions-web-nav-tabs' 에 JSON 배열로 저장
+     - 읽을 때 손상·중복·개수 오류면 기본값(선수단·응원가·경기·순위·퀴즈)으로 안전하게 복구
+     ========================================================= */
+  var ALL_DESTS = ['roster', 'songs', 'schedule', 'quiz', 'news', 'rules'];
+  var DEFAULT_NAV_TABS = ['roster', 'songs', 'schedule', 'quiz'];
+  var NAV_MIN = 1;
+  var NAV_MAX = 4;
+  var NAV_KEY = 'lions-web-nav-tabs';
+  var DEST_META = {
+    roster:   { label: '선수단' },
+    songs:    { label: '응원가' },
+    schedule: { label: '경기·순위' },
+    quiz:     { label: '퀴즈' },
+    news:     { label: '뉴스' },
+    rules:    { label: '야구 룰' }
+  };
+  /* 하단 아이콘(24×24 라인) — active 일 때 닫힌 도형만 은은하게 채운다(fill).
+     열린 획 경로에는 fill="none" 을 박아 자동 닫힘으로 인한 가로 이음매를 막는다. */
+  var NAV_ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1V10.5Z"/>',
+    roster: '<path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/>',
+    songs: '<path d="M9 18V5.6l10-2.2V16" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.8" r="2.5"/>',
+    schedule: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.1" fill="none"/><path d="M12 17.2v.01" fill="none"/>',
+    news: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5" fill="none"/>',
+    rules: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none"/><path d="M9 8h6M9 11.5h4" fill="none"/>'
+  };
+  function normalizeNavTabs(v) {
+    if (!Array.isArray(v)) return null;
+    if (v.length < NAV_MIN || v.length > NAV_MAX) return null;
+    var seen = {};
+    for (var i = 0; i < v.length; i++) {
+      var x = v[i];
+      if (typeof x !== 'string' || ALL_DESTS.indexOf(x) < 0 || seen[x]) return null;
+      seen[x] = true;
+    }
+    return ALL_DESTS.filter(function (d) { return seen[d]; });
+  }
+  function readSavedNavTabs() {
+    try {
+      var raw = localStorage.getItem(NAV_KEY);
+      if (!raw) return DEFAULT_NAV_TABS.slice();
+      return normalizeNavTabs(JSON.parse(raw)) || DEFAULT_NAV_TABS.slice();
+    } catch (err) { return DEFAULT_NAV_TABS.slice(); }
+  }
+  function saveNavTabs(tabs) {
+    try { localStorage.setItem(NAV_KEY, JSON.stringify(tabs)); } catch (err) {}
+  }
+  var TAB_ORDER = ['home'].concat(DEFAULT_NAV_TABS);
 
   /* =========================================================
      탭 상태 저장·복원 — URL 해시(#news, #schedule/recent, #roster/songs, #rules/quiz …) +
@@ -14092,6 +14663,8 @@ if ('serviceWorker' in navigator) {
      ========================================================= */
   var state = {
     tab: 'home',
+    returnTab: 'home',
+    navTabs: readSavedNavTabs(),
     rosterTab: 'players',
     scheduleTab: 'today',
     scheduleMonth: '2027.03',
@@ -14099,7 +14672,7 @@ if ('serviceWorker' in navigator) {
     rankMode: 'team',
     rankCat: 'avg',
     newsSort: 'latest',
-    ruleTab: 'learn'
+    quizTab: 'player'
   };
   var SESSION_KEY = 'lionsHubStateV1';
   var DEFAULT_MONTH = '2027.03';
@@ -14107,8 +14680,9 @@ if ('serviceWorker' in navigator) {
   var DEFAULT_STATE = {
     tab: 'home', rosterTab: 'players', scheduleTab: 'today', scheduleMonth: DEFAULT_MONTH,
     resultMonth: DEFAULT_RESULT_MONTH,
-    rankMode: 'team', rankCat: 'avg', newsSort: 'latest', ruleTab: 'learn'
+    rankMode: 'team', rankCat: 'avg', newsSort: 'latest', quizTab: 'player'
   };
+  TAB_ORDER = ['home'].concat(state.navTabs);
   var RANK_CAT_KEYS = ['avg', 'hr', 'rbi', 'hits', 'sb', 'obp', 'era', 'wins', 'so', 'sv', 'hld', 'wprate'];
   var suppressPersist = false;
 
@@ -14124,10 +14698,10 @@ if ('serviceWorker' in navigator) {
   function sanitizeState(raw) {
     var out = {};
     if (!raw || typeof raw !== 'object') return out;
-    if (typeof raw.tab === 'string' && TAB_ORDER.indexOf(raw.tab) !== -1) out.tab = raw.tab;
+    if (typeof raw.tab === 'string' && (raw.tab === 'home' || ALL_DESTS.indexOf(raw.tab) !== -1)) out.tab = raw.tab;
     if (typeof raw.rosterTab === 'string' && SUBTABS.roster.keys.indexOf(raw.rosterTab) !== -1) out.rosterTab = raw.rosterTab;
     if (typeof raw.scheduleTab === 'string' && SUBTABS.schedule.keys.indexOf(raw.scheduleTab) !== -1) out.scheduleTab = raw.scheduleTab;
-    if (typeof raw.ruleTab === 'string' && SUBTABS.rules.keys.indexOf(raw.ruleTab) !== -1) out.ruleTab = raw.ruleTab;
+    if (raw.quizTab === 'player' || raw.quizTab === 'rules') out.quizTab = raw.quizTab;
     if (typeof raw.scheduleMonth === 'string' && MONTHS.indexOf(raw.scheduleMonth) !== -1) out.scheduleMonth = raw.scheduleMonth;
     if (typeof raw.resultMonth === 'string' && RESULT_MONTHS.indexOf(raw.resultMonth) !== -1) out.resultMonth = raw.resultMonth;
     if (raw.rankMode === 'team' || raw.rankMode === 'player') out.rankMode = raw.rankMode;
@@ -14145,8 +14719,8 @@ if ('serviceWorker' in navigator) {
       if (s.scheduleTab === 'rank' && s.rankMode === 'player') parts.push('player');
     } else if (s.tab === 'news') {
       if (s.newsSort === 'views') parts.push('views');
-    } else if (s.tab === 'rules') {
-      if (s.ruleTab === 'quiz') parts.push('quiz');
+    } else if (s.tab === 'quiz') {
+      if (s.quizTab === 'rules') parts.push('rules');
     }
     var h = '#' + parts.join('/');
     if (s.tab === 'schedule') {
@@ -14171,10 +14745,16 @@ if ('serviceWorker' in navigator) {
     });
     if (!segs.length) return null;
     var tab = segs[0].toLowerCase();
-    if (TAB_ORDER.indexOf(tab) === -1) return null;
+    if (tab !== 'home' && ALL_DESTS.indexOf(tab) === -1) return null;
+    /* v50 이전 북마크 호환: #roster/songs → 응원가 탭 · #roster/quiz → 퀴즈(선수) · #rules/quiz → 퀴즈(야구 룰) */
+    if (tab === 'roster' && segs[1] === 'songs') return { tab: 'songs' };
+    if (tab === 'roster' && segs[1] === 'quiz') return { tab: 'quiz', quizTab: 'player' };
+    if (tab === 'rules' && segs[1] === 'quiz') return { tab: 'quiz', quizTab: 'rules' };
     var out = { tab: tab };
     if (tab === 'roster') {
-      out.rosterTab = (segs[1] === 'entry' || segs[1] === 'songs' || segs[1] === 'quiz') ? segs[1] : 'players';
+      out.rosterTab = (segs[1] === 'entry') ? 'entry' : 'players';
+    } else if (tab === 'quiz') {
+      out.quizTab = (segs[1] === 'rules') ? 'rules' : 'player';
     } else if (tab === 'schedule') {
       var st = (segs[1] === 'upcoming' || segs[1] === 'recent' || segs[1] === 'rank') ? segs[1] : 'today';
       out.scheduleTab = st;
@@ -14187,8 +14767,6 @@ if ('serviceWorker' in navigator) {
       out.resultMonth = RESULT_MONTHS.indexOf(rmonth) !== -1 ? rmonth : DEFAULT_RESULT_MONTH;
     } else if (tab === 'news') {
       out.newsSort = (segs[1] === 'views') ? 'views' : 'latest';
-    } else if (tab === 'rules') {
-      out.ruleTab = (segs[1] === 'quiz') ? 'quiz' : 'learn';
     }
     return out;
   }
@@ -14245,8 +14823,13 @@ if ('serviceWorker' in navigator) {
     viewViewportEl.style.height = Math.max(0, Math.round(px * 10) / 10) + 'px';
   }
 
+  function navOrder() { return ['home'].concat(state.navTabs); }
+  function trackOrder() { return navOrder().concat(ALL_DESTS.filter(function (d) { return state.navTabs.indexOf(d) < 0; })); }
+  function trackIndex(name) { return trackOrder().indexOf(name); }
+
   function setMainViewportHeight(idx, animate) {
-    var hs = TAB_ORDER.map(viewHeight);
+    var order = trackOrder();
+    var hs = order.map(viewHeight);
     if (!hs.some(function (h) { return h > 0; })) return;
     var h = hs[idx] || Math.max.apply(null, hs);
     setViewportHeightPx(h, animate);
@@ -14284,22 +14867,22 @@ if ('serviceWorker' in navigator) {
 
   var SUBTABS = {
     roster: {
-      viewKey: 'roster', keys: ['players', 'entry', 'songs', 'quiz'], stateKey: 'rosterTab',
+      viewKey: 'roster', keys: ['players', 'entry'], stateKey: 'rosterTab',
       btnSel: '[data-rtab]', btnData: 'rtab', viewportId: 'rsubViewport', trackId: 'rsubTrack',
       panel: function (k) { return $('rpanel-' + k); },
       set: function (k, o) { setRosterTab(k, o); }
+    },
+    quiz: {
+      viewKey: 'quiz', keys: ['player', 'rules'], stateKey: 'quizTab',
+      btnSel: '[data-qztab]', btnData: 'qztab', viewportId: 'qzsubViewport', trackId: 'qzsubTrack',
+      panel: function (k) { return $('qzpanel-' + k); },
+      set: function (k, o) { setQuizTab(k, o); }
     },
     schedule: {
       viewKey: 'schedule', keys: ['today', 'upcoming', 'recent', 'rank'], stateKey: 'scheduleTab',
       btnSel: '[data-stab]', btnData: 'stab', viewportId: 'ssubViewport', trackId: 'ssubTrack',
       panel: function (k) { return $('spanel-' + k); },
       set: function (k, o) { setScheduleTab(k, o); }
-    },
-    rules: {
-      viewKey: 'rules', keys: ['learn', 'quiz'], stateKey: 'ruleTab',
-      btnSel: '[data-qtab]', btnData: 'qtab', viewportId: 'qsubViewport', trackId: 'qsubTrack',
-      panel: function (k) { return $('qpanel-' + k); },
-      set: function (k, o) { setRuleTab(k, o); }
     }
   };
 
@@ -14473,7 +15056,7 @@ if ('serviceWorker' in navigator) {
     var h = hs[idx] || Math.max.apply(null, hs);
     var oldH = panelHeight(vp);
     if (Math.abs(h - oldH) < 0.5) {
-      if (state.tab === conf.viewKey) setMainViewportHeight(TAB_ORDER.indexOf(conf.viewKey), Boolean(animate));
+      if (state.tab === conf.viewKey) setMainViewportHeight(trackIndex(conf.viewKey), Boolean(animate));
       return;
     }
     /* 활성 탭이면 메인 view-viewport 높이도 같은 시간에 맞춰 함께 늘리고 줄인다 */
@@ -14530,22 +15113,87 @@ if ('serviceWorker' in navigator) {
     document.querySelectorAll('#viewTrack .view').forEach(function (v) {
       v.classList.toggle('active', v.id === 'view-' + name);
     });
+    /* 하단 바에 없는 목적지(홈 카드·학습 링크로 들어온 경우)는 '홈'을 활성으로 두고, 그 뷰에만 ← 뒤로 버튼을 보여 준다 */
+    var active = navOrder().indexOf(name) >= 0 ? name : 'home';
     document.querySelectorAll('.tabbar .tab').forEach(function (b) {
-      var on = b.dataset.tab === name;
+      var on = b.dataset.tab === active;
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    ALL_DESTS.forEach(function (d) {
+      var v = $('view-' + d);
+      if (!v) return;
+      var show = (name === d) && state.navTabs.indexOf(d) < 0;
+      v.querySelectorAll('[data-dest-back]').forEach(function (btn) { btn.hidden = !show; });
+    });
+  }
+
+  var tabbarInner = $('tabbarInner');
+  function tabIconHtml(name) {
+    return '<svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">' + (NAV_ICONS[name] || '') + '</svg>';
+  }
+  /* 하단 플로팅 캡슐: [홈, ...설정한 메뉴] — 슬롯 수(2~5)에 맞춰 균등 분배 */
+  function renderTabbar() {
+    if (!tabbarInner) return;
+    var order = navOrder();
+    if (tabbarInner.style && tabbarInner.style.setProperty) tabbarInner.style.setProperty('--nav-count', String(order.length));
+    tabbarInner.setAttribute('data-nav-count', String(order.length));
+    tabbarInner.innerHTML = order.map(function (id) {
+      var label = id === 'home' ? '홈' : DEST_META[id].label;
+      return '<button class="tab" type="button" data-tab="' + id + '" aria-label="' + label + '">' +
+        tabIconHtml(id) + '<span>' + label + '</span></button>';
+    }).join('');
+  }
+  if (tabbarInner) {
+    tabbarInner.addEventListener('click', function (e) {
+      var b = (e.target && e.target.closest) ? e.target.closest('.tab') : null;
+      if (b && b.dataset.tab) switchTab(b.dataset.tab);
+    });
+  }
+
+  /* 설정에서 바뀐 하단 바 구성(홈 + 1~4개)을 트랙 순서·탭바에 즉시 반영 */
+  function syncNavLayout() {
+    TAB_ORDER = navOrder();
+    if (viewTrackEl) {
+      trackOrder().forEach(function (name) {
+        var el = viewEl(name);
+        if (el) viewTrackEl.appendChild(el);
+      });
+    }
+    renderTabbar();
+    applyTabUI(state.tab);
+    var idx = Math.max(0, trackIndex(state.tab));
+    moveTrack(idx, 0, false);
+    Object.keys(SUBTABS).forEach(function (g) {
+      var conf = SUBTABS[g];
+      setSubViewportHeight(conf, Math.max(0, conf.keys.indexOf(state[conf.stateKey])), false);
+    });
+    setMainViewportHeight(idx, false);
+    fitLineupField();
+    renderNavPicker();
+    updateNavCounter();
   }
 
   function switchTab(name) {
-    var idx = TAB_ORDER.indexOf(name);
+    var idx = trackIndex(name);
     if (idx < 0) return;
+    var prev = state.tab;
+    var enteringUnpinned = name !== 'home' && state.navTabs.indexOf(name) < 0;
+    if (enteringUnpinned && prev !== name && (prev === 'home' || state.navTabs.indexOf(prev) >= 0)) {
+      state.returnTab = prev;
+    }
+    if (name === 'home' || state.navTabs.indexOf(name) >= 0) state.returnTab = 'home';
     /* 다른 탭으로 이동하면 재생 중인 결과 하이라이트 iframe을 언로드한다 */
     if (name !== 'schedule') unloadResultHighlights();
     state.tab = name;
     applyTabUI(name);
     moveTrack(idx, 0, true);
     setMainViewportHeight(idx, true);
+    if (name === 'quiz') {
+      if (state.quizTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+      else if (state.quizTab === 'player' && typeof window.pqOnShow === 'function') window.pqOnShow();
+    }
+    if (name === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
     /* never scrollTo synchronously during the slide — soft scroll only after it settles */
     scheduleSoftScroll();
     persistState();
@@ -14554,25 +15202,43 @@ if ('serviceWorker' in navigator) {
     /* 뉴스 탭·홈(최신 소식 2건)으로 오면 뉴스를 조용히 새로고침 (60초 간격 제한) */
     if (name === 'news' || name === 'home') loadNews({ silent: true });
   }
+  window.hubSwitchTab = switchTab;
 
-  /* ---------- 탭 바 · 빠른 이동 카드 ---------- */
-  document.querySelectorAll('.tabbar .tab').forEach(function (b) {
-    b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+  /* ---------- ← 뒤로 (하단 바에 없는 목적지에서 원래 탭으로) ---------- */
+  document.querySelectorAll('[data-dest-back]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var target = (state.returnTab && trackIndex(state.returnTab) >= 0) ? state.returnTab : 'home';
+      state.returnTab = 'home';
+      switchTab(target);
+    });
   });
+
+  /* ---------- 홈 빠른 이동 6카드 (2×3) ---------- */
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function () {
       var target = b.dataset.jump;
       var sub = b.dataset.sub || '';
       if (target === 'roster' && sub) setRosterTab(sub, { animate: false });
       else if (target === 'schedule' && sub) setScheduleTab(sub, { animate: false });
-      else if (target === 'rules' && sub) setRuleTab(sub, { animate: false });
+      else if (target === 'quiz' && sub) setQuizTab(sub, { animate: false });
       switchTab(target);
     });
   });
 
+  /* ---------- 학습 ↔ 야구 룰 퀴즈 링크 ---------- */
+  var quizToLearnBtn = $('quizToLearnBtn');
+  if (quizToLearnBtn) quizToLearnBtn.addEventListener('click', function () { switchTab('rules'); });
+  var rulesToQuizBtn = $('rulesToQuizBtn');
+  if (rulesToQuizBtn) rulesToQuizBtn.addEventListener('click', function () {
+    setQuizTab('rules', { animate: false });
+    switchTab('quiz');
+  });
+
   /* 선수 모달의 '응원가 보기' / 구 홈페이지 setView() 가 부르는 진입점 */
   window.hubOpenRosterSub = function (sub) {
-    var target = (sub === 'songs') ? 'songs' : (sub === 'entry' ? 'entry' : (sub === 'quiz' ? 'quiz' : 'players'));
+    if (sub === 'songs') { switchTab('songs'); return; }
+    if (sub === 'quiz') { setQuizTab('player', { animate: false }); switchTab('quiz'); return; }
+    var target = (sub === 'entry') ? 'entry' : 'players';
     if (state.tab !== 'roster') {
       setRosterTab(target, { animate: false });
       switchTab('roster');
@@ -14581,9 +15247,117 @@ if ('serviceWorker' in navigator) {
     }
   };
   window.hubRefreshSubHeight = function (group) { refreshSubHeight(group); };
-  window.hubOpenRulesSub = function (key) { setRuleTab(key === 'quiz' ? 'quiz' : 'learn'); };
-  window.hubInitialRuleTab = function () { return state.ruleTab; };
+  window.hubOpenRulesSub = function (key) {
+    if (key === 'quiz') { setQuizTab('rules', { animate: false }); switchTab('quiz'); }
+    else switchTab('rules');
+  };
+  window.hubInitialQuizTab = function () { return state.quizTab; };
   window.hubInitialRosterTab = function () { return state.rosterTab; };
+
+  /* =========================================================
+     v50 — ⚙️ 설정 · 하단 바 메뉴 선택 (최대 4개 · 최소 1개)
+     - 1~4개 사이 어느 구성이든 바꾸는 즉시 하단 바에 라이브 적용 + 저장
+     - 4개일 때 5번째를 누르면 '최대 4개...' 안내, 1개일 때 마지막을 해제하려 하면 '최소 1개...' 안내
+     - '기본값으로' → 선수단 · 응원가 · 경기·순위 · 퀴즈
+     ========================================================= */
+  var navPickGrid = $('navPickGrid');
+  var navCountEl = $('navCount');
+  var navHintEl = $('navPickHint');
+  var navHintTimer = null;
+
+  function setNavHint(text, kind, autoClearMs) {
+    if (!navHintEl) return;
+    if (navHintTimer) { clearTimeout(navHintTimer); navHintTimer = null; }
+    navHintEl.textContent = text || '';
+    navHintEl.classList.toggle('is-warn', kind === 'warn');
+    navHintEl.classList.toggle('is-ok', kind === 'ok');
+    if (text && autoClearMs) {
+      navHintTimer = setTimeout(function () {
+        navHintEl.textContent = '';
+        navHintEl.classList.remove('is-warn', 'is-ok');
+        navHintTimer = null;
+      }, autoClearMs);
+    }
+  }
+  function updateNavCounter() {
+    if (!navCountEl) return;
+    var n = state.navTabs.length;
+    navCountEl.textContent = n + '/' + NAV_MAX + ' 선택됨';
+    navCountEl.classList.toggle('is-full', n === NAV_MAX);
+    navCountEl.classList.toggle('is-min', n === NAV_MIN);
+  }
+  function shakeNavPick(id) {
+    if (!navPickGrid) return;
+    var btn = navPickGrid.querySelector('.nav-pick[data-nav-pick="' + id + '"]');
+    if (!btn) return;
+    btn.classList.remove('shake');
+    void btn.offsetWidth;
+    btn.classList.add('shake');
+    setTimeout(function () { btn.classList.remove('shake'); }, 420);
+  }
+  function renderNavPicker() {
+    if (!navPickGrid) return;
+    var draft = state.navTabs;
+    navPickGrid.innerHTML = '';
+    ALL_DESTS.forEach(function (id) {
+      var on = draft.indexOf(id) >= 0;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nav-pick' + (on ? ' is-on' : '');
+      b.dataset.navPick = id;
+      b.setAttribute('role', 'checkbox');
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.setAttribute('aria-label', DEST_META[id].label);
+      b.innerHTML =
+        '<span class="nav-pick-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + NAV_ICONS[id] + '</svg></span>' +
+        '<span class="nav-pick-label">' + DEST_META[id].label + '</span>' +
+        '<span class="nav-pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+      b.addEventListener('click', function () { toggleNavPick(id); });
+      navPickGrid.appendChild(b);
+    });
+  }
+  function applyNavTabs(next) {
+    var norm = normalizeNavTabs(next) || DEFAULT_NAV_TABS.slice();
+    state.navTabs = norm;
+    saveNavTabs(norm);
+    syncNavLayout();
+  }
+  function toggleNavPick(id) {
+    if (ALL_DESTS.indexOf(id) < 0) return;
+    var draft = state.navTabs.slice();
+    var at = draft.indexOf(id);
+    if (at >= 0) {
+      if (draft.length <= NAV_MIN) {
+        shakeNavPick(id);
+        setNavHint('최소 1개는 남겨 주세요.', 'warn');
+        return;
+      }
+      draft.splice(at, 1);
+    } else {
+      if (draft.length >= NAV_MAX) {
+        shakeNavPick(id);
+        setNavHint('최대 4개까지 고를 수 있어요. 하나를 해제해 주세요.', 'warn');
+        return;
+      }
+      draft.push(id);
+    }
+    draft = ALL_DESTS.filter(function (d) { return draft.indexOf(d) >= 0; });
+    setNavHint('', '');
+    applyNavTabs(draft);
+    renderNavPicker();
+  }
+  function resetNavPicker() {
+    applyNavTabs(DEFAULT_NAV_TABS.slice());
+    renderNavPicker();
+    setNavHint('기본값으로 되돌렸어요', 'ok', 1800);
+  }
+  function openNavPicker() {
+    renderNavPicker();
+    updateNavCounter();
+    setNavHint('', '');
+  }
+  if ($('navResetBtn')) $('navResetBtn').addEventListener('click', resetNavPicker);
+  window.hubOnSettingsOpen = function () { openNavPicker(); };
 
   /* =========================================================
      좌우 스와이프 — 1:1 손가락 추적 (메인 5탭 + 하위 탭 실제 트랙)
@@ -14665,13 +15439,14 @@ if ('serviceWorker' in navigator) {
     if (!e.touches || e.touches.length !== 1) { swipe = null; return; }
     var t = e.touches[0];
     if (swipeIgnored(e.target)) { swipe = null; return; }
-    var idx = Math.max(0, TAB_ORDER.indexOf(state.tab));
+    var idx = Math.max(0, trackIndex(state.tab));
+    var navIdx = TAB_ORDER.indexOf(state.tab);
     var sub = activeSubState(state.tab);
     var subHeights = sub ? sub.conf.keys.map(function (k) { return panelHeight(sub.conf.panel(k)); }) : null;
     swipe = {
       id: t.identifier, startX: t.clientX, startY: t.clientY,
       lastX: t.clientX, lastT: Date.now(), vx: 0,
-      mainIdx: idx, mainW: trackPanelWidth(),
+      mainIdx: idx, navIdx: navIdx, mainLocked: navIdx < 0, mainW: trackPanelWidth(),
       sub: sub, subHeights: subHeights,
       scroller: findHorizontalScroller(e.target),
       axis: null
@@ -14702,13 +15477,15 @@ if ('serviceWorker' in navigator) {
 
   function dragMainHeight(s, dir, pages) {
     if (!viewViewportEl || !viewViewportEl.style) return;
+    if (s.mainLocked) return;
+    var order = trackOrder();
     var pos = s.mainIdx + dir * pages;
-    var last = TAB_ORDER.length - 1;
+    var last = order.length - 1;
     var lo = Math.max(0, Math.min(last, Math.floor(pos)));
     var hi = Math.max(0, Math.min(last, lo + 1));
     var frac = Math.max(0, Math.min(1, pos - lo));
-    var h0 = viewHeight(TAB_ORDER[lo]);
-    var h1 = viewHeight(TAB_ORDER[hi]);
+    var h0 = viewHeight(order[lo]);
+    var h1 = viewHeight(order[hi]);
     setViewportHeightPx(h0 + (h1 - h0) * frac, false);
   }
 
@@ -14728,7 +15505,8 @@ if ('serviceWorker' in navigator) {
     }
 
     var mainW = s.mainW;
-    var outerPages = dir > 0 ? (TAB_ORDER.length - 1 - s.mainIdx) : s.mainIdx;
+    if (s.mainLocked) { moveTrack(s.mainIdx, 0, false); return; }
+    var outerPages = dir > 0 ? (TAB_ORDER.length - 1 - s.navIdx) : s.navIdx;
     var outerEdge = outerPages * mainW;
     var eff = outerMove;
     if (outerMove > outerEdge) {
@@ -14803,12 +15581,12 @@ if ('serviceWorker' in navigator) {
     }
 
     var mainW = s.mainW;
-    var outerPages = dir > 0 ? (TAB_ORDER.length - 1 - s.mainIdx) : s.mainIdx;
-    var outerPassed = outerMove > 0 && outerPages > 0
+    var outerPages = s.mainLocked ? 0 : (dir > 0 ? (TAB_ORDER.length - 1 - s.navIdx) : s.navIdx);
+    var outerPassed = !s.mainLocked && outerMove > 0 && outerPages > 0
       && (outerMove > mainW * SWIPE_DIST_RATIO || quickFlick);
-    var targetMain = outerPassed ? s.mainIdx + dir : s.mainIdx;
+    var targetMain = outerPassed ? s.navIdx + dir : s.navIdx;
 
-    if (targetMain !== s.mainIdx) {
+    if (targetMain !== s.navIdx) {
       if (sub && targetSubIdx !== sub.idx) sub.conf.set(sub.conf.keys[targetSubIdx], { fromSwipe: true });
       else if (sub) layoutSubGroup(state.tab, sub.conf.keys[sub.idx], true);
       switchTab(TAB_ORDER[targetMain]);
@@ -14847,12 +15625,12 @@ if ('serviceWorker' in navigator) {
   }, true);
 
   window.addEventListener('resize', function () {
-    moveTrack(Math.max(0, TAB_ORDER.indexOf(state.tab)), 0, false);
+    moveTrack(Math.max(0, trackIndex(state.tab)), 0, false);
     Object.keys(SUBTABS).forEach(function (g) {
       var conf = SUBTABS[g];
       layoutSubGroup(g, state[conf.stateKey], false);
     });
-    setMainViewportHeight(Math.max(0, TAB_ORDER.indexOf(state.tab)), false);
+    setMainViewportHeight(Math.max(0, trackIndex(state.tab)), false);
     fitLineupField();
   });
 
@@ -15055,8 +15833,8 @@ if ('serviceWorker' in navigator) {
 
   function setRosterTab(key, opts) {
     var animate = !opts || opts.animate !== false;
+    if (key !== 'players' && key !== 'entry') key = 'players';
     state.rosterTab = key;
-    if (key === 'quiz' && typeof window.pqOnShow === 'function') window.pqOnShow();
     layoutSubGroup('roster', key, animate);
     /* 서브 탭 전환 뒤 높이가 바뀌었을 수 있어 한 번 더 맞춘다 */
     setSubViewportHeight(SUBTABS.roster, Math.max(0, SUBTABS.roster.keys.indexOf(key)), animate);
@@ -16160,7 +16938,7 @@ if ('serviceWorker' in navigator) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return;
     newsSelectedDate = key;
     renderNews();
-    if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+    if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
   }
 
 
@@ -16180,7 +16958,7 @@ if ('serviceWorker' in navigator) {
     state.newsSort = key === 'views' ? 'views' : 'latest';
     syncNewsSortUI(state.newsSort);
     renderNews();
-    if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+    if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
     persistState();
   }
 
@@ -16294,7 +17072,7 @@ if ('serviceWorker' in navigator) {
     newsLastKey = newsDataKey(data);
     renderNews();
     renderHome();
-    if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+    if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
     if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
@@ -16348,7 +17126,7 @@ if ('serviceWorker' in navigator) {
       newsRefreshing = false;
       newsStatus = 'error';
       renderNews();
-      if (state.tab === 'news') setMainViewportHeight(TAB_ORDER.indexOf('news'), true);
+      if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
     });
   }
 
@@ -16356,18 +17134,22 @@ if ('serviceWorker' in navigator) {
   window.hubLoadNews = loadNews;
 
   /* =========================================================
-     5) 야구 룰 · 학습 / 퀴즈
+     5) 야구 룰(학습) · 통합 퀴즈(선수 퀴즈 / 야구 룰 퀴즈)
      ========================================================= */
-  document.querySelectorAll('[data-qtab]').forEach(function (b) {
-    b.addEventListener('click', function () { setRuleTab(b.dataset.qtab); });
+  document.querySelectorAll('[data-qztab]').forEach(function (b) {
+    b.addEventListener('click', function () { setQuizTab(b.dataset.qztab); });
   });
 
-  function setRuleTab(key, opts) {
+  function setQuizTab(key, opts) {
     var animate = !opts || opts.animate !== false;
-    state.ruleTab = key === 'quiz' ? 'quiz' : 'learn';
-    layoutSubGroup('rules', state.ruleTab, animate);
-    if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab(state.ruleTab);
-    refreshSubHeight('rules');
+    state.quizTab = key === 'rules' ? 'rules' : 'player';
+    layoutSubGroup('quiz', state.quizTab, animate);
+    if (state.quizTab === 'rules') {
+      if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+    } else if (typeof window.pqOnShow === 'function') {
+      window.pqOnShow();
+    }
+    refreshSubHeight('quiz');
     persistState();
   }
 
@@ -16400,10 +17182,12 @@ if ('serviceWorker' in navigator) {
     renderNews();
     renderHome();
     refreshSubHeight('schedule');
-    refreshSubHeight('rules');
-    if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab(state.ruleTab);
+    refreshSubHeight('quiz');
+    if (state.quizTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+    if (state.quizTab === 'player' && typeof window.pqOnShow === 'function') window.pqOnShow();
+    if (state.tab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
     applyTabUI(state.tab);
-    var idx = Math.max(0, TAB_ORDER.indexOf(state.tab));
+    var idx = Math.max(0, trackIndex(state.tab));
     moveTrack(idx, 0, animate);
     setMainViewportHeight(idx, animate);
     if (animate) scheduleSoftScroll();
@@ -16424,6 +17208,7 @@ if ('serviceWorker' in navigator) {
   suppressPersist = true;
   initSegLabels();
   restoreInitialState();
+  syncNavLayout();
   applyStateToUI({ animate: false });
   suppressPersist = false;
   persistState();
@@ -16539,7 +17324,7 @@ if ('serviceWorker' in navigator) {
   }
 
   function refreshRulesHeight() {
-    if (typeof window.hubRefreshSubHeight === 'function') window.hubRefreshSubHeight('rules');
+    if (typeof window.hubRefreshSubHeight === 'function') window.hubRefreshSubHeight('quiz');
   }
 
   /* ---------- 유튜브 인라인 임베드 ---------- */
@@ -17923,8 +18708,8 @@ if ('serviceWorker' in navigator) {
   updateProgress();
   renderQuizSetupChips();
   updateQuizStartInfo();
-  /* 해시·세션으로 #rules/quiz 상태가 복원된 경우 퀴즈 첫 화면을 맞춘다 */
-  if (typeof window.hubInitialRuleTab === 'function' && window.hubInitialRuleTab() === 'quiz') {
+  /* 해시·세션으로 #quiz/rules 상태가 복원된 경우 퀴즈 첫 화면을 맞춘다 */
+  if (typeof window.hubInitialQuizTab === 'function' && window.hubInitialQuizTab() === 'rules') {
     window.rulesHubOnTab('quiz');
   }
 })();
@@ -18260,7 +19045,7 @@ if ('serviceWorker' in navigator) {
   };
 
   function refreshPqHeight() {
-    if (typeof window.hubRefreshSubHeight === 'function') window.hubRefreshSubHeight('roster');
+    if (typeof window.hubRefreshSubHeight === 'function') window.hubRefreshSubHeight('quiz');
   }
 
   function pqBestText(best) {
