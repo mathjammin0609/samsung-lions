@@ -4190,7 +4190,9 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     .songs-view·.sub-tabs 공통 규칙은 다른 화면과 공유하므로 #view-songs 범위로 한정)
    ========================================================= */
 #bzpanel-songs #songsView { margin-top: 0; }
-#bzpanel-songs .song-tab-panel { margin-top: 14px; }
+/* v54 (v5.8.3): margin-top 은 패널의 getBoundingClientRect 높이에 포함되지 않아
+   #sgsubViewport 높이가 14px 짧게 잡히고 마지막 카드 아래가 잘렸다 → 패널 안쪽 padding-top 으로 바꾼다 */
+#bzpanel-songs .song-tab-panel { padding-top: 14px; }
 
 /* =========================================================
    v18 — 경기·순위 '결과' 탭: 2026 포스트시즌 실제 결과 카드
@@ -15031,7 +15033,24 @@ if ('serviceWorker' in navigator) {
     return (typeof el.offsetHeight === 'number') ? el.offsetHeight : 0;
   }
 
-  function viewHeight(key) { return rectHeight(viewEl(key)); }
+  /* v54 (v5.8.3): 패널이 트랙 안에서 margin-top 등으로 아래에 놓여 있어도 뷰포트 높이가
+     패널의 실제 아래 끝까지 담도록, 뷰포트 위쪽 끝에서 패널 아래 끝까지의 거리로 잰다.
+     (이전에는 rectHeight(패널) 만 써서 #bzpanel-songs .song-tab-panel 의 margin-top 14px 만큼
+      #sgsubViewport 가 짧아졌고 마지막 카드가 14px 잘렸다) */
+  function panelExtent(panel, viewportEl) {
+    if (!panel) return 0;
+    if (viewportEl && typeof panel.getBoundingClientRect === 'function' && typeof viewportEl.getBoundingClientRect === 'function') {
+      var pr = panel.getBoundingClientRect();
+      var vr = viewportEl.getBoundingClientRect();
+      if (pr && vr && typeof pr.bottom === 'number' && typeof vr.top === 'number') {
+        var ext = pr.bottom - vr.top;
+        if (ext > 0) return ext;
+      }
+    }
+    return rectHeight(panel);
+  }
+
+  function viewHeight(key) { return panelExtent(viewEl(key), viewViewportEl); }
 
   function setViewportHeightPx(px, animate) {
     if (!viewViewportEl || !viewViewportEl.style) return;
@@ -15056,7 +15075,7 @@ if ('serviceWorker' in navigator) {
     if (!conf) return 0;
     var key = state[conf.stateKey];
     var p = conf.panel(key);
-    return rectHeight(p);
+    return panelExtent(p, $(conf.viewportId));
   }
 
   function targetPrimaryHeight(tabName) {
@@ -15065,7 +15084,7 @@ if ('serviceWorker' in navigator) {
     var key = state[conf.stateKey];
     var panel = conf.panel(key);
     if (!panel) return 0;
-    var h = rectHeight(panel);
+    var h = panelExtent(panel, $(conf.viewportId));
     var g = innerGroupOfPrimary(tabName, key);
     if (g && SUBTABS[g]) {
       var vp = $(SUBTABS[g].viewportId);
@@ -15096,7 +15115,7 @@ if ('serviceWorker' in navigator) {
     });
     if (viewViewportEl) {
       var v = viewEl(state.tab);
-      var mh = rectHeight(v);
+      var mh = panelExtent(v, viewViewportEl);
       var pconf = PRIMARY[state.tab];
       if (pconf) {
         var pvp = $(pconf.viewportId);

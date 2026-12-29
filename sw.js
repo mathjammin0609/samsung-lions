@@ -176,7 +176,11 @@
         최대 78px · 놓으면 200ms 스프링으로 복귀 · 가로 스와이프·세로 스크롤·모달·탭바·슬라이더는 무시),
         새로고침은 v5.8.1 과 동일(홈·팀 뉴스 news-data.json?t= · 선수단 Supabase 읽기-only · 경기·블루존 다시 그림),
         최소 600ms 스피너 회전 · 최대 4000ms 상한 · 4테마 색상(기본 #EAF4FF · 밝은 #074CA1 · 어두운 #EAF2FF · 우승 #F4C542)
-const CACHE_NAME = 'lions-web-v53';
+   v54: (v5.8.3) 응원가 하단 잘림 버그 수정 — #bzpanel-songs .song-tab-panel 의 margin-top 14px 이
+        패널 rect 높이에 포함되지 않아 #sgsubViewport / #bzViewport / #viewViewport 높이가 14px 짧게 잡히고
+        블루존 > 응원가 > 팀·타자·투수 맨 아래 카드가 잘렸다. margin-top → padding-top 으로 바꾸고,
+        높이 측정을 panelExtent(뷰포트 top → 패널 bottom)로 바꿔 트랙 안 offset 이 있어도 아래 끝까지 담는다 */
+const CACHE_NAME = 'lions-web-v54';
 const CORE_ASSETS = [
   './',
   './index.html',
