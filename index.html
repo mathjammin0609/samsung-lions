@@ -5986,44 +5986,12 @@ html[data-theme="light"] .tab.active { box-shadow: var(--fab-active-shadow), ins
 }
 .home-layout-switch.is-on .home-layout-switch-track { box-shadow: inset 0 1px 0 var(--glass-top-hi-soft); }
 
-/* 더블탭 새로고침 토스트 */
-.tab-refresh-toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--fab-gap) + var(--tabbar-h) + 12px + env(safe-area-inset-bottom));
-  z-index: 45;
-  max-width: calc(100vw - 48px);
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--toast-border);
-  background: var(--toast-bg);
-  color: var(--toast-ink);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, 10px) scale(0.92);
-  box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  transition: opacity 0.16s ease, transform 0.22s var(--ease-spring);
-}
-.tab-refresh-toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
-}
-html[data-tab-labels="off"] .tab-refresh-toast {
-  bottom: calc(var(--fab-gap) + 58px + 10px + env(safe-area-inset-bottom));
-}
-
 @media (prefers-reduced-motion: reduce) {
   .tab, .tab-icon, .tab.active, .tab.active .tab-icon, .tab.tap-pop .tab-icon, .tab.is-refreshing .tab-icon,
   .seg-tab, .seg-tabs.seg-slide > .seg-indicator, .quick-card, .card, .teaser-card, .entry-card, .song-player-card,
   .news-row, .rule-card, .rank-item, .chip, .btn, .view-btn, .learn-link-btn, .month-arrow,
   .news-sort-btn, .roster-sort-btn, .sub-tab, .song-filter-btn, .settings-btn, .modal-x,
-  .home-layout-switch, .home-layout-switch-knob, .tab-refresh-toast, .tabbar {
+  .home-layout-switch, .home-layout-switch-knob, .tabbar {
     transition: none !important;
     animation: none !important;
   }
@@ -6036,10 +6004,68 @@ html[data-tab-labels="off"] .tab-refresh-toast {
   }
 }
 
+
+/* =========================================================
+   v53 (v5.8.2) — 인스타그램식 상단 원형 스피너 새로고침 (하단 토스트 제거)
+   · #ptrHeader 가 .app 맨 위에서 높이 0 ↔ 56px 로 열리며 내용을 부드럽게 아래로 민다
+   · 당겨서 새로고침(PTR): 유효 당김 56px(원시 112px) · 최대 78px · 끌수록 호가 그려지고 회전
+   · 새로고침 중: 56px 유지 · 원형 링 0.7s linear infinite · 최소 600ms
+   · 완료/취소: 200ms 크리스프 이징으로 높이 0 복귀 (idle 때 여백·가짜 스크롤 0)
+   ========================================================= */
+.ptr-indicator {
+  --ptr-track: rgba(150, 200, 255, 0.22);
+  --ptr-arc: #EAF4FF;
+  --ptr-vis: 0;
+  --ptr-scale: 0.72;
+  height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: height;
+  transition: height 200ms var(--ease-soft-spring);
+}
+.ptr-indicator.is-dragging { transition: none; }
+.ptr-indicator.is-collapsing { transition: height 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ptr-spinner {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--ptr-vis);
+  transform: scale(var(--ptr-scale));
+  transition: opacity 140ms ease, transform 180ms var(--ease-spring);
+}
+.ptr-indicator.is-dragging .ptr-spinner { transition: none; }
+.ptr-ring { width: 30px; height: 30px; display: block; transform-origin: 50% 50%; }
+.ptr-track { stroke: var(--ptr-track); stroke-width: 2.2; fill: none; }
+.ptr-arc { stroke: var(--ptr-arc); stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.ptr-indicator.is-refreshing .ptr-ring { animation: ptrSpin 0.7s linear infinite; }
+@keyframes ptrSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+html[data-theme="royal"] .ptr-indicator { --ptr-track: rgba(150, 200, 255, 0.22); --ptr-arc: #EAF4FF; }
+html[data-theme="light"] .ptr-indicator { --ptr-track: rgba(7, 76, 161, 0.16); --ptr-arc: #074CA1; }
+html[data-theme="dark"] .ptr-indicator { --ptr-track: rgba(255, 255, 255, 0.14); --ptr-arc: #EAF2FF; }
+html[data-theme="champion"] .ptr-indicator { --ptr-track: rgba(244, 197, 66, 0.24); --ptr-arc: #F4C542; }
+@media (prefers-reduced-motion: reduce) {
+  .ptr-indicator, .ptr-indicator.is-collapsing, .ptr-indicator.is-dragging, .ptr-spinner { transition: none !important; animation: none !important; }
+  .ptr-indicator.is-refreshing .ptr-ring { animation: none !important; }
+}
 </style>
 </head>
 <body>
 <div class="app">
+<!-- v53 (v5.8.2): 인스타그램식 상단 원형 스피너 — 당겨서 새로고침 / 탭 더블탭 때 내용을 아래로 밀며 열린다 -->
+<div class="ptr-indicator" id="ptrHeader" aria-hidden="true">
+  <div class="ptr-spinner">
+    <svg class="ptr-ring" id="ptrRing" viewBox="0 0 30 30" width="30" height="30" fill="none" aria-hidden="true">
+      <circle class="ptr-track" cx="15" cy="15" r="12.5" stroke-width="2.2"></circle>
+      <circle class="ptr-arc" id="ptrArc" cx="15" cy="15" r="12.5" stroke-width="2.2" stroke-linecap="round"></circle>
+    </svg>
+  </div>
+</div>
 <div class="view-viewport" id="viewViewport">
 <div class="view-track" id="viewTrack">
 
@@ -7631,7 +7657,6 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
 <nav class="tabbar" aria-label="주요 메뉴">
   <div class="tabbar-inner" id="tabbarInner"></div>
 </nav>
-<div class="tab-refresh-toast" id="tabRefreshToast" role="status" aria-live="polite"></div>
 
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -15402,23 +15427,183 @@ if ('serviceWorker' in navigator) {
     }).join('');
   }
 
-  /* ---------- v51: 하단 탭 더블탭/더블클릭 → 맨 위로 + 해당 탭 새로고침 ---------- */
+  /* ---------- v51: 하단 탭 더블탭/더블클릭 → 맨 위로 + 해당 탭 새로고침 ----------
+     v53 (v5.8.2): 하단 토스트를 없애고 인스타그램식 상단 원형 스피너(#ptrHeader)로 바꿨다.
+     트리거 2가지 — (1) 활성 탭 더블탭/더블클릭(380ms) (2) 맨 위에서 아래로 당기기(PTR).
+     두 경로 모두 같은 refreshTabData() 를 실행하고, 최소 600ms 스피너를 돌린 뒤 200ms 로 접는다. */
   var DOUBLE_TAP_MS = 380;
   var lastTabTap = { tab: '', at: 0 };
   var tabRefreshBusy = false;
-  var tabRefreshTimer = null;
-  var tabToastTimer = null;
 
-  function showTabToast(text) {
-    var el = $('tabRefreshToast');
-    if (!el) return;
-    el.textContent = text || '최신 상태로 갱신했어요';
-    el.classList.remove('show');
-    void el.offsetWidth;
-    el.classList.add('show');
-    if (tabToastTimer) clearTimeout(tabToastTimer);
-    tabToastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+  /* ----- v53: 상단 원형 스피너(인스타그램식 pull-to-refresh 인디케이터) ----- */
+  var PTR_HOLD_PX = 56;          /* 새로고침 중 열어 두는 높이 */
+  var PTR_THRESHOLD_PX = 56;     /* 유효 당김이 이 높이를 넘고 손을 놓으면 새로고침 */
+  var PTR_MAX_PX = 78;           /* 최대 벌어지는 높이 */
+  var PTR_RESISTANCE = 0.5;      /* 원시 드래그 → 유효 높이 (56px 가 되려면 원시 112px) */
+  var PTR_RING_R = 12.5;         /* SVG 원 반지름 (viewBox 30) */
+  var PTR_CIRC = 2 * Math.PI * PTR_RING_R;
+  var REFRESH_MIN_MS = 600;      /* 최소 스피너 회전 시간 */
+  var REFRESH_MAX_MS = 4000;     /* 네트워크가 멈춰도 스피너가 무한정 돌지 않도록 상한 */
+
+  var ptrHeader = $('ptrHeader');
+  var ptrRing = $('ptrRing');
+  var ptrArc = $('ptrArc');
+  var ptrRefreshing = false;
+  var ptr = null;                /* 현재 당김 제스처 */
+  var ptrBound = false;
+  var ptrCollapseTimer = null;
+
+  function ptrSetArc(lenFraction) {
+    if (!ptrArc) return;
+    var f = Math.max(0.02, Math.min(1, lenFraction));
+    ptrArc.style.strokeDasharray = PTR_CIRC.toFixed(2);
+    ptrArc.style.strokeDashoffset = (PTR_CIRC * (1 - f)).toFixed(2);
   }
+  function ptrResetVisual() {
+    if (!ptrHeader) return;
+    ptrHeader.style.setProperty('--ptr-vis', '0');
+    ptrHeader.style.setProperty('--ptr-scale', '0.72');
+    if (ptrRing) ptrRing.style.transform = '';
+    ptrSetArc(0.12);
+  }
+  function ptrRenderPull(eff) {
+    if (!ptrHeader) return;
+    var p = Math.max(0, Math.min(1, eff / PTR_THRESHOLD_PX));
+    /* 8% → 70% 호 길이, 당긴 만큼 살짝 회전 */
+    ptrSetArc(0.08 + 0.62 * p);
+    if (ptrRing) ptrRing.style.transform = 'rotate(' + (p * 180).toFixed(1) + 'deg)';
+    ptrHeader.style.setProperty('--ptr-vis', String(Math.min(1, 0.25 + p * 1.4)));
+    ptrHeader.style.setProperty('--ptr-scale', String(0.72 + 0.28 * Math.min(1, p + 0.12)));
+    ptrHeader.style.height = eff.toFixed(1) + 'px';
+  }
+  function ptrFinishCollapse() {
+    if (ptrRefreshing) return;
+    if (!ptrHeader) return;
+    ptrHeader.classList.remove('is-collapsing', 'is-dragging', 'is-ready');
+    ptrHeader.style.height = '';
+    ptrResetVisual();
+  }
+  function ptrSnapBack() {
+    if (!ptrHeader) return;
+    ptrHeader.classList.remove('is-refreshing', 'is-dragging', 'is-ready');
+    ptrHeader.classList.add('is-collapsing');
+    ptrHeader.style.height = '0px';
+    ptrHeader.style.setProperty('--ptr-vis', '0');
+    ptrHeader.style.setProperty('--ptr-scale', '0.72');
+    if (ptrRing) ptrRing.style.transform = '';
+    ptrSetArc(0.12);
+    if (ptrCollapseTimer) clearTimeout(ptrCollapseTimer);
+    ptrCollapseTimer = setTimeout(ptrFinishCollapse, prefersReducedMotion() ? 0 : 260);
+  }
+  function startPtrRefresh() {
+    if (!ptrHeader) return;
+    if (ptrCollapseTimer) { clearTimeout(ptrCollapseTimer); ptrCollapseTimer = null; }
+    ptrRefreshing = true;
+    ptrHeader.classList.remove('is-dragging', 'is-collapsing');
+    ptrHeader.classList.add('is-refreshing');
+    if (ptrRing) ptrRing.style.transform = '';
+    ptrSetArc(0.70);
+    ptrHeader.style.setProperty('--ptr-vis', '1');
+    ptrHeader.style.setProperty('--ptr-scale', '1');
+    ptrHeader.style.height = PTR_HOLD_PX + 'px';
+  }
+  function endPtrRefresh() {
+    if (!ptrRefreshing) return;
+    ptrRefreshing = false;
+    if (!ptrHeader) return;
+    ptrHeader.classList.remove('is-refreshing');
+    ptrHeader.classList.add('is-collapsing');
+    ptrHeader.style.height = '0px';
+    ptrHeader.style.setProperty('--ptr-vis', '0');
+    ptrSetArc(0.12);
+    if (ptrCollapseTimer) clearTimeout(ptrCollapseTimer);
+    ptrCollapseTimer = setTimeout(ptrFinishCollapse, prefersReducedMotion() ? 0 : 260);
+  }
+
+  function ptrUnbind() {
+    if (!ptrBound) return;
+    ptrBound = false;
+    document.removeEventListener('touchmove', ptrDocMove, { passive: false });
+    document.removeEventListener('touchend', ptrDocEnd);
+    document.removeEventListener('touchcancel', ptrDocCancel);
+  }
+  function ptrDocStart(e) {
+    if (ptrRefreshing) { ptr = null; return; }
+    if (!ptrHeader) return;
+    if (!e.touches || e.touches.length !== 1) { ptrCancelGesture(); return; }
+    if (window.scrollY > 1) { ptr = null; return; }
+    var t = e.touches[0];
+    /* 모달·시트·하단 탭 바·입력/슬라이더·[data-no-swipe] 에서는 당겨도 반응하지 않는다 */
+    if (typeof swipeIgnored === 'function' && swipeIgnored(e.target)) { ptr = null; return; }
+    if (typeof findHorizontalScroller === 'function' && findHorizontalScroller(e.target)) { ptr = null; return; }
+    ptr = { id: t.identifier, startX: t.clientX, startY: t.clientY, raw: 0, eff: 0, axis: null };
+    if (!ptrBound) {
+      ptrBound = true;
+      document.addEventListener('touchmove', ptrDocMove, { passive: false });
+      document.addEventListener('touchend', ptrDocEnd);
+      document.addEventListener('touchcancel', ptrDocCancel);
+    }
+  }
+  function ptrDocMove(e) {
+    if (!ptr) return;
+    if (ptrRefreshing) { ptrUnbind(); ptr = null; return; }
+    if (e.touches && e.touches.length > 1) { ptrCancelGesture(); return; }
+    var t = typeof findTouch === 'function' ? findTouch(e.touches, ptr.id) : null;
+    if (!t) t = e.touches && e.touches[0];
+    if (!t) return;
+    var dx = t.clientX - ptr.startX;
+    var dy = t.clientY - ptr.startY;
+    if (!ptr.axis) {
+      /* 가로 의도가 보이면 스와이프에 양보하고 손을 뗀다 (3단 가로 스와이프 100% 보존) */
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { ptrCancelGesture(); return; }
+      /* 맨 위에서 아래로: dy > 8 이고 가로보다 세로가 1.4배 이상 우세할 때만 당김 시작 */
+      if (dy > 8 && dy > Math.abs(dx) * 1.4) {
+        if (window.scrollY > 1) { ptrCancelGesture(); return; }
+        ptr.axis = 'y';
+        if (ptrCollapseTimer) { clearTimeout(ptrCollapseTimer); ptrCollapseTimer = null; }
+        ptrHeader.classList.remove('is-collapsing', 'is-refreshing');
+        ptrHeader.classList.add('is-dragging');
+      } else if (dy < -10 || Math.abs(dy) > 10) {
+        /* 위로 스크롤·애매한 세로 이동은 당김이 아님 — 일반 스크롤에 맡긴다 */
+        ptrCancelGesture();
+        return;
+      } else {
+        return;
+      }
+    }
+    if (ptr.axis !== 'y') return;
+    if (window.scrollY > 1) { ptrCancelGesture(); return; }
+    if (e.cancelable) e.preventDefault();
+    ptr.raw = Math.max(0, dy);
+    ptr.eff = Math.min(PTR_MAX_PX, ptr.raw * PTR_RESISTANCE);
+    ptrRenderPull(ptr.eff);
+  }
+  function ptrDocEnd() {
+    var p = ptr;
+    ptrUnbind();
+    ptr = null;
+    if (!p || p.axis !== 'y') return;
+    if (p.eff >= PTR_THRESHOLD_PX) {
+      var started = triggerTabRefresh(state.tab, { source: 'pull' });
+      if (!started) ptrSnapBack();
+    } else {
+      ptrSnapBack();
+    }
+  }
+  function ptrDocCancel() {
+    var p = ptr;
+    ptrUnbind();
+    ptr = null;
+    if (p && p.axis === 'y') ptrSnapBack();
+  }
+  function ptrCancelGesture() {
+    var p = ptr;
+    ptrUnbind();
+    ptr = null;
+    if (p && p.axis === 'y') ptrSnapBack();
+  }
+  document.addEventListener('touchstart', ptrDocStart, { passive: true });
+
   function tabButton(id) {
     return tabbarInner ? tabbarInner.querySelector('.tab[data-tab="' + id + '"]') : null;
   }
@@ -15447,80 +15632,112 @@ if ('serviceWorker' in navigator) {
     if (typeof setTimeout !== 'function') return;
     setTimeout(function () { applyAllHeights(true); }, 60);
   }
-  /* 각 탭의 데이터를 깨끗하게 다시 그린다 (설정·저장 상태·Supabase 쓰기 없음) */
+  /* 각 탭의 데이터를 깨끗하게 다시 그린다 (설정·저장 상태·Supabase 쓰기 없음).
+     v53: 상단 스피너가 데이터 요청 완료 시점을 알 수 있도록 Promise 를 돌려준다. */
   function refreshTabData(tab) {
-    if (tab === 'home') {
-      if (typeof window.renderOpeningDDay === 'function') window.renderOpeningDDay();
-      else if (typeof renderOpeningDDay === 'function') renderOpeningDDay();
-      renderHome();
-      renderNews();
-      if (typeof window.hubRefreshNews === 'function') window.hubRefreshNews(function () { renderHome(); renderNews(); refreshAfterTick(); });
-      refreshAfterTick();
-      return;
-    }
-    if (tab === 'team') {
-      if (state.teamTab === 'news') {
+    return new Promise(function (resolve) {
+      var settled = false;
+      function done(ok) { if (settled) return; settled = true; resolve(ok !== false); }
+      if (tab === 'home') {
+        if (typeof window.renderOpeningDDay === 'function') window.renderOpeningDDay();
+        else if (typeof renderOpeningDDay === 'function') renderOpeningDDay();
+        renderHome();
         renderNews();
-        if (typeof window.hubRefreshNews === 'function') window.hubRefreshNews(function () { renderNews(); refreshAfterTick(); });
         refreshAfterTick();
-      } else {
-        if (typeof window.refreshRosterViews === 'function') window.refreshRosterViews();
-        if (typeof window.refreshStateFromSupabase === 'function') {
-          try {
-            var pr = window.refreshStateFromSupabase();
-            if (pr && typeof pr.then === 'function') pr.then(function () {
-              if (typeof window.refreshRosterViews === 'function') window.refreshRosterViews();
-              refreshAfterTick();
-            }, function () { refreshAfterTick(); });
-          } catch (e) { refreshAfterTick(); }
-        }
-        refreshAfterTick();
+        if (typeof window.hubRefreshNews === 'function') {
+          window.hubRefreshNews(function () { renderHome(); renderNews(); refreshAfterTick(); done(true); });
+        } else done(false);
+        return;
       }
-      return;
-    }
-    if (tab === 'games') {
-      if (state.gamesTab === 'rules') {
-        if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
-      } else {
-        if (state.scheduleTab === 'today') renderToday();
-        else if (state.scheduleTab === 'rank') renderRank();
-        else renderSchedule();
-        renderResults();
-        if (state.scheduleTab === 'today') renderToday();
-      }
-      applyAllHeights(false);
-      refreshAfterTick();
-      return;
-    }
-    if (tab === 'bluezone') {
-      if (state.bluezoneTab === 'songs') {
-        if (typeof window.hubReapplySongsData === 'function') window.hubReapplySongsData();
-        if (typeof window.hubSetSongsTab === 'function') window.hubSetSongsTab(state.songsTab, { silent: true });
-        applyAllHeights(true);
-        refreshAfterTick();
-      } else {
-        if (state.quizTab === 'rules') {
-          if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+      if (tab === 'team') {
+        if (state.teamTab === 'news') {
+          renderNews();
+          refreshAfterTick();
+          if (typeof window.hubRefreshNews === 'function') {
+            window.hubRefreshNews(function () { renderNews(); refreshAfterTick(); done(true); });
+          } else done(false);
         } else {
-          if (typeof window.pqOnDataRefresh === 'function') window.pqOnDataRefresh();
-          if (typeof window.pqOnShow === 'function') window.pqOnShow();
+          if (typeof window.refreshRosterViews === 'function') window.refreshRosterViews();
+          if (typeof window.refreshStateFromSupabase === 'function') {
+            try {
+              var pr = window.refreshStateFromSupabase();
+              if (pr && typeof pr.then === 'function') {
+                pr.then(function () {
+                  if (typeof window.refreshRosterViews === 'function') window.refreshRosterViews();
+                  refreshAfterTick();
+                  done(true);
+                }, function () { refreshAfterTick(); done(false); });
+              } else { refreshAfterTick(); done(true); }
+            } catch (e) { refreshAfterTick(); done(false); }
+          } else { refreshAfterTick(); done(true); }
+        }
+        return;
+      }
+      if (tab === 'games') {
+        if (state.gamesTab === 'rules') {
+          if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
+        } else {
+          if (state.scheduleTab === 'today') renderToday();
+          else if (state.scheduleTab === 'rank') renderRank();
+          else renderSchedule();
+          renderResults();
+          if (state.scheduleTab === 'today') renderToday();
         }
         applyAllHeights(false);
         refreshAfterTick();
+        done(true);
+        return;
       }
-      return;
-    }
+      if (tab === 'bluezone') {
+        if (state.bluezoneTab === 'songs') {
+          if (typeof window.hubReapplySongsData === 'function') window.hubReapplySongsData();
+          if (typeof window.hubSetSongsTab === 'function') window.hubSetSongsTab(state.songsTab, { silent: true });
+          applyAllHeights(true);
+          refreshAfterTick();
+        } else {
+          if (state.quizTab === 'rules') {
+            if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+          } else {
+            if (typeof window.pqOnDataRefresh === 'function') window.pqOnDataRefresh();
+            if (typeof window.pqOnShow === 'function') window.pqOnShow();
+          }
+          applyAllHeights(false);
+          refreshAfterTick();
+        }
+        done(true);
+        return;
+      }
+      done(false);
+    });
   }
-  function triggerTabRefresh(id) {
-    if (tabRefreshBusy) return;
-    if (NAV_TABS.indexOf(id) < 0) return;
+  /* opts.source: 'tab'(더블탭 — 맨 위로 + 탭 아이콘 스핀) | 'pull'(당겨서 새로고침 — 상단 스피너만) */
+  function triggerTabRefresh(id, opts) {
+    if (tabRefreshBusy) return false;
+    if (NAV_TABS.indexOf(id) < 0) return false;
     tabRefreshBusy = true;
-    playTabRefreshFeedback(id);
-    scrollTopForRefresh();
-    showTabToast('최신 상태로 갱신했어요');
-    try { refreshTabData(id); } catch (e) { /* 새로고침 실패는 조용히 지나간다 */ }
-    if (tabRefreshTimer) clearTimeout(tabRefreshTimer);
-    tabRefreshTimer = setTimeout(function () { tabRefreshBusy = false; tabRefreshTimer = null; }, 900);
+    var fromTab = !opts || opts.source !== 'pull';
+    if (fromTab) {
+      playTabRefreshFeedback(id);
+      scrollTopForRefresh();
+    }
+    startPtrRefresh();
+    var startedAt = Date.now();
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      var remain = Math.max(0, REFRESH_MIN_MS - (Date.now() - startedAt));
+      setTimeout(function () {
+        endPtrRefresh();
+        tabRefreshBusy = false;
+      }, remain);
+    }
+    var work;
+    try { work = refreshTabData(id); } catch (e) { work = Promise.resolve(false); }
+    if (!work || typeof work.then !== 'function') work = Promise.resolve(work);
+    var capped = new Promise(function (res) { setTimeout(function () { res(false); }, REFRESH_MAX_MS); });
+    Promise.race([work, capped]).then(finish, finish);
+    return true;
   }
 
   if (tabbarInner) {
@@ -15533,7 +15750,7 @@ if ('serviceWorker' in navigator) {
       if (isDouble) {
         lastTabTap = { tab: '', at: 0 };
         if (state.tab !== id) switchTab(id);
-        triggerTabRefresh(id);
+        triggerTabRefresh(id, { source: 'tab' });
         return;
       }
       lastTabTap = { tab: id, at: now };
