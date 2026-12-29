@@ -28,6 +28,12 @@
   } catch (err) {
     document.documentElement.setAttribute('data-theme', 'royal');
   }
+  /* v51: 하단 바 글자 표시 설정 — 첫 페인트 전에 적용해 깜빡임 없음 (읽기만 함) */
+  try {
+    document.documentElement.setAttribute('data-tab-labels', localStorage.getItem('lions-web-tab-labels') === '0' ? 'off' : 'on');
+  } catch (err2) {
+    document.documentElement.setAttribute('data-tab-labels', 'on');
+  }
 })();
 </script>
 <style>
@@ -4183,8 +4189,8 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
    (v50: 응원가가 독립 탭(#view-songs)으로 분리되어도 같은 여백 유지.
     .songs-view·.sub-tabs 공통 규칙은 다른 화면과 공유하므로 #view-songs 범위로 한정)
    ========================================================= */
-#view-songs > #songsView { margin-top: 16px; }
-#view-songs .song-tab-panel { margin-top: 14px; }
+#bzpanel-songs #songsView { margin-top: 0; }
+#bzpanel-songs .song-tab-panel { margin-top: 14px; }
 
 /* =========================================================
    v18 — 경기·순위 '결과' 탭: 2026 포스트시즌 실제 결과 카드
@@ -4793,7 +4799,7 @@ html.theme-transition body * {
 #ruleModal.rule-swipe-dragging { user-select: none; -webkit-user-select: none; }
 
 /* ===== v37 — 선수단 퀴즈 (얼굴 맞추기 · 응원가 가사) ===== */
-#view-roster .seg-tabs .seg-tab, #view-quiz .seg-tabs .seg-tab { font-size: clamp(13px, 3.6vw, 15px); white-space: nowrap; }
+#teampanel-roster .seg-tabs .seg-tab, #bzpanel-quiz .seg-tabs .seg-tab { font-size: clamp(13px, 3.6vw, 15px); white-space: nowrap; }
 #qzpanel-player { padding-top: 12px; }
 #qzpanel-player .quiz-card + .quiz-card { margin-top: 12px; }
 #qzpanel-player .quiz-cat-chips { margin: 12px 0 0; }
@@ -5517,9 +5523,7 @@ html[data-theme="light"] .entry-card { box-shadow: 0 4px 14px rgba(7, 76, 161, 0
 .home-layout-switch.is-on .home-layout-switch-knob { transform: translateX(18px); background: var(--seg-active-ink); }
 
 /* =========================================================
-   v50 (v5.7) — 네이버식 플로팅 프로스트 글래스 캡슐 하단 바 ·
-   하단 바 메뉴 선택(최대 4개) · 뒤로 버튼 · 학습↔퀴즈 링크
-   - 홈(고정) + 사용자가 고른 1~4개 목적지 = 2~5칸 균등 분배
+   v50 (v5.7) → v51 (v5.8) — 네이버식 플로팅 프로스트 글래스 캡슐 하단 바(고정 4탭: 홈 · 팀 · 경기 · 블루존)
    - 4테마(기본 royal · 밝은 light · 어두운 dark · 우승 champion) 모두 같은 캡슐/알약 팔레트
    ========================================================= */
 :root {
@@ -5630,7 +5634,7 @@ html[data-theme="champion"] {
 .tabbar-inner {
   max-width: none;
   display: grid;
-  grid-template-columns: repeat(var(--nav-count, 5), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--nav-count, 4), minmax(0, 1fr));
   gap: 2px;
   align-items: stretch;
 }
@@ -5758,7 +5762,7 @@ html[data-theme="light"] .back-btn { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.1
   stroke-linejoin: round;
 }
 
-/* ---------- ⚙️ 설정 모달: 섹션 라벨 · 하단 바 메뉴 선택 (최대 4개, 최소 1개) ---------- */
+/* ---------- ⚙️ 설정 모달: 섹션 라벨 ---------- */
 .settings-section-label {
   max-width: 440px;
   margin: 0 auto 8px;
@@ -5768,20 +5772,6 @@ html[data-theme="light"] .back-btn { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.1
   line-height: 1.3;
   color: var(--text-strong);
 }
-.settings-divider {
-  height: 1px;
-  max-width: 440px;
-  margin: 16px auto 14px;
-  background: var(--border);
-}
-.settings-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  max-width: 440px;
-  margin: 0 auto 10px;
-}
 .settings-section-title {
   margin: 0;
   font-size: 14.5px;
@@ -5790,188 +5780,230 @@ html[data-theme="light"] .back-btn { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.1
   line-height: 1.3;
   color: var(--text-strong);
 }
-.nav-count {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-border);
-  background: var(--gold-bg);
-  color: var(--gold-text);
-  font-size: 12px;
+/* =========================================================
+   v51 (v5.8) — 고정 4탭 구조 (홈 · 팀 · 경기 · 블루존) +
+   하단 바 글자 표시 ON/OFF + 더블탭 새로고침 피드백 +
+   탱글한 스프링 모션 · 글로시 글래스 표면 (4테마)
+   ========================================================= */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --glass-top-hi: rgba(255, 255, 255, 0.30);
+  --glass-top-hi-soft: rgba(255, 255, 255, 0.14);
+  --plump-shadow: 0 10px 24px rgba(2, 10, 28, 0.30), 0 2px 6px rgba(2, 10, 28, 0.18);
+  --plump-shadow-lg: 0 18px 40px rgba(2, 10, 28, 0.46), 0 4px 12px rgba(2, 10, 28, 0.28);
+  --toast-bg: rgba(8, 30, 64, 0.88);
+  --toast-ink: #F4F9FF;
+  --toast-border: rgba(160, 210, 255, 0.42);
+}
+html[data-theme="light"] {
+  --glass-top-hi: rgba(255, 255, 255, 0.92);
+  --glass-top-hi-soft: rgba(255, 255, 255, 0.60);
+  --plump-shadow: 0 8px 20px rgba(7, 46, 104, 0.14), 0 2px 5px rgba(7, 46, 104, 0.08);
+  --plump-shadow-lg: 0 16px 34px rgba(7, 46, 104, 0.20), 0 4px 10px rgba(7, 46, 104, 0.10);
+  --toast-bg: rgba(247, 251, 255, 0.95);
+  --toast-ink: #06336E;
+  --toast-border: rgba(7, 76, 161, 0.22);
+}
+html[data-theme="dark"] {
+  --glass-top-hi: rgba(255, 255, 255, 0.20);
+  --glass-top-hi-soft: rgba(255, 255, 255, 0.10);
+  --plump-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --plump-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.36);
+  --toast-bg: rgba(4, 16, 36, 0.90);
+  --toast-ink: #EAF2FF;
+  --toast-border: rgba(255, 255, 255, 0.24);
+}
+html[data-theme="champion"] {
+  --glass-top-hi: rgba(255, 233, 168, 0.36);
+  --glass-top-hi-soft: rgba(255, 233, 168, 0.14);
+  --plump-shadow: 0 10px 24px rgba(1, 8, 22, 0.42), 0 2px 6px rgba(1, 8, 22, 0.26);
+  --plump-shadow-lg: 0 20px 44px rgba(1, 8, 22, 0.58), 0 4px 12px rgba(1, 8, 22, 0.36);
+  --toast-bg: rgba(6, 28, 60, 0.90);
+  --toast-ink: #FFF3C4;
+  --toast-border: rgba(244, 197, 66, 0.48);
+}
+
+/* 짧은 탭(팀>뉴스 · 블루존>퀴즈 등)에서도 빈 스크롤 여백이 남지 않도록 최소 높이 해제 */
+.view-viewport { min-height: 0; }
+#view-home { padding-top: 0; }
+.seg-tabs.primary-tabs { margin-top: 12px; }
+.seg-tabs.primary-tabs .seg-tab {
+  min-height: 46px;
+  font-size: 15.5px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  line-height: 1.25;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
-.nav-pick-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 440px;
-  margin: 0 auto;
+.primary-viewport > .sub-track > .sub-panel { padding-top: 2px; }
+.sub-panel > .seg-tabs:first-child { margin-top: 10px; }
+
+/* 홈 빠른 카드: 부모 탭별 2개씩 짝지어 배치 + 부모 탭 접두어 (팀 · / 경기 · / 블루존 ·) */
+.quick-parent { color: var(--accent-ink); font-weight: 800; }
+.quick-parent::after { content: " ·"; color: var(--muted); font-weight: 700; }
+
+/* ---------- 탱글 모션: 스프링 · 눌림 스쿼시 ---------- */
+.tab {
+  transition: color 0.16s ease, background-color 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.24s ease, transform 0.26s var(--ease-spring);
 }
-.nav-pick {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 48px;
-  padding: 8px 10px;
-  border-radius: 13px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text-2);
-  text-align: left;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+.tab:active { transform: scale(0.94); }
+.tab.active {
+  animation: tabPillPop 340ms var(--ease-spring);
+  box-shadow: var(--fab-active-shadow), inset 0 1px 0 var(--glass-top-hi);
 }
-.nav-pick:active { transform: scale(0.975); }
-.nav-pick:hover { border-color: var(--hover-border); }
-.nav-pick:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.nav-pick-icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  width: 21px;
-  height: 21px;
+.tab-icon { transition: stroke 0.15s ease, fill 0.15s ease, transform 0.3s var(--ease-spring); }
+.tab .tab-icon, .tab.active .tab-icon { fill: none; }
+.tab.active .tab-icon { animation: tabIconPop 420ms var(--ease-spring); }
+.tab.tap-pop .tab-icon { animation: tabIconPop 360ms var(--ease-spring); }
+.tab.is-refreshing .tab-icon { animation: tabRefreshSpin 760ms var(--ease-spring); }
+.tab-label { display: block; line-height: 1.1; }
+@keyframes tabPillPop {
+  0% { transform: scale(0.90); }
+  60% { transform: scale(1.045); }
+  100% { transform: scale(1); }
 }
-.nav-pick-icon svg {
-  width: 21px;
-  height: 21px;
-  stroke: var(--link);
-  stroke-width: 1.9;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.15s ease;
+@keyframes tabIconPop {
+  0% { transform: scale(0.82) translateY(1.5px); }
+  55% { transform: scale(1.16) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
 }
-.nav-pick-label {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+@keyframes tabRefreshSpin {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-28deg); }
+  70% { transform: scale(0.96) rotate(16deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
-.nav-pick-check {
-  flex-shrink: 0;
-  margin-left: auto;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1.6px solid var(--border);
-  display: grid;
-  place-items: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+/* 하단 바 글자 표시 OFF — 아이콘만 남는 미니멀 프로스트 글래스 캡슐 */
+html[data-tab-labels="off"] .tab-label { display: none; }
+html[data-tab-labels="off"] .tabbar { padding: 5px; }
+html[data-tab-labels="off"] .tab {
+  min-height: 46px;
+  padding: 0;
+  gap: 0;
 }
-.nav-pick-check svg {
-  width: 12px;
-  height: 12px;
-  stroke: #FFFFFF;
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.15s ease, transform 0.15s ease, stroke 0.15s ease;
+html[data-tab-labels="off"] .tab-icon { width: 24px; height: 24px; }
+html[data-tab-labels="off"] .app {
+  padding-bottom: calc(58px + 30px + env(safe-area-inset-bottom));
 }
-.nav-pick.is-on {
-  border-color: var(--royal-bright);
-  background: var(--surface-2);
-  color: var(--text-strong);
-  box-shadow: 0 0 0 1.5px var(--royal-bright), 0 6px 14px var(--shadow-sm);
+
+/* 스프링 세그먼트 인디케이터 · 칩 · 카드 · 버튼 */
+.seg-tabs.seg-slide > .seg-indicator {
+  transition: transform 340ms var(--ease-spring), width 340ms var(--ease-spring),
+    box-shadow 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 4px 12px var(--shadow-md), inset 0 1px 0 var(--glass-top-hi);
 }
-.nav-pick.is-on .nav-pick-icon svg { stroke: var(--royal-bright); }
-.nav-pick.is-on .nav-pick-check { background: var(--royal-bright); border-color: var(--royal-bright); }
-.nav-pick.is-on .nav-pick-check svg { opacity: 1; transform: scale(1); }
-html[data-theme="royal"] .nav-pick.is-on {
-  border-color: #6FB8FF;
-  background: #0C4082;
-  box-shadow: 0 0 0 1.5px #6FB8FF, 0 6px 14px var(--shadow-sm);
+.seg-tabs.seg-slide.seg-dragging > .seg-indicator { transition: none; }
+.seg-tab {
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.26s var(--ease-spring),
+    box-shadow 0.22s ease;
 }
-html[data-theme="royal"] .nav-pick.is-on .nav-pick-icon svg { stroke: #9CCBFF; }
-html[data-theme="royal"] .nav-pick.is-on .nav-pick-check { background: #7CC0FF; border-color: #7CC0FF; }
-html[data-theme="royal"] .nav-pick.is-on .nav-pick-check svg { stroke: #06244A; }
-html[data-theme="light"] .nav-pick.is-on {
-  border-color: var(--royal-bright);
-  background: #DDEBFF;
-  box-shadow: 0 0 0 1.5px var(--royal-bright), 0 6px 14px var(--shadow-sm);
+.seg-tab:active { transform: scale(0.95); }
+
+.quick-card {
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--glass-top-hi-soft) 0%, rgba(255, 255, 255, 0) 52%), var(--quick-bg);
+  box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
+  transition: transform 0.28s var(--ease-spring), border-color 0.18s ease, box-shadow 0.24s ease;
 }
-html[data-theme="light"] .nav-pick.is-on .nav-pick-icon svg { stroke: var(--royal-bright); }
-html[data-theme="light"] .nav-pick.is-on .nav-pick-check { background: var(--royal-bright); border-color: var(--royal-bright); }
-html[data-theme="light"] .nav-pick.is-on .nav-pick-check svg { stroke: #FFFFFF; }
-html[data-theme="dark"] .nav-pick.is-on {
-  border-color: #4DA3FF;
-  background: var(--surface-2);
-  box-shadow: 0 0 0 1.5px #4DA3FF, 0 6px 14px var(--shadow-sm);
+.quick-card:active { transform: scale(0.95); }
+.quick-card:hover { box-shadow: inset 0 1px 0 var(--glass-top-hi), var(--plump-shadow-lg); }
+.quick-icon { border-radius: 12px; box-shadow: inset 0 1px 0 var(--glass-top-hi-soft); }
+
+.teaser-card, .slot-card, .today-card, .lu-card, .bat-card, .entry-card, .song-card, .song-player-card, .news-row, .rule-card, .rank-item, .stat-card {
+  transition: transform 0.26s var(--ease-spring), border-color 0.18s ease, box-shadow 0.24s ease, background-color 0.18s ease;
 }
-html[data-theme="dark"] .nav-pick.is-on .nav-pick-icon svg { stroke: #8CC4FF; }
-html[data-theme="dark"] .nav-pick.is-on .nav-pick-check { background: #4DA3FF; border-color: #4DA3FF; }
-html[data-theme="dark"] .nav-pick.is-on .nav-pick-check svg { stroke: #041630; }
-html[data-theme="champion"] .nav-pick.is-on {
-  border-color: var(--gold);
-  background: #0C4082;
-  box-shadow: 0 0 0 1.5px var(--gold), 0 6px 14px var(--shadow-sm);
+.teaser-card:active, .entry-card:active, .song-player-card:active, .news-row:active, .rule-card:active, .rank-item:active { transform: scale(0.96); }
+.teaser-card, .today-card, .lu-card, .bat-card, .entry-card {
+  box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
 }
-html[data-theme="champion"] .nav-pick.is-on .nav-pick-icon svg { stroke: var(--gold); }
-html[data-theme="champion"] .nav-pick.is-on .nav-pick-check { background: var(--gold); border-color: var(--gold); }
-html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--ink-on-gold); }
-@keyframes navPickShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-4px); }
-  40% { transform: translateX(4px); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(2px); }
+.chip, .btn, .view-btn, .learn-link-btn, .month-arrow, .news-sort-btn, .roster-sort-btn, .sub-tab, .song-filter-btn, .settings-btn {
+  transition: transform 0.24s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.2s ease;
 }
-.nav-pick.shake { animation: navPickShake 380ms ease; }
-.nav-pick-hint {
-  max-width: 440px;
-  min-height: 18px;
-  margin: 8px auto 0;
+.chip:active, .btn:active, .view-btn:active, .learn-link-btn:active, .month-arrow:active, .news-sort-btn:active, .roster-sort-btn:active, .sub-tab:active, .song-filter-btn:active, .settings-btn:active {
+  transform: scale(0.95);
+}
+.btn, .settings-btn, .view-btn { box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow); }
+
+/* 글래스 표면: 플로팅 캡슐 · 활성 알약 · 히어로 · 모달 시트 */
+.tabbar {
+  box-shadow: var(--fab-shadow), inset 0 1px 0 var(--fab-hi-line), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 0 0 0.5px rgba(2, 10, 28, 0.10);
+  transition: padding 0.28s var(--ease-spring);
+}
+html[data-theme="light"] .tabbar { box-shadow: var(--fab-shadow), inset 0 1px 0 var(--fab-hi-line), 0 0 0 0.5px rgba(7, 76, 161, 0.05); }
+.tab.active { box-shadow: var(--fab-active-shadow), inset 0 1px 0 var(--glass-top-hi), 0 2px 6px rgba(2, 10, 28, 0.10); }
+html[data-theme="light"] .tab.active { box-shadow: var(--fab-active-shadow), inset 0 1px 0 var(--glass-top-hi), 0 2px 6px rgba(7, 46, 104, 0.08); }
+.hero {
+  box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
+}
+.modal-backdrop.open .modal {
+  animation: modalPlumpIn 340ms var(--ease-soft-spring) both;
+  box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), 0 24px 50px var(--shadow-lg);
+}
+@keyframes modalPlumpIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.home-layout-switch { transition: background-color 0.16s ease, transform 0.26s var(--ease-spring); }
+.home-layout-switch:active { transform: scale(0.98); }
+.home-layout-switch-track { transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.home-layout-switch-knob {
+  box-shadow: 0 2px 5px rgba(2, 10, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.34s var(--ease-spring), background-color 0.2s ease;
+}
+.home-layout-switch.is-on .home-layout-switch-track { box-shadow: inset 0 1px 0 var(--glass-top-hi-soft); }
+
+/* 더블탭 새로고침 토스트 */
+.tab-refresh-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--fab-gap) + var(--tabbar-h) + 12px + env(safe-area-inset-bottom));
+  z-index: 45;
+  max-width: calc(100vw - 48px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--toast-border);
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.45;
-  text-align: center;
-  color: var(--muted);
-  word-break: keep-all;
-}
-.nav-pick-hint.is-warn { color: var(--gold-text); }
-.nav-pick-hint.is-ok { color: var(--link); }
-.nav-pick-foot {
-  max-width: 440px;
-  margin: 8px auto 0;
-  display: flex;
-  justify-content: center;
-}
-.nav-reset-btn {
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--ghost);
-  color: var(--text-2);
-  font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  line-height: 1;
   white-space: nowrap;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.92);
+  box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition: opacity 0.18s ease, transform 0.34s var(--ease-spring);
 }
-.nav-reset-btn:active { transform: scale(0.97); }
-.nav-reset-btn:hover { border-color: var(--hover-border); }
-.nav-reset-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tab-refresh-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+html[data-tab-labels="off"] .tab-refresh-toast {
+  bottom: calc(var(--fab-gap) + 58px + 10px + env(safe-area-inset-bottom));
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nav-pick.shake { animation: none; }
+  .tab, .tab-icon, .tab.active, .tab.active .tab-icon, .tab.tap-pop .tab-icon, .tab.is-refreshing .tab-icon,
+  .seg-tab, .seg-tabs.seg-slide > .seg-indicator, .quick-card, .teaser-card, .entry-card, .song-player-card,
+  .news-row, .rule-card, .rank-item, .chip, .btn, .view-btn, .learn-link-btn, .month-arrow,
+  .news-sort-btn, .roster-sort-btn, .sub-tab, .song-filter-btn, .settings-btn,
+  .home-layout-switch, .home-layout-switch-knob, .tab-refresh-toast, .tabbar {
+    transition: none !important;
+    animation: none !important;
+  }
+  .modal-backdrop.open .modal { animation: none !important; }
+  .tab:active, .seg-tab:active, .quick-card:active, .teaser-card:active, .entry-card:active,
+  .song-player-card:active, .news-row:active, .chip:active, .btn:active, .view-btn:active,
+  .learn-link-btn:active, .month-arrow:active, .news-sort-btn:active, .roster-sort-btn:active,
+  .sub-tab:active, .song-filter-btn:active, .settings-btn:active, .home-layout-switch:active {
+    transform: none !important;
+  }
 }
+
 </style>
 </head>
 <body>
@@ -6000,31 +6032,7 @@ html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/></svg></span>
           <span class="quick-title">선수단</span>
         </span>
-        <span class="quick-meta">선수단 · 1군 엔트리</span>
-        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-      <button class="quick-card" type="button" data-jump="songs">
-        <span class="quick-head">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5.6l10-2.2V16" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.8" r="2.5"/></svg></span>
-          <span class="quick-title">응원가</span>
-        </span>
-        <span class="quick-meta">타자 · 투수 · 팀 응원가</span>
-        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-      <button class="quick-card" type="button" data-jump="schedule" data-sub="today">
-        <span class="quick-head">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none"/></svg></span>
-          <span class="quick-title">경기·순위</span>
-        </span>
-        <span class="quick-meta">오늘 · 일정 · 결과 · 순위</span>
-        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-      <button class="quick-card" type="button" data-jump="quiz">
-        <span class="quick-head">
-          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.1" fill="none"/><path d="M12 17.2v.01" fill="none"/></svg></span>
-          <span class="quick-title">퀴즈</span>
-        </span>
-        <span class="quick-meta">선수 퀴즈 · 룰 퀴즈</span>
+        <span class="quick-meta"><span class="quick-parent">팀</span> 선수단 80명 · 1군 엔트리</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="news">
@@ -6032,15 +6040,39 @@ html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5" fill="none"/></svg></span>
           <span class="quick-title">뉴스</span>
         </span>
-        <span class="quick-meta">최신순 · 인기순 삼성 소식</span>
+        <span class="quick-meta"><span class="quick-parent">팀</span> 최신순 · 인기순 삼성 소식</span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="quick-card" type="button" data-jump="schedule" data-sub="today">
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none"/></svg></span>
+          <span class="quick-title">경기·순위</span>
+        </span>
+        <span class="quick-meta"><span class="quick-parent">경기</span> 오늘 · 일정 · 결과 · 순위</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
       <button class="quick-card" type="button" data-jump="rules" data-sub="learn">
         <span class="quick-head">
           <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none"/><path d="M9 8h6M9 11.5h4" fill="none"/></svg></span>
-          <span class="quick-title">야구 룰 학습</span>
+          <span class="quick-title">야구 룰</span>
         </span>
-        <span class="quick-meta">93개 룰 · 설명·영상</span>
+        <span class="quick-meta"><span class="quick-parent">경기</span> 93개 룰 · 설명·영상</span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="quick-card" type="button" data-jump="songs">
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5.6l10-2.2V16" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.8" r="2.5"/></svg></span>
+          <span class="quick-title">응원가</span>
+        </span>
+        <span class="quick-meta"><span class="quick-parent">블루존</span> 타자 · 투수 · 팀</span>
+        <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="quick-card" type="button" data-jump="quiz">
+        <span class="quick-head">
+          <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.1" fill="none"/><path d="M12 17.2v.01" fill="none"/></svg></span>
+          <span class="quick-title">퀴즈</span>
+        </span>
+        <span class="quick-meta"><span class="quick-parent">블루존</span> 선수 퀴즈 · 룰 퀴즈</span>
         <svg class="quick-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -6090,22 +6122,27 @@ html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--
       <p class="home-empty-text">모든 홈 카드를 숨겼어요.</p>
       <button class="home-empty-btn" id="homeEmptySettingsBtn" type="button">⚙️ 설정에서 다시 켜기</button>
     </div>
+  
   </section>
 
-  <!-- ================= 2. 선수단 ================= -->
-  <section class="view" id="view-roster" aria-label="선수단">
+  <!-- ================= 팀 ================= -->
+  <section class="view" id="view-team" aria-label="팀">
     <div class="page-head">
       <div class="page-head-main">
-        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          <span>뒤로</span>
-        </button>
-        <h1 class="page-title">선수단</h1>
+        <h1 class="page-title">팀</h1>
       </div>
     </div>
+    <div class="seg-tabs primary-tabs seg-slide" role="tablist" aria-label="팀 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-ttab="roster">선수단</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-ttab="news">뉴스</button>
+    </div>
+    <div class="sub-viewport primary-viewport" id="teamViewport">
+      <div class="sub-track" id="teamTrack">
+        <div class="sub-panel" id="teampanel-roster">
     <div class="seg-tabs seg-slide" role="tablist" aria-label="선수단 구분">
       <span class="seg-indicator" aria-hidden="true"></span>
-      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rtab="players">선수단</button>
+      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rtab="players">선수 목록</button>
       <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rtab="entry">1군 엔트리</button>
     </div>
 
@@ -6202,27 +6239,288 @@ html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--
     </div>
     </div>
     </div>
-  </section>
-
-  <!-- ================= 2b. 응원가 (독립 탭) ================= -->
-  <section class="view" id="view-songs" aria-label="응원가">
-    <div class="page-head">
-      <div class="page-head-main">
-        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          <span>뒤로</span>
-        </button>
-        <h1 class="page-title">응원가</h1>
+  
+        </div>
+        <div class="sub-panel" id="teampanel-news">
+    <div class="news-bar">
+      <div class="list-meta news-meta">
+        <span><strong id="newsCount">—</strong> · <span id="newsSortNote">최신순 정렬</span></span>
+      </div>
+      <div class="news-sort" role="tablist" aria-label="뉴스 정렬">
+        <button class="news-sort-btn active" type="button" role="tab" aria-selected="true" data-nsort="latest"><span class="news-dot" aria-hidden="true"></span>최신순</button>
+        <button class="news-sort-btn" type="button" role="tab" aria-selected="false" data-nsort="views"><span class="news-dot" aria-hidden="true"></span>인기순</button>
       </div>
     </div>
-<section class="songs-view" id="songsView" aria-label="응원가">
-    <div class="sub-tabs" id="songTabs" role="tablist">
-      <button class="sub-tab active" type="button" data-song-tab="team">팀 응원가</button>
-      <button class="sub-tab" type="button" data-song-tab="hitters">타자</button>
-      <button class="sub-tab" type="button" data-song-tab="pitchers">투수</button>
+    <div class="news-datebar" id="newsDateBar" role="tablist" aria-label="뉴스 날짜 선택" hidden></div>
+    <div class="news-list" id="newsStack"></div>
+    <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 경기 ================= -->
+  <section class="view" id="view-games" aria-label="경기">
+    <div class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">경기</h1>
+      </div>
+    </div>
+    <div class="seg-tabs primary-tabs seg-slide" role="tablist" aria-label="경기 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-gtab="schedule">경기·순위</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-gtab="rules">야구 룰</button>
+    </div>
+    <div class="sub-viewport primary-viewport" id="gamesViewport">
+      <div class="sub-track" id="gamesTrack">
+        <div class="sub-panel" id="gamespanel-schedule">
+    <div class="seg-tabs compact seg-slide" role="tablist" aria-label="경기·순위 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-stab="today">오늘</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="upcoming">일정</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="recent">결과</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="rank">순위</button>
     </div>
 
-    <div class="song-tab-panel" id="songTabTeam" data-song-tab-panel="team">
+    <div class="sub-viewport" id="ssubViewport">
+    <div class="sub-track" id="ssubTrack">
+    <div class="sub-panel" id="spanel-today" data-subgroup="schedule" data-subkey="today">
+<section class="today-card" id="todayMatch" aria-label="2026 한국시리즈 최종전 경기 정보">
+        <div class="card-head-row">
+          <span class="card-head-label">오늘의 경기 &amp; 선발 라인업</span>
+          <span class="td-date">2026 KS 최종전 · 대구 · 11.08</span>
+        </div>
+        <div class="game-teams">
+          <div class="team"><span class="team-name">삼성</span><span class="team-note">선발 원태인</span></div>
+          <span class="game-vs">VS</span>
+          <div class="team"><span class="team-name">KT 위즈</span><span class="team-note">선발 대니엘</span></div>
+        </div>
+        <div class="game-meta"><span>대구 삼성라이온즈파크</span><span>12 : 1 · 우승 확정</span></div>
+      </section>
+      <section class="lu-card" id="todayLineup" aria-label="2026 한국시리즈 최종전 수비 배치">
+        <div class="lu-field" role="group" aria-label="수비 배치: 중견수 김지찬, 좌익수 최형우, 우익수 박승규, 3루수 김영웅, 2루수 류지혁, 유격수 이재현, 1루수 디아즈, 투수 원태인, 포수 강민호 · 지명타자 구자욱">
+      <svg viewBox="0 0 200 205" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="luGrass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#38884A"/>
+            <stop offset="1" stop-color="#2E733D"/>
+          </linearGradient>
+          <radialGradient id="luDirt" cx="0.5" cy="0.95" r="0.9">
+            <stop offset="0" stop-color="#BAA685"/>
+            <stop offset="1" stop-color="#AE9878"/>
+          </radialGradient>
+        </defs>
+        <rect width="200" height="205" fill="url(#luGrass)"/>
+        <path d="M100 167 L21 88 A112 112 0 0 1 179 88 Z" fill="url(#luDirt)" stroke="#D9CCB2" stroke-width="1.4"/>
+        <path d="M100 167 L145 122 L100 77 L55 122 Z" fill="#337B41" stroke="#B5A080" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="100" cy="122" r="11" fill="#B5A080"/>
+        <path d="M100 167 L0 67 M100 167 L200 67" stroke="#EADFC8" stroke-width="1.2" stroke-opacity="0.6" fill="none"/>
+        <rect x="96" y="73" width="8" height="8" transform="rotate(45 100 77)" fill="#FFFFFF"/>
+        <rect x="141" y="118" width="8" height="8" transform="rotate(45 145 122)" fill="#FFFFFF"/>
+        <rect x="51" y="118" width="8" height="8" transform="rotate(45 55 122)" fill="#FFFFFF"/>
+      </svg>
+        <div class="lu-p" style="left:50%;top:9.3%" aria-label="김지찬">
+          <span class="lu-face"><img src="photos/58.jpg" alt=""></span>
+          <span class="lu-tag">김지찬</span>
+        </div>
+        <div class="lu-p" style="left:18%;top:15.6%" aria-label="최형우">
+          <span class="lu-face"><img src="photos/34.jpg" alt=""></span>
+          <span class="lu-tag">최형우</span>
+        </div>
+        <div class="lu-p" style="left:82%;top:15.6%" aria-label="박승규">
+          <span class="lu-face"><img src="photos/66.jpg" alt=""></span>
+          <span class="lu-tag">박승규</span>
+        </div>
+        <div class="lu-p" style="left:12.5%;top:51.7%" aria-label="김영웅">
+          <span class="lu-face"><img src="photos/30.jpg" alt=""></span>
+          <span class="lu-tag">김영웅</span>
+        </div>
+        <div class="lu-p" style="left:68%;top:38.0%" aria-label="류지혁">
+          <span class="lu-face"><img src="photos/16.jpg" alt=""></span>
+          <span class="lu-tag">류지혁</span>
+        </div>
+        <div class="lu-p" style="left:32%;top:38.0%" aria-label="이재현">
+          <span class="lu-face"><img src="photos/07.jpg" alt=""></span>
+          <span class="lu-tag">이재현</span>
+        </div>
+        <div class="lu-p" style="left:87.5%;top:51.7%" aria-label="디아즈">
+          <span class="lu-face"><img src="photos/00.jpg" alt=""></span>
+          <span class="lu-tag">디아즈</span>
+        </div>
+        <div class="lu-p pitcher" style="left:50%;top:56.6%" aria-label="원태인">
+          <span class="lu-face"><img src="photos/18.jpg" alt=""></span>
+          <span class="lu-tag">원태인</span>
+        </div>
+        <div class="lu-p" style="left:50%;top:81.0%" aria-label="강민호">
+          <span class="lu-face"><img src="photos/47.jpg" alt=""></span>
+          <span class="lu-tag">강민호</span>
+        </div>
+        <div class="lu-dh" role="note" aria-label="지명타자 구자욱">
+          <span class="lu-dh-face"><img src="photos/05_koo.webp" alt=""></span>
+          <span class="lu-dh-pos">지명타자</span>
+          <span class="lu-dh-tag">구자욱</span>
+        </div>
+        </div>
+      </section>
+      <section class="bat-card" id="todayBatting" aria-label="2026 한국시리즈 최종전 1~9번 선발 타순 및 KS 타율" role="table">
+        <div class="bat-title">1~9번 타순 라인업</div>
+        <div class="bat-row head" role="row">
+          <span role="columnheader">타순</span>
+          <span role="columnheader">선수</span>
+          <span class="bat-pos" role="columnheader">포지션</span>
+          <span class="bat-avg" role="columnheader">KS 타율</span>
+        </div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">1</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/58.jpg" alt="" decoding="async"></span><span class="bat-name-txt">김지찬</span></span><span class="bat-pos" role="cell">중견수</span><span class="bat-avg" role="cell">.278</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">2</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/66.jpg" alt="" decoding="async"></span><span class="bat-name-txt">박승규</span></span><span class="bat-pos" role="cell">우익수</span><span class="bat-avg" role="cell">.500</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">3</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/05_koo.webp" alt="" decoding="async"></span><span class="bat-name-txt">구자욱</span></span><span class="bat-pos" role="cell">지명타자</span><span class="bat-avg" role="cell">.500</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">4</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/00.jpg" alt="" decoding="async"></span><span class="bat-name-txt">디아즈</span></span><span class="bat-pos" role="cell">1루수</span><span class="bat-avg" role="cell">.318</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">5</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/34.jpg" alt="" decoding="async"></span><span class="bat-name-txt">최형우</span></span><span class="bat-pos" role="cell">좌익수</span><span class="bat-avg" role="cell">.357</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">6</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/30.jpg" alt="" decoding="async"></span><span class="bat-name-txt">김영웅</span></span><span class="bat-pos" role="cell">3루수</span><span class="bat-avg" role="cell">.412</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">7</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/07.jpg" alt="" decoding="async"></span><span class="bat-name-txt">이재현</span></span><span class="bat-pos" role="cell">유격수</span><span class="bat-avg" role="cell">.176</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">8</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/16.jpg" alt="" decoding="async"></span><span class="bat-name-txt">류지혁</span></span><span class="bat-pos" role="cell">2루수</span><span class="bat-avg" role="cell">.067</span></div>
+        <div class="bat-row" role="row"><span class="bat-no" role="cell">9</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/47.jpg" alt="" decoding="async"></span><span class="bat-name-txt">강민호</span></span><span class="bat-pos" role="cell">포수</span><span class="bat-avg" role="cell">.083</span></div>
+      </section>
+    </div>
+
+    <div class="sub-panel" id="spanel-upcoming" data-subgroup="schedule" data-subkey="upcoming">
+      <div class="month-nav" role="group" aria-label="일정 월 선택">
+        <button class="month-arrow" type="button" id="monthPrev" data-month-step="-1" aria-label="이전 달">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="month-center" aria-live="polite">
+          <span class="month-num" id="monthNum">2027.03</span>
+        </div>
+        <button class="month-arrow" type="button" id="monthNext" data-month-step="1" aria-label="다음 달">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="sched-meta" id="scheduleMonthMeta">2027 KBO 정규시즌 · 삼성 라이온즈 135경기 우선 편성</p>
+      <div class="stack two" id="scheduleStack"></div>
+      <p class="rank-foot" id="scheduleFoot">2027 KBO 정규시즌은 팀당 144경기 중 135경기(2027.03.20~08.29)가 우선 편성됐으며, 미편성 9경기(팀당)는 우천 등으로 취소되는 경기와 함께 추후 편성됩니다. 6월~9월 12일 주말·공휴일 경기와 3~5월 창원 토요일 경기는 18:00 개시, 그 외 개시 시간은 미정입니다. 출처: KBO 보도자료(2026-12-18).</p>
+    </div>
+
+    <div class="sub-panel" id="spanel-recent" data-subgroup="schedule" data-subkey="recent">
+      <div class="month-nav" role="group" aria-label="결과 월 선택">
+        <button class="month-arrow" type="button" id="monthPrevRecent" data-result-month-step="-1" aria-label="이전 달">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="month-center" aria-live="polite">
+          <span class="month-num" id="monthNumRecent">2026.11</span>
+        </div>
+        <button class="month-arrow" type="button" id="monthNextRecent" data-result-month-step="1" aria-label="다음 달">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="sched-meta" id="recentMonthMeta">PO 5차전 · KS 1~5차전 · 한국시리즈 우승!</p>
+      <div class="stack two" id="scheduleStackRecent"></div>
+      <p class="rank-foot" id="recentFoot">2026 KBO 포스트시즌(플레이오프 vs KIA 3승 2패 · 한국시리즈 vs KT 4승 1패 우승) 공식 경기 결과입니다. 정규시즌 결과는 추후 추가 예정입니다.</p>
+    </div>
+
+    <div class="sub-panel" id="spanel-rank" data-subgroup="schedule" data-subkey="rank">
+      <div class="seg-tabs rank-tabs" role="tablist" aria-label="순위 구분">
+        <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rank="team">팀 순위</button>
+        <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rank="player">개인 기록 순위</button>
+      </div>
+
+      <div id="rankpanel-team">
+        <div class="rank-bar">
+          <div class="rank-bar-main">
+            <span class="rank-bar-title">KBO 팀 순위</span>
+            <span class="rank-bar-sub" id="teamRankSub">2026 KBO 최종 순위 · 10개 구단 · 144경기</span>
+          </div>
+          <span class="pill-data" id="teamRankBadge">2026 KBO 최종 순위</span>
+        </div>
+        <div class="rank-table-wrap">
+          <div class="rank-table" id="teamRankTable" role="table" aria-label="2026 KBO 최종 팀 순위"></div>
+        </div>
+        <p class="rank-foot" id="teamRankFoot">2026 KBO 공식 최종 순위입니다. 1·2위 최종 순위는 한국시리즈 결과(삼성 우승)를 반영했으며, 승·패·무·승률·게임차는 정규시즌 기록입니다. 출처: KBO 기록실.</p>
+      </div>
+
+      <div id="rankpanel-player" hidden>
+        <div class="chips" id="rankCatChips" role="tablist" aria-label="개인 기록 종류"></div>
+        <div class="rank-bar">
+          <div class="rank-bar-main">
+            <span class="rank-bar-title" id="rankListTitle">타율 TOP 5</span>
+            <span class="rank-bar-sub" id="rankListSub">2026 정규시즌 최종 기록 · 규정타석 이상</span>
+          </div>
+          <span class="pill-data" id="playerRankBadge">2026 정규시즌 최종 기록</span>
+        </div>
+        <div class="rank-list" id="rankList" aria-label="2026 정규시즌 개인 기록 순위"></div>
+        <p class="rank-foot" id="rankPlayerFoot">2026 KBO 정규시즌 최종 기록입니다. 타율·출루율은 규정타석, 평균자책점은 규정이닝, 승률은 10승 이상 기준이며 같은 기록은 공동 순위로 같은 순위 숫자를 표시합니다. 삼성 라이온즈 소속 선수는 파란색으로 강조했습니다. 출처: KBO 기록실.</p>
+      </div>
+    </div>
+
+    </div>
+    </div>
+  
+        </div>
+        <div class="sub-panel" id="gamespanel-rules">
+    <div class="rules-learn" id="ruleLearnPanel">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span class="progress-title">학습 진도</span>
+          <span class="progress-count" id="progressCount">익힌 룰 0 / 93</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="학습 진도" aria-valuemin="0" aria-valuemax="93" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-note" id="progressNote">룰 카드를 눌러 설명과 예시 영상을 보고, 익힘을 눌러 표시하세요.</p>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <input class="search-input" id="ruleSearchInput" type="search" placeholder="룰 검색 (예: 병살, 보크, 끝내기, 홈런)" autocomplete="off" enterkeyhint="search" aria-label="룰 검색">
+          <button class="search-clear" id="ruleSearchClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <div class="seg-tabs status-seg" id="ruleStatusChips" role="tablist" aria-label="익힘 상태 필터"></div>
+        <div class="chips" id="ruleCatChips" role="tablist" aria-label="카테고리 필터"></div>
+        <div class="list-meta"><span id="ruleListMeta"><strong>93개</strong> 룰</span><span>카드를 눌러 자세히 보기</span></div>
+      </div>
+
+      <div class="rule-grid" id="ruleGrid" style="margin-top:10px"></div>
+      <p class="empty-msg" id="ruleEmptyMsg" hidden>조건에 맞는 룰이 없어요. 검색어나 필터를 바꿔 보세요.</p>
+      <p class="foot-note">KBO 리그 규정·공식야구규칙(2025~2026 개정 반영)을 바탕으로 정리했어요.<br>모든 예시 영상은 유튜브에서 실제로 확인한 공개 영상입니다.<br>기록·용어처럼 글로 배우는 룰은 예시 영상 없이 설명만 담았어요.</p>
+    </div>
+    <button class="learn-link-btn" type="button" id="rulesToQuizBtn">
+      <span>야구 룰 퀴즈 풀러 가기</span>
+      <span class="learn-link-count">익힘 검증 · 실력 테스트</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 블루존 ================= -->
+  <section class="view" id="view-bluezone" aria-label="블루존">
+    <div class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">블루존</h1>
+      </div>
+    </div>
+    <div class="seg-tabs primary-tabs seg-slide" role="tablist" aria-label="블루존 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-btab="songs">응원가</button>
+      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-btab="quiz">퀴즈</button>
+    </div>
+    <div class="sub-viewport primary-viewport" id="bzViewport">
+      <div class="sub-track" id="bzTrack">
+        <div class="sub-panel" id="bzpanel-songs">
+<section class="songs-view" id="songsView" aria-label="응원가">
+    <div class="seg-tabs tri seg-slide" id="songTabs" role="tablist" aria-label="응원가 구분">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="seg-tab sub-tab active" type="button" role="tab" aria-selected="true" data-song-tab="team">팀 응원가</button>
+      <button class="seg-tab sub-tab" type="button" role="tab" aria-selected="false" data-song-tab="hitters">타자</button>
+      <button class="seg-tab sub-tab" type="button" role="tab" aria-selected="false" data-song-tab="pitchers">투수</button>
+    </div>
+
+    <div class="sub-viewport" id="sgsubViewport">
+    <div class="sub-track" id="sgsubTrack">
+    <div class="sub-panel song-tab-panel" id="songTabTeam" data-subgroup="songs" data-subkey="team" data-song-tab-panel="team">
       <div class="song-list">
         <details class="song-card">
           <summary>
@@ -6517,7 +6815,7 @@ html[data-theme="champion"] .nav-pick.is-on .nav-pick-check svg { stroke: var(--
       </div>
     </div>
 
-    <div class="song-tab-panel" id="songTabHitters" data-song-tab-panel="hitters" hidden>
+    <div class="sub-panel song-tab-panel" id="songTabHitters" data-subgroup="songs" data-subkey="hitters" data-song-tab-panel="hitters">
       <div class="song-player-grid">
         <button class="song-player-card" type="button" data-num="0"><span class="sp-num">No.0</span><span class="sp-name">디아즈</span><span class="sp-role">좌투좌타 내야수</span><span class="sp-badges"><span class="badge cheer">응원가</span><span class="badge ent">등장곡</span></span></button>
         <button class="song-player-card" type="button" data-num="2"><span class="sp-num">No.2</span><span class="sp-name">김재성</span><span class="sp-role">우투좌타 포수</span><span class="sp-badges"><span class="badge cheer">응원가</span><span class="badge ent">등장곡</span></span></button>
@@ -6929,7 +7227,7 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
       </div>
     </div>
 
-    <div class="song-tab-panel" id="songTabPitchers" data-song-tab-panel="pitchers" hidden>
+    <div class="sub-panel song-tab-panel" id="songTabPitchers" data-subgroup="songs" data-subkey="pitchers" data-song-tab-panel="pitchers">
       <div class="song-player-grid">
         <button class="song-player-card" type="button" data-num="1"><span class="sp-num">No.1</span><span class="sp-name">이호성</span><span class="sp-role">우투우타 투수</span><span class="sp-badges"><span class="badge ent">등장곡</span></span></button>
         <button class="song-player-card" type="button" data-num="4"><span class="sp-num">No.4</span><span class="sp-name">육선엽</span><span class="sp-role">우투우타 투수</span><span class="sp-badges"><span class="badge ent">등장곡</span></span></button>
@@ -7091,20 +7389,12 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
         </div>
       </div>
     </div>
-  </section>
+    </div>
+    </div>
   </section>
 
-  <!-- ================= 2c. 퀴즈 (선수 퀴즈 + 야구 룰 퀴즈) ================= -->
-  <section class="view" id="view-quiz" aria-label="퀴즈">
-    <div class="page-head">
-      <div class="page-head-main">
-        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          <span>뒤로</span>
-        </button>
-        <h1 class="page-title">퀴즈</h1>
-      </div>
-    </div>
+        </div>
+        <div class="sub-panel" id="bzpanel-quiz">
     <div class="seg-tabs seg-slide" role="tablist" aria-label="퀴즈 구분">
       <span class="seg-indicator" aria-hidden="true"></span>
       <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-qztab="player">선수 퀴즈</button>
@@ -7295,277 +7585,21 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
     </div>
     </div>
     </div>
-  </section>
-
-  <!-- ================= 3. 경기·순위 ================= -->
-  <section class="view" id="view-schedule" aria-label="경기·순위">
-    <div class="page-head">
-      <div class="page-head-main">
-        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          <span>뒤로</span>
-        </button>
-        <h1 class="page-title">경기 · 순위</h1>
+  
+        </div>
       </div>
-    </div>
-    <div class="seg-tabs compact seg-slide" role="tablist" aria-label="경기·순위 구분">
-      <span class="seg-indicator" aria-hidden="true"></span>
-      <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-stab="today">오늘</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="upcoming">일정</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="recent">결과</button>
-      <button class="seg-tab" type="button" role="tab" aria-selected="false" data-stab="rank">순위</button>
-    </div>
-
-    <div class="sub-viewport" id="ssubViewport">
-    <div class="sub-track" id="ssubTrack">
-    <div class="sub-panel" id="spanel-today" data-subgroup="schedule" data-subkey="today">
-<section class="today-card" id="todayMatch" aria-label="2026 한국시리즈 최종전 경기 정보">
-        <div class="card-head-row">
-          <span class="card-head-label">오늘의 경기 &amp; 선발 라인업</span>
-          <span class="td-date">2026 KS 최종전 · 대구 · 11.08</span>
-        </div>
-        <div class="game-teams">
-          <div class="team"><span class="team-name">삼성</span><span class="team-note">선발 원태인</span></div>
-          <span class="game-vs">VS</span>
-          <div class="team"><span class="team-name">KT 위즈</span><span class="team-note">선발 대니엘</span></div>
-        </div>
-        <div class="game-meta"><span>대구 삼성라이온즈파크</span><span>12 : 1 · 우승 확정</span></div>
-      </section>
-      <section class="lu-card" id="todayLineup" aria-label="2026 한국시리즈 최종전 수비 배치">
-        <div class="lu-field" role="group" aria-label="수비 배치: 중견수 김지찬, 좌익수 최형우, 우익수 박승규, 3루수 김영웅, 2루수 류지혁, 유격수 이재현, 1루수 디아즈, 투수 원태인, 포수 강민호 · 지명타자 구자욱">
-      <svg viewBox="0 0 200 205" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="luGrass" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#38884A"/>
-            <stop offset="1" stop-color="#2E733D"/>
-          </linearGradient>
-          <radialGradient id="luDirt" cx="0.5" cy="0.95" r="0.9">
-            <stop offset="0" stop-color="#BAA685"/>
-            <stop offset="1" stop-color="#AE9878"/>
-          </radialGradient>
-        </defs>
-        <rect width="200" height="205" fill="url(#luGrass)"/>
-        <path d="M100 167 L21 88 A112 112 0 0 1 179 88 Z" fill="url(#luDirt)" stroke="#D9CCB2" stroke-width="1.4"/>
-        <path d="M100 167 L145 122 L100 77 L55 122 Z" fill="#337B41" stroke="#B5A080" stroke-width="5" stroke-linejoin="round"/>
-        <circle cx="100" cy="122" r="11" fill="#B5A080"/>
-        <path d="M100 167 L0 67 M100 167 L200 67" stroke="#EADFC8" stroke-width="1.2" stroke-opacity="0.6" fill="none"/>
-        <rect x="96" y="73" width="8" height="8" transform="rotate(45 100 77)" fill="#FFFFFF"/>
-        <rect x="141" y="118" width="8" height="8" transform="rotate(45 145 122)" fill="#FFFFFF"/>
-        <rect x="51" y="118" width="8" height="8" transform="rotate(45 55 122)" fill="#FFFFFF"/>
-      </svg>
-        <div class="lu-p" style="left:50%;top:9.3%" aria-label="김지찬">
-          <span class="lu-face"><img src="photos/58.jpg" alt=""></span>
-          <span class="lu-tag">김지찬</span>
-        </div>
-        <div class="lu-p" style="left:18%;top:15.6%" aria-label="최형우">
-          <span class="lu-face"><img src="photos/34.jpg" alt=""></span>
-          <span class="lu-tag">최형우</span>
-        </div>
-        <div class="lu-p" style="left:82%;top:15.6%" aria-label="박승규">
-          <span class="lu-face"><img src="photos/66.jpg" alt=""></span>
-          <span class="lu-tag">박승규</span>
-        </div>
-        <div class="lu-p" style="left:12.5%;top:51.7%" aria-label="김영웅">
-          <span class="lu-face"><img src="photos/30.jpg" alt=""></span>
-          <span class="lu-tag">김영웅</span>
-        </div>
-        <div class="lu-p" style="left:68%;top:38.0%" aria-label="류지혁">
-          <span class="lu-face"><img src="photos/16.jpg" alt=""></span>
-          <span class="lu-tag">류지혁</span>
-        </div>
-        <div class="lu-p" style="left:32%;top:38.0%" aria-label="이재현">
-          <span class="lu-face"><img src="photos/07.jpg" alt=""></span>
-          <span class="lu-tag">이재현</span>
-        </div>
-        <div class="lu-p" style="left:87.5%;top:51.7%" aria-label="디아즈">
-          <span class="lu-face"><img src="photos/00.jpg" alt=""></span>
-          <span class="lu-tag">디아즈</span>
-        </div>
-        <div class="lu-p pitcher" style="left:50%;top:56.6%" aria-label="원태인">
-          <span class="lu-face"><img src="photos/18.jpg" alt=""></span>
-          <span class="lu-tag">원태인</span>
-        </div>
-        <div class="lu-p" style="left:50%;top:81.0%" aria-label="강민호">
-          <span class="lu-face"><img src="photos/47.jpg" alt=""></span>
-          <span class="lu-tag">강민호</span>
-        </div>
-        <div class="lu-dh" role="note" aria-label="지명타자 구자욱">
-          <span class="lu-dh-face"><img src="photos/05_koo.webp" alt=""></span>
-          <span class="lu-dh-pos">지명타자</span>
-          <span class="lu-dh-tag">구자욱</span>
-        </div>
-        </div>
-      </section>
-      <section class="bat-card" id="todayBatting" aria-label="2026 한국시리즈 최종전 1~9번 선발 타순 및 KS 타율" role="table">
-        <div class="bat-title">1~9번 타순 라인업</div>
-        <div class="bat-row head" role="row">
-          <span role="columnheader">타순</span>
-          <span role="columnheader">선수</span>
-          <span class="bat-pos" role="columnheader">포지션</span>
-          <span class="bat-avg" role="columnheader">KS 타율</span>
-        </div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">1</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/58.jpg" alt="" decoding="async"></span><span class="bat-name-txt">김지찬</span></span><span class="bat-pos" role="cell">중견수</span><span class="bat-avg" role="cell">.278</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">2</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/66.jpg" alt="" decoding="async"></span><span class="bat-name-txt">박승규</span></span><span class="bat-pos" role="cell">우익수</span><span class="bat-avg" role="cell">.500</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">3</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/05_koo.webp" alt="" decoding="async"></span><span class="bat-name-txt">구자욱</span></span><span class="bat-pos" role="cell">지명타자</span><span class="bat-avg" role="cell">.500</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">4</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/00.jpg" alt="" decoding="async"></span><span class="bat-name-txt">디아즈</span></span><span class="bat-pos" role="cell">1루수</span><span class="bat-avg" role="cell">.318</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">5</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/34.jpg" alt="" decoding="async"></span><span class="bat-name-txt">최형우</span></span><span class="bat-pos" role="cell">좌익수</span><span class="bat-avg" role="cell">.357</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">6</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/30.jpg" alt="" decoding="async"></span><span class="bat-name-txt">김영웅</span></span><span class="bat-pos" role="cell">3루수</span><span class="bat-avg" role="cell">.412</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">7</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/07.jpg" alt="" decoding="async"></span><span class="bat-name-txt">이재현</span></span><span class="bat-pos" role="cell">유격수</span><span class="bat-avg" role="cell">.176</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">8</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/16.jpg" alt="" decoding="async"></span><span class="bat-name-txt">류지혁</span></span><span class="bat-pos" role="cell">2루수</span><span class="bat-avg" role="cell">.067</span></div>
-        <div class="bat-row" role="row"><span class="bat-no" role="cell">9</span><span class="bat-name" role="cell"><span class="bat-face" aria-hidden="true"><img src="photos/47.jpg" alt="" decoding="async"></span><span class="bat-name-txt">강민호</span></span><span class="bat-pos" role="cell">포수</span><span class="bat-avg" role="cell">.083</span></div>
-      </section>
-    </div>
-
-    <div class="sub-panel" id="spanel-upcoming" data-subgroup="schedule" data-subkey="upcoming">
-      <div class="month-nav" role="group" aria-label="일정 월 선택">
-        <button class="month-arrow" type="button" id="monthPrev" data-month-step="-1" aria-label="이전 달">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <div class="month-center" aria-live="polite">
-          <span class="month-num" id="monthNum">2027.03</span>
-        </div>
-        <button class="month-arrow" type="button" id="monthNext" data-month-step="1" aria-label="다음 달">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-
-      <p class="sched-meta" id="scheduleMonthMeta">2027 KBO 정규시즌 · 삼성 라이온즈 135경기 우선 편성</p>
-      <div class="stack two" id="scheduleStack"></div>
-      <p class="rank-foot" id="scheduleFoot">2027 KBO 정규시즌은 팀당 144경기 중 135경기(2027.03.20~08.29)가 우선 편성됐으며, 미편성 9경기(팀당)는 우천 등으로 취소되는 경기와 함께 추후 편성됩니다. 6월~9월 12일 주말·공휴일 경기와 3~5월 창원 토요일 경기는 18:00 개시, 그 외 개시 시간은 미정입니다. 출처: KBO 보도자료(2026-12-18).</p>
-    </div>
-
-    <div class="sub-panel" id="spanel-recent" data-subgroup="schedule" data-subkey="recent">
-      <div class="month-nav" role="group" aria-label="결과 월 선택">
-        <button class="month-arrow" type="button" id="monthPrevRecent" data-result-month-step="-1" aria-label="이전 달">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        </button>
-        <div class="month-center" aria-live="polite">
-          <span class="month-num" id="monthNumRecent">2026.11</span>
-        </div>
-        <button class="month-arrow" type="button" id="monthNextRecent" data-result-month-step="1" aria-label="다음 달">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-
-      <p class="sched-meta" id="recentMonthMeta">PO 5차전 · KS 1~5차전 · 한국시리즈 우승!</p>
-      <div class="stack two" id="scheduleStackRecent"></div>
-      <p class="rank-foot" id="recentFoot">2026 KBO 포스트시즌(플레이오프 vs KIA 3승 2패 · 한국시리즈 vs KT 4승 1패 우승) 공식 경기 결과입니다. 정규시즌 결과는 추후 추가 예정입니다.</p>
-    </div>
-
-    <div class="sub-panel" id="spanel-rank" data-subgroup="schedule" data-subkey="rank">
-      <div class="seg-tabs rank-tabs" role="tablist" aria-label="순위 구분">
-        <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-rank="team">팀 순위</button>
-        <button class="seg-tab" type="button" role="tab" aria-selected="false" data-rank="player">개인 기록 순위</button>
-      </div>
-
-      <div id="rankpanel-team">
-        <div class="rank-bar">
-          <div class="rank-bar-main">
-            <span class="rank-bar-title">KBO 팀 순위</span>
-            <span class="rank-bar-sub" id="teamRankSub">2026 KBO 최종 순위 · 10개 구단 · 144경기</span>
-          </div>
-          <span class="pill-data" id="teamRankBadge">2026 KBO 최종 순위</span>
-        </div>
-        <div class="rank-table-wrap">
-          <div class="rank-table" id="teamRankTable" role="table" aria-label="2026 KBO 최종 팀 순위"></div>
-        </div>
-        <p class="rank-foot" id="teamRankFoot">2026 KBO 공식 최종 순위입니다. 1·2위 최종 순위는 한국시리즈 결과(삼성 우승)를 반영했으며, 승·패·무·승률·게임차는 정규시즌 기록입니다. 출처: KBO 기록실.</p>
-      </div>
-
-      <div id="rankpanel-player" hidden>
-        <div class="chips" id="rankCatChips" role="tablist" aria-label="개인 기록 종류"></div>
-        <div class="rank-bar">
-          <div class="rank-bar-main">
-            <span class="rank-bar-title" id="rankListTitle">타율 TOP 5</span>
-            <span class="rank-bar-sub" id="rankListSub">2026 정규시즌 최종 기록 · 규정타석 이상</span>
-          </div>
-          <span class="pill-data" id="playerRankBadge">2026 정규시즌 최종 기록</span>
-        </div>
-        <div class="rank-list" id="rankList" aria-label="2026 정규시즌 개인 기록 순위"></div>
-        <p class="rank-foot" id="rankPlayerFoot">2026 KBO 정규시즌 최종 기록입니다. 타율·출루율은 규정타석, 평균자책점은 규정이닝, 승률은 10승 이상 기준이며 같은 기록은 공동 순위로 같은 순위 숫자를 표시합니다. 삼성 라이온즈 소속 선수는 파란색으로 강조했습니다. 출처: KBO 기록실.</p>
-      </div>
-    </div>
-
-    </div>
     </div>
   </section>
 
-  <!-- ================= 4. 뉴스 ================= -->
-  <section class="view" id="view-news" aria-label="뉴스">
-    <div class="page-head">
-      <div class="page-head-main">
-        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          <span>뒤로</span>
-        </button>
-        <h1 class="page-title">뉴스</h1>
-      </div>
-    </div>
-    <div class="news-bar">
-      <div class="list-meta news-meta">
-        <span><strong id="newsCount">—</strong> · <span id="newsSortNote">최신순 정렬</span></span>
-      </div>
-      <div class="news-sort" role="tablist" aria-label="뉴스 정렬">
-        <button class="news-sort-btn active" type="button" role="tab" aria-selected="true" data-nsort="latest"><span class="news-dot" aria-hidden="true"></span>최신순</button>
-        <button class="news-sort-btn" type="button" role="tab" aria-selected="false" data-nsort="views"><span class="news-dot" aria-hidden="true"></span>인기순</button>
-      </div>
-    </div>
-    <div class="news-datebar" id="newsDateBar" role="tablist" aria-label="뉴스 날짜 선택" hidden></div>
-    <div class="news-list" id="newsStack"></div>
-    <p class="rank-foot" id="newsFoot">구글 뉴스·연합뉴스 공개 RSS에서 화보·포토 기사를 빼고 자동으로 모읍니다. 인기순은 조회수 순위가 아니라 구글 뉴스 노출 순서예요.</p>
-  </section>
-
-  <!-- ================= 5. 야구 룰 ================= -->
-  <section class="view" id="view-rules" aria-label="야구 룰">
-    <div class="page-head">
-      <div class="page-head-main">
-        <button class="back-btn" type="button" data-dest-back aria-label="돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          <span>뒤로</span>
-        </button>
-        <h1 class="page-title">야구 룰</h1>
-      </div>
-    </div>
-    <div class="rules-learn" id="ruleLearnPanel">
-      <div class="progress-card">
-        <div class="progress-head">
-          <span class="progress-title">학습 진도</span>
-          <span class="progress-count" id="progressCount">익힌 룰 0 / 93</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-label="학습 진도" aria-valuemin="0" aria-valuemax="93" aria-valuenow="0" id="progressTrack">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <p class="progress-note" id="progressNote">룰 카드를 눌러 설명과 예시 영상을 보고, 익힘을 눌러 표시하세요.</p>
-      </div>
-
-      <div class="controls">
-        <div class="search-wrap">
-          <input class="search-input" id="ruleSearchInput" type="search" placeholder="룰 검색 (예: 병살, 보크, 끝내기, 홈런)" autocomplete="off" enterkeyhint="search" aria-label="룰 검색">
-          <button class="search-clear" id="ruleSearchClear" type="button" aria-label="검색어 지우기" hidden>×</button>
-        </div>
-        <div class="seg-tabs status-seg" id="ruleStatusChips" role="tablist" aria-label="익힘 상태 필터"></div>
-        <div class="chips" id="ruleCatChips" role="tablist" aria-label="카테고리 필터"></div>
-        <div class="list-meta"><span id="ruleListMeta"><strong>93개</strong> 룰</span><span>카드를 눌러 자세히 보기</span></div>
-      </div>
-
-      <div class="rule-grid" id="ruleGrid" style="margin-top:10px"></div>
-      <p class="empty-msg" id="ruleEmptyMsg" hidden>조건에 맞는 룰이 없어요. 검색어나 필터를 바꿔 보세요.</p>
-      <p class="foot-note">KBO 리그 규정·공식야구규칙(2025~2026 개정 반영)을 바탕으로 정리했어요.<br>모든 예시 영상은 유튜브에서 실제로 확인한 공개 영상입니다.<br>기록·용어처럼 글로 배우는 룰은 예시 영상 없이 설명만 담았어요.</p>
-    </div>
-    <button class="learn-link-btn" type="button" id="rulesToQuizBtn">
-      <span>야구 룰 퀴즈 풀러 가기</span>
-      <span class="learn-link-count">익힘 검증 · 실력 테스트</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-  </section>
 </div>
 </div>
 </div>
 
-<!-- ================= Bottom floating glass pill navigation (홈 + 선택한 최대 4개) ================= -->
+<!-- ================= Bottom floating glass capsule navigation (홈 · 팀 · 경기 · 블루존) ================= -->
 <nav class="tabbar" aria-label="주요 메뉴">
   <div class="tabbar-inner" id="tabbarInner"></div>
 </nav>
+<div class="tab-refresh-toast" id="tabRefreshToast" role="status" aria-live="polite"></div>
 
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -7893,15 +7927,11 @@ Show! (Show!) 삼성의 최형우~ Show! (Show!) 삼성의 최형우~
           <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-home-toggle="news"><span class="home-layout-switch-name">최신 소식</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
         </div>
       </div>
-      <div class="settings-divider" role="separator" aria-hidden="true"></div>
-      <div class="settings-section-head">
-        <h3 class="settings-section-title">하단 바 메뉴 (최대 4개)</h3>
-        <span class="nav-count" id="navCount" aria-live="polite">4/4 선택됨</span>
-      </div>
-      <div class="nav-pick-grid" id="navPickGrid" role="group" aria-label="하단 바 메뉴 선택"></div>
-      <p class="nav-pick-hint" id="navPickHint" aria-live="polite"></p>
-      <div class="nav-pick-foot">
-        <button class="nav-reset-btn" type="button" id="navResetBtn">기본값으로</button>
+      <div class="home-layout-panel" id="tabLabelPanel">
+        <h3 class="home-layout-title">하단 바</h3>
+        <div class="home-layout-list" id="tabLabelList" role="group" aria-label="하단 바 표시 설정">
+          <button class="home-layout-switch is-on" type="button" role="switch" aria-checked="true" data-tab-labels-toggle><span class="home-layout-switch-name">하단 바 글자 표시</span><span class="home-layout-switch-track" aria-hidden="true"><span class="home-layout-switch-knob"></span></span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -10813,14 +10843,35 @@ function setView(view) {
 }
 
 function setSongTab(tab) {
+  if (tab !== 'team' && tab !== 'hitters' && tab !== 'pitchers') tab = 'team';
   activeSongTab = tab;
+  /* v51: 응원가 하위 탭도 3단 트랙(블루존 > 응원가 > 팀·타자·투수)의 한 칸 — 셸에 위임 */
+  if (typeof window.hubSetSongsTab === 'function') {
+    window.hubSetSongsTab(tab);
+    return;
+  }
   songTabs.querySelectorAll('.sub-tab').forEach(function (b) {
-    b.classList.toggle('active', b.dataset.songTab === tab);
+    var on = b.dataset.songTab === tab;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   songTabPanels.forEach(function (p) {
-    p.hidden = p.dataset.songTabPanel !== tab;
+    var on = p.dataset.songTabPanel === tab;
+    p.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if ('inert' in p) p.inert = !on;
+    p.hidden = false;
   });
 }
+
+/* v51: 더블탭 새로고침 때 응원가 DOM 을 song_overrides·추가곡 그대로 다시 적용 */
+window.hubReapplySongsData = function () {
+  try {
+    if (lastLoadData) applySongsData(lastLoadData.songs_custom, lastLoadData.song_overrides);
+    if (typeof updateSongBadges === 'function') updateSongBadges();
+    if (typeof syncSongPlayerNumbers === 'function') syncSongPlayerNumbers();
+    if (typeof updateSongIntroCounts === 'function') updateSongIntroCounts();
+  } catch (err) {}
+};
 
 function restoreSongPanel() {
   if (!currentSongPanel) return;
@@ -14581,6 +14632,39 @@ if (homeEmptySettingsBtn) {
 readSavedHomeLayout();
 applyHomeLayout();
 
+/* =========================================================
+   v51 — ⚙️ 설정 '하단 바 글자 표시' 토글
+   - 기본 ON(아이콘 + 글자 홈·팀·경기·블루존) · OFF면 아이콘만 남는 미니멀 캡슐
+   - localStorage 'lions-web-tab-labels' ('1'/'0') 에 저장, 토글 즉시 반영
+   - head 인라인 스크립트가 첫 페인트 전에 data-tab-labels 를 적용해 깜빡임 없음
+   ========================================================= */
+const TAB_LABELS_KEY = 'lions-web-tab-labels';
+function isTabLabelsOn() {
+  return document.documentElement.getAttribute('data-tab-labels') !== 'off';
+}
+function applyTabLabels(on, opts) {
+  const isOn = on !== false;
+  document.documentElement.setAttribute('data-tab-labels', isOn ? 'on' : 'off');
+  document.querySelectorAll('[data-tab-labels-toggle]').forEach(function (b) {
+    b.classList.toggle('is-on', isOn);
+    b.setAttribute('aria-checked', isOn ? 'true' : 'false');
+  });
+  if (opts && opts.persist) {
+    try { localStorage.setItem(TAB_LABELS_KEY, isOn ? '1' : '0'); } catch (err) {}
+  }
+  if (typeof window.hubOnTabLabelsChange === 'function') window.hubOnTabLabelsChange(isOn);
+}
+document.querySelectorAll('[data-tab-labels-toggle]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    applyTabLabels(!isTabLabelsOn(), { persist: true });
+  });
+});
+(function initTabLabels() {
+  let on = true;
+  try { on = localStorage.getItem(TAB_LABELS_KEY) !== '0'; } catch (err) {}
+  applyTabLabels(on, { persist: false });
+})();
+
 /* PWA: 서비스 워커 등록 (상대 경로 → GitHub Pages 프로젝트 경로에서 동작) */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -14604,68 +14688,89 @@ if ('serviceWorker' in navigator) {
   var HERO_SCROLL_PX = 120;
 
   /* =========================================================
-     v50 — 하단 플로팅 캡슐 바: 홈(고정) + 6개 목적지 중 1~4개 선택
-     - localStorage 'lions-web-nav-tabs' 에 JSON 배열로 저장
-     - 읽을 때 손상·중복·개수 오류면 기본값(선수단·응원가·경기·순위·퀴즈)으로 안전하게 복구
+     v51 (v5.8) — 고정 4탭 구조: 홈 · 팀 · 경기 · 블루존
+     - 팀: 선수단 | 뉴스 · 경기: 경기·순위 | 야구 룰 · 블루존: 응원가 | 퀴즈
+     - 3단 가로 트랙: 메인(4탭) > 부모 서브탭(2) > 하위 서브탭(2~4)
+     - 하단 바는 4탭 고정 (사용자 선택 메뉴 없음 · 글자 표시만 설정에서 ON/OFF)
      ========================================================= */
-  var ALL_DESTS = ['roster', 'songs', 'schedule', 'quiz', 'news', 'rules'];
-  var DEFAULT_NAV_TABS = ['roster', 'songs', 'schedule', 'quiz'];
-  var NAV_MIN = 1;
-  var NAV_MAX = 4;
-  var NAV_KEY = 'lions-web-nav-tabs';
+  var NAV_TABS = ['home', 'team', 'games', 'bluezone'];
   var DEST_META = {
-    roster:   { label: '선수단' },
-    songs:    { label: '응원가' },
-    schedule: { label: '경기·순위' },
-    quiz:     { label: '퀴즈' },
-    news:     { label: '뉴스' },
-    rules:    { label: '야구 룰' }
+    home:     { label: '홈' },
+    team:     { label: '팀' },
+    games:    { label: '경기' },
+    bluezone: { label: '블루존' }
   };
-  /* 하단 아이콘(24×24 라인) — active 일 때 닫힌 도형만 은은하게 채운다(fill).
-     열린 획 경로에는 fill="none" 을 박아 자동 닫힘으로 인한 가로 이음매를 막는다. */
+  /* 홈 아이콘은 fill="none" 단일 닫힌 하우스 패스 (활성 시 가로 이음매 방지) */
   var NAV_ICONS = {
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1V10.5Z"/>',
-    roster: '<path d="M8 4 4 6.5l1.5 4L8 9.7V20h8V9.7l2.5.8L20 6.5 16 4c0 1.6-1.8 2.6-4 2.6S8 5.6 8 4Z"/>',
-    songs: '<path d="M9 18V5.6l10-2.2V16" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.8" r="2.5"/>',
-    schedule: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4" fill="none"/>',
-    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.6-1.5 1.1-1.5 2.1" fill="none"/><path d="M12 17.2v.01" fill="none"/>',
-    news: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5" fill="none"/>',
-    rules: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" fill="none"/><path d="M9 8h6M9 11.5h4" fill="none"/>'
+    team: '<circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5v-1.3a4.2 4.2 0 0 1 4.2-4.2h4a4.2 4.2 0 0 1 4.2 4.2v1.3"/><path d="M16 4.9a3.4 3.4 0 0 1 0 6.2"/><path d="M17.6 14.2a4.2 4.2 0 0 1 3.6 4.2v1.1"/>',
+    games: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    bluezone: '<path d="M9 18V5.6l10-2.2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.8" r="2.5"/>'
   };
-  function normalizeNavTabs(v) {
-    if (!Array.isArray(v)) return null;
-    if (v.length < NAV_MIN || v.length > NAV_MAX) return null;
-    var seen = {};
-    for (var i = 0; i < v.length; i++) {
-      var x = v[i];
-      if (typeof x !== 'string' || ALL_DESTS.indexOf(x) < 0 || seen[x]) return null;
-      seen[x] = true;
+  /* 6개 홈 빠른 카드 → 정확한 부모 탭 + 서브탭 + 하위 탭 */
+  var DEST_ROUTE = {
+    roster:   { tab: 'team',     primary: 'roster',   group: 'roster',   key: 'players' },
+    news:     { tab: 'team',     primary: 'news' },
+    schedule: { tab: 'games',    primary: 'schedule', group: 'schedule', key: 'today' },
+    rules:    { tab: 'games',    primary: 'rules' },
+    songs:    { tab: 'bluezone', primary: 'songs',    group: 'songs',    key: 'team' },
+    quiz:     { tab: 'bluezone', primary: 'quiz',     group: 'quiz',     key: 'player' }
+  };
+  /* 예전 해시·호출 호환 (#roster, #songs, #schedule, #quiz, #news, #rules) */
+  var LEGACY_TAB_ALIAS = {
+    roster:   { tab: 'team',     primary: 'roster' },
+    news:     { tab: 'team',     primary: 'news' },
+    schedule: { tab: 'games',    primary: 'schedule' },
+    rules:    { tab: 'games',    primary: 'rules' },
+    songs:    { tab: 'bluezone', primary: 'songs' },
+    quiz:     { tab: 'bluezone', primary: 'quiz' }
+  };
+
+  var PRIMARY = {
+    team: {
+      keys: ['roster', 'news'], stateKey: 'teamTab', btnSel: '[data-ttab]', btnData: 'ttab',
+      viewportId: 'teamViewport', trackId: 'teamTrack',
+      panel: function (k) { return $('teampanel-' + k); },
+      set: function (k, o) { setPrimaryTab('team', k, o); }
+    },
+    games: {
+      keys: ['schedule', 'rules'], stateKey: 'gamesTab', btnSel: '[data-gtab]', btnData: 'gtab',
+      viewportId: 'gamesViewport', trackId: 'gamesTrack',
+      panel: function (k) { return $('gamespanel-' + k); },
+      set: function (k, o) { setPrimaryTab('games', k, o); }
+    },
+    bluezone: {
+      keys: ['songs', 'quiz'], stateKey: 'bluezoneTab', btnSel: '[data-btab]', btnData: 'btab',
+      viewportId: 'bzViewport', trackId: 'bzTrack',
+      panel: function (k) { return $('bzpanel-' + k); },
+      set: function (k, o) { setPrimaryTab('bluezone', k, o); }
     }
-    return ALL_DESTS.filter(function (d) { return seen[d]; });
+  };
+  var GROUP_PARENT = { roster: 'team', songs: 'bluezone', schedule: 'games', quiz: 'bluezone' };
+
+  function innerGroupOfPrimary(tabName, key) {
+    if (tabName === 'team' && key === 'roster') return 'roster';
+    if (tabName === 'games' && key === 'schedule') return 'schedule';
+    if (tabName === 'bluezone' && key === 'songs') return 'songs';
+    if (tabName === 'bluezone' && key === 'quiz') return 'quiz';
+    return null;
   }
-  function readSavedNavTabs() {
-    try {
-      var raw = localStorage.getItem(NAV_KEY);
-      if (!raw) return DEFAULT_NAV_TABS.slice();
-      return normalizeNavTabs(JSON.parse(raw)) || DEFAULT_NAV_TABS.slice();
-    } catch (err) { return DEFAULT_NAV_TABS.slice(); }
-  }
-  function saveNavTabs(tabs) {
-    try { localStorage.setItem(NAV_KEY, JSON.stringify(tabs)); } catch (err) {}
-  }
-  var TAB_ORDER = ['home'].concat(DEFAULT_NAV_TABS);
+  function isScheduleActive() { return state.tab === 'games' && state.gamesTab === 'schedule'; }
+  function isRulesActive() { return state.tab === 'games' && state.gamesTab === 'rules'; }
+  function isNewsActive() { return state.tab === 'team' && state.teamTab === 'news'; }
+  function isScheduleRecentActive() { return isScheduleActive() && state.scheduleTab === 'recent'; }
 
   /* =========================================================
-     탭 상태 저장·복원 — URL 해시(#news, #schedule/recent, #roster/songs, #rules/quiz …) +
-     sessionStorage. history.replaceState 로 히스토리를 쌓지 않고 주소만 갱신한다.
-     · 해시가 비어 있는 첫 방문: 기본값(home)
-     · 같은 탭 세션의 새로고침(F5·당겨서 새로고침): 해시/세션의 직전 탭·하위 탭·정렬 복원
+     상태 — URL 해시(#team/roster/players, #games/schedule/recent?rm=2026.10 …) +
+     sessionStorage 에 저장·복원. history.replaceState 로 히스토리를 쌓지 않는다.
      ========================================================= */
   var state = {
     tab: 'home',
-    returnTab: 'home',
-    navTabs: readSavedNavTabs(),
+    teamTab: 'roster',
+    gamesTab: 'schedule',
+    bluezoneTab: 'songs',
     rosterTab: 'players',
+    songsTab: 'team',
     scheduleTab: 'today',
     scheduleMonth: '2027.03',
     resultMonth: '2026.11',
@@ -14678,11 +14783,10 @@ if ('serviceWorker' in navigator) {
   var DEFAULT_MONTH = '2027.03';
   var DEFAULT_RESULT_MONTH = '2026.11';
   var DEFAULT_STATE = {
-    tab: 'home', rosterTab: 'players', scheduleTab: 'today', scheduleMonth: DEFAULT_MONTH,
-    resultMonth: DEFAULT_RESULT_MONTH,
-    rankMode: 'team', rankCat: 'avg', newsSort: 'latest', quizTab: 'player'
+    tab: 'home', teamTab: 'roster', gamesTab: 'schedule', bluezoneTab: 'songs',
+    rosterTab: 'players', songsTab: 'team', scheduleTab: 'today', scheduleMonth: DEFAULT_MONTH,
+    resultMonth: DEFAULT_RESULT_MONTH, rankMode: 'team', rankCat: 'avg', newsSort: 'latest', quizTab: 'player'
   };
-  TAB_ORDER = ['home'].concat(state.navTabs);
   var RANK_CAT_KEYS = ['avg', 'hr', 'rbi', 'hits', 'sb', 'obp', 'era', 'wins', 'so', 'sv', 'hld', 'wprate'];
   var suppressPersist = false;
 
@@ -14698,9 +14802,20 @@ if ('serviceWorker' in navigator) {
   function sanitizeState(raw) {
     var out = {};
     if (!raw || typeof raw !== 'object') return out;
-    if (typeof raw.tab === 'string' && (raw.tab === 'home' || ALL_DESTS.indexOf(raw.tab) !== -1)) out.tab = raw.tab;
-    if (typeof raw.rosterTab === 'string' && SUBTABS.roster.keys.indexOf(raw.rosterTab) !== -1) out.rosterTab = raw.rosterTab;
-    if (typeof raw.scheduleTab === 'string' && SUBTABS.schedule.keys.indexOf(raw.scheduleTab) !== -1) out.scheduleTab = raw.scheduleTab;
+    var tab = raw.tab;
+    if (tab === 'roster') { out.tab = 'team'; if (!raw.teamTab) out.teamTab = 'roster'; }
+    else if (tab === 'news') { out.tab = 'team'; if (!raw.teamTab) out.teamTab = 'news'; }
+    else if (tab === 'schedule') { out.tab = 'games'; if (!raw.gamesTab) out.gamesTab = 'schedule'; }
+    else if (tab === 'rules') { out.tab = 'games'; if (!raw.gamesTab) out.gamesTab = 'rules'; }
+    else if (tab === 'songs') { out.tab = 'bluezone'; if (!raw.bluezoneTab) out.bluezoneTab = 'songs'; }
+    else if (tab === 'quiz') { out.tab = 'bluezone'; if (!raw.bluezoneTab) out.bluezoneTab = 'quiz'; }
+    else if (typeof tab === 'string' && NAV_TABS.indexOf(tab) !== -1) out.tab = tab;
+    if (raw.teamTab === 'roster' || raw.teamTab === 'news') out.teamTab = raw.teamTab;
+    if (raw.gamesTab === 'schedule' || raw.gamesTab === 'rules') out.gamesTab = raw.gamesTab;
+    if (raw.bluezoneTab === 'songs' || raw.bluezoneTab === 'quiz') out.bluezoneTab = raw.bluezoneTab;
+    if (raw.rosterTab === 'players' || raw.rosterTab === 'entry') out.rosterTab = raw.rosterTab;
+    if (raw.songsTab === 'team' || raw.songsTab === 'hitters' || raw.songsTab === 'pitchers') out.songsTab = raw.songsTab;
+    if (raw.scheduleTab === 'today' || raw.scheduleTab === 'upcoming' || raw.scheduleTab === 'recent' || raw.scheduleTab === 'rank') out.scheduleTab = raw.scheduleTab;
     if (raw.quizTab === 'player' || raw.quizTab === 'rules') out.quizTab = raw.quizTab;
     if (typeof raw.scheduleMonth === 'string' && MONTHS.indexOf(raw.scheduleMonth) !== -1) out.scheduleMonth = raw.scheduleMonth;
     if (typeof raw.resultMonth === 'string' && RESULT_MONTHS.indexOf(raw.resultMonth) !== -1) out.resultMonth = raw.resultMonth;
@@ -14712,28 +14827,29 @@ if ('serviceWorker' in navigator) {
 
   function stateToHash(s) {
     var parts = [s.tab];
-    if (s.tab === 'roster') {
-      if (s.rosterTab !== 'players') parts.push(s.rosterTab);
-    } else if (s.tab === 'schedule') {
-      if (s.scheduleTab !== 'today') parts.push(s.scheduleTab);
-      if (s.scheduleTab === 'rank' && s.rankMode === 'player') parts.push('player');
-    } else if (s.tab === 'news') {
-      if (s.newsSort === 'views') parts.push('views');
-    } else if (s.tab === 'quiz') {
-      if (s.quizTab === 'rules') parts.push('rules');
+    var q = [];
+    if (s.tab === 'team') {
+      parts.push(s.teamTab);
+      if (s.teamTab === 'roster') parts.push(s.rosterTab === 'entry' ? 'entry' : 'players');
+      else if (s.teamTab === 'news' && s.newsSort === 'views') parts.push('views');
+    } else if (s.tab === 'games') {
+      parts.push(s.gamesTab);
+      if (s.gamesTab === 'schedule') {
+        parts.push(s.scheduleTab);
+        if (s.scheduleTab === 'rank' && s.rankMode === 'player') parts.push('player');
+        if (s.scheduleMonth && s.scheduleMonth !== DEFAULT_MONTH) q.push('m=' + encodeURIComponent(s.scheduleMonth));
+        if (s.resultMonth && s.resultMonth !== DEFAULT_RESULT_MONTH) q.push('rm=' + encodeURIComponent(s.resultMonth));
+      }
+    } else if (s.tab === 'bluezone') {
+      parts.push(s.bluezoneTab);
+      if (s.bluezoneTab === 'songs') parts.push(s.songsTab);
+      else parts.push(s.quizTab === 'rules' ? 'rules' : 'player');
     }
     var h = '#' + parts.join('/');
-    if (s.tab === 'schedule') {
-      var q = [];
-      if (s.scheduleMonth && s.scheduleMonth !== DEFAULT_MONTH) q.push('m=' + encodeURIComponent(s.scheduleMonth));
-      if (s.resultMonth && s.resultMonth !== DEFAULT_RESULT_MONTH) q.push('rm=' + encodeURIComponent(s.resultMonth));
-      if (q.length) h += '?' + q.join('&');
-    }
+    if (q.length) h += '?' + q.join('&');
     return h;
   }
 
-  /* 해시는 해당 탭의 하위 상태까지 명시한 것으로 본다 (빠지면 기본값).
-     해시에 담기지 않는 값(다른 탭의 하위 탭·rankMode 등)은 세션 값을 그대로 둔다. */
   function parseHash(rawHash) {
     var raw = String(rawHash || '').replace(/^#/, '');
     if (!raw) return null;
@@ -14744,30 +14860,73 @@ if ('serviceWorker' in navigator) {
       try { return decodeURIComponent(x); } catch (e) { return x; }
     });
     if (!segs.length) return null;
-    var tab = segs[0].toLowerCase();
-    if (tab !== 'home' && ALL_DESTS.indexOf(tab) === -1) return null;
-    /* v50 이전 북마크 호환: #roster/songs → 응원가 탭 · #roster/quiz → 퀴즈(선수) · #rules/quiz → 퀴즈(야구 룰) */
-    if (tab === 'roster' && segs[1] === 'songs') return { tab: 'songs' };
-    if (tab === 'roster' && segs[1] === 'quiz') return { tab: 'quiz', quizTab: 'player' };
-    if (tab === 'rules' && segs[1] === 'quiz') return { tab: 'quiz', quizTab: 'rules' };
-    var out = { tab: tab };
-    if (tab === 'roster') {
-      out.rosterTab = (segs[1] === 'entry') ? 'entry' : 'players';
-    } else if (tab === 'quiz') {
-      out.quizTab = (segs[1] === 'rules') ? 'rules' : 'player';
-    } else if (tab === 'schedule') {
-      var st = (segs[1] === 'upcoming' || segs[1] === 'recent' || segs[1] === 'rank') ? segs[1] : 'today';
-      out.scheduleTab = st;
-      if (st === 'rank') out.rankMode = (segs[2] === 'player') ? 'player' : 'team';
-      var mm = /(?:^|&)m=([^&]*)/.exec(query);
-      var month = mm ? decodeURIComponent(mm[1]) : '';
-      out.scheduleMonth = MONTHS.indexOf(month) !== -1 ? month : DEFAULT_MONTH;
-      var rm = /(?:^|&)rm=([^&]*)/.exec(query);
-      var rmonth = rm ? decodeURIComponent(rm[1]) : '';
-      out.resultMonth = RESULT_MONTHS.indexOf(rmonth) !== -1 ? rmonth : DEFAULT_RESULT_MONTH;
-    } else if (tab === 'news') {
-      out.newsSort = (segs[1] === 'views') ? 'views' : 'latest';
+    var head = segs[0].toLowerCase();
+    var out = null;
+
+    /* ---- 새 구조 해시 ---- */
+    if (head === 'home') return { tab: 'home' };
+    if (head === 'team') {
+      var tt = segs[1] === 'news' ? 'news' : 'roster';
+      out = { tab: 'team', teamTab: tt };
+      if (tt === 'roster') out.rosterTab = (segs[2] === 'entry') ? 'entry' : 'players';
+      else out.newsSort = (segs[2] === 'views') ? 'views' : 'latest';
+      return out;
     }
+    if (head === 'games') {
+      var gt = segs[1] === 'rules' ? 'rules' : 'schedule';
+      out = { tab: 'games', gamesTab: gt };
+      if (gt === 'schedule') parseScheduleParts(segs, query, out, 2);
+      return out;
+    }
+    if (head === 'bluezone') {
+      var bt = segs[1] === 'quiz' ? 'quiz' : 'songs';
+      out = { tab: 'bluezone', bluezoneTab: bt };
+      if (bt === 'songs') out.songsTab = (segs[2] === 'hitters' || segs[2] === 'pitchers') ? segs[2] : 'team';
+      else out.quizTab = (segs[2] === 'rules') ? 'rules' : 'player';
+      return out;
+    }
+
+    /* ---- 예전 해시 호환 ---- */
+    if (head === 'roster') {
+      if (segs[1] === 'songs') return { tab: 'bluezone', bluezoneTab: 'songs', songsTab: 'team' };
+      if (segs[1] === 'quiz') return { tab: 'bluezone', bluezoneTab: 'quiz', quizTab: 'player' };
+      return { tab: 'team', teamTab: 'roster', rosterTab: (segs[1] === 'entry') ? 'entry' : 'players' };
+    }
+    if (head === 'songs') {
+      return { tab: 'bluezone', bluezoneTab: 'songs', songsTab: (segs[1] === 'hitters' || segs[1] === 'pitchers') ? segs[1] : 'team' };
+    }
+    if (head === 'schedule') {
+      out = { tab: 'games', gamesTab: 'schedule' };
+      parseScheduleParts(segs, query, out, 1);
+      return out;
+    }
+    if (head === 'quiz') {
+      return { tab: 'bluezone', bluezoneTab: 'quiz', quizTab: (segs[1] === 'rules') ? 'rules' : 'player' };
+    }
+    if (head === 'news') {
+      return { tab: 'team', teamTab: 'news', newsSort: (segs[1] === 'views') ? 'views' : 'latest' };
+    }
+    if (head === 'rules') {
+      if (segs[1] === 'quiz') return { tab: 'bluezone', bluezoneTab: 'quiz', quizTab: 'rules' };
+      return { tab: 'games', gamesTab: 'rules' };
+    }
+    return null;
+  }
+
+  function parseScheduleParts(segs, query, out, off) {
+    var base = (typeof off === 'number') ? off : 1;
+    var stSeg = segs[base];
+    var st = (stSeg === 'upcoming' || stSeg === 'recent' || stSeg === 'rank') ? stSeg : 'today';
+    out.scheduleTab = st;
+    out.scheduleMonth = DEFAULT_MONTH;
+    out.resultMonth = DEFAULT_RESULT_MONTH;
+    if (st === 'rank') out.rankMode = (segs[base + 1] === 'player') ? 'player' : 'team';
+    var mm = /(?:^|&)m=([^&]*)/.exec(query || '');
+    var month = mm ? decodeURIComponent(mm[1]) : '';
+    out.scheduleMonth = MONTHS.indexOf(month) !== -1 ? month : DEFAULT_MONTH;
+    var rm = /(?:^|&)rm=([^&]*)/.exec(query || '');
+    var rmonth = rm ? decodeURIComponent(rm[1]) : '';
+    out.resultMonth = RESULT_MONTHS.indexOf(rmonth) !== -1 ? rmonth : DEFAULT_RESULT_MONTH;
     return out;
   }
 
@@ -14805,7 +14964,7 @@ if ('serviceWorker' in navigator) {
     return w;
   }
 
-  /* ---------- 높이 동기화 (현재 탭 높이에 view-viewport 높이를 맞춤) ---------- */
+  /* ---------- 높이 동기화 (3단 트랙: 하위 > 부모 서브탭 > 메인 뷰) ---------- */
   function rectHeight(el) {
     if (!el) return 0;
     if (typeof el.getBoundingClientRect === 'function') {
@@ -14819,21 +14978,85 @@ if ('serviceWorker' in navigator) {
 
   function setViewportHeightPx(px, animate) {
     if (!viewViewportEl || !viewViewportEl.style) return;
+    var p = Math.max(0, Math.round(px * 10) / 10);
+    if (Math.abs((viewViewportEl._hTarget || -1) - p) < 0.25 && viewViewportEl.style.height) return;
+    viewViewportEl._hTarget = p;
     viewViewportEl.style.transition = (animate && !prefersReducedMotion()) ? '' : 'none';
-    viewViewportEl.style.height = Math.max(0, Math.round(px * 10) / 10) + 'px';
+    viewViewportEl.style.height = p + 'px';
   }
 
-  function navOrder() { return ['home'].concat(state.navTabs); }
-  function trackOrder() { return navOrder().concat(ALL_DESTS.filter(function (d) { return state.navTabs.indexOf(d) < 0; })); }
-  function trackIndex(name) { return trackOrder().indexOf(name); }
-
-  function setMainViewportHeight(idx, animate) {
-    var order = trackOrder();
-    var hs = order.map(viewHeight);
-    if (!hs.some(function (h) { return h > 0; })) return;
-    var h = hs[idx] || Math.max.apply(null, hs);
-    setViewportHeightPx(h, animate);
+  function setHeightEl(el, px, animate) {
+    if (!el || !el.style) return;
+    var p = Math.max(0, Math.round(px * 10) / 10);
+    if (Math.abs((el._hTarget || -1) - p) < 0.25 && el.style.height) return;
+    el._hTarget = p;
+    el.style.transition = (animate && !prefersReducedMotion()) ? '' : 'none';
+    el.style.height = p + 'px';
   }
+
+  function activeInnerNatural(group) {
+    var conf = SUBTABS[group];
+    if (!conf) return 0;
+    var key = state[conf.stateKey];
+    var p = conf.panel(key);
+    return rectHeight(p);
+  }
+
+  function targetPrimaryHeight(tabName) {
+    var conf = PRIMARY[tabName];
+    if (!conf) return 0;
+    var key = state[conf.stateKey];
+    var panel = conf.panel(key);
+    if (!panel) return 0;
+    var h = rectHeight(panel);
+    var g = innerGroupOfPrimary(tabName, key);
+    if (g && SUBTABS[g]) {
+      var vp = $(SUBTABS[g].viewportId);
+      var cur = rectHeight(vp);
+      var target = activeInnerNatural(g);
+      if (target > 0 && cur >= 0) h = h - cur + target;
+    }
+    return h;
+  }
+
+  /* 현재 state 에 맞춰 하위 → 부모 → 메인 순서로 높이를 맞춘다.
+     (트랜지션 중에도 rect - 현재 + 목표 델타 방식이라 목표값이 흔들리지 않는다) */
+  function applyAllHeights(animate) {
+    var anim = Boolean(animate) && !prefersReducedMotion();
+    Object.keys(SUBTABS).forEach(function (g) {
+      var conf = SUBTABS[g];
+      var vp = $(conf.viewportId);
+      if (!vp) return;
+      var h = activeInnerNatural(g);
+      if (h > 0) setHeightEl(vp, h, anim);
+    });
+    Object.keys(PRIMARY).forEach(function (t) {
+      var conf = PRIMARY[t];
+      var vp = $(conf.viewportId);
+      if (!vp) return;
+      var h = targetPrimaryHeight(t);
+      if (h > 0) setHeightEl(vp, h, anim);
+    });
+    if (viewViewportEl) {
+      var v = viewEl(state.tab);
+      var mh = rectHeight(v);
+      var pconf = PRIMARY[state.tab];
+      if (pconf) {
+        var pvp = $(pconf.viewportId);
+        var curP = rectHeight(pvp);
+        var targetP = targetPrimaryHeight(state.tab);
+        if (targetP > 0) mh = mh - curP + targetP;
+      }
+      if (mh > 0) setViewportHeightPx(mh, anim);
+    }
+  }
+
+  /* 기존 호출부 호환 (인덱스 인자는 무시하고 현재 state 기준으로 전체 높이를 다시 맞춘다) */
+  function setMainViewportHeight(idx, animate) { applyAllHeights(animate); }
+  function setSubViewportHeight(conf, idx, animate) { applyAllHeights(animate); }
+
+  function trackIndex(name) { return NAV_TABS.indexOf(name); }
+  function navOrder() { return NAV_TABS.slice(); }
 
   /* ---------- 트랙 변환 ---------- */
   function pctTransform(idx, dx) {
@@ -14867,22 +15090,28 @@ if ('serviceWorker' in navigator) {
 
   var SUBTABS = {
     roster: {
-      viewKey: 'roster', keys: ['players', 'entry'], stateKey: 'rosterTab',
-      btnSel: '[data-rtab]', btnData: 'rtab', viewportId: 'rsubViewport', trackId: 'rsubTrack',
+      keys: ['players', 'entry'], stateKey: 'rosterTab', btnSel: '[data-rtab]', btnData: 'rtab',
+      viewportId: 'rsubViewport', trackId: 'rsubTrack',
       panel: function (k) { return $('rpanel-' + k); },
       set: function (k, o) { setRosterTab(k, o); }
     },
-    quiz: {
-      viewKey: 'quiz', keys: ['player', 'rules'], stateKey: 'quizTab',
-      btnSel: '[data-qztab]', btnData: 'qztab', viewportId: 'qzsubViewport', trackId: 'qzsubTrack',
-      panel: function (k) { return $('qzpanel-' + k); },
-      set: function (k, o) { setQuizTab(k, o); }
+    songs: {
+      keys: ['team', 'hitters', 'pitchers'], stateKey: 'songsTab', btnSel: '[data-song-tab]', btnData: 'songTab',
+      viewportId: 'sgsubViewport', trackId: 'sgsubTrack',
+      panel: function (k) { return $('songTab' + ({ team: 'Team', hitters: 'Hitters', pitchers: 'Pitchers' }[k] || 'Team')); },
+      set: function (k, o) { if (typeof window.hubSetSongsTab === 'function') window.hubSetSongsTab(k, o); }
     },
     schedule: {
-      viewKey: 'schedule', keys: ['today', 'upcoming', 'recent', 'rank'], stateKey: 'scheduleTab',
-      btnSel: '[data-stab]', btnData: 'stab', viewportId: 'ssubViewport', trackId: 'ssubTrack',
+      keys: ['today', 'upcoming', 'recent', 'rank'], stateKey: 'scheduleTab', btnSel: '[data-stab]', btnData: 'stab',
+      viewportId: 'ssubViewport', trackId: 'ssubTrack',
       panel: function (k) { return $('spanel-' + k); },
       set: function (k, o) { setScheduleTab(k, o); }
+    },
+    quiz: {
+      keys: ['player', 'rules'], stateKey: 'quizTab', btnSel: '[data-qztab]', btnData: 'qztab',
+      viewportId: 'qzsubViewport', trackId: 'qzsubTrack',
+      panel: function (k) { return $('qzpanel-' + k); },
+      set: function (k, o) { setQuizTab(k, o); }
     }
   };
 
@@ -14892,21 +15121,20 @@ if ('serviceWorker' in navigator) {
     return (typeof w === 'number' && w > 0) ? w : trackPanelWidth();
   }
 
-  /* ---------- v40: 서브탭 세그먼트 바 슬라이딩 인디케이터 ----------
-     본문 sub-track 이 손가락을 1:1 로 따라가는 동안 세그먼트 바의 활성 칸(.seg-indicator)도
-     같은 진행률(pos = idx - dx / subW)로 버튼 사이를 1:1 로 따라간다.
-     탭 클릭·스와이프 완료 시에는 sub-track 과 같은 260ms cubic-bezier(0.22, 1, 0.36, 1)로 안착.
-     글자는 두 겹(.seg-tab 원문 = --seg-text · ::after = --seg-active-ink)이고,
-     인디케이터가 덮은 구간만 --seg-clip-l/r px 로 clip-path inset 해서 어느 순간에도 대비를 지킨다. */
+  /* ---------- v40: 서브탭 세그먼트 바 슬라이딩 인디케이터 ---------- */
   var segRafAsync = null;
   function segRafIsAsync() {
-    /* quickjs 테스트 스텁은 rAF 를 동기 호출하므로 그때는 애니메이션 없이 최종 위치로 바로 맞춘다 */
     if (segRafAsync === null) {
       var ran = false;
       try { requestAnimationFrame(function () { ran = true; }); } catch (e) { ran = true; }
       segRafAsync = !ran;
     }
     return segRafAsync;
+  }
+
+  function segConfs() {
+    return Object.keys(SUBTABS).map(function (g) { return SUBTABS[g]; })
+      .concat(Object.keys(PRIMARY).map(function (t) { return PRIMARY[t]; }));
   }
 
   function segBarOf(conf) {
@@ -14928,11 +15156,9 @@ if ('serviceWorker' in navigator) {
     return out;
   }
 
-  /* 활성 글자 겹(::after content: attr(data-seg-label))에 쓸 원문 라벨을 버튼마다 붙인다.
-     aria-label 도 같은 값으로 둬 보조기기가 원문을 한 번만 읽게 한다(textContent 는 그대로) */
   function initSegLabels() {
-    Object.keys(SUBTABS).forEach(function (g) {
-      var bar = segBarOf(SUBTABS[g]);
+    segConfs().forEach(function (conf) {
+      var bar = segBarOf(conf);
       if (!bar) return;
       segChildrenOf(bar, 'seg-tab').forEach(function (btn) {
         if (btn.getAttribute('data-seg-label') !== null) return;
@@ -14953,7 +15179,6 @@ if ('serviceWorker' in navigator) {
       var b = btns[i];
       var left = b.offsetLeft, w = b.offsetWidth;
       if (typeof left !== 'number' || typeof w !== 'number' || !(w > 0)) {
-        /* offsetLeft/Width 를 못 읽는 환경(헤드리스 DOM 등)에서는 경계 사각형으로 계산 */
         var rr = (typeof b.getBoundingClientRect === 'function') ? b.getBoundingClientRect() : null;
         var br = (typeof bar.getBoundingClientRect === 'function') ? bar.getBoundingClientRect() : null;
         if (rr && br && rr.width > 0) {
@@ -14968,7 +15193,6 @@ if ('serviceWorker' in navigator) {
     return boxes;
   }
 
-  /* 인디케이터 [x, x+w] 가 각 버튼을 덮은 구간을 --seg-clip-l / --seg-clip-r px 로 설정 */
   function setSegClips(conf, x, w) {
     var bar = segBarOf(conf);
     var geo = segGeometry(conf);
@@ -14987,8 +15211,6 @@ if ('serviceWorker' in navigator) {
     }
   }
 
-  /* 탭 클릭·스와이프 완료 뒤 CSS transition 으로 미끄러지는 동안, 실제 그려지는 인디케이터 위치를
-     매 프레임 읽어 글자 clip 을 같은 위치로 따라 붙인다(같은 260ms · 같은 easing) */
   function followSegClip(conf) {
     var token = { on: true };
     conf._segClipToken = token;
@@ -15004,7 +15226,7 @@ if ('serviceWorker' in navigator) {
       var xLocal = ir.left - br.left - (bar.clientLeft || 0) + (bar.scrollLeft || 0);
       setSegClips(conf, xLocal, ir.width);
       frames++;
-      if (frames < 60) requestAnimationFrame(step);
+      if (frames < 70) requestAnimationFrame(step);
       else conf._segClipToken = null;
     }
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(step);
@@ -15040,34 +15262,24 @@ if ('serviceWorker' in navigator) {
     if (!trackEl) return;
     trackEl.style.transition = (animate && !prefersReducedMotion()) ? '' : 'none';
     trackEl.style.transform = pctTransform(idx, dx);
-    /* v40: 본문 트랙과 같은 진행률로 세그먼트 슬라이딩 인디케이터도 함께 이동 */
     var subW = subViewportWidth(conf);
     var pos = idx - (dx && subW > 0 ? dx / subW : 0);
     applySegIndicator(conf, pos, Boolean(animate), Boolean(dx));
   }
 
-  function panelHeight(el) { return rectHeight(el); }
-
-  function setSubViewportHeight(conf, idx, animate) {
-    var vp = conf ? $(conf.viewportId) : null;
-    if (!vp || !vp.style) return;
-    var hs = conf.keys.map(function (k) { return panelHeight(conf.panel(k)); });
-    if (!hs.some(function (h) { return h > 0; })) return;
-    var h = hs[idx] || Math.max.apply(null, hs);
-    var oldH = panelHeight(vp);
-    if (Math.abs(h - oldH) < 0.5) {
-      if (state.tab === conf.viewKey) setMainViewportHeight(trackIndex(conf.viewKey), Boolean(animate));
-      return;
-    }
-    /* 활성 탭이면 메인 view-viewport 높이도 같은 시간에 맞춰 함께 늘리고 줄인다 */
-    if (state.tab === conf.viewKey && oldH > 0) {
-      var curViewH = viewHeight(conf.viewKey);
-      if (curViewH > 0) setViewportHeightPx(curViewH - oldH + h, Boolean(animate));
-    }
-    var canAnimate = Boolean(animate) && !prefersReducedMotion();
-    vp.style.transition = canAnimate ? '' : 'none';
-    vp.style.height = h + 'px';
+  function movePrimaryTrack(tabName, idx, dx, animate) {
+    var conf = PRIMARY[tabName];
+    if (!conf) return;
+    var trackEl = $(conf.trackId);
+    if (!trackEl) return;
+    trackEl.style.transition = (animate && !prefersReducedMotion()) ? '' : 'none';
+    trackEl.style.transform = pctTransform(idx, dx);
+    var w = subViewportWidth(conf);
+    var pos = idx - (dx && w > 0 ? dx / w : 0);
+    applySegIndicator(conf, pos, Boolean(animate), Boolean(dx));
   }
+
+  function panelHeight(el) { return rectHeight(el); }
 
   function scrollTabIntoView(btn) {
     if (!btn) return;
@@ -15088,7 +15300,7 @@ if ('serviceWorker' in navigator) {
   function layoutSubGroup(group, key, animate) {
     var conf = SUBTABS[group];
     if (!conf) return;
-    conf._segGeo = null;   /* v40: 레이아웃·리사이즈마다 세그먼트 버튼 위치를 다시 잰다 */
+    conf._segGeo = null;
     var idx = Math.max(0, conf.keys.indexOf(key));
     var activeBtn = null;
     document.querySelectorAll(conf.btnSel).forEach(function (b) {
@@ -15105,7 +15317,29 @@ if ('serviceWorker' in navigator) {
       if ('inert' in p) p.inert = !on;
     });
     moveSubTrack(conf, idx, 0, animate);
-    setSubViewportHeight(conf, idx, animate);
+    scrollTabIntoView(activeBtn);
+  }
+
+  function layoutPrimary(tabName, key, animate) {
+    var conf = PRIMARY[tabName];
+    if (!conf) return;
+    conf._segGeo = null;
+    var idx = Math.max(0, conf.keys.indexOf(key));
+    var activeBtn = null;
+    document.querySelectorAll(conf.btnSel).forEach(function (b) {
+      var on = b.dataset[conf.btnData] === key;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) activeBtn = b;
+    });
+    conf.keys.forEach(function (k, i) {
+      var p = conf.panel(k);
+      if (!p) return;
+      var on = i === idx;
+      p.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if ('inert' in p) p.inert = !on;
+    });
+    movePrimaryTrack(tabName, idx, 0, animate);
     scrollTabIntoView(activeBtn);
   }
 
@@ -15113,258 +15347,312 @@ if ('serviceWorker' in navigator) {
     document.querySelectorAll('#viewTrack .view').forEach(function (v) {
       v.classList.toggle('active', v.id === 'view-' + name);
     });
-    /* 하단 바에 없는 목적지(홈 카드·학습 링크로 들어온 경우)는 '홈'을 활성으로 두고, 그 뷰에만 ← 뒤로 버튼을 보여 준다 */
-    var active = navOrder().indexOf(name) >= 0 ? name : 'home';
     document.querySelectorAll('.tabbar .tab').forEach(function (b) {
-      var on = b.dataset.tab === active;
+      var on = b.dataset.tab === name;
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-    });
-    ALL_DESTS.forEach(function (d) {
-      var v = $('view-' + d);
-      if (!v) return;
-      var show = (name === d) && state.navTabs.indexOf(d) < 0;
-      v.querySelectorAll('[data-dest-back]').forEach(function (btn) { btn.hidden = !show; });
     });
   }
 
   var tabbarInner = $('tabbarInner');
   function tabIconHtml(name) {
-    return '<svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">' + (NAV_ICONS[name] || '') + '</svg>';
+    return '<svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">' + (NAV_ICONS[name] || '') + '</svg>';
   }
-  /* 하단 플로팅 캡슐: [홈, ...설정한 메뉴] — 슬롯 수(2~5)에 맞춰 균등 분배 */
+  /* 고정 4탭 프로스트 글래스 캡슐: 홈 · 팀 · 경기 · 블루존 */
   function renderTabbar() {
     if (!tabbarInner) return;
-    var order = navOrder();
-    if (tabbarInner.style && tabbarInner.style.setProperty) tabbarInner.style.setProperty('--nav-count', String(order.length));
-    tabbarInner.setAttribute('data-nav-count', String(order.length));
-    tabbarInner.innerHTML = order.map(function (id) {
-      var label = id === 'home' ? '홈' : DEST_META[id].label;
-      return '<button class="tab" type="button" data-tab="' + id + '" aria-label="' + label + '">' +
-        tabIconHtml(id) + '<span>' + label + '</span></button>';
+    if (tabbarInner.style && tabbarInner.style.setProperty) tabbarInner.style.setProperty('--nav-count', String(NAV_TABS.length));
+    tabbarInner.setAttribute('data-nav-count', String(NAV_TABS.length));
+    tabbarInner.innerHTML = NAV_TABS.map(function (id) {
+      var label = DEST_META[id].label;
+      return '<button class="tab" type="button" data-tab="' + id + '" aria-label="' + esc(label) + '">' +
+        tabIconHtml(id) + '<span class="tab-label">' + esc(label) + '</span></button>';
     }).join('');
   }
+
+  /* ---------- v51: 하단 탭 더블탭/더블클릭 → 맨 위로 + 해당 탭 새로고침 ---------- */
+  var DOUBLE_TAP_MS = 380;
+  var lastTabTap = { tab: '', at: 0 };
+  var tabRefreshBusy = false;
+  var tabRefreshTimer = null;
+  var tabToastTimer = null;
+
+  function showTabToast(text) {
+    var el = $('tabRefreshToast');
+    if (!el) return;
+    el.textContent = text || '최신 상태로 갱신했어요';
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    if (tabToastTimer) clearTimeout(tabToastTimer);
+    tabToastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+  }
+  function tabButton(id) {
+    return tabbarInner ? tabbarInner.querySelector('.tab[data-tab="' + id + '"]') : null;
+  }
+  function popTabIcon(btn) {
+    if (!btn) return;
+    btn.classList.remove('tap-pop');
+    void btn.offsetWidth;
+    btn.classList.add('tap-pop');
+    setTimeout(function () { btn.classList.remove('tap-pop'); }, 420);
+  }
+  function playTabRefreshFeedback(id) {
+    var btn = tabButton(id);
+    if (!btn) return;
+    btn.classList.remove('is-refreshing');
+    void btn.offsetWidth;
+    btn.classList.add('is-refreshing');
+    setTimeout(function () { btn.classList.remove('is-refreshing'); }, 900);
+  }
+  function scrollTopForRefresh() {
+    if (typeof window.scrollTo !== 'function') return;
+    if (prefersReducedMotion()) { try { window.scrollTo(0, 0); } catch (e) {} return; }
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+  function refreshAfterTick() {
+    if (typeof setTimeout !== 'function') return;
+    setTimeout(function () { applyAllHeights(true); }, 60);
+  }
+  /* 각 탭의 데이터를 깨끗하게 다시 그린다 (설정·저장 상태·Supabase 쓰기 없음) */
+  function refreshTabData(tab) {
+    if (tab === 'home') {
+      if (typeof window.renderOpeningDDay === 'function') window.renderOpeningDDay();
+      else if (typeof renderOpeningDDay === 'function') renderOpeningDDay();
+      renderHome();
+      renderNews();
+      if (typeof window.hubRefreshNews === 'function') window.hubRefreshNews(function () { renderHome(); renderNews(); refreshAfterTick(); });
+      refreshAfterTick();
+      return;
+    }
+    if (tab === 'team') {
+      if (state.teamTab === 'news') {
+        renderNews();
+        if (typeof window.hubRefreshNews === 'function') window.hubRefreshNews(function () { renderNews(); refreshAfterTick(); });
+        refreshAfterTick();
+      } else {
+        if (typeof window.refreshRosterViews === 'function') window.refreshRosterViews();
+        if (typeof window.refreshStateFromSupabase === 'function') {
+          try {
+            var pr = window.refreshStateFromSupabase();
+            if (pr && typeof pr.then === 'function') pr.then(function () {
+              if (typeof window.refreshRosterViews === 'function') window.refreshRosterViews();
+              refreshAfterTick();
+            }, function () { refreshAfterTick(); });
+          } catch (e) { refreshAfterTick(); }
+        }
+        refreshAfterTick();
+      }
+      return;
+    }
+    if (tab === 'games') {
+      if (state.gamesTab === 'rules') {
+        if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
+      } else {
+        if (state.scheduleTab === 'today') renderToday();
+        else if (state.scheduleTab === 'rank') renderRank();
+        else renderSchedule();
+        renderResults();
+        if (state.scheduleTab === 'today') renderToday();
+      }
+      applyAllHeights(false);
+      refreshAfterTick();
+      return;
+    }
+    if (tab === 'bluezone') {
+      if (state.bluezoneTab === 'songs') {
+        if (typeof window.hubReapplySongsData === 'function') window.hubReapplySongsData();
+        if (typeof window.hubSetSongsTab === 'function') window.hubSetSongsTab(state.songsTab, { silent: true });
+        applyAllHeights(true);
+        refreshAfterTick();
+      } else {
+        if (state.quizTab === 'rules') {
+          if (typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+        } else {
+          if (typeof window.pqOnDataRefresh === 'function') window.pqOnDataRefresh();
+          if (typeof window.pqOnShow === 'function') window.pqOnShow();
+        }
+        applyAllHeights(false);
+        refreshAfterTick();
+      }
+      return;
+    }
+  }
+  function triggerTabRefresh(id) {
+    if (tabRefreshBusy) return;
+    if (NAV_TABS.indexOf(id) < 0) return;
+    tabRefreshBusy = true;
+    playTabRefreshFeedback(id);
+    scrollTopForRefresh();
+    showTabToast('최신 상태로 갱신했어요');
+    try { refreshTabData(id); } catch (e) { /* 새로고침 실패는 조용히 지나간다 */ }
+    if (tabRefreshTimer) clearTimeout(tabRefreshTimer);
+    tabRefreshTimer = setTimeout(function () { tabRefreshBusy = false; tabRefreshTimer = null; }, 900);
+  }
+
   if (tabbarInner) {
     tabbarInner.addEventListener('click', function (e) {
       var b = (e.target && e.target.closest) ? e.target.closest('.tab') : null;
-      if (b && b.dataset.tab) switchTab(b.dataset.tab);
+      if (!b || !b.dataset.tab) return;
+      var id = b.dataset.tab;
+      var now = Date.now();
+      var isDouble = (lastTabTap.tab === id && (now - lastTabTap.at) <= DOUBLE_TAP_MS);
+      if (isDouble) {
+        lastTabTap = { tab: '', at: 0 };
+        if (state.tab !== id) switchTab(id);
+        triggerTabRefresh(id);
+        return;
+      }
+      lastTabTap = { tab: id, at: now };
+      switchTab(id);
+      popTabIcon(b);
     });
   }
 
-  /* 설정에서 바뀐 하단 바 구성(홈 + 1~4개)을 트랙 순서·탭바에 즉시 반영 */
-  function syncNavLayout() {
-    TAB_ORDER = navOrder();
-    if (viewTrackEl) {
-      trackOrder().forEach(function (name) {
-        var el = viewEl(name);
-        if (el) viewTrackEl.appendChild(el);
-      });
+  function setPrimaryTab(tabName, key, opts) {
+    var conf = PRIMARY[tabName];
+    if (!conf || conf.keys.indexOf(key) < 0) return;
+    var animate = !opts || opts.animate !== false;
+    state[conf.stateKey] = key;
+    layoutPrimary(tabName, key, animate);
+    applyAllHeights(animate);
+    if (tabName === 'team' && key === 'news') {
+      if (typeof scrollNewsDateBar === 'function') scrollNewsDateBar($('newsDateBar'), newsSelectedDate);
     }
-    renderTabbar();
-    applyTabUI(state.tab);
-    var idx = Math.max(0, trackIndex(state.tab));
-    moveTrack(idx, 0, false);
-    Object.keys(SUBTABS).forEach(function (g) {
-      var conf = SUBTABS[g];
-      setSubViewportHeight(conf, Math.max(0, conf.keys.indexOf(state[conf.stateKey])), false);
-    });
-    setMainViewportHeight(idx, false);
-    fitLineupField();
-    renderNavPicker();
-    updateNavCounter();
-  }
-
-  function switchTab(name) {
-    var idx = trackIndex(name);
-    if (idx < 0) return;
-    var prev = state.tab;
-    var enteringUnpinned = name !== 'home' && state.navTabs.indexOf(name) < 0;
-    if (enteringUnpinned && prev !== name && (prev === 'home' || state.navTabs.indexOf(prev) >= 0)) {
-      state.returnTab = prev;
+    if (tabName === 'games' && key === 'rules' && typeof window.rulesHubOnTab === 'function') {
+      window.rulesHubOnTab('learn');
     }
-    if (name === 'home' || state.navTabs.indexOf(name) >= 0) state.returnTab = 'home';
-    /* 다른 탭으로 이동하면 재생 중인 결과 하이라이트 iframe을 언로드한다 */
-    if (name !== 'schedule') unloadResultHighlights();
-    state.tab = name;
-    applyTabUI(name);
-    moveTrack(idx, 0, true);
-    setMainViewportHeight(idx, true);
-    if (name === 'quiz') {
+    if (tabName === 'bluezone' && key === 'quiz') {
       if (state.quizTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
       else if (state.quizTab === 'player' && typeof window.pqOnShow === 'function') window.pqOnShow();
     }
-    if (name === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
-    /* never scrollTo synchronously during the slide — soft scroll only after it settles */
+    if (!opts || opts.persist !== false) persistState();
+  }
+
+  function switchTab(name, opts) {
+    if (LEGACY_TAB_ALIAS[name]) {
+      var al = LEGACY_TAB_ALIAS[name];
+      if (opts && opts.legacyRoutes === false) { /* noop */ }
+      else {
+        setPrimaryTab(al.tab, al.primary, { animate: false, persist: false });
+      }
+      name = al.tab;
+    }
+    var idx = trackIndex(name);
+    if (idx < 0) return;
+    var prev = state.tab;
+    if (name !== 'games' || state.gamesTab !== 'schedule') unloadResultHighlights();
+    state.tab = name;
+    applyTabUI(name);
+    moveTrack(idx, 0, true);
+    applyAllHeights(true);
+    if (name === 'games' && state.gamesTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
+    if (name === 'bluezone' && state.bluezoneTab === 'quiz') {
+      if (state.quizTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+      else if (state.quizTab === 'player' && typeof window.pqOnShow === 'function') window.pqOnShow();
+    }
     scheduleSoftScroll();
     persistState();
-    /* 뉴스 탭을 열면 날짜 선택 바가 오른쪽 최신 날짜(또는 선택한 날짜)를 보이도록 맞춘다 */
-    if (name === 'news') scrollNewsDateBar($('newsDateBar'), newsSelectedDate);
-    /* 뉴스 탭·홈(최신 소식 2건)으로 오면 뉴스를 조용히 새로고침 (60초 간격 제한) */
-    if (name === 'news' || name === 'home') loadNews({ silent: true });
+    if (name === 'team' && state.teamTab === 'news') scrollNewsDateBar($('newsDateBar'), newsSelectedDate);
+    if ((name === 'team' && state.teamTab === 'news') || name === 'home') loadNews({ silent: true });
   }
   window.hubSwitchTab = switchTab;
 
-  /* ---------- ← 뒤로 (하단 바에 없는 목적지에서 원래 탭으로) ---------- */
-  document.querySelectorAll('[data-dest-back]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var target = (state.returnTab && trackIndex(state.returnTab) >= 0) ? state.returnTab : 'home';
-      state.returnTab = 'home';
-      switchTab(target);
-    });
-  });
+  /* 홈 빠른 카드·링크: 정확한 부모 탭 + 서브탭 (+ 하위 탭)으로 이동 */
+  function goDest(destId, opts) {
+    var r = DEST_ROUTE[destId];
+    if (!r) return;
+    var animate = !opts || opts.animate !== false;
+    if (r.group && SUBTABS[r.group]) {
+      var conf = SUBTABS[r.group];
+      if (r.group === 'roster') setRosterTab(r.key, { animate: false });
+      else if (r.group === 'schedule') setScheduleTab(r.key, { animate: false });
+      else if (r.group === 'quiz') setQuizTab(r.key, { animate: false });
+      else if (r.group === 'songs') { state.songsTab = r.key; layoutSubGroup('songs', r.key, false); }
+    }
+    setPrimaryTab(r.tab, r.primary, { animate: animate, persist: false });
+    switchTab(r.tab);
+  }
+  window.hubGoDest = goDest;
 
-  /* ---------- 홈 빠른 이동 6카드 (2×3) ---------- */
   document.querySelectorAll('[data-jump]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var target = b.dataset.jump;
+      var dest = b.dataset.jump;
       var sub = b.dataset.sub || '';
-      if (target === 'roster' && sub) setRosterTab(sub, { animate: false });
-      else if (target === 'schedule' && sub) setScheduleTab(sub, { animate: false });
-      else if (target === 'quiz' && sub) setQuizTab(sub, { animate: false });
-      switchTab(target);
+      if (dest === 'roster' && sub) goDest('roster');
+      else if (dest === 'schedule' && sub) goDest('schedule');
+      else if (dest === 'quiz') goDest('quiz');
+      else if (dest === 'rules') goDest('rules');
+      else if (dest === 'songs') goDest('songs');
+      else if (dest === 'news') goDest('news');
     });
   });
 
   /* ---------- 학습 ↔ 야구 룰 퀴즈 링크 ---------- */
   var quizToLearnBtn = $('quizToLearnBtn');
-  if (quizToLearnBtn) quizToLearnBtn.addEventListener('click', function () { switchTab('rules'); });
+  if (quizToLearnBtn) quizToLearnBtn.addEventListener('click', function () { goDest('rules'); });
   var rulesToQuizBtn = $('rulesToQuizBtn');
   if (rulesToQuizBtn) rulesToQuizBtn.addEventListener('click', function () {
+    setPrimaryTab('bluezone', 'quiz', { animate: false, persist: false });
     setQuizTab('rules', { animate: false });
-    switchTab('quiz');
+    switchTab('bluezone');
   });
 
   /* 선수 모달의 '응원가 보기' / 구 홈페이지 setView() 가 부르는 진입점 */
   window.hubOpenRosterSub = function (sub) {
-    if (sub === 'songs') { switchTab('songs'); return; }
-    if (sub === 'quiz') { setQuizTab('player', { animate: false }); switchTab('quiz'); return; }
+    if (sub === 'songs') { goDest('songs'); return; }
+    if (sub === 'quiz') { goDest('quiz'); return; }
     var target = (sub === 'entry') ? 'entry' : 'players';
-    if (state.tab !== 'roster') {
-      setRosterTab(target, { animate: false });
-      switchTab('roster');
+    setRosterTab(target, { animate: false });
+    if (state.tab !== 'team' || state.teamTab !== 'roster') {
+      setPrimaryTab('team', 'roster', { animate: false, persist: false });
+      switchTab('team');
     } else {
-      setRosterTab(target);
+      applyAllHeights(true);
     }
   };
-  window.hubRefreshSubHeight = function (group) { refreshSubHeight(group); };
+  window.hubRefreshSubHeight = function (group) { applyAllHeights(true); };
   window.hubOpenRulesSub = function (key) {
-    if (key === 'quiz') { setQuizTab('rules', { animate: false }); switchTab('quiz'); }
-    else switchTab('rules');
+    if (key === 'quiz') {
+      setPrimaryTab('bluezone', 'quiz', { animate: false, persist: false });
+      setQuizTab('rules', { animate: false });
+      switchTab('bluezone');
+    } else {
+      setPrimaryTab('games', 'rules', { animate: false, persist: false });
+      switchTab('games');
+    }
   };
   window.hubInitialQuizTab = function () { return state.quizTab; };
   window.hubInitialRosterTab = function () { return state.rosterTab; };
 
-  /* =========================================================
-     v50 — ⚙️ 설정 · 하단 바 메뉴 선택 (최대 4개 · 최소 1개)
-     - 1~4개 사이 어느 구성이든 바꾸는 즉시 하단 바에 라이브 적용 + 저장
-     - 4개일 때 5번째를 누르면 '최대 4개...' 안내, 1개일 때 마지막을 해제하려 하면 '최소 1개...' 안내
-     - '기본값으로' → 선수단 · 응원가 · 경기·순위 · 퀴즈
-     ========================================================= */
-  var navPickGrid = $('navPickGrid');
-  var navCountEl = $('navCount');
-  var navHintEl = $('navPickHint');
-  var navHintTimer = null;
+  /* 응원가 하위 탭 (스크립트 1의 setSongTab → 여기로 위임) */
+  window.hubSetSongsTab = function (tab, opts) {
+    if (tab !== 'team' && tab !== 'hitters' && tab !== 'pitchers') tab = 'team';
+    var animate = !opts || (opts.animate !== false && !opts.silent);
+    state.songsTab = tab;
+    layoutSubGroup('songs', tab, animate);
+    applyAllHeights(animate);
+    if (!opts || opts.persist !== false) persistState();
+  };
+  window.hubOnTabLabelsChange = function () {
+    if (typeof applyAllHeights === 'function') applyAllHeights(false);
+  };
 
-  function setNavHint(text, kind, autoClearMs) {
-    if (!navHintEl) return;
-    if (navHintTimer) { clearTimeout(navHintTimer); navHintTimer = null; }
-    navHintEl.textContent = text || '';
-    navHintEl.classList.toggle('is-warn', kind === 'warn');
-    navHintEl.classList.toggle('is-ok', kind === 'ok');
-    if (text && autoClearMs) {
-      navHintTimer = setTimeout(function () {
-        navHintEl.textContent = '';
-        navHintEl.classList.remove('is-warn', 'is-ok');
-        navHintTimer = null;
-      }, autoClearMs);
-    }
-  }
-  function updateNavCounter() {
-    if (!navCountEl) return;
-    var n = state.navTabs.length;
-    navCountEl.textContent = n + '/' + NAV_MAX + ' 선택됨';
-    navCountEl.classList.toggle('is-full', n === NAV_MAX);
-    navCountEl.classList.toggle('is-min', n === NAV_MIN);
-  }
-  function shakeNavPick(id) {
-    if (!navPickGrid) return;
-    var btn = navPickGrid.querySelector('.nav-pick[data-nav-pick="' + id + '"]');
-    if (!btn) return;
-    btn.classList.remove('shake');
-    void btn.offsetWidth;
-    btn.classList.add('shake');
-    setTimeout(function () { btn.classList.remove('shake'); }, 420);
-  }
-  function renderNavPicker() {
-    if (!navPickGrid) return;
-    var draft = state.navTabs;
-    navPickGrid.innerHTML = '';
-    ALL_DESTS.forEach(function (id) {
-      var on = draft.indexOf(id) >= 0;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'nav-pick' + (on ? ' is-on' : '');
-      b.dataset.navPick = id;
-      b.setAttribute('role', 'checkbox');
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-      b.setAttribute('aria-label', DEST_META[id].label);
-      b.innerHTML =
-        '<span class="nav-pick-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + NAV_ICONS[id] + '</svg></span>' +
-        '<span class="nav-pick-label">' + DEST_META[id].label + '</span>' +
-        '<span class="nav-pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
-      b.addEventListener('click', function () { toggleNavPick(id); });
-      navPickGrid.appendChild(b);
-    });
-  }
-  function applyNavTabs(next) {
-    var norm = normalizeNavTabs(next) || DEFAULT_NAV_TABS.slice();
-    state.navTabs = norm;
-    saveNavTabs(norm);
-    syncNavLayout();
-  }
-  function toggleNavPick(id) {
-    if (ALL_DESTS.indexOf(id) < 0) return;
-    var draft = state.navTabs.slice();
-    var at = draft.indexOf(id);
-    if (at >= 0) {
-      if (draft.length <= NAV_MIN) {
-        shakeNavPick(id);
-        setNavHint('최소 1개는 남겨 주세요.', 'warn');
-        return;
-      }
-      draft.splice(at, 1);
-    } else {
-      if (draft.length >= NAV_MAX) {
-        shakeNavPick(id);
-        setNavHint('최대 4개까지 고를 수 있어요. 하나를 해제해 주세요.', 'warn');
-        return;
-      }
-      draft.push(id);
-    }
-    draft = ALL_DESTS.filter(function (d) { return draft.indexOf(d) >= 0; });
-    setNavHint('', '');
-    applyNavTabs(draft);
-    renderNavPicker();
-  }
-  function resetNavPicker() {
-    applyNavTabs(DEFAULT_NAV_TABS.slice());
-    renderNavPicker();
-    setNavHint('기본값으로 되돌렸어요', 'ok', 1800);
-  }
-  function openNavPicker() {
-    renderNavPicker();
-    updateNavCounter();
-    setNavHint('', '');
-  }
-  if ($('navResetBtn')) $('navResetBtn').addEventListener('click', resetNavPicker);
-  window.hubOnSettingsOpen = function () { openNavPicker(); };
+  document.querySelectorAll('[data-ttab]').forEach(function (b) {
+    b.addEventListener('click', function () { setPrimaryTab('team', b.dataset.ttab); });
+  });
+  document.querySelectorAll('[data-gtab]').forEach(function (b) {
+    b.addEventListener('click', function () { setPrimaryTab('games', b.dataset.gtab); });
+  });
+  document.querySelectorAll('[data-btab]').forEach(function (b) {
+    b.addEventListener('click', function () { setPrimaryTab('bluezone', b.dataset.btab); });
+  });
 
   /* =========================================================
-     좌우 스와이프 — 1:1 손가락 추적 (메인 5탭 + 하위 탭 실제 트랙)
-     - 하위 탭이 남아 있으면 inner sub-track 이 dx px 그대로 1:1 이동
-     - 첫/마지막 하위 탭을 넘기면 outer main track 으로 자연스럽게 이어짐
-     - 가로로 스크롤되는 요소(넘치는 칩 줄 · 표 등)는 direction 이 남아 있을 때만
-       브라우저 기본 스크롤에 맡기고, 넘치지 않으면 바로 스와이프한다.
+     좌우 스와이프 — 3단 트랙(하위 > 부모 서브탭 > 메인 4탭) 1:1 손가락 추적
+     - 안쪽 트랙이 끝에 닿으면 바깥 트랙으로 자연스럽게 이어짐
+     - 드래그 중에는 트랜지션 없이 1:1, 놓으면 가까운 페이지로 스냅
      ========================================================= */
   var SWIPE_LOCK_PX = 10;
   var SWIPE_RATIO = 1.2;
@@ -15385,7 +15673,6 @@ if ('serviceWorker' in navigator) {
     return Boolean(document.querySelector && document.querySelector('.modal-backdrop.open, .rule-backdrop.open'));
   }
 
-  /* 실제로 가로로 넘치는(overflowX auto|scroll · scrollWidth > clientWidth + 2) 요소만 가로 스크롤러로 본다 */
   function isHorizontalScroller(el) {
     if (!el || typeof el.scrollWidth !== 'number' || typeof el.clientWidth !== 'number') return false;
     if (el.scrollWidth <= el.clientWidth + 2) return false;
@@ -15408,8 +15695,8 @@ if ('serviceWorker' in navigator) {
     var max = el.scrollWidth - el.clientWidth;
     if (max <= 2) return false;
     var left = typeof el.scrollLeft === 'number' ? el.scrollLeft : 0;
-    if (dx < 0) return left < max - 2;   /* finger moves left -> content scrolls right */
-    return left > 2;                     /* finger moves right -> content scrolls left */
+    if (dx < 0) return left < max - 2;
+    return left > 2;
   }
 
   function swipeIgnored(target) {
@@ -15419,103 +15706,86 @@ if ('serviceWorker' in navigator) {
       if (target.closest('.modal-backdrop') || target.closest('.sheet')) return true;
       if (target.closest('.tabbar')) return true;
       if (target.closest('input, textarea, select')) return true;
-      /* v37: 선수 퀴즈 문제 수 슬라이더를 잡고 좌우로 움직일 때 탭 스와이프가 끼어들지 않는다 */
       if (target.closest('.quiz-range')) return true;
     }
     return false;
   }
 
-  function activeSubState(tabName) {
-    var conf = SUBTABS[tabName];
-    if (!conf) return null;
-    var idx = Math.max(0, conf.keys.indexOf(state[conf.stateKey]));
-    return {
-      conf: conf, idx: idx, n: conf.keys.length, w: subViewportWidth(conf),
-      trackEl: $(conf.trackId), viewportEl: $(conf.viewportId)
-    };
+  function buildSwipeChain() {
+    var chain = [];
+    var tab = state.tab;
+    var pconf = PRIMARY[tab];
+    var pkey = pconf ? state[pconf.stateKey] : null;
+    var g = pconf ? innerGroupOfPrimary(tab, pkey) : null;
+    if (g && SUBTABS[g]) {
+      var conf = SUBTABS[g];
+      chain.push({
+        kind: 'inner', id: g, keys: conf.keys, idx: Math.max(0, conf.keys.indexOf(state[conf.stateKey])),
+        trackEl: $(conf.trackId), conf: conf,
+        apply: function (key, o) { conf.set(key, o); }
+      });
+    }
+    if (pconf) {
+      chain.push({
+        kind: 'primary', id: tab, keys: pconf.keys, idx: Math.max(0, pconf.keys.indexOf(state[pconf.stateKey])),
+        trackEl: $(pconf.trackId), conf: pconf,
+        apply: function (key, o) { pconf.set(key, o); }
+      });
+    }
+    chain.push({
+      kind: 'main', id: 'main', keys: NAV_TABS, idx: Math.max(0, trackIndex(tab)),
+      trackEl: viewTrackEl, conf: null,
+      apply: function (key, o) { switchTab(key, o); }
+    });
+    return chain;
   }
 
   function swipeStart(e) {
     if (!e.touches || e.touches.length !== 1) { swipe = null; return; }
     var t = e.touches[0];
     if (swipeIgnored(e.target)) { swipe = null; return; }
-    var idx = Math.max(0, trackIndex(state.tab));
-    var navIdx = TAB_ORDER.indexOf(state.tab);
-    var sub = activeSubState(state.tab);
-    var subHeights = sub ? sub.conf.keys.map(function (k) { return panelHeight(sub.conf.panel(k)); }) : null;
+    var chain = buildSwipeChain();
     swipe = {
       id: t.identifier, startX: t.clientX, startY: t.clientY,
       lastX: t.clientX, lastT: Date.now(), vx: 0,
-      mainIdx: idx, navIdx: navIdx, mainLocked: navIdx < 0, mainW: trackPanelWidth(),
-      sub: sub, subHeights: subHeights,
+      chain: chain, w: trackPanelWidth(),
       scroller: findHorizontalScroller(e.target),
       axis: null
     };
   }
 
-  function subDragHeight(s, dir, rawPages) {
-    var sub = s.sub;
-    if (!sub || !sub.viewportEl || !sub.viewportEl.style) return;
-    var hs = s.subHeights;
-    if (!hs || !hs.some(function (h) { return h > 0; })) return;
-    var sp = Math.max(0, Math.min(sub.n - 1, sub.idx + dir * rawPages));
-    var i0 = Math.floor(sp);
-    var i1 = Math.min(sub.n - 1, i0 + 1);
-    var frac = sp - i0;
-    var h0 = hs[i0] || 0;
-    var h1 = hs[i1] || 0;
-    var newH = h0 + (h1 - h0) * frac;
-    var viewKey = sub.conf.viewKey;
-    var curViewH = viewHeight(viewKey);
-    var oldSubH = panelHeight(sub.viewportEl);
-    sub.viewportEl.style.transition = 'none';
-    sub.viewportEl.style.height = newH.toFixed(1) + 'px';
-    if (state.tab === viewKey && curViewH > 0) {
-      setViewportHeightPx(curViewH - oldSubH + newH, false);
+  function dragSwipe(s, dx) {
+    var dir = dx < 0 ? 1 : -1;
+    var remaining = Math.abs(dx);
+    var W = s.w || 1;
+    for (var i = 0; i < s.chain.length; i++) {
+      var lv = s.chain[i];
+      if (lv.kind === 'main') {
+        var outerPages = dir > 0 ? (lv.keys.length - 1 - lv.idx) : lv.idx;
+        var outerEdge = outerPages * W;
+        var eff = remaining;
+        if (remaining > outerEdge) {
+          var over = Math.min(remaining - outerEdge, W * 0.5);
+          eff = outerEdge + Math.pow(over / W, 0.8) * W * 0.28;
+        }
+        if (viewTrackEl) {
+          viewTrackEl.style.transition = 'none';
+          viewTrackEl.style.transform = pctTransform(lv.idx, dir > 0 ? -eff : eff);
+        }
+        break;
+      }
+      var availPages = dir > 0 ? (lv.keys.length - 1 - lv.idx) : lv.idx;
+      var edge = availPages * W;
+      var move = Math.min(remaining, edge);
+      if (lv.trackEl) {
+        lv.trackEl.style.transition = 'none';
+        lv.trackEl.style.transform = pctTransform(lv.idx, dir > 0 ? -move : move);
+      }
+      var pos = lv.idx - (move && W > 0 ? (dir > 0 ? -move : move) / W : 0);
+      applySegIndicator(lv.conf, pos, false, move > 0);
+      remaining -= move;
+      if (remaining <= 0.01) break;
     }
-  }
-
-  function dragMainHeight(s, dir, pages) {
-    if (!viewViewportEl || !viewViewportEl.style) return;
-    if (s.mainLocked) return;
-    var order = trackOrder();
-    var pos = s.mainIdx + dir * pages;
-    var last = order.length - 1;
-    var lo = Math.max(0, Math.min(last, Math.floor(pos)));
-    var hi = Math.max(0, Math.min(last, lo + 1));
-    var frac = Math.max(0, Math.min(1, pos - lo));
-    var h0 = viewHeight(order[lo]);
-    var h1 = viewHeight(order[hi]);
-    setViewportHeightPx(h0 + (h1 - h0) * frac, false);
-  }
-
-  function dragTracks(s, dx) {
-    var dir = dx < 0 ? 1 : -1;   /* 1 = next page (finger moves left) */
-    var dist = Math.abs(dx);
-    var sub = s.sub;
-    var subW = sub ? sub.w : 1;
-    var innerPages = sub ? (dir > 0 ? (sub.n - 1 - sub.idx) : sub.idx) : 0;
-    var innerEdge = innerPages * subW;
-    var innerMove = Math.min(dist, innerEdge);
-    var outerMove = dist - innerMove;
-
-    if (sub) {
-      moveSubTrack(sub.conf, sub.idx, dir > 0 ? -innerMove : innerMove, false);
-      subDragHeight(s, dir, innerMove / subW);
-    }
-
-    var mainW = s.mainW;
-    if (s.mainLocked) { moveTrack(s.mainIdx, 0, false); return; }
-    var outerPages = dir > 0 ? (TAB_ORDER.length - 1 - s.navIdx) : s.navIdx;
-    var outerEdge = outerPages * mainW;
-    var eff = outerMove;
-    if (outerMove > outerEdge) {
-      var over = Math.min(outerMove - outerEdge, mainW * 0.5);
-      eff = outerEdge + Math.pow(over / mainW, 0.8) * mainW * 0.28;
-    }
-    moveTrack(s.mainIdx, dir > 0 ? -eff : eff, false);
-    var draggedPages = outerEdge > 0 ? Math.min(outerMove, outerEdge) / mainW : 0;
-    dragMainHeight(s, dir, draggedPages);
   }
 
   function swipeMove(e) {
@@ -15527,15 +15797,14 @@ if ('serviceWorker' in navigator) {
     if (!swipe.axis) {
       if (Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO && Math.abs(dx) > SWIPE_LOCK_PX) {
         if (swipe.scroller && scrollerCanScroll(swipe.scroller, dx)) {
-          swipe = null;   /* genuine horizontal scroll: let the browser scroll it natively */
+          swipe = null;
           return;
         }
         swipe.axis = 'x';
         if (viewTrackEl) viewTrackEl.style.transition = 'none';
-        if (swipe.sub) {
-          if (swipe.sub.trackEl) swipe.sub.trackEl.style.transition = 'none';
-          if (swipe.sub.viewportEl && swipe.sub.viewportEl.style) swipe.sub.viewportEl.style.transition = 'none';
-        }
+        swipe.chain.forEach(function (lv) {
+          if (lv.trackEl) lv.trackEl.style.transition = 'none';
+        });
       } else if (Math.abs(dy) > SWIPE_LOCK_PX) {
         swipe.axis = 'y';
         swipe = null;
@@ -15549,7 +15818,16 @@ if ('serviceWorker' in navigator) {
     swipe.vx = (t.clientX - swipe.lastX) / dt;
     swipe.lastX = t.clientX;
     swipe.lastT = now;
-    dragTracks(swipe, dx);
+    dragSwipe(swipe, dx);
+  }
+
+  function swipeReset(s, animate) {
+    s.chain.forEach(function (lv) {
+      if (lv.kind === 'main') { moveTrack(lv.idx, 0, animate); return; }
+      if (lv.kind === 'primary') movePrimaryTrack(lv.id, lv.idx, 0, animate);
+      else moveSubTrack(lv.conf, lv.idx, 0, animate);
+    });
+    applyAllHeights(Boolean(animate));
   }
 
   function swipeEnd() {
@@ -15562,39 +15840,55 @@ if ('serviceWorker' in navigator) {
     var dist = Math.abs(dx);
     var quickFlick = (Date.now() - s.lastT) < 90 && Math.abs(s.vx) > SWIPE_FLICK_VX;
     suppressClickUntil = Date.now() + 350;
+    var W = s.w || 1;
+    var remaining = dist;
+    var changed = [];
+    var mainTarget = null;
 
-    var sub = s.sub;
-    var subW = sub ? sub.w : 1;
-    var innerPages = sub ? (dir > 0 ? (sub.n - 1 - sub.idx) : sub.idx) : 0;
-    var innerEdge = innerPages * subW;
-    var innerMove = Math.min(dist, innerEdge);
-    var outerMove = dist - innerMove;
-
-    var targetSubIdx = sub ? sub.idx : -1;
-    if (sub && innerMove > 0) {
-      var pages = innerMove / subW;
+    for (var i = 0; i < s.chain.length; i++) {
+      var lv = s.chain[i];
+      if (lv.kind === 'main') {
+        var outerPages = dir > 0 ? (lv.keys.length - 1 - lv.idx) : lv.idx;
+        var outerPassed = remaining > 0 && outerPages > 0 && (remaining > W * SWIPE_DIST_RATIO || quickFlick);
+        var mainIdx = outerPassed ? lv.idx + dir : lv.idx;
+        if (outerPassed) mainTarget = lv.keys[mainIdx];
+        break;
+      }
+      var availPages = dir > 0 ? (lv.keys.length - 1 - lv.idx) : lv.idx;
+      var edge = availPages * W;
+      var move = Math.min(remaining, edge);
       var steps = 0;
-      if (quickFlick) steps = Math.max(1, Math.round(pages));
-      else if (pages >= SWIPE_DIST_RATIO) steps = Math.max(1, Math.round(pages));
-      steps = Math.min(steps, innerPages);
-      targetSubIdx = sub.idx + dir * steps;
+      if (move > 0) {
+        var pages = move / W;
+        if (quickFlick) steps = Math.max(1, Math.round(pages));
+        else if (pages >= SWIPE_DIST_RATIO) steps = Math.max(1, Math.round(pages));
+        steps = Math.min(steps, availPages);
+      }
+      if (steps > 0) changed.push({ lv: lv, key: lv.keys[lv.idx + dir * steps] });
+      remaining -= move;
+      if (remaining <= 0.01) break;
     }
 
-    var mainW = s.mainW;
-    var outerPages = s.mainLocked ? 0 : (dir > 0 ? (TAB_ORDER.length - 1 - s.navIdx) : s.navIdx);
-    var outerPassed = !s.mainLocked && outerMove > 0 && outerPages > 0
-      && (outerMove > mainW * SWIPE_DIST_RATIO || quickFlick);
-    var targetMain = outerPassed ? s.navIdx + dir : s.navIdx;
-
-    if (targetMain !== s.navIdx) {
-      if (sub && targetSubIdx !== sub.idx) sub.conf.set(sub.conf.keys[targetSubIdx], { fromSwipe: true });
-      else if (sub) layoutSubGroup(state.tab, sub.conf.keys[sub.idx], true);
-      switchTab(TAB_ORDER[targetMain]);
+    if (mainTarget !== null) {
+      changed.forEach(function (c) { c.lv.apply(c.key, { animate: false, persist: false }); });
+      switchTab(mainTarget);
       return;
     }
-    moveTrack(s.mainIdx, 0, true);
-    if (sub) sub.conf.set(sub.conf.keys[targetSubIdx], { fromSwipe: true });
-    setMainViewportHeight(s.mainIdx, true);
+    if (changed.length) {
+      changed.forEach(function (c) { c.lv.apply(c.key, { persist: false }); });
+      /* 바뀌지 않은 트랙은 제자리로 스냅 */
+      s.chain.forEach(function (lv) {
+        var was = changed.some(function (c) { return c.lv === lv; });
+        if (was) return;
+        if (lv.kind === 'main') moveTrack(lv.idx, 0, true);
+        else if (lv.kind === 'primary') movePrimaryTrack(lv.id, lv.idx, 0, true);
+        else moveSubTrack(lv.conf, lv.idx, 0, true);
+      });
+      applyAllHeights(true);
+      persistState();
+      return;
+    }
+    swipeReset(s, true);
   }
 
   function swipeCancel() {
@@ -15602,13 +15896,9 @@ if ('serviceWorker' in navigator) {
     var s = swipe;
     swipe = null;
     if (s.axis !== 'x') return;
-    moveTrack(s.mainIdx, 0, true);
-    if (s.sub) s.sub.conf.set(s.sub.conf.keys[s.sub.idx], { fromSwipe: true });
-    setMainViewportHeight(s.mainIdx, true);
+    swipeReset(s, true);
   }
 
-  /* 스와이프 리스너는 #track 이 아니라 #viewViewport 전체에 붙인다.
-     짧은 탭의 내용 아래 빈 영역(viewport 의 min-height 안쪽)에서도 스와이프된다. */
   if (viewViewportEl) {
     viewViewportEl.addEventListener('touchstart', swipeStart, { passive: true });
     viewViewportEl.addEventListener('touchmove', swipeMove, { passive: false });
@@ -15630,24 +15920,37 @@ if ('serviceWorker' in navigator) {
       var conf = SUBTABS[g];
       layoutSubGroup(g, state[conf.stateKey], false);
     });
-    setMainViewportHeight(Math.max(0, trackIndex(state.tab)), false);
+    Object.keys(PRIMARY).forEach(function (t) {
+      var conf = PRIMARY[t];
+      layoutPrimary(t, state[conf.stateKey], false);
+    });
+    applyAllHeights(false);
     fitLineupField();
   });
 
   function initSubHeightObservers() {
     if (typeof ResizeObserver !== 'function') return;
+    var pending = false;
     var ro = new ResizeObserver(function () {
-      if (swipe) return;
-      fitLineupField();
-      Object.keys(SUBTABS).forEach(function (g) {
-        var conf = SUBTABS[g];
-        var idx = Math.max(0, conf.keys.indexOf(state[conf.stateKey]));
-        setSubViewportHeight(conf, idx, true);
-      });
+      if (swipe || pending) return;
+      pending = true;
+      var run = function () {
+        pending = false;
+        if (swipe) return;
+        fitLineupField();
+        applyAllHeights(true);
+      };
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run); else run();
     });
     Object.keys(SUBTABS).forEach(function (g) {
       SUBTABS[g].keys.forEach(function (k) {
         var p = SUBTABS[g].panel(k);
+        if (p) ro.observe(p);
+      });
+    });
+    Object.keys(PRIMARY).forEach(function (t) {
+      PRIMARY[t].keys.forEach(function (k) {
+        var p = PRIMARY[t].panel(k);
         if (p) ro.observe(p);
       });
     });
@@ -15658,14 +15961,14 @@ if ('serviceWorker' in navigator) {
      ========================================================= */
   var homeLineupSlot = $('homeLineupSlot');
   if (homeLineupSlot) homeLineupSlot.addEventListener('click', function () {
-    setScheduleTab('today', { animate: false });
-    switchTab('schedule');
+    goDest('schedule');
   });
   var homeRankSlot = $('homeRankSlot');
   if (homeRankSlot) homeRankSlot.addEventListener('click', function () {
     setScheduleTab('rank', { animate: false });
     setRankMode('team');
-    switchTab('schedule');
+    setPrimaryTab('games', 'schedule', { animate: false, persist: false });
+    switchTab('games');
   });
   var homeNextSlot = $('homeNextSlot');
   if (homeNextSlot) homeNextSlot.addEventListener('click', function () {
@@ -15674,10 +15977,11 @@ if ('serviceWorker' in navigator) {
       if (MONTHS.indexOf(nextMonthKey) !== -1) state.scheduleMonth = nextMonthKey;
     }
     setScheduleTab('upcoming', { animate: false });
-    switchTab('schedule');
+    setPrimaryTab('games', 'schedule', { animate: false, persist: false });
+    switchTab('games');
   });
   var homeNewsMore = $('homeNewsMore');
-  if (homeNewsMore) homeNewsMore.addEventListener('click', function () { switchTab('news'); });
+  if (homeNewsMore) homeNewsMore.addEventListener('click', function () { goDest('news'); });
 
   function renderHomeRank() {
     var badge = $('homeRankBadge'), val = $('homeRankVal'), desc = $('homeRankDesc');
@@ -15985,7 +16289,7 @@ if ('serviceWorker' in navigator) {
     scheduleStatus = 'ready';
     renderSchedule();
     renderHome();
-    if (state.tab === 'schedule') refreshSubHeight('schedule');
+    if (isScheduleActive()) refreshSubHeight('schedule');
     if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
@@ -15997,7 +16301,7 @@ if ('serviceWorker' in navigator) {
       scheduleStatus = 'error';
       renderSchedule();
       renderHome();
-      if (state.tab === 'schedule') refreshSubHeight('schedule');
+      if (isScheduleActive()) refreshSubHeight('schedule');
     });
   }
   window.hubApplyScheduleData = applyScheduleData;
@@ -16162,7 +16466,7 @@ if ('serviceWorker' in navigator) {
     resultsData = data;
     resultsStatus = 'ready';
     renderResults();
-    if (state.tab === 'schedule' && state.scheduleTab === 'recent') refreshSubHeight('schedule');
+    if (isScheduleRecentActive()) refreshSubHeight('schedule');
   }
 
   function loadResultsData() {
@@ -16171,7 +16475,7 @@ if ('serviceWorker' in navigator) {
     requestResultsData(applyResultsData, function () {
       resultsStatus = 'error';
       renderResults();
-      if (state.tab === 'schedule' && state.scheduleTab === 'recent') refreshSubHeight('schedule');
+      if (isScheduleRecentActive()) refreshSubHeight('schedule');
     });
   }
   window.hubApplyResultsData = applyResultsData;
@@ -16687,7 +16991,7 @@ if ('serviceWorker' in navigator) {
     if (data.team_sub && $('teamRankSub')) $('teamRankSub').textContent = data.team_sub;
     renderRank();
     renderHome();
-    if (state.tab === 'schedule' && state.scheduleTab === 'rank') refreshSubHeight('schedule');
+    if (isScheduleActive() && state.scheduleTab === 'rank') refreshSubHeight('schedule');
     if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
@@ -16699,7 +17003,7 @@ if ('serviceWorker' in navigator) {
       rankStatus = 'error';
       renderRank();
       renderHome();
-      if (state.tab === 'schedule' && state.scheduleTab === 'rank') refreshSubHeight('schedule');
+      if (isScheduleActive() && state.scheduleTab === 'rank') refreshSubHeight('schedule');
     });
   }
   window.hubApplyRankData = applyRankData;
@@ -16938,7 +17242,7 @@ if ('serviceWorker' in navigator) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return;
     newsSelectedDate = key;
     renderNews();
-    if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
+    if (isNewsActive()) setMainViewportHeight(trackIndex('news'), true);
   }
 
 
@@ -16958,7 +17262,7 @@ if ('serviceWorker' in navigator) {
     state.newsSort = key === 'views' ? 'views' : 'latest';
     syncNewsSortUI(state.newsSort);
     renderNews();
-    if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
+    if (isNewsActive()) setMainViewportHeight(trackIndex('news'), true);
     persistState();
   }
 
@@ -17072,7 +17376,7 @@ if ('serviceWorker' in navigator) {
     newsLastKey = newsDataKey(data);
     renderNews();
     renderHome();
-    if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
+    if (isNewsActive()) setMainViewportHeight(trackIndex('news'), true);
     if (state.tab === 'home') setMainViewportHeight(0, false);
   }
 
@@ -17126,12 +17430,34 @@ if ('serviceWorker' in navigator) {
       newsRefreshing = false;
       newsStatus = 'error';
       renderNews();
-      if (state.tab === 'news') setMainViewportHeight(trackIndex('news'), true);
+      if (isNewsActive()) setMainViewportHeight(trackIndex('news'), true);
     });
   }
 
+  /* v51: 더블탭 새로고침용 — 60초 간격 제한을 건너뛰고 즉시 최신 news-data.json?t= 를 받아 반영 */
+  function refreshNewsForce(done) {
+    if (typeof requestNewsData !== 'function') { if (typeof done === 'function') done(false); return; }
+    if (newsRefreshing) { if (typeof done === 'function') done(false); return; }
+    newsRefreshing = true;
+    requestNewsData(function (data) {
+      newsRefreshing = false;
+      newsLastFetchAt = Date.now();
+      if (newsStatus === 'ready' && newsData && newsDataKey(data) === newsLastKey) {
+        renderNews();
+        renderHome();
+      } else {
+        applyNewsData(data);
+      }
+      if (isNewsActive()) applyAllHeights(true);
+      if (typeof done === 'function') done(true);
+    }, function () {
+      newsRefreshing = false;   /* 실패·오프라인이면 보고 있던 목록을 그대로 둔다 */
+      if (typeof done === 'function') done(false);
+    });
+  }
   window.hubApplyNewsData = applyNewsData;
   window.hubLoadNews = loadNews;
+  window.hubRefreshNews = refreshNewsForce;
 
   /* =========================================================
      5) 야구 룰(학습) · 통합 퀴즈(선수 퀴즈 / 야구 룰 퀴즈)
@@ -17164,15 +17490,17 @@ if ('serviceWorker' in navigator) {
     for (var fk in DEFAULT_STATE) if (hasOwn(DEFAULT_STATE, fk)) state[fk] = next[fk];
   }
 
-  /* 현재 state 를 화면 전체(하위 탭·정렬·순위 모드·메인 탭·높이)에 반영한다 */
+  /* 현재 state 를 화면 전체(3단 트랙·정렬·순위 모드·메인 탭·높이)에 반영한다 */
   function applyStateToUI(opts) {
     var animate = Boolean(opts && opts.animate);
-    if (state.tab !== 'schedule' || state.scheduleTab !== 'recent') unloadResultHighlights();
+    if (!isScheduleRecentActive()) unloadResultHighlights();
     Object.keys(SUBTABS).forEach(function (g) {
       var conf = SUBTABS[g];
-      var key = state[conf.stateKey];
-      layoutSubGroup(g, key, animate);
-      setSubViewportHeight(conf, Math.max(0, conf.keys.indexOf(key)), animate);
+      layoutSubGroup(g, state[conf.stateKey], animate);
+    });
+    Object.keys(PRIMARY).forEach(function (t) {
+      var conf = PRIMARY[t];
+      layoutPrimary(t, state[conf.stateKey], animate);
     });
     syncNewsSortUI(state.newsSort);
     syncRankModeUI(state.rankMode);
@@ -17181,15 +17509,14 @@ if ('serviceWorker' in navigator) {
     renderRank();
     renderNews();
     renderHome();
-    refreshSubHeight('schedule');
-    refreshSubHeight('quiz');
-    if (state.quizTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
-    if (state.quizTab === 'player' && typeof window.pqOnShow === 'function') window.pqOnShow();
-    if (state.tab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
+    if (state.tab === 'bluezone' && state.bluezoneTab === 'quiz') {
+      if (state.quizTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('quiz');
+      if (state.quizTab === 'player' && typeof window.pqOnShow === 'function') window.pqOnShow();
+    }
+    if (state.tab === 'games' && state.gamesTab === 'rules' && typeof window.rulesHubOnTab === 'function') window.rulesHubOnTab('learn');
     applyTabUI(state.tab);
-    var idx = Math.max(0, trackIndex(state.tab));
-    moveTrack(idx, 0, animate);
-    setMainViewportHeight(idx, animate);
+    moveTrack(Math.max(0, trackIndex(state.tab)), 0, animate);
+    applyAllHeights(animate);
     if (animate) scheduleSoftScroll();
   }
 
@@ -17208,7 +17535,7 @@ if ('serviceWorker' in navigator) {
   suppressPersist = true;
   initSegLabels();
   restoreInitialState();
-  syncNavLayout();
+  renderTabbar();
   applyStateToUI({ animate: false });
   suppressPersist = false;
   persistState();
@@ -17219,8 +17546,7 @@ if ('serviceWorker' in navigator) {
   /* v40: 웹폰트·이미지 로드로 세그먼트 버튼 폭이 바뀔 수 있어 load·fonts.ready 뒤 인디케이터 위치를 다시 잡는다 */
   function refreshSegIndicators() {
     if (swipe) return;
-    Object.keys(SUBTABS).forEach(function (g) {
-      var conf = SUBTABS[g];
+    segConfs().forEach(function (conf) {
       conf._segGeo = null;
       var idx = Math.max(0, conf.keys.indexOf(state[conf.stateKey]));
       applySegIndicator(conf, idx, false, false);
