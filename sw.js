@@ -162,7 +162,15 @@
         localStorage 'lions-web-tab-labels' · 첫 페인트 전 적용) · 하단 탭 더블탭/더블클릭 → 맨 위로 + 탭 새로고침
         (홈·팀 뉴스 news-data.json?t= · 선수단/응원가 재적용 · 경기·퀴즈 다시 그리기 · 토스트 + 아이콘 피드백) ·
         짧은 탭 빈 여백 제거(view-viewport min-height 0) · 스프링 모션(--ease-spring · 눌림 스쿼시 · 글래스 하이라이트)
-const CACHE_NAME = 'lions-web-v51';
+   v52: (v5.8.1) 모션 물리 튜닝 — '물렁' → '쫀득·탱글'
+        --ease-spring cubic-bezier(0.22, 1.32, 0.38, 1) · --ease-soft-spring cubic-bezier(0.2, 1.12, 0.32, 1) (과한 1.56 오버슈트 제거)
+        탭 알약 팝 210ms(0.96→1.02→1) · 탭 아이콘 팝 230ms(0.94→1.06→1) · 더블탭 스핀 540ms · 탭 전환 180ms
+        세그먼트 인디케이터 200ms · 스위치 노브 200ms · 모달 팝 240ms(0.965) · 토스트 220ms · 탭바 패딩 200ms
+        눌림 스쿼시: .tab 0.96 · 퀵카드/카드/칩/설정 버튼 0.97 · 작은 버튼 0.96 · month-arrow 0.95 (누를 때 120ms ease-out · 뗄 때 180ms 스프링),
+        prefers-reduced-motion 모션 해제 유지(카드 포함), 아이콘·텍스트·레이아웃·기능 변화 없음
+        + 빈 배경 스와이프 수정: 블루존 > 퀴즈 > 선수 퀴즈처럼 짧은 탭의 카드 아래 빈 배경에서도 좌우 스와이프가 되도록
+        touchstart 를 document 에서 받고(제스처 시작 시에만 touchmove 비-passive 리스너 부착·해제), 모달·하단 바·입력/슬라이더·가로 스크롤러는 무시
+const CACHE_NAME = 'lions-web-v52';
 const CORE_ASSETS = [
   './',
   './index.html',

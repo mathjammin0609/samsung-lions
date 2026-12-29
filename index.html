@@ -5784,10 +5784,13 @@ html[data-theme="light"] .back-btn { box-shadow: 0 4px 14px rgba(7, 76, 161, 0.1
    v51 (v5.8) — 고정 4탭 구조 (홈 · 팀 · 경기 · 블루존) +
    하단 바 글자 표시 ON/OFF + 더블탭 새로고침 피드백 +
    탱글한 스프링 모션 · 글로시 글래스 표면 (4테마)
+   v52 (v5.8.1) — 모션 물리 튜닝: 과한 오버슈트·긴 지속시간을 줄여
+   팽팽하고 쫀득한 스프링(--ease-spring 1.32 · 120~230ms) + 단단한 눌림(0.96~0.97)
    ========================================================= */
 :root {
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-soft-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  /* v52 (v5.8.1): 물렁(1.56 과한 오버슈트 · 340~420ms) → 팽팽한 스프링(1.32 작은 리바운드 · 120~230ms) */
+  --ease-spring: cubic-bezier(0.22, 1.32, 0.38, 1);
+  --ease-soft-spring: cubic-bezier(0.2, 1.12, 0.32, 1);
   --glass-top-hi: rgba(255, 255, 255, 0.30);
   --glass-top-hi-soft: rgba(255, 255, 255, 0.14);
   --plump-shadow: 0 10px 24px rgba(2, 10, 28, 0.30), 0 2px 6px rgba(2, 10, 28, 0.18);
@@ -5842,36 +5845,39 @@ html[data-theme="champion"] {
 .quick-parent { color: var(--accent-ink); font-weight: 800; }
 .quick-parent::after { content: " ·"; color: var(--muted); font-weight: 700; }
 
-/* ---------- 탱글 모션: 스프링 · 눌림 스쿼시 ---------- */
+/* ---------- 쫀득 모션(v5.8.1): 팽팽한 스프링 · 단단한 눌림 ---------- */
 .tab {
-  transition: color 0.16s ease, background-color 0.22s ease, border-color 0.22s ease,
-    box-shadow 0.24s ease, transform 0.26s var(--ease-spring);
+  transition: color 0.16s ease, background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s var(--ease-spring);
 }
-.tab:active { transform: scale(0.94); }
+.tab:active {
+  transition: transform 0.12s ease-out, background-color 0.12s ease, color 0.16s ease;
+  transform: scale(0.96);
+}
 .tab.active {
-  animation: tabPillPop 340ms var(--ease-spring);
+  animation: tabPillPop 210ms var(--ease-spring);
   box-shadow: var(--fab-active-shadow), inset 0 1px 0 var(--glass-top-hi);
 }
-.tab-icon { transition: stroke 0.15s ease, fill 0.15s ease, transform 0.3s var(--ease-spring); }
+.tab-icon { transition: stroke 0.15s ease, fill 0.15s ease, transform 0.18s var(--ease-spring); }
 .tab .tab-icon, .tab.active .tab-icon { fill: none; }
-.tab.active .tab-icon { animation: tabIconPop 420ms var(--ease-spring); }
-.tab.tap-pop .tab-icon { animation: tabIconPop 360ms var(--ease-spring); }
-.tab.is-refreshing .tab-icon { animation: tabRefreshSpin 760ms var(--ease-spring); }
+.tab.active .tab-icon { animation: tabIconPop 230ms var(--ease-spring); }
+.tab.tap-pop .tab-icon { animation: tabIconPop 220ms var(--ease-spring); }
+.tab.is-refreshing .tab-icon { animation: tabRefreshSpin 540ms var(--ease-spring); }
 .tab-label { display: block; line-height: 1.1; }
 @keyframes tabPillPop {
-  0% { transform: scale(0.90); }
-  60% { transform: scale(1.045); }
+  0% { transform: scale(0.96); }
+  55% { transform: scale(1.02); }
   100% { transform: scale(1); }
 }
 @keyframes tabIconPop {
-  0% { transform: scale(0.82) translateY(1.5px); }
-  55% { transform: scale(1.16) translateY(-2px); }
+  0% { transform: scale(0.94) translateY(1px); }
+  50% { transform: scale(1.06) translateY(-1px); }
   100% { transform: scale(1) translateY(0); }
 }
 @keyframes tabRefreshSpin {
   0% { transform: scale(1) rotate(0deg); }
-  35% { transform: scale(1.22) rotate(-28deg); }
-  70% { transform: scale(0.96) rotate(16deg); }
+  30% { transform: scale(1.12) rotate(-20deg); }
+  65% { transform: scale(0.97) rotate(10deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
 
@@ -5890,38 +5896,61 @@ html[data-tab-labels="off"] .app {
 
 /* 스프링 세그먼트 인디케이터 · 칩 · 카드 · 버튼 */
 .seg-tabs.seg-slide > .seg-indicator {
-  transition: transform 340ms var(--ease-spring), width 340ms var(--ease-spring),
+  transition: transform 200ms var(--ease-spring), width 200ms var(--ease-spring),
     box-shadow 0.2s ease, background-color 0.2s ease;
   box-shadow: 0 4px 12px var(--shadow-md), inset 0 1px 0 var(--glass-top-hi);
 }
 .seg-tabs.seg-slide.seg-dragging > .seg-indicator { transition: none; }
 .seg-tab {
-  transition: background-color 0.18s ease, color 0.18s ease, transform 0.26s var(--ease-spring),
-    box-shadow 0.22s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.18s var(--ease-spring),
+    box-shadow 0.2s ease;
 }
-.seg-tab:active { transform: scale(0.95); }
+.seg-tab:active {
+  transition: transform 0.12s ease-out, background-color 0.16s ease, color 0.16s ease;
+  transform: scale(0.96);
+}
 
 .quick-card {
   border-radius: 18px;
   background: linear-gradient(180deg, var(--glass-top-hi-soft) 0%, rgba(255, 255, 255, 0) 52%), var(--quick-bg);
   box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
-  transition: transform 0.28s var(--ease-spring), border-color 0.18s ease, box-shadow 0.24s ease;
+  transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, box-shadow 0.22s ease;
 }
-.quick-card:active { transform: scale(0.95); }
+.quick-card:active {
+  transition: transform 0.12s ease-out, border-color 0.18s ease, box-shadow 0.22s ease;
+  transform: scale(0.97);
+}
 .quick-card:hover { box-shadow: inset 0 1px 0 var(--glass-top-hi), var(--plump-shadow-lg); }
 .quick-icon { border-radius: 12px; box-shadow: inset 0 1px 0 var(--glass-top-hi-soft); }
 
-.teaser-card, .slot-card, .today-card, .lu-card, .bat-card, .entry-card, .song-card, .song-player-card, .news-row, .rule-card, .rank-item, .stat-card {
-  transition: transform 0.26s var(--ease-spring), border-color 0.18s ease, box-shadow 0.24s ease, background-color 0.18s ease;
+.teaser-card, .slot-card, .today-card, .lu-card, .bat-card, .entry-card, .song-card, .song-player-card, .news-row, .rule-card, .rank-item, .stat-card, .card {
+  transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, box-shadow 0.22s ease, background-color 0.16s ease;
 }
-.teaser-card:active, .entry-card:active, .song-player-card:active, .news-row:active, .rule-card:active, .rank-item:active { transform: scale(0.96); }
+.teaser-card:active, .entry-card:active, .song-player-card:active, .news-row:active, .rule-card:active, .rank-item:active, .card:active {
+  transition: transform 0.12s ease-out, border-color 0.18s ease, box-shadow 0.22s ease, background-color 0.16s ease;
+  transform: scale(0.97);
+}
 .teaser-card, .today-card, .lu-card, .bat-card, .entry-card {
   box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
 }
 .chip, .btn, .view-btn, .learn-link-btn, .month-arrow, .news-sort-btn, .roster-sort-btn, .sub-tab, .song-filter-btn, .settings-btn {
-  transition: transform 0.24s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.2s ease;
+  transition: transform 0.18s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.2s ease;
 }
-.chip:active, .btn:active, .view-btn:active, .learn-link-btn:active, .month-arrow:active, .news-sort-btn:active, .roster-sort-btn:active, .sub-tab:active, .song-filter-btn:active, .settings-btn:active {
+.chip:active, .settings-btn:active {
+  transition: transform 0.12s ease-out, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.2s ease;
+  transform: scale(0.97);
+}
+.btn:active, .view-btn:active, .learn-link-btn:active, .news-sort-btn:active, .roster-sort-btn:active, .sub-tab:active, .song-filter-btn:active {
+  transition: transform 0.12s ease-out, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.2s ease;
+  transform: scale(0.96);
+}
+.month-arrow:active, .month-arrow:active:not(:disabled) {
+  transition: transform 0.12s ease-out, background-color 0.16s ease, color 0.16s ease;
+  transform: scale(0.95);
+}
+.modal-x { transition: transform 0.18s var(--ease-spring), background-color 0.12s ease; }
+.modal-x:active {
+  transition: transform 0.12s ease-out, background-color 0.12s ease;
   transform: scale(0.95);
 }
 .btn, .settings-btn, .view-btn { box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow); }
@@ -5929,7 +5958,7 @@ html[data-tab-labels="off"] .app {
 /* 글래스 표면: 플로팅 캡슐 · 활성 알약 · 히어로 · 모달 시트 */
 .tabbar {
   box-shadow: var(--fab-shadow), inset 0 1px 0 var(--fab-hi-line), inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 0 0 0.5px rgba(2, 10, 28, 0.10);
-  transition: padding 0.28s var(--ease-spring);
+  transition: padding 0.2s var(--ease-spring);
 }
 html[data-theme="light"] .tabbar { box-shadow: var(--fab-shadow), inset 0 1px 0 var(--fab-hi-line), 0 0 0 0.5px rgba(7, 76, 161, 0.05); }
 .tab.active { box-shadow: var(--fab-active-shadow), inset 0 1px 0 var(--glass-top-hi), 0 2px 6px rgba(2, 10, 28, 0.10); }
@@ -5938,19 +5967,22 @@ html[data-theme="light"] .tab.active { box-shadow: var(--fab-active-shadow), ins
   box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
 }
 .modal-backdrop.open .modal {
-  animation: modalPlumpIn 340ms var(--ease-soft-spring) both;
+  animation: modalPlumpIn 240ms var(--ease-soft-spring) both;
   box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), 0 24px 50px var(--shadow-lg);
 }
 @keyframes modalPlumpIn {
-  0% { opacity: 0; transform: translateY(14px) scale(0.94); }
+  0% { opacity: 0; transform: translateY(10px) scale(0.965); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-.home-layout-switch { transition: background-color 0.16s ease, transform 0.26s var(--ease-spring); }
-.home-layout-switch:active { transform: scale(0.98); }
+.home-layout-switch { transition: background-color 0.16s ease, transform 0.18s var(--ease-spring); }
+.home-layout-switch:active {
+  transition: transform 0.12s ease-out, background-color 0.16s ease;
+  transform: scale(0.98);
+}
 .home-layout-switch-track { transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
 .home-layout-switch-knob {
   box-shadow: 0 2px 5px rgba(2, 10, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.34s var(--ease-spring), background-color 0.2s ease;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
 }
 .home-layout-switch.is-on .home-layout-switch-track { box-shadow: inset 0 1px 0 var(--glass-top-hi-soft); }
 
@@ -5976,7 +6008,7 @@ html[data-theme="light"] .tab.active { box-shadow: var(--fab-active-shadow), ins
   box-shadow: inset 0 1px 0 var(--glass-top-hi-soft), var(--plump-shadow);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
-  transition: opacity 0.18s ease, transform 0.34s var(--ease-spring);
+  transition: opacity 0.16s ease, transform 0.22s var(--ease-spring);
 }
 .tab-refresh-toast.show {
   opacity: 1;
@@ -5988,18 +6020,18 @@ html[data-tab-labels="off"] .tab-refresh-toast {
 
 @media (prefers-reduced-motion: reduce) {
   .tab, .tab-icon, .tab.active, .tab.active .tab-icon, .tab.tap-pop .tab-icon, .tab.is-refreshing .tab-icon,
-  .seg-tab, .seg-tabs.seg-slide > .seg-indicator, .quick-card, .teaser-card, .entry-card, .song-player-card,
+  .seg-tab, .seg-tabs.seg-slide > .seg-indicator, .quick-card, .card, .teaser-card, .entry-card, .song-player-card,
   .news-row, .rule-card, .rank-item, .chip, .btn, .view-btn, .learn-link-btn, .month-arrow,
-  .news-sort-btn, .roster-sort-btn, .sub-tab, .song-filter-btn, .settings-btn,
+  .news-sort-btn, .roster-sort-btn, .sub-tab, .song-filter-btn, .settings-btn, .modal-x,
   .home-layout-switch, .home-layout-switch-knob, .tab-refresh-toast, .tabbar {
     transition: none !important;
     animation: none !important;
   }
   .modal-backdrop.open .modal { animation: none !important; }
-  .tab:active, .seg-tab:active, .quick-card:active, .teaser-card:active, .entry-card:active,
+  .tab:active, .seg-tab:active, .quick-card:active, .card:active, .teaser-card:active, .entry-card:active,
   .song-player-card:active, .news-row:active, .chip:active, .btn:active, .view-btn:active,
-  .learn-link-btn:active, .month-arrow:active, .news-sort-btn:active, .roster-sort-btn:active,
-  .sub-tab:active, .song-filter-btn:active, .settings-btn:active, .home-layout-switch:active {
+  .learn-link-btn:active, .month-arrow:active, .month-arrow:active:not(:disabled), .news-sort-btn:active, .roster-sort-btn:active,
+  .sub-tab:active, .song-filter-btn:active, .settings-btn:active, .modal-x:active, .home-layout-switch:active {
     transform: none !important;
   }
 }
@@ -15670,7 +15702,7 @@ if ('serviceWorker' in navigator) {
   }
 
   function anyModalOpen() {
-    return Boolean(document.querySelector && document.querySelector('.modal-backdrop.open, .rule-backdrop.open'));
+    return Boolean(document.querySelector && document.querySelector('.modal-backdrop.open, .rule-backdrop.open, .modal.open, .settings-overlay.open, .sheet.open, [data-swipe-block]'));
   }
 
   function isHorizontalScroller(el) {
@@ -15703,10 +15735,11 @@ if ('serviceWorker' in navigator) {
     if (anyModalOpen()) return true;
     if (!target) return false;
     if (target.closest) {
-      if (target.closest('.modal-backdrop') || target.closest('.sheet')) return true;
-      if (target.closest('.tabbar')) return true;
-      if (target.closest('input, textarea, select')) return true;
-      if (target.closest('.quiz-range')) return true;
+      /* v52 (v5.8.1): 모달·시트·설정 오버레이 · 하단 탭 바 · 폼 컨트롤/슬라이더 · 가로 스크롤러 */
+      if (target.closest('.modal-backdrop, .modal, .sheet, .settings-overlay, .tabbar, #tabbarInner')) return true;
+      if (target.closest('input, textarea, select, [contenteditable="true"]')) return true;
+      if (target.closest('.quiz-range, .quiz-range-wrap')) return true;
+      if (target.closest('[data-no-swipe]')) return true;
     }
     return false;
   }
@@ -15797,6 +15830,7 @@ if ('serviceWorker' in navigator) {
     if (!swipe.axis) {
       if (Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO && Math.abs(dx) > SWIPE_LOCK_PX) {
         if (swipe.scroller && scrollerCanScroll(swipe.scroller, dx)) {
+          if (typeof unbindSwipeDocMove === 'function') unbindSwipeDocMove();
           swipe = null;
           return;
         }
@@ -15807,6 +15841,7 @@ if ('serviceWorker' in navigator) {
         });
       } else if (Math.abs(dy) > SWIPE_LOCK_PX) {
         swipe.axis = 'y';
+        if (typeof unbindSwipeDocMove === 'function') unbindSwipeDocMove();
         swipe = null;
         return;
       }
@@ -15899,12 +15934,33 @@ if ('serviceWorker' in navigator) {
     swipeReset(s, true);
   }
 
-  if (viewViewportEl) {
-    viewViewportEl.addEventListener('touchstart', swipeStart, { passive: true });
-    viewViewportEl.addEventListener('touchmove', swipeMove, { passive: false });
-    viewViewportEl.addEventListener('touchend', swipeEnd);
-    viewViewportEl.addEventListener('touchcancel', swipeCancel);
+  /* v52 (v5.8.1): 짧은 탭(블루존 > 퀴즈 > 선수 퀴즈 · 야구 룰 퀴즈 · 짧은 뉴스 등)에서
+     카드 아래 빈 배경까지 손가락을 밀면 #viewViewport 바깥이라 스와이프가 시작되지 않던 문제 —
+     touchstart 를 document 에서 받아 빈 배경에서도 스와이프를 시작한다.
+     touchmove 는 제스처가 시작될 때만 document 에 비-passive 리스너를 붙이고(평소 스크롤 성능 유지)
+     손을 떼거나 세로 스크롤·가로 스크롤러에 양보하는 순간 바로 해제한다. */
+  var swipeDocBound = false;
+  function bindSwipeDocMove() {
+    if (swipeDocBound) return;
+    swipeDocBound = true;
+    document.addEventListener('touchmove', swipeMove, { passive: false });
+    document.addEventListener('touchend', swipeDocEnd);
+    document.addEventListener('touchcancel', swipeDocCancel);
   }
+  function unbindSwipeDocMove() {
+    if (!swipeDocBound) return;
+    swipeDocBound = false;
+    document.removeEventListener('touchmove', swipeMove, { passive: false });
+    document.removeEventListener('touchend', swipeDocEnd);
+    document.removeEventListener('touchcancel', swipeDocCancel);
+  }
+  function swipeDocEnd() { unbindSwipeDocMove(); swipeEnd(); }
+  function swipeDocCancel() { unbindSwipeDocMove(); swipeCancel(); }
+  function swipeDocStart(e) {
+    swipeStart(e);
+    if (swipe) bindSwipeDocMove();
+  }
+  document.addEventListener('touchstart', swipeDocStart, { passive: true });
 
   document.addEventListener('click', function (e) {
     if (Date.now() < suppressClickUntil) {
