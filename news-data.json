@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-29T18:49:03Z",
- "updated_kst": "12.30 03:49",
- "updated_at_kst": "2026-12-30 03:49 KST",
+ "updated_at": "2026-12-29T19:48:52Z",
+ "updated_kst": "12.30 04:48",
+ "updated_at_kst": "2026-12-30 04:48 KST",
  "sources": [
   "Google 뉴스 RSS (\"삼성 라이온즈\" 검색)",
   "연합뉴스 스포츠 RSS"
@@ -15,7 +15,7 @@
   "latest": 100,
   "popular": 30,
   "by_date_days": 30,
-  "by_date_items": 310,
+  "by_date_items": 311,
   "by_date_counts": {
    "2026-12-01": 1,
    "2026-12-02": 2,
@@ -46,13 +46,13 @@
    "2026-12-27": 40,
    "2026-12-28": 26,
    "2026-12-29": 35,
-   "2026-12-30": 7
+   "2026-12-30": 8
   },
   "thumb_latest": 92,
   "thumb_popular": 28,
   "thumb_unique_checked": 104,
   "thumb_unique_found": 94,
-  "thumb_new_checked": 13
+  "thumb_new_checked": 12
  },
  "by_date": {
   "2026-12-30": [
@@ -84,6 +84,15 @@
     "pop_rank": 46
    },
    {
+    "title": "`SSG 이적` 구자욱, 김구라의 `삼성` 언급에 멋쩍 [MBC연예대상]",
+    "source": "마이데일리",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9KUGh6RHBXNFNxWWhuUC04ZmZlVmNuSXRVYU1lbF9uTHZxM0JzMTVBVkRNZVVwUERqdy1pQXZmVUxCNXN1NkFKOFJ0U2hqTUNudTVZTlFFaWJjbWZrc1NJSQ?oc=5",
+    "published_at": "2026-12-29T16:16:56Z",
+    "published_kst": "12.30 01:16",
+    "thumb": "https://img.mydaily.co.kr/photos/2026/12/30/2026123001162694046_x.png",
+    "pop_rank": 49
+   },
+   {
     "title": "박진만 감독 애타게 기다렸다, 이 선수 세 명을…\"필승조 역할 가능\" 삼성 불펜 더 세지나",
     "source": "SPOTV NEWS",
     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SS1ZZLTVzc0EwdFZFTEZhTkpKeVFRN0xLQnp3OEV6cThaY2dQdDVHYjBfNEwzSTU3NEM0TlVwYmMxakIwUmZFZG1tVExDOTJXcjhlSVVJWEp3M045a2JWSmtER1lxTThlWWRSeHU2dXY?oc=5",
@@ -99,7 +108,7 @@
     "published_at": "2026-12-29T16:08:00Z",
     "published_kst": "12.30 01:08",
     "thumb": "https://isplus.com/data/isp/image/2026/12/30/isp20261230000011.800x.0.png",
-    "pop_rank": 21
+    "pop_rank": 20
    },
    {
     "title": "‘삼성이 노시환을 거르고 지명한 유격수’ 한때 MLB에서도 큰 주목을 받았던, 삼성 이학주(KBO) : 네이버 블로그",
@@ -182,7 +191,7 @@
     "published_at": "2026-12-29T05:08:10Z",
     "published_kst": "12.29 14:08",
     "thumb": "https://www.tsnkoreanews.com/data/photos/20261253/art_17985208349598_a90724.jpg",
-    "pop_rank": 72
+    "pop_rank": 76
    },
    {
     "title": "[분석] 야구 한 경기에 영상 31개… 티빙이 KBO에 5년 더 공들이는 이유 | 스탠딩아웃 STANDING OUT",
@@ -191,7 +200,7 @@
     "published_at": "2026-12-29T03:35:22Z",
     "published_kst": "12.29 12:35",
     "thumb": "https://img1.daumcdn.net/thumb/S800x400/?fname=https://t1.daumcdn.net/news/202612/29/552328-wOAnpQz/20261229123522900xlou.png",
-    "pop_rank": 63
+    "pop_rank": 70
    },
    {
     "title": "“조금씩 조금씩” 성장형 감독 박진만이 돌아본 세 번의 가을 \"내년엔 슬기로운 투수 운용을\" [IS 인터뷰]",
@@ -200,7 +209,7 @@
     "published_at": "2026-12-29T03:01:00Z",
     "published_kst": "12.29 12:01",
     "thumb": "https://isplus.com/data/isp/image/2026/11/10/isp20261110000195.800x.0.jpg",
-    "pop_rank": 29
+    "pop_rank": 31
    },
    {
     "title": "\"눈물도 났다\" 구자욱 보상선수, SSG 떠나며 털어놓은 속내 \"기대 못 미치는 모습 보이고 싶지 않아, 더 이 악물고 노력하겠다\"",
@@ -209,7 +218,7 @@
     "published_at": "2026-12-29T02:57:00Z",
     "published_kst": "12.29 11:57",
     "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1536,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/29/202612291014777155_1.jpg",
-    "pop_rank": 39
+    "pop_rank": 46
    },
    {
     "title": "김광현 라커룸에 감탄했던 아이들, 프로가 떠난 야구장 주인 될 순 없을까 [1300만 관중 시대, 한국야구 터전을 묻다③]",
@@ -218,7 +227,7 @@
     "published_at": "2026-12-29T02:22:00Z",
     "published_kst": "12.29 11:22",
     "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=722,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026122615300016725_5.jpg",
-    "pop_rank": 74
+    "pop_rank": 78
    },
    {
     "title": "R] '우승'으로 마친 삼성라이온즈…2년 연속 정상 도전 나선다",
@@ -254,7 +263,7 @@
     "published_at": "2026-12-29T00:04:11Z",
     "published_kst": "12.29 09:04",
     "thumb": "https://cdn.newsq.co.kr/news/photo/202612/501517_581387_4056.jpg",
-    "pop_rank": 20
+    "pop_rank": 21
    },
    {
     "title": "18홈런 유격수가 310억을 받는 시대… 삼성에는 이미 17홈런을 때린 23세 유격수가 있다",
@@ -272,7 +281,7 @@
     "published_at": "2026-12-28T23:32:34Z",
     "published_kst": "12.29 08:32",
     "thumb": "https://cdn.newsian.co.kr/news/photo/202612/104028_105297_2454.jpg",
-    "pop_rank": 76
+    "pop_rank": 80
    },
    {
     "title": "2027 프로야구 ‘우승 필수 요건 원 투 펀치’ 어느 팀이 가장 강할까?",
@@ -281,7 +290,7 @@
     "published_at": "2026-12-28T23:31:13Z",
     "published_kst": "12.29 08:31",
     "thumb": "https://cdn.newsian.co.kr/news/photo/202612/104031_105298_286.png",
-    "pop_rank": 34
+    "pop_rank": 36
    },
    {
     "title": "원태인 4년 195억 잔류…삼성, 2027 '선발왕국' 승부수",
@@ -290,7 +299,7 @@
     "published_at": "2026-12-28T23:14:06Z",
     "published_kst": "12.29 08:14",
     "thumb": "https://cdn.topstarnews.net/news/photo/202612/16312439_2130315_1357_crop.jpg",
-    "pop_rank": 33
+    "pop_rank": 35
    },
    {
     "title": "'10승 투수 없이 우승' 삼성, 내년엔 선발야구로 승부",
@@ -416,7 +425,7 @@
     "published_at": "2026-12-28T16:29:00Z",
     "published_kst": "12.29 01:29",
     "thumb": "https://www.sportschosun.com/article/html/2026/12/29/2026122901001640900122881_w.jpg",
-    "pop_rank": 31
+    "pop_rank": 32
    },
    {
     "title": "'미친 바람 끝났다?' 998억원에서 멈춘 FA 시장. 남은 7명 연말 깜짝 계약자 나올까, 사상 첫 1000억 돌파 주인공은 누구[SC포커스]",
@@ -472,7 +481,7 @@
     "published_at": "2026-12-28T08:55:00Z",
     "published_kst": "12.28 17:55",
     "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/28/135278589.1.jpg",
-    "pop_rank": 53
+    "pop_rank": 58
    },
    {
     "title": "\"10일간 의식불명→더이상 야구는 무리\" 선수생명 끝난줄 알았는데…KBO에서 부활 '드라마'같은 서사 日열도 '들썩'",
@@ -616,7 +625,7 @@
     "published_at": "2026-12-27T21:30:00Z",
     "published_kst": "12.28 06:30",
     "thumb": "https://www.imaeil.com/photos/2026/11/10/2026111014552040674_l.jpg",
-    "pop_rank": 37
+    "pop_rank": 38
    },
    {
     "title": "'최형우 효과'인가…불혹도 두렵지 않은 FA 시장, 나이보다 '실력'",
@@ -807,7 +816,7 @@
     "published_at": "2026-12-27T02:12:00Z",
     "published_kst": "12.27 11:12",
     "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=864,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/27/202612271006772450_1.jpg",
-    "pop_rank": 35
+    "pop_rank": 34
    },
    {
     "title": "라팍 개장 첫해부터 함께한 11년…아빠가 된 삼성의 ‘전완근 끝판왕’, 이제 꽃길을 걸을 차례",
@@ -1423,7 +1432,7 @@
     "published_at": "2026-12-25T07:10:00Z",
     "published_kst": "12.25 16:10",
     "thumb": "https://www.chosun.com/resizer/v2/GA2DGZBSHFRWKNLBGNSTMOBSGY.jpg?auth=db61f4cb1ecad2c6bf13963291d532e66fc311f937ceb6f751800e6369018c8b&width=530&height=278&smart=true",
-    "pop_rank": 80
+    "pop_rank": 81
    },
    {
     "title": "'164km 파이어볼러 영입' 기사 보자마자 유튜브부터 검색했다…개인 최다승 투수, 공 던지는 모습에 놀라고 나이에 또 놀랐다 [오!쎈 대구]",
@@ -1795,7 +1804,7 @@
     "published_at": "2026-12-23T05:05:00Z",
     "published_kst": "12.23 14:05",
     "thumb": "https://cdnimage.dailian.co.kr/news/202612/news_1797918892372_1730563_m_1.jpg",
-    "pop_rank": 82
+    "pop_rank": 84
    },
    {
     "title": "삼성이 박동원에 관심 없던 이유…\"내년은 너야\" 강민호의 선언→26세 우승 포수 화답했다 \"책임감 갖고 연습 중\" [MD도곡동]",
@@ -1867,7 +1876,7 @@
     "published_at": "2026-12-22T20:21:20Z",
     "published_kst": "12.23 05:21",
     "thumb": "https://www.sportschosun.com/article/html/2026/12/22/2026122301001321500099011_w.jpg",
-    "pop_rank": 25
+    "pop_rank": 29
    },
    {
     "title": "[에세이 칼럼] 302화 말의 무게의 중요성 (FEAT.삼성라이온즈 구자욱 선수)",
@@ -2246,7 +2255,7 @@
     "published_at": "2026-12-18T08:00:00Z",
     "published_kst": "12.18 17:00",
     "thumb": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026121818532307747a96f092d0c6179131196.jpg",
-    "pop_rank": 91
+    "pop_rank": 90
    },
    {
     "title": "'대충 봐도 머리에 남는 삼성 라이온즈 상식' 출간…'삼린이' 우승 여운, 책장으로",
@@ -2255,7 +2264,7 @@
     "published_at": "2026-12-18T08:00:00Z",
     "published_kst": "12.18 17:00",
     "thumb": "https://newsimg.hankookilbo.com/2026/12/18/2d89edba-2566-472f-83bf-f8c40a8ed2aa.jpg",
-    "pop_rank": 77
+    "pop_rank": 75
    },
    {
     "title": "삼성 라이온즈, 오른손 투수 브라이언 마타 영입",
@@ -2264,7 +2273,7 @@
     "published_at": "2026-12-18T08:00:00Z",
     "published_kst": "12.18 17:00",
     "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/18/50_8742873.jpg",
-    "pop_rank": 36
+    "pop_rank": 37
    },
    {
     "title": "[부고] 홍승원(프로야구 삼성 라이온즈 선수)씨 부친상",
@@ -2293,7 +2302,7 @@
     "published_at": "2026-12-17T08:00:00Z",
     "published_kst": "12.17 17:00",
     "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news9/2026/12/17/110_8742058.jpg",
-    "pop_rank": 61
+    "pop_rank": 62
    },
    {
     "title": "후라도 동결·디아즈 삭감…프로야구 삼성, 외국인 선수 재계약",
@@ -2351,7 +2360,7 @@
     "published_at": "2026-12-15T08:00:00Z",
     "published_kst": "12.15 17:00",
     "thumb": "",
-    "pop_rank": 51
+    "pop_rank": 52
    },
    {
     "title": "삭감·동결·인상 다 납득된다…'부상 이탈' VS 'PS 괴력투' 팽팽한 삼성-후라도, \"쉽지 않다\"",
@@ -2389,7 +2398,7 @@
     "published_at": "2026-12-14T10:54:00Z",
     "published_kst": "12.14 19:54",
     "thumb": "https://news.kbs.co.kr/data/news/title_image/newsmp4/daegu/news7/2026/12/14/190_8738331.jpg",
-    "pop_rank": 67
+    "pop_rank": 66
    },
    {
     "title": "12년 만에 V9 이룬 삼성 라이온즈 박진만 감독 “원태인이 미래 삼성 감독”",
@@ -2436,7 +2445,7 @@
     "published_at": "2026-12-13T08:00:00Z",
     "published_kst": "12.13 17:00",
     "thumb": "https://7lgigmttrjuyfehsudec15072.edge.naverncp.com/news/photo/202612/1024966_2053287_6384.jpg",
-    "pop_rank": 70
+    "pop_rank": 71
    }
   ],
   "2026-12-12": [
@@ -2532,7 +2541,7 @@
     "published_at": "2026-12-10T08:00:00Z",
     "published_kst": "12.10 17:00",
     "thumb": "https://images.khan.co.kr/article/2026/12/10/news-p.v1.20261210.219445803a6d4bcdb706e855659154ee_P1.jpg",
-    "pop_rank": 52
+    "pop_rank": 53
    },
    {
     "title": "구자욱 보낸 삼성 라이온즈…5억 더 받나? 보상 선수 뽑나?",
@@ -2561,7 +2570,7 @@
     "published_at": "2026-12-09T08:00:00Z",
     "published_kst": "12.09 17:00",
     "thumb": "https://www.yeongnam.com/mnt/file_m/202612/news-p.v1.20261209.9b05fec0d08348bc973d957954a30159_P1.jpg",
-    "pop_rank": 58
+    "pop_rank": 59
    }
   ],
   "2026-12-08": [
@@ -2572,7 +2581,7 @@
     "published_at": "2026-12-08T08:00:00Z",
     "published_kst": "12.08 17:00",
     "thumb": "https://img.sbs.co.kr/newimg/news/20261208/202248057_1280.jpg",
-    "pop_rank": 38
+    "pop_rank": 39
    },
    {
     "title": "`전병우 잡았다` 삼성 라이온즈, 4년 최대 14억원 FA 계약",
@@ -2610,7 +2619,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "",
-    "pop_rank": 32
+    "pop_rank": 33
    },
    {
     "title": "4년 195억… 21년전 ‘삼성 시구’ 꼬마, 역대 최고액 기록 던지다",
@@ -2619,7 +2628,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/07/135150842.4.jpg",
-    "pop_rank": 49
+    "pop_rank": 50
    },
    {
     "title": "내년 삼성 마운드엔 외국인 투수가 3명? '시즌 초 에이스급 활약' 오러클린, 아시아쿼터로 돌아온다",
@@ -2646,7 +2655,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "https://file.sportsseoul.com/news/cms/2026/12/07/news-p.v1.20260429.fb18cf04b53d45068baec87c644db1e8_T1.jpeg",
-    "pop_rank": 66
+    "pop_rank": 67
    },
    {
     "title": "삼성 라이온즈, 새 아시아쿼터는 잭 오러클린",
@@ -2655,7 +2664,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "https://www.imaeil.com/photos/2026/12/07/2026120715022753968_l.jpg",
-    "pop_rank": 78
+    "pop_rank": 77
    },
    {
     "title": "이러니 롯데에 뺏겼지…우승팀과 결국 결별→벌써 기대 가득하다 \"커쇼 제친 MLB 1위 무기 건재\"",
@@ -2664,7 +2673,7 @@
     "published_at": "2026-12-07T08:00:00Z",
     "published_kst": "12.07 17:00",
     "thumb": "https://www.sportschosun.com/article/html/2026/12/07/2026120701000397800028391_w.jpg",
-    "pop_rank": 81
+    "pop_rank": 82
    },
    {
     "title": "'4년 195억' 원태인급 선수를 4년 50억에 쓰는 팀이 있다? 직전 3년 평균자책점 3.78 '평행이론'",
@@ -2756,7 +2765,7 @@
     "published_at": "2026-12-06T08:00:00Z",
     "published_kst": "12.06 17:00",
     "thumb": "https://img7.yna.co.kr/photo/yna/YH/2026/11/08/PYH2026110810070005300_P4.jpg",
-    "pop_rank": 59
+    "pop_rank": 60
    }
   ],
   "2026-12-05": [
@@ -2767,7 +2776,7 @@
     "published_at": "2026-12-05T08:00:00Z",
     "published_kst": "12.05 17:00",
     "thumb": "https://www.chosun.com/resizer/v2/MRSWGMRYGNRWENLBMU2WKYJXME.jpg?auth=c5da08b3283ad0653432779644236626924057409b2c124aad19ae3f28e75000&width=530&height=278&smart=true",
-    "pop_rank": 62
+    "pop_rank": 63
    },
    {
     "title": "크리스 페덱, 日 지바 롯데와 계약…삼성 라이온즈 ’초비상’",
@@ -2776,7 +2785,7 @@
     "published_at": "2026-12-05T08:00:00Z",
     "published_kst": "12.05 17:00",
     "thumb": "https://media.yonhapnewstv.co.kr/article/AKR/20261205/AKR202612051137263pA_01_i.jpg",
-    "pop_rank": 75
+    "pop_rank": 74
    },
    {
     "title": "`원태인의 둥지는 어디?` 삼성 라이온즈, 원태인 잡기에 총력",
@@ -2812,7 +2821,7 @@
     "published_at": "2026-12-05T00:57:42Z",
     "published_kst": "12.05 09:57",
     "thumb": "",
-    "pop_rank": 71
+    "pop_rank": 72
    }
   ],
   "2026-12-04": [
@@ -2823,7 +2832,7 @@
     "published_at": "2026-12-04T08:00:00Z",
     "published_kst": "12.04 17:00",
     "thumb": "https://img3.yna.co.kr/photo/yna/YH/2026/12/04/PYH2026120405250001300_P4.jpg",
-    "pop_rank": 50
+    "pop_rank": 51
    },
    {
     "title": "왕조 재건 꿈꾸는 삼성, 시작부터 가시밭길…구자욱 떠나고 페덱·원태인도 변수",
@@ -2832,7 +2841,7 @@
     "published_at": "2026-12-04T08:00:00Z",
     "published_kst": "12.04 17:00",
     "thumb": "https://isplus.com/data/isp/image/2026/12/01/isp20261201000117.800x.0.jpg",
-    "pop_rank": 60
+    "pop_rank": 61
    },
    {
     "title": "연합뉴스와 인터뷰하는 삼성라이온즈",
@@ -2881,7 +2890,7 @@
     "published_at": "2026-12-02T08:00:00Z",
     "published_kst": "12.02 17:00",
     "thumb": "",
-    "pop_rank": 90
+    "pop_rank": 91
    },
    {
     "title": "“구자욱, 삼성에 실망감 느껴”…FA 협상 한창인데, 꽤 충격적인 소식이 전해졌다",
@@ -2934,6 +2943,15 @@
    "pop_rank": 46
   },
   {
+   "title": "`SSG 이적` 구자욱, 김구라의 `삼성` 언급에 멋쩍 [MBC연예대상]",
+   "source": "마이데일리",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9KUGh6RHBXNFNxWWhuUC04ZmZlVmNuSXRVYU1lbF9uTHZxM0JzMTVBVkRNZVVwUERqdy1pQXZmVUxCNXN1NkFKOFJ0U2hqTUNudTVZTlFFaWJjbWZrc1NJSQ?oc=5",
+   "published_at": "2026-12-29T16:16:56Z",
+   "published_kst": "12.30 01:16",
+   "thumb": "https://img.mydaily.co.kr/photos/2026/12/30/2026123001162694046_x.png",
+   "pop_rank": 49
+  },
+  {
    "title": "박진만 감독 애타게 기다렸다, 이 선수 세 명을…\"필승조 역할 가능\" 삼성 불펜 더 세지나",
    "source": "SPOTV NEWS",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SS1ZZLTVzc0EwdFZFTEZhTkpKeVFRN0xLQnp3OEV6cThaY2dQdDVHYjBfNEwzSTU3NEM0TlVwYmMxakIwUmZFZG1tVExDOTJXcjhlSVVJWEp3M045a2JWSmtER1lxTThlWWRSeHU2dXY?oc=5",
@@ -2949,7 +2967,7 @@
    "published_at": "2026-12-29T16:08:00Z",
    "published_kst": "12.30 01:08",
    "thumb": "https://isplus.com/data/isp/image/2026/12/30/isp20261230000011.800x.0.png",
-   "pop_rank": 21
+   "pop_rank": 20
   },
   {
    "title": "‘삼성이 노시환을 거르고 지명한 유격수’ 한때 MLB에서도 큰 주목을 받았던, 삼성 이학주(KBO) : 네이버 블로그",
@@ -3030,7 +3048,7 @@
    "published_at": "2026-12-29T05:08:10Z",
    "published_kst": "12.29 14:08",
    "thumb": "https://www.tsnkoreanews.com/data/photos/20261253/art_17985208349598_a90724.jpg",
-   "pop_rank": 72
+   "pop_rank": 76
   },
   {
    "title": "[분석] 야구 한 경기에 영상 31개… 티빙이 KBO에 5년 더 공들이는 이유 | 스탠딩아웃 STANDING OUT",
@@ -3039,7 +3057,7 @@
    "published_at": "2026-12-29T03:35:22Z",
    "published_kst": "12.29 12:35",
    "thumb": "https://img1.daumcdn.net/thumb/S800x400/?fname=https://t1.daumcdn.net/news/202612/29/552328-wOAnpQz/20261229123522900xlou.png",
-   "pop_rank": 63
+   "pop_rank": 70
   },
   {
    "title": "“조금씩 조금씩” 성장형 감독 박진만이 돌아본 세 번의 가을 \"내년엔 슬기로운 투수 운용을\" [IS 인터뷰]",
@@ -3048,7 +3066,7 @@
    "published_at": "2026-12-29T03:01:00Z",
    "published_kst": "12.29 12:01",
    "thumb": "https://isplus.com/data/isp/image/2026/11/10/isp20261110000195.800x.0.jpg",
-   "pop_rank": 29
+   "pop_rank": 31
   },
   {
    "title": "\"눈물도 났다\" 구자욱 보상선수, SSG 떠나며 털어놓은 속내 \"기대 못 미치는 모습 보이고 싶지 않아, 더 이 악물고 노력하겠다\"",
@@ -3057,7 +3075,7 @@
    "published_at": "2026-12-29T02:57:00Z",
    "published_kst": "12.29 11:57",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=1536,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/29/202612291014777155_1.jpg",
-   "pop_rank": 39
+   "pop_rank": 46
   },
   {
    "title": "김광현 라커룸에 감탄했던 아이들, 프로가 떠난 야구장 주인 될 순 없을까 [1300만 관중 시대, 한국야구 터전을 묻다③]",
@@ -3066,7 +3084,7 @@
    "published_at": "2026-12-29T02:22:00Z",
    "published_kst": "12.29 11:22",
    "thumb": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=722,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026122615300016725_5.jpg",
-   "pop_rank": 74
+   "pop_rank": 78
   },
   {
    "title": "R] '우승'으로 마친 삼성라이온즈…2년 연속 정상 도전 나선다",
@@ -3102,7 +3120,7 @@
    "published_at": "2026-12-29T00:04:11Z",
    "published_kst": "12.29 09:04",
    "thumb": "https://cdn.newsq.co.kr/news/photo/202612/501517_581387_4056.jpg",
-   "pop_rank": 20
+   "pop_rank": 21
   },
   {
    "title": "18홈런 유격수가 310억을 받는 시대… 삼성에는 이미 17홈런을 때린 23세 유격수가 있다",
@@ -3120,7 +3138,7 @@
    "published_at": "2026-12-28T23:32:34Z",
    "published_kst": "12.29 08:32",
    "thumb": "https://cdn.newsian.co.kr/news/photo/202612/104028_105297_2454.jpg",
-   "pop_rank": 76
+   "pop_rank": 80
   },
   {
    "title": "2027 프로야구 ‘우승 필수 요건 원 투 펀치’ 어느 팀이 가장 강할까?",
@@ -3129,7 +3147,7 @@
    "published_at": "2026-12-28T23:31:13Z",
    "published_kst": "12.29 08:31",
    "thumb": "https://cdn.newsian.co.kr/news/photo/202612/104031_105298_286.png",
-   "pop_rank": 34
+   "pop_rank": 36
   },
   {
    "title": "원태인 4년 195억 잔류…삼성, 2027 '선발왕국' 승부수",
@@ -3138,7 +3156,7 @@
    "published_at": "2026-12-28T23:14:06Z",
    "published_kst": "12.29 08:14",
    "thumb": "https://cdn.topstarnews.net/news/photo/202612/16312439_2130315_1357_crop.jpg",
-   "pop_rank": 33
+   "pop_rank": 35
   },
   {
    "title": "'10승 투수 없이 우승' 삼성, 내년엔 선발야구로 승부",
@@ -3264,7 +3282,7 @@
    "published_at": "2026-12-28T16:29:00Z",
    "published_kst": "12.29 01:29",
    "thumb": "https://www.sportschosun.com/article/html/2026/12/29/2026122901001640900122881_w.jpg",
-   "pop_rank": 31
+   "pop_rank": 32
   },
   {
    "title": "'미친 바람 끝났다?' 998억원에서 멈춘 FA 시장. 남은 7명 연말 깜짝 계약자 나올까, 사상 첫 1000억 돌파 주인공은 누구[SC포커스]",
@@ -3318,7 +3336,7 @@
    "published_at": "2026-12-28T08:55:00Z",
    "published_kst": "12.28 17:55",
    "thumb": "https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/28/135278589.1.jpg",
-   "pop_rank": 53
+   "pop_rank": 58
   },
   {
    "title": "\"10일간 의식불명→더이상 야구는 무리\" 선수생명 끝난줄 알았는데…KBO에서 부활 '드라마'같은 서사 日열도 '들썩'",
@@ -3462,7 +3480,7 @@
    "published_at": "2026-12-27T21:30:00Z",
    "published_kst": "12.28 06:30",
    "thumb": "https://www.imaeil.com/photos/2026/11/10/2026111014552040674_l.jpg",
-   "pop_rank": 37
+   "pop_rank": 38
   },
   {
    "title": "'최형우 효과'인가…불혹도 두렵지 않은 FA 시장, 나이보다 '실력'",
@@ -3651,7 +3669,7 @@
    "published_at": "2026-12-27T02:12:00Z",
    "published_kst": "12.27 11:12",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=864,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/27/202612271006772450_1.jpg",
-   "pop_rank": 35
+   "pop_rank": 34
   },
   {
    "title": "라팍 개장 첫해부터 함께한 11년…아빠가 된 삼성의 ‘전완근 끝판왕’, 이제 꽃길을 걸을 차례",
@@ -3796,15 +3814,6 @@
    "published_kst": "12.27 09:09",
    "thumb": "https://isplus.com/data/isp/image/2026/05/18/isp20260518000266.800x.0.jpg",
    "pop_rank": 97
-  },
-  {
-   "title": "\"삼성 우승시켰으니 이번엔 우리 차례?\" 오랜 짝사랑 결실, 입 찢어진 감독…'카우보이'의 당찬 포부 \"모든 걸 바치겠다\"",
-   "source": "스포츠조선",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yTjdDZUhqeHBPRE1lc2RzZlNXMjZJNTJHdVEtUG9MclU2bGRyZ1NxZ1RxRmVDNGlsOXRlQnVUSUNlTU5KX2lMUVlScFZySEVWcEdaR2pZNGtBTkN2RWw2RldBcnE5Z09zZW5QRkljakY5SC1VM05XT1pmdTdXQQ?oc=5",
-   "published_at": "2026-12-26T23:26:23Z",
-   "published_kst": "12.27 08:26",
-   "thumb": "https://www.sportschosun.com/article/html/2026/12/27/2026122701001531100115373_w.jpg",
-   "pop_rank": 85
   }
  ],
  "popular": [
@@ -3980,21 +3989,21 @@
    "pop_rank": 19
   },
   {
-   "title": "삼성·FC서울·대한항공, 명가 부활 [2026 스포츠 결산(中)]",
-   "source": "스포츠Q",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBsbjhLdXdMVmhBOG1IeW02Z0R6RUl4eDExdUJhUzBFNzZkSjFrS2p2YVRVRTY4VkJVbWYtSWdwZ1lXRGFneTJWMU91WGpzZEV0MHVOUm1DZmwtVWpTWlZEZjRGR3JZOEFOTVE?oc=5",
-   "published_at": "2026-12-29T00:04:11Z",
-   "published_kst": "12.29 09:04",
-   "thumb": "https://cdn.newsq.co.kr/news/photo/202612/501517_581387_4056.jpg",
-   "pop_rank": 20
-  },
-  {
    "title": "김구라, SSG 이적 구자욱에 “그래도 삼성 우승시키고 갔잖아”…이적 논란 정조준 [MBC연예대상]",
    "source": "일간스포츠",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ubTVZRHJINE1wNFF3VnRrMDV5dWpXMHE1TlNZS1NEV0dISElhbS05b1pUM1ZaU2d3UWFCMFhjdWxjU0QwWVVLRkEwbGRhd1NTd1ZNZjNIYVlGUDQ?oc=5",
    "published_at": "2026-12-29T16:08:00Z",
    "published_kst": "12.30 01:08",
    "thumb": "https://isplus.com/data/isp/image/2026/12/30/isp20261230000011.800x.0.png",
+   "pop_rank": 20
+  },
+  {
+   "title": "삼성·FC서울·대한항공, 명가 부활 [2026 스포츠 결산(中)]",
+   "source": "스포츠Q",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBsbjhLdXdMVmhBOG1IeW02Z0R6RUl4eDExdUJhUzBFNzZkSjFrS2p2YVRVRTY4VkJVbWYtSWdwZ1lXRGFneTJWMU91WGpzZEV0MHVOUm1DZmwtVWpTWlZEZjRGR3JZOEFOTVE?oc=5",
+   "published_at": "2026-12-29T00:04:11Z",
+   "published_kst": "12.29 09:04",
+   "thumb": "https://cdn.newsq.co.kr/news/photo/202612/501517_581387_4056.jpg",
    "pop_rank": 21
   },
   {
@@ -4025,12 +4034,12 @@
    "pop_rank": 27
   },
   {
-   "title": "“조금씩 조금씩” 성장형 감독 박진만이 돌아본 세 번의 가을 \"내년엔 슬기로운 투수 운용을\" [IS 인터뷰]",
-   "source": "일간스포츠",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vWjJPcGtpeVdnUFJPZ2Jxb0xza3ZOc0pYWTNBYTJLWW9UWEdabkNGd2c5UldBQmZXRlhkZ1lFdlVwUi1LR3JiVDFqSk0ycmdQam1wV2tKTnU5aGc?oc=5",
-   "published_at": "2026-12-29T03:01:00Z",
-   "published_kst": "12.29 12:01",
-   "thumb": "https://isplus.com/data/isp/image/2026/11/10/isp20261110000195.800x.0.jpg",
+   "title": "'2년 계약' 2027년 끝나고 은퇴? \"박수칠 때 떠나기 싫다\"…KBO 역사 바꿀 절호의 기회가 온다",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbzRueVFtT3BXV3ZqRXBBTE83cTN0ODNyZjdFMnJ6eGpYT1B3ZVJVSDBGQ0FBSWkya3p3dVJyTUtoQUtjR2gwZWJ2ZVhHYTV3a3JpcGFkelFSYnhPc2NTRXVfelVqaG02VVZ3R0RWYmpCbmFGUnBFVDRaaHd3dWlBZ3ZQdw?oc=5",
+   "published_at": "2026-12-22T20:21:20Z",
+   "published_kst": "12.23 05:21",
+   "thumb": "https://www.sportschosun.com/article/html/2026/12/22/2026122301001321500099011_w.jpg",
    "pop_rank": 29
   },
   {
@@ -4043,31 +4052,22 @@
    "pop_rank": 30
   },
   {
+   "title": "“조금씩 조금씩” 성장형 감독 박진만이 돌아본 세 번의 가을 \"내년엔 슬기로운 투수 운용을\" [IS 인터뷰]",
+   "source": "일간스포츠",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vWjJPcGtpeVdnUFJPZ2Jxb0xza3ZOc0pYWTNBYTJLWW9UWEdabkNGd2c5UldBQmZXRlhkZ1lFdlVwUi1LR3JiVDFqSk0ycmdQam1wV2tKTnU5aGc?oc=5",
+   "published_at": "2026-12-29T03:01:00Z",
+   "published_kst": "12.29 12:01",
+   "thumb": "https://isplus.com/data/isp/image/2026/11/10/isp20261110000195.800x.0.jpg",
+   "pop_rank": 31
+  },
+  {
    "title": "공식 발표 임박! 프로야구, 티빙으로 5년 더 봐야한다…핵심 궁금증은?",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTFhfTHlUbUhZX1pBUnpnVXdUT2FMUno0dlRwbklTVWpIdWxwbzhTNkFvVzZ5dERDU2Q0MHpFLVdQcDk4WEpmaElGb3VGakRULVV1LWJUOERVVVhHYXBrZ0xHSVg2aG5FWkxnWHRDd3pSLWt3RnpkOHJnOFhzRkYtelg4RQ?oc=5",
    "published_at": "2026-12-28T16:29:00Z",
    "published_kst": "12.29 01:29",
    "thumb": "https://www.sportschosun.com/article/html/2026/12/29/2026122901001640900122881_w.jpg",
-   "pop_rank": 31
-  },
-  {
-   "title": "원태인 4년 195억 잔류…삼성, 2027 '선발왕국' 승부수",
-   "source": "톱스타뉴스",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9SbnphY2ExVkN2MTIzcnBib1NLbU9RMWlSWFlLS0lJaS1OZWZXS0tNZDNTWUs5a0NwMDcta2VFRDc3WHFVWk5ZTHRPSmpTb2IxVE4yVWU0SS1yRW56dFMyNDdETWZfVFUyMFhpY1lteDBRdw?oc=5",
-   "published_at": "2026-12-28T23:14:06Z",
-   "published_kst": "12.29 08:14",
-   "thumb": "https://cdn.topstarnews.net/news/photo/202612/16312439_2130315_1357_crop.jpg",
-   "pop_rank": 33
-  },
-  {
-   "title": "2027 프로야구 ‘우승 필수 요건 원 투 펀치’ 어느 팀이 가장 강할까?",
-   "source": "뉴시안",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9heHFjak9uSGdBV3h0TUdubWYtc2pRUUhRcFVvelVabzZjMDRBb002RFZ4aGFDc2hVRUUwMVFEN28yTlJwZ25zVEE2OXJXUkRMMGh3WUppd3FjZTI1d0F2VlktRm54OV9kVUhVQg?oc=5",
-   "published_at": "2026-12-28T23:31:13Z",
-   "published_kst": "12.29 08:31",
-   "thumb": "https://cdn.newsian.co.kr/news/photo/202612/104031_105298_286.png",
-   "pop_rank": 34
+   "pop_rank": 32
   },
   {
    "title": "라팍 개장 첫해부터 함께한 11년…아빠가 된 삼성의 ‘전완근 끝판왕’, 이제 꽃길을 걸을 차례",
@@ -4076,6 +4076,15 @@
    "published_at": "2026-12-27T02:12:00Z",
    "published_kst": "12.27 11:12",
    "thumb": "https://menu.mt.co.kr/cdn-cgi/image/w=1200,h=864,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/mobile/osen/data/2026/12/27/202612271006772450_1.jpg",
+   "pop_rank": 34
+  },
+  {
+   "title": "원태인 4년 195억 잔류…삼성, 2027 '선발왕국' 승부수",
+   "source": "톱스타뉴스",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9SbnphY2ExVkN2MTIzcnBib1NLbU9RMWlSWFlLS0lJaS1OZWZXS0tNZDNTWUs5a0NwMDcta2VFRDc3WHFVWk5ZTHRPSmpTb2IxVE4yVWU0SS1yRW56dFMyNDdETWZfVFUyMFhpY1lteDBRdw?oc=5",
+   "published_at": "2026-12-28T23:14:06Z",
+   "published_kst": "12.29 08:14",
+   "thumb": "https://cdn.topstarnews.net/news/photo/202612/16312439_2130315_1357_crop.jpg",
    "pop_rank": 35
   }
  ]
